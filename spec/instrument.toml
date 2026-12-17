@@ -1,0 +1,908 @@
+# The instrument: canonical design spec
+#
+# This file is the single source of truth for the instrument's design.
+#
+# Rules
+# - Nothing becomes canon unless the owner approves it. A change is first written up in
+#   [[decisions]] with what changes, why, how it plays for a human, production cost,
+#   elegance, the alternatives, and who decided. Only then does it reach the design sections.
+# - The drawings in drawings/ are rendered from this file (drawings/*.js). A drawing never
+#   leads the file and is never edited by hand.
+# - tools/check.py checks this file: it recomputes every value in [derived] and fails on any
+#   mismatch, unknown status or dangling decision id.
+# - Every design item carries a status:
+#     owner       the owner decided it or asked for it in their own words (quoted in its decision)
+#     proposed    Claude proposed it and the owner has not said no; not yet approved
+#     open        undecided; the options are listed
+#     rejected    the owner said no
+#     superseded  replaced by a later decision
+# - Units are millimetres and grams unless a key's name says otherwise. Dates are UTC.
+#   "Owner" is the person designing this instrument. "Claude" is the AI assistant.
+# - Owner quotes were dictated by speech to text and are kept exactly, slips included
+#   ("cord" is chord, "base" is bass).
+
+schema = "instrument-spec/1"
+revision = 1
+updated = "2026-12-17"
+name = "untitled"
+summary = """A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person \
+builds a looping band live, layer by layer, plays over it, and can walk away to play guitar while it loops. \
+It runs Sonido, the owner's Rust audio engine, and teaches harmony as it is played."""
+
+[power_and_problems]
+# Answered up front for every direction, by the owner's rule.
+production_power = "Sound and arrangement, played live: Sonido's engines and effects on seven tracks, built up and muted on the bar. Sampling is the looped mic and line inputs."
+hard_problem_count = 3
+hard_problem_count_note = "Four if the instrument has built-in speakers (see HP-4 and Q-01)."
+
+# --------------------------------------------------------------------------------------
+# Requirements: the owner's own words. Newer words win over older ones.
+# --------------------------------------------------------------------------------------
+
+[[requirements]]
+id = "R-01"
+date = "2026-12-16"
+status = "owner"
+text = "A better, more powerful and more elegant Orchid."
+quote = "Basically want a more powerful and elegant orchid"
+
+[[requirements]]
+id = "R-02"
+date = "2026-12-16"
+status = "owner"
+text = "Hard constraint: smaller and more elegant than the Orchid (305 x 190 x 50 mm)."
+quote = "i want a hard constraint to be that this device must be smaller and even more elegant than the orchid"
+
+[[requirements]]
+id = "R-03"
+date = "2026-12-16"
+status = "owner"
+text = "One person performs a whole set on it; it is also a songwriter's instrument."
+quote = "perform an entire set with it while acting as the ultimate songwriter's device"
+
+[[requirements]]
+id = "R-04"
+date = "2026-12-16"
+status = "owner"
+text = "It teaches music theory, the circle of fifths and key signatures as it is played."
+quote = "actually teaches music theory and the circle of fifths and key signatures"
+
+[[requirements]]
+id = "R-05"
+date = "2026-12-16"
+status = "owner"
+text = "Bare keys play notes; holding a chord type makes one key play a whole chord in the selected voicing."
+quote = "it's just a normal keyboard mode and you can just play whatever the f*** I want ... if your left hand is holding the cord type that you want then whatever single note you press on the keyboard is going to play the whole cord that's whatever voicing is selected"
+
+[[requirements]]
+id = "R-06"
+date = "2026-12-16"
+status = "owner"
+text = "Not an arranger that makes you build and save parts, and not a whole MPC Live."
+quote = "I don't want this to become another like song a ranger where you have to like make a part and then save it ... it's not supposed to be the whole production thing it's not supposed to be a whole MPC live"
+
+[[requirements]]
+id = "R-07"
+date = "2026-12-16"
+status = "owner"
+text = "Both hands on it, in a hammock or on stage with a guitar on; hands leave for a guitar solo while it loops, and come back."
+quote = "I have two hands on this thing either in a hammock with it in my lap or on stage while a guitar hangs around my neck while I wait to create a moment to take my hands off and rip a guitar solo"
+
+[[requirements]]
+id = "R-08"
+date = "2026-12-16"
+status = "owner"
+text = "Tempo from a dial, tap tempo, or MIDI clock from another device."
+quote = "The temp is set either by a dial or by tap tempo or via midi clock sync with another device"
+
+[[requirements]]
+id = "R-09"
+date = "2026-12-16"
+status = "owner"
+text = "A microphone straight in, its effected vocal out to the PA (about 50/50 wet and dry); stereo out where the left output alone works as mono."
+quote = "a microphone that is going straight into the device and running a 50/50 wet/dry effected version of my vocal out to the venue mains (device should have stereo out with left only as mono out)"
+
+[[requirements]]
+id = "R-10"
+date = "2026-12-16"
+status = "owner"
+text = "A line input for a guitar or other instrument, through the effects; maybe loopable."
+quote = "a line in so that you could like run an instrument or like a voice or like other things into it and then it also like acts as an effect module ... maybe I even have the line-in loopable"
+
+[[requirements]]
+id = "R-11"
+date = "2026-12-16"
+status = "owner"
+text = "Built around Sonido, which can be extended however the instrument needs."
+quote = "imagine all surround sonido my library my repo you know which we can extend however we need"
+
+[[requirements]]
+id = "R-12"
+date = "2026-12-16"
+status = "owner"
+text = "An automatic bass that follows the chords, as well as playing and looping your own bass line."
+quote = "an \"auto bass\" kinda thing happening that is tied to the current auto-chord/chord voicing/melody as well as being able to play and loop my own bass line if I want"
+
+[[requirements]]
+id = "R-13"
+date = "2026-12-16"
+status = "owner"
+text = "Drums: play a beat in, start a preset beat made in a laptop editor, or a default beat, in any time signature."
+quote = "either play a drum beat in or just start a preset drum beat that I've created in the software editor on my laptop or a default beat (at whatever time signature) that comes with the device"
+
+[[requirements]]
+id = "R-14"
+date = "2026-12-16"
+status = "owner"
+text = "Mix all the parts of a session easily, like a DJ."
+quote = "Should be able to \"DJ\"/mix all the different parts of a session easily as well"
+
+[[requirements]]
+id = "R-15"
+date = "2026-12-16"
+status = "owner"
+text = "Live performance and flow state come first. A song mode is not ruled out."
+quote = "I'm not against a \"song mode\" type thing but I just wanna make sure the idea of being able to actually perform and live flow-state creativity and performance and idea generation and songwriting and learning theory is the first-class design compass"
+
+[[requirements]]
+id = "R-16"
+date = "2026-12-16"
+status = "owner"
+text = "The look: the best of the Orchid and of Negative's Rotation Station, made into a new thing."
+quote = "the aesthetic should be the best parts about the orchid and the best parts about the road the negative rotation station but all like made into a new thing be ambitious"
+
+[[requirements]]
+id = "R-17"
+date = "2026-12-16"
+status = "owner"
+text = "No separate drum pads: the keys double as the drum kit."
+quote = "so I guess keys double as input for drum kit as well?"
+
+[[requirements]]
+id = "R-18"
+date = "2026-12-17"
+status = "owner"
+text = "As compact as possible while balancing playability, good feel, durability and production cost."
+quote = "Let's go as compact as possible while still balancing playability and good feel and durability and production cost."
+
+[[requirements]]
+id = "R-19"
+date = "2026-12-17"
+status = "owner"
+text = "Cut manufacturing cost while staying sleek, elegant, powerful and tuned to flow state."
+quote = "cut manufacturing costs but keep this thing sleek and elegant and powerful and tuned into a flow state"
+
+# --------------------------------------------------------------------------------------
+# The design. Each table names the decision(s) it rests on.
+# --------------------------------------------------------------------------------------
+
+[body]
+status = "proposed"
+decisions = ["D-005", "D-006", "D-008", "D-018"]
+width = 266          # derived: 2 x cheek + 12 naturals x pitch
+depth = 150          # derived: front lip + 2 x key length + hood + back wall
+height_at_hood = 44
+height_at_front_edge = 14
+cheek = 7            # side wall
+front_lip = 4
+back_wall = 2
+reference_orchid = { width = 305, depth = 190, height = 50, source = "S-02" }
+side_controls = "none (the side volume wheel was cut, D-018)"
+
+[keys]
+status = "proposed"
+decisions = ["D-001", "D-002", "D-004", "D-005", "D-006", "D-007", "D-008", "D-009", "D-010", "D-011"]
+layout = "two rows of piano-pattern keys, the back row raised, lined up note for note an octave higher"
+rows_identical = true            # D-005, owner
+white_pitch = 21                 # white key centre to centre; a piano is 23.6 (D-008)
+key_length = 50                  # every key, both rows (D-006, owner)
+white_front = 25                 # white key front, before the black keys start
+black_length = 25
+black_width = 8.5                # straight-sided, rounded top edges (D-007)
+black_height = 6.5               # above the white keys (D-007)
+travel = 4                       # straight down, the same wherever pressed (D-004, D-007)
+soft_floor = 0.5                 # extra give at the bottom, read as pressure
+step_between_rows = 8            # back row white surface above front row white surface (D-009)
+black_layout = "B/12: C, D, E tails = pitch - 2/3 of a black slot; F, G, A, B tails = pitch - 3/4 of a black slot"
+
+[keys.front_row]
+notes = "C3 to B3"
+naturals = 7
+keys = 12
+
+[keys.back_row]
+notes = "C4 to G5"
+naturals = 12
+keys = 20
+note = "Runs on over the open area, where the right hand plays."
+
+[keys.mechanism]
+status = "proposed"
+decision = "D-004"
+guide = "Two short steel arms with spring-steel hinges form a parallelogram, so the key sinks level with no pivot. Nothing slides, so nothing rattles."
+arms_prebent = "by half the travel, so the hinges are flat at mid-travel"
+same_part_under_every_key = true
+stops = "damped at top and bottom, so the hinges do not ring or clack"
+
+[keys.feel]
+status = "proposed"
+decision = "D-010"
+force_from_top = 50              # grams, a preloaded spring; about a grand piano's down-weight
+force_rise = "nearly even to the bottom"
+click = "two small magnets pass each other about two thirds down: a soft click, about where a piano's hammer lets go"
+moving_mass = "the steel carrier under the cap, about 10 g (solidity on hard hits, not piano weight)"
+no_click_at_the_top = "a click at the very top would make light drum taps go unheard"
+
+[keys.sensing]
+status = "proposed"
+decision = "D-011"
+method = "a flat coil in the circuit board reads the height of each key's steel carrier (inductive sensing)"
+rate_per_key_hz = 8000
+velocity = "from timed thresholds, interpolated between samples"
+outputs = ["velocity", "release velocity", "pressure (into the soft floor)"]
+drum_mode = "a key fires within its first millimetre, like a pad, and fires again before it is fully up, for rolls"
+second_touch = "pushing past the click can give a second sound, such as an open hi-hat"
+why_not_magnets = "a coil is not thrown off by magnets in speakers or pedals nearby"
+
+[lights]
+status = "proposed"
+decisions = ["D-012", "D-013"]
+caps = "black, smoked; white keys a satin charcoal, black keys gloss black"
+per_key = "one LED lights a line along the key and down its front face, so a hand does not hide it"
+brightness = "an ambient light sensor sets it for sun, stage or a dark room"
+flicker = "driven fast enough not to flicker on phone video"
+off_state = "outside the current key: dark"
+
+[[lights.states]]
+name = "in the key"
+look = "dim, in the colour of the track that key plays"
+
+[[lights.states]]
+name = "where to land"
+look = "bright, in the track's colour"
+meaning = "the key's root note when nothing plays; once chords loop, the notes of the chord playing now"
+
+[[lights.states]]
+name = "pressed"
+look = "white, fading"
+
+[lights.circle_of_fifths]
+where = "the compass screen"
+learning_mode = "an optional mode puts the fifths colours on the keys"
+why_not_on_keys_by_default = "about one man in twelve cannot tell twelve colours apart, and no maker read uses a colour per note by default"
+
+[tracks]
+status = "proposed"
+decision = "D-024"
+list = [
+  { id = "drums",  name = "Drums",  colour = "#ff8c42" },
+  { id = "bass",   name = "Bass",   colour = "#ffd23f" },
+  { id = "chords", name = "Chords", colour = "#7bd88f" },
+  { id = "lead",   name = "Lead",   colour = "#4cc9f0" },
+  { id = "pad",    name = "Pad",    colour = "#b388ff" },
+  { id = "mic",    name = "Mic",    colour = "#ff7ac6" },
+  { id = "line",   name = "Line",   colour = "#e9d8a6" },
+]
+master = { name = "Master", colour = "#ffffff" }
+capturing_colour = "#ff3b30"
+muted_colour = "#8a8a94"
+loop_length_bars = 16            # default (D-014, owner); changeable under Master (Bars)
+
+[hood]
+status = "proposed"
+decisions = ["D-003", "D-015", "D-016", "D-017", "D-019", "D-020", "D-021", "D-022"]
+shape = "a raised strip across the back, its face sloped toward the player, like the Orchid's; controls sit below its crest so nothing snags (D-003, owner)"
+depth = 44
+no_faders = true
+no_touchscreen = true
+
+[hood.knobs]
+status = "proposed"
+decision = "D-015"
+count = 8
+diameter = 16
+pitch = 26                       # centre to centre; US military guidance minimum is 25, preferred 51 (S-10)
+ring_leds = 15
+ring_arc_degrees = 270
+sensing = "contactless (magnetic angle sensor), so they outlast mechanical encoders"
+touch = "touch-sensitive caps: touching a knob names it on the screen"
+click_rule = "a press counts as a click only if the knob was not turned"
+order = ["drums", "bass", "chords", "lead", "pad", "mic", "line", "master"]
+compass_between = ["lead", "pad"]
+
+[hood.knobs.at_rest]
+status = "proposed"
+decision = "D-016"
+track_turn = "level"
+track_click = "mute or unmute on the next bar"
+track_push_and_turn = "filter"
+ring_shows = "level, in the track's colour; grey when muted; red while capturing; dark when empty"
+master_turn = "volume"
+master_click = "start or stop on the bar"
+master_four_taps = "set the tempo (it counts in)"
+
+[hood.knobs.hold_track]
+status = "proposed"
+decision = "D-017"
+other_knobs = ["Tone", "Shape", "Attack", "Release", "Space", "Echo", "Drive"]
+same_names_for_every_sound = true
+wheel = "picks a different sound; the screen names it"
+touch_a_key = "that row plays this track from that key rightwards (making a split)"
+let_go = "back to the mix; the last track held keeps the morph wheel"
+
+[hood.knobs.hold_master]
+status = "proposed"
+decision = "D-019"
+other_knobs = ["Tempo", "Swing", "Bars", "Mic in", "Line in", "Click", "Lights"]
+let_go = "back to the mix"
+
+[hood.bar_indicator]
+status = "open"
+decision = "D-021"
+current = "A"                    # what the drawings show until the owner picks
+lights = 64
+grouping = "even"                # A: even; B: groups of four; C: 16 lights
+bar_mark = "each bar's first beat brighter"
+playhead = "the beat now, brightest, with a short fading trail"
+
+[hood.compass]
+status = "proposed"
+decision = "D-022"
+screen = "round, watch-size, about 30 mm across, inside a turning ring"
+ring_clicks = 12
+ring_turn = "one click moves the whole band a fifth; loops follow, because chords are kept as scale degrees"
+press = "turns chords in the key on or off (one finger plays the key's own chord on each root)"
+screen_shows = ["the chord and the key", "the name of a touched knob", "a sound's name while choosing", "the tempo while setting it"]
+no_menus = true
+daylight = "fades in full sun, so nothing depends on it"
+
+[open_area]
+status = "proposed"
+decision = "D-023"
+where = "front right, beside the front row, under the back row's right end"
+width = 105
+depth = 50
+
+[open_area.capture]
+what = "a long bar under either thumb"
+does = "loops what both rows just played into their tracks, starting on the bar"
+size = [12.5, 33.5]
+
+[open_area.undo]
+what = "a small key above the capture bar"
+does = "takes back the last capture"
+
+[open_area.chord_types]
+keys = ["Maj", "Min", "Sus", "Dim", "6", "7", "M7", "9"]
+layout = "two columns of four: types left, colours right (the Orchid's eight)"
+tap = "set it (stays on)"
+hold = "use it only while held"
+key_size = 11
+key_pitch = 12
+
+[open_area.voicing_roller]
+what = "a clicky roller under one finger"
+does = "moves the voicing up or down; each next chord follows smoothly from where you leave it (Sonido's theory crate already does smallest-move voice leading)"
+size = [8, 46.8]
+
+[open_area.morph_wheel]
+what = "a flat clear wheel with a ring of 24 lights, no motor"
+diameter = 44
+turn = "morphs the effects of the last track held"
+press_down = "more of it (Handy's Morph and Energy under one hand)"
+ring_colour = "the colour of the track it is working on"
+
+[interaction]
+status = "proposed"
+decisions = ["D-002", "D-017", "D-023", "D-025"]
+principle = "At rest the surface always means the same thing. Depth is one hold away, and letting go always brings you back. No shift key, no pages, no menus on the device."
+holds = ["hold a track: its sound", "hold Master: the instrument's settings"]
+splits = "hold a track's knob and touch a key: that row plays the track from that key rightwards"
+octave = "each track plays in its own register, so either row can play bass, chords or a lead"
+one_hand_grip = "left thumb and little finger on the front row, the three long fingers on the back row; the right hand free for the open area or the back row's right end"
+menus = "anything that would need a menu lives in Sonido's browser editor on a laptop"
+
+[sound]
+status = "proposed"
+engine = "Sonido (Rust): synth engines, 36 effects, rigs that morph between two settings, a theory crate (wheel of fifths, keys, chords, smallest-move chord changes)"
+macros = ["Tone", "Shape", "Attack", "Release", "Space", "Echo", "Drive"]
+
+[io]
+status = "open"
+required = ["microphone in, with a preamp (R-09)", "line in (R-10)", "stereo out, left alone works as mono (R-09)", "MIDI clock in (R-08)"]
+undecided = ["MIDI out", "USB audio and MIDI", "headphones", "built-in speakers (Q-01)", "connectors"]
+
+[power]
+status = "open"
+note = "Battery and power budget not yet discussed. A hammock means a battery."
+
+# --------------------------------------------------------------------------------------
+# Values computed from the design. tools/check.py recomputes each one and fails on a mismatch.
+# --------------------------------------------------------------------------------------
+
+[derived]
+octave = 147.0                      # 7 x white_pitch
+black_slot = 12.25                  # octave / 12
+tail_c_d_e = 12.83                  # white_pitch - 2/3 x black_slot
+tail_f_g_a_b = 11.81                # white_pitch - 3/4 x black_slot
+gap_cs_ds = 16.58                   # tail_c_d_e + black_slot - black_width
+gap_fs_gs = 15.56                   # tail_f_g_a_b + black_slot - black_width
+finger_sink_between_blacks = 10.5   # black_height + travel
+black_key_clearance = 2.5           # black_height - travel
+body_width = 266.0                  # 2 x cheek + 12 x white_pitch
+body_depth = 150.0                  # front_lip + 2 x key_length + hood depth + back_wall
+footprint_vs_orchid = 0.69          # body width x depth / (305 x 190)
+
+[derived.piano_for_comparison]
+white_pitch = 23.6
+black_width_top = 9.7
+black_width_base = 11.7
+black_height = 12.5
+travel = 10
+gap_at_white_surface = [15.3, 16.5]
+finger_sink_between_blacks = 22.5
+
+# --------------------------------------------------------------------------------------
+# Hard problems: things with no known good answer yet.
+# --------------------------------------------------------------------------------------
+
+[[hard_problems]]
+id = "HP-1"
+title = "The key's motion"
+problem = "Level, quiet and lasting through years of drumming on spring-steel hinges. Hinge fatigue is untested, and bare steel rings, so the stops must be damped."
+
+[[hard_problems]]
+id = "HP-2"
+title = "The key's feel"
+problem = "Weight made from force (a preloaded spring, a click, a soft floor) rather than mass has to read as 'weighted' to a keyboard player and still drum well. Unproven."
+
+[[hard_problems]]
+id = "HP-3"
+title = "Lights you can read under your hands, in daylight"
+problem = "Lines of light on black keys and lit key fronts are the answer on paper. Nobody has measured them."
+
+[[hard_problems]]
+id = "HP-4"
+title = "A speaker beside a live microphone"
+conditional = "only if the instrument has built-in speakers (Q-01)"
+problem = "Feedback in the hammock case."
+
+# --------------------------------------------------------------------------------------
+# Open questions.
+# --------------------------------------------------------------------------------------
+
+[[open_questions]]
+id = "Q-01"
+asked = "2026-12-17"
+question = "In the hammock, does it play out loud or into headphones?"
+decides = "built-in speakers, hood space, HP-4"
+
+[[open_questions]]
+id = "Q-02"
+asked = "2026-12-17"
+question = "When you play a black key fast on your Yamaha, does your fingertip ever slip off the side?"
+decides = "black_width 8.5 or wider"
+
+[[open_questions]]
+id = "Q-03"
+asked = "2026-12-17"
+question = "When you change a sound mid-set, do you know which one you want, or scroll until something grabs you?"
+decides = "the wheel scrolls through sounds, or the knobs hold favourites"
+
+[[open_questions]]
+id = "Q-04"
+asked = "2026-12-17"
+question = "Bar indicator: A, B or C (D-021)?"
+decides = "hood.bar_indicator"
+
+[[open_questions]]
+id = "Q-05"
+asked = "2026-12-16"
+question = "When you play a melody, how often does it run past one octave?"
+decides = "how much the jump between rows matters"
+
+[[open_questions]]
+id = "Q-06"
+question = "Battery size and life; the power budget."
+decides = "power"
+
+[[open_questions]]
+id = "Q-07"
+question = "Which processor runs Sonido in the instrument."
+decides = "platform, cost, battery life"
+
+[[open_questions]]
+id = "Q-08"
+question = "Screen technology: a bright emissive screen (beautiful, weak in full sun) or a reflective one (reads in sun, needs a front light at night)."
+decides = "hood.compass.screen"
+
+[[open_questions]]
+id = "Q-09"
+question = "Connectors and the rest of the inputs and outputs."
+decides = "io"
+
+[[open_questions]]
+id = "Q-10"
+question = "What the laptop editor edits besides preset beats (R-13)."
+decides = "interaction.menus"
+
+[[open_questions]]
+id = "Q-11"
+question = "Time signatures other than 4/4 (R-13)."
+decides = "the bar indicator and the clock"
+
+[[open_questions]]
+id = "Q-12"
+question = "The seventh track: is Pad right?"
+decides = "tracks"
+
+[[open_questions]]
+id = "Q-13"
+question = "The product's name."
+decides = "name"
+
+# --------------------------------------------------------------------------------------
+# Decision log. Newest decisions may supersede older ones; nothing is deleted.
+# --------------------------------------------------------------------------------------
+
+[[decisions]]
+id = "D-001"
+date = "2026-12-16"
+status = "owner"
+title = "Two stacked keyboards"
+what = "Two short keyboards, one behind and above the other, the way organs stack manuals."
+owner_quote = "What about how organs stack keyboards like imagine ... if it had like a full octave and then like the keys are just really shallow but then there was like a stacked a second keyboard on there"
+
+[[decisions]]
+id = "D-002"
+date = "2026-12-17"
+status = "owner"
+title = "One left hand across both rows; the right hand free"
+what = "The left hand plays a chord across both rows (thumb or little finger on the front row, long fingers on the back row), freeing the right hand for melody, the rest of a voicing, or the controls."
+owner_quote = "that would be played with the left hand on the left side of the keyboard freeing up a person's right hand to then go and either play a melody ... or like the rest of a voicing on the higher end of the upper keyboard or while they're holding a cord also fiddle with the mini knobs and switches"
+
+[[decisions]]
+id = "D-003"
+date = "2026-12-17"
+status = "owner"
+title = "A hood like the Orchid's"
+what = "A raised, sloped strip across the back, with its controls pointed at the player, so knobs cannot snag."
+owner_quote = "the way that the orchid is where it has like ... a little like Hood almost where like the knobs are like display buttons are like pointed at you like that could avoid the whole like oh no the knobs might snag on something"
+
+[[decisions]]
+id = "D-004"
+date = "2026-12-17"
+status = "proposed"
+title = "Keys travel straight down"
+what = "No pivot. A parallelogram of two steel arms with spring-steel hinges keeps each key level (the principle Hammond patented for organ keys in 1940, S-01)."
+owner_quote = "thinking of the possibilities that open up when considering replacing the \"lever\"/\"pivot\" of the keys with a \"presses straight down\" kind of key design"
+note = "Straight-down travel is the owner's direction; the parallelogram mechanism is Claude's proposal."
+
+[[decisions]]
+id = "D-005"
+date = "2026-12-17"
+status = "owner"
+title = "Both rows identical"
+what = "The same key length, caps and mechanism on both rows: one part for every key, no balancing weights, about half the distinct key parts (Claude's estimate), and less twist on the hinges."
+owner_quote = "why not have like no difference in the length of and the sizing of the keys, between the bottom row and the top row? It seems to just overly complicate things to have two different sizes of key and two different mechanisms underneath."
+supersedes = "a 52 mm front row and a 72 mm back row"
+
+[[decisions]]
+id = "D-006"
+date = "2026-12-17"
+status = "owner"
+title = "Keys 50 mm long"
+what = "Every key 50 mm long: a 25 mm white front, then 25 mm black keys. Measured by the owner on a full-size Yamaha keyboard: a big chord fits comfortably in about 5 cm."
+owner_quote = "I think 5 centimeters feels like, yeah, a good length of key"
+supersedes = "52 mm"
+
+[[decisions]]
+id = "D-007"
+date = "2026-12-17"
+status = "proposed"
+title = "Shorter travel, lower and narrower black keys"
+what = "Travel 4 mm, black keys 6.5 mm above the whites (a pressed black key still clears the whites by 2.5 mm, as on a piano), black keys 8.5 mm wide, straight-sided with rounded top edges. The gap between black keys then matches a full-size piano's (15.6 to 16.6 mm), and a finger pressing between them sinks 10.5 mm instead of a piano's 22.5."
+owner_quote = "maybe they don't need to go down that far ... that means the keys don't have to be as tall, right? To make it a little easier to compensate for our like keys being not as wide ... maybe that ratio and that relationship could be slightly adjusted as well"
+cost = "An 8.5 mm black key is a slightly smaller target; mini keyboards' black keys are about 9 mm (owners' measurements). 4 mm leaves less room than 5 for soft-to-loud control (the 3 mm CME Xkey was found easy to play but short on nuance, S-11)."
+supersedes = "5 mm travel, 7.5 mm high and 9.5 mm wide black keys"
+open_question = "Q-02"
+
+[[decisions]]
+id = "D-008"
+date = "2026-12-17"
+status = "proposed"
+title = "White key pitch 21 mm"
+what = "21 mm per white key (a 147 mm octave, about 89% of a piano's), making the body 266 mm wide."
+alternative = "Full piano width, 23.6 mm, would make the body 297 mm wide, still under the Orchid's 305."
+note = "The owner has spoken of compensating for keys narrower than a piano's, so has not asked for full width."
+
+[[decisions]]
+id = "D-009"
+date = "2026-12-17"
+status = "proposed"
+title = "Back row 8 mm higher"
+what = "The back row's white keys sit 8 mm above the front row's, 1.5 mm above the front row's black keys."
+
+[[decisions]]
+id = "D-010"
+date = "2026-12-17"
+status = "proposed"
+title = "Feel from force, not mass"
+what = "A preloaded spring giving about 50 g from the top and nearly even to the bottom, a soft magnetic click about two thirds down, a soft floor for pressure, and a steel carrier of about 10 g."
+why = "A grand piano's moving parts feel like hundreds of grams at the key (S-17, S-18); a small straight-down key cannot fake that with mass. A click at the very top would drop light drum taps (S-19)."
+supersedes = "a magnetic breakaway at the top of the travel (working draft)"
+
+[[decisions]]
+id = "D-011"
+date = "2026-12-17"
+status = "proposed"
+title = "Coil sensing at 8,000 readings a second per key"
+what = "A flat coil in the board reads each key's steel carrier; velocity from interpolated threshold times; release velocity and pressure; a drum mode that fires in the first millimetre and re-fires before full release; a second sound past the click."
+why = "Fast strikes on short travel last about 1.5 to 4 ms, too short for 1 to 2 kHz scanning. A coil ignores the static magnetic fields that throw off magnet sensors."
+supersedes = "a magnet and Hall sensor per key (working draft)"
+
+[[decisions]]
+id = "D-012"
+date = "2026-12-17"
+status = "proposed"
+title = "Lines of light on black keys"
+what = "Black, smoked caps with a line of light along each key and down its front face; one LED per key; an ambient light sensor; flicker-free driving."
+why = "In full sun a lit white key is only about 4% brighter than its surroundings, a thin line on a black key about eight times (Claude's rough sums from S-09). The front face stays visible under a hand."
+
+[[decisions]]
+id = "D-013"
+date = "2026-12-17"
+status = "proposed"
+title = "Key lights wear their track's colour"
+what = "Dark outside the key; dim in the track's colour inside it; bright in the track's colour where to land; white when pressed. A split shows itself the moment it is made."
+owner_quote = "The Bass/Chords labels on the left of the image don't quite convey the dynamic nature of what the lighting of each thing should be"
+supersedes = "in-key notes in dim white (working draft)"
+
+[[decisions]]
+id = "D-014"
+date = "2026-12-17"
+status = "owner"
+title = "16 bars is the default loop length"
+owner_quote = "If 16 bars is the default loop length (I think it should be)"
+
+[[decisions]]
+id = "D-015"
+date = "2026-12-17"
+status = "proposed"
+title = "Eight squat endless knobs with light rings"
+what = "8 knobs about 16 mm across, each in a ring of 15 lights, in wells below the crest, 26 mm apart; contactless sensing; touch-sensitive caps; a press counts only if the knob was not turned."
+owner_quote = "Dense shallow/squat knobs that turn forever but have a ring of lights around each to indicate position?"
+why = "Mechanical encoders are rated for about 30,000 turns (S-08); contactless ones last far longer. 26 mm is just over the 25 mm minimum in US military design guidance (S-10)."
+
+[[decisions]]
+id = "D-016"
+date = "2026-12-17"
+status = "proposed"
+title = "At rest: seven tracks and Master"
+what = "Track knob: turn for level, click to mute on the next bar, push and turn for filter. Rings show level and state, not bar position."
+why = "The MC-707's menu diving is in sound editing, loop length, looper setup and saving, not mixing (S-03, S-04). A ring can only say one thing at a time; the Boss RC-505 needs a setting to choose what its rings show (S-06)."
+
+[[decisions]]
+id = "D-017"
+date = "2026-12-17"
+status = "proposed"
+title = "Dynamic knobs, only while held"
+what = "Hold a track: the other seven knobs become its sound, with the same seven names for every sound; the wheel picks a different sound; touching a key gives the track that row from there. Let go and the hood is back to the mix. No shift key, no pages."
+owner_quote = "if we're going to do like a dedicated like knob for track up at the top of the eight knobs that we have you know well then guess what like the engine underneath this thing like may as well also be able to make those knobs dynamic ... maybe that's too much maybe that's what kills the product"
+why = "A mode you hold down causes fewer mistakes than one you switch on and off (S-07). Reviews knock the MC-707 for its menus; the Deluge's critics go after its hidden button combinations."
+
+[[decisions]]
+id = "D-018"
+date = "2026-12-17"
+status = "owner"
+title = "Cut the side volume wheel"
+owner_quote = "the volume slider on the outside, that just seems like more manufacturing cost than we need. Like, that seems easily cuttable."
+
+[[decisions]]
+id = "D-019"
+date = "2026-12-17"
+status = "proposed"
+title = "Knob 8 is Master"
+what = "Turn for volume; click to start or stop on the bar; tap four times to set the tempo. Hold it and the other knobs become Tempo, Swing, Bars, Mic in, Line in, Click and Lights."
+owner_quote = "master volume can be handled by, I don't know, like the big morph knob under a certain shift setting, or maybe like one of the top like 8 hood knobs becomes global settings under a certain mode"
+why = "Not on the morph wheel: one slip while morphing could blast the room, and with a live microphone the volume should always be one move away."
+supersedes = "a Clock knob, and a volume wheel on the side"
+
+[[decisions]]
+id = "D-020"
+date = "2026-12-17"
+status = "proposed"
+title = "No faders, no touchscreen"
+why = "Faders break in shipping (some EP-133s arrived with broken ones); a touchscreen is a menu."
+
+[[decisions]]
+id = "D-021"
+date = "2026-12-17"
+status = "open"
+title = "Bar indicator on the hood crest"
+history = [
+  "Claude proposed 64 lights, one per beat, each bar's first beat brighter (option A).",
+  "Claude then changed the drawing to 16 lights as a cost cut, mentioned in one line, without the owner's approval.",
+  "The owner caught it as drift. The drawings are back on option A until the owner decides.",
+]
+owner_quote = "that's the kind of drift we can't afford with this kind of product design ... before you just, like, sneak something into being canonical, we need to, you know, actually ask ourselves, what's the logistics of that? How would that piece work? Best for a human and this instrument, and also best for production cost and, like, elegance."
+recommendation = "B"
+recommendation_by = "Claude"
+recommendation_why = "Bars read by spacing and beats by position, so brightness only has to mean 'now'. Same parts as A."
+
+[[decisions.options]]
+id = "A"
+what = "64 lights in an even line, one per beat; each bar's first beat brighter."
+human = "Bar and beat both visible at a glance; bars marked only by brightness, the weaker cue."
+cost = "64 small single-colour LEDs behind a smoked window; no light guides."
+elegance = "A fine line of light moving across the crest, matching the lines of light on the keys."
+
+[[decisions.options]]
+id = "B"
+what = "64 lights in 16 groups of four, with a small gap between bars."
+human = "Bars read by spacing, beats by position; you can see 'bar 6, beat 3' without counting."
+cost = "The same parts as A."
+elegance = "Reads like bars of music; slightly busier than A."
+
+[[decisions.options]]
+id = "C"
+what = "16 lights, one per bar; the bar you are in pulses on each beat."
+human = "The bar is clear, but the beat is only a pulse you have to watch: you cannot see beat 3 at a glance."
+cost = "Fewer LEDs, but a 12 mm segment needs a light guide (a molded part) or several LEDs to light evenly, so the saving is small or none (Claude's estimate)."
+elegance = "Clean segments, but blinking rather than moving."
+
+[[decisions]]
+id = "D-022"
+date = "2026-12-17"
+status = "proposed"
+title = "The compass"
+what = "A watch-size round screen inside a turning ring with 12 clicks. One click moves the whole band a fifth; pressing it turns chords in the key on or off. The screen names the chord, the key, a touched knob, a sound being chosen, and the tempo while it is set. No menus."
+why = "The owner's through-line is the circle of fifths as a physical, playable thing (R-04)."
+
+[[decisions]]
+id = "D-023"
+date = "2026-12-17"
+status = "proposed"
+title = "The open area"
+what = "A capture bar under either thumb, undo above it, the Orchid's eight chord types (tap to set, hold to use while held), a clicky voicing roller, and a 44 mm morph wheel that also senses pressing down."
+owner_quote = "the easily accessed cord voicing and type of cord setting similar but better than Oregon has that it should fit when that little like empty area where we have on the design so far is being set by the right hand"
+supersedes = "a touch strip for voicing (working draft)"
+
+[[decisions]]
+id = "D-024"
+date = "2026-12-17"
+status = "proposed"
+title = "Seven tracks and their colours"
+what = "Drums, Bass, Chords, Lead, Pad, Mic, Line; Master white; red while capturing; grey when muted."
+note = "Six come from the owner's performance description (R-09, R-10, R-12, R-13); Pad is Claude's guess (Q-12)."
+
+[[decisions]]
+id = "D-025"
+date = "2026-12-17"
+status = "proposed"
+title = "No menus on the device"
+what = "Anything that would need a menu lives in Sonido's browser editor on a laptop."
+
+[[decisions]]
+id = "D-026"
+date = "2026-12-17"
+status = "owner"
+title = "A free plugin first, then the hardware campaign"
+what = "Once the design is canonical, a free CLAP/VST plugin with the same interface, played from a computer keyboard, mouse or MIDI controller, shows people the instrument; the hardware is funded on Kickstarter."
+owner_quote = "we can use, like, Sonnet to create a VST or clap plugin that has the exact same, you know, interface on a screen that, like, this thing would have, and the controls of it are just mapped to, like, a keyboard or a mouse click ... Here's the VST, it's free. And if you want to back the actual standalone hardware, then boom, that's the Kickstarter."
+claude_notes = [
+  "Read 'Sonnet' as Sonido, which already builds CLAP and VST3 plugins and runs in a browser.",
+  "Render the plugin's interface from this file, so the demo and the hardware cannot drift apart.",
+  "A computer keyboard already has the stack: trackers map Z to M with S to J for one octave and Q to P with 2 to 0 for the next.",
+  "A plugin cannot give anyone the keys' feel (HP-1, HP-2); it shows the sound, the layout and the flow.",
+]
+
+[[decisions]]
+id = "D-027"
+date = "2026-12-17"
+status = "owner"
+title = "A canonical spec, and no drift"
+what = "This file is the source of truth. Changes are proposed and weighed (for the human playing, production cost and elegance), recorded here, and approved by the owner before they reach the design sections or the drawings. Drawings are rendered from this file."
+owner_quote = "All of these things need to be recorded in a document, not just, like, in a picture. You know, there should be a ... canonical data file that holds everything about this, that, like, is easily parsed by LLMs"
+
+# --------------------------------------------------------------------------------------
+# Sources. Web pages were read through a summarising page reader; check a figure at its
+# source before relying on it.
+# --------------------------------------------------------------------------------------
+
+[[sources]]
+id = "S-01"
+what = "Hammond, US patent 2,253,782 (filed 1940): organ keys on pairs of leaf springs, translating without a pivot"
+url = "https://patents.google.com/patent/US2253782"
+
+[[sources]]
+id = "S-02"
+what = "Sound On Sound review of the Orchid: 305 x 190 x 50 mm, 1.8 kg"
+url = "https://www.soundonsound.com/reviews/telepathic-instruments-orc-1-orchid"
+
+[[sources]]
+id = "S-03"
+what = "Roland MC-707 owner's and reference manuals: what needs SHIFT or the screen"
+url = "https://static.roland.com/assets/media/pdf/MC-707_Reference_eng02_W.pdf"
+
+[[sources]]
+id = "S-04"
+what = "MusicRadar review of the MC-707: 'Lots of menu-diving'"
+url = "https://www.musicradar.com/reviews/roland-mc-707"
+
+[[sources]]
+id = "S-05"
+what = "Ableton Push 3 manual: pad colours by role (root in the track colour, in-scale white, played green)"
+url = "https://www.ableton.com/en/push/manual/"
+
+[[sources]]
+id = "S-06"
+what = "Boss RC-505mkII owner's manual: the loop ring shows status, position and level, chosen in a setting"
+url = "https://www.adorama.com/col/productManuals/BSRC505MK2.pdf"
+
+[[sources]]
+id = "S-07"
+what = "Sellen, Kurtenbach and Buxton (1992), 'The prevention of mode errors through sensory feedback': a held mode caused fewer mode errors than a latched one"
+url = "https://www.billbuxton.com/ModeErrors.html"
+
+[[sources]]
+id = "S-08"
+what = "Bourns PEC11R encoder datasheet: 30,000 rotation cycles minimum"
+url = "https://www.bourns.com/docs/Product-Datasheets/PEC11R.pdf"
+
+[[sources]]
+id = "S-09"
+what = "SK6812MINI-E RGB LED datasheet: light output and 1.2 kHz PWM"
+url = "https://akizukidenshi.com/goodsaffix/sk6812mini-e.pdf"
+
+[[sources]]
+id = "S-10"
+what = "FAA human factors design guidance citing MIL-STD-1472G: knobs at least 25 mm apart centre to centre, 51 mm preferred, at least 13 mm high"
+url = "https://hf.tc.faa.gov/hfds/download-hfds/hfds_pdfs/Ch6_Controls_and_visual_indicators.pdf"
+note = "The spacing table was read from a related FAA page; this PDF's exhibit is an image."
+
+[[sources]]
+id = "S-11"
+what = "Sound On Sound review of the CME Xkey: level-travel keys, about 3 mm of travel, limited nuance"
+url = "https://www.soundonsound.com/reviews/cme-xkey"
+
+[[sources]]
+id = "S-12"
+what = "Boyle, Boyle and Booker (2015), pianist hand spans: mean 2-5 span 17.0 cm men, 15.7 cm women"
+url = "https://paskpiano.org/wp-content/uploads/2023/10/Boyle-Boyle-Booker-_APPCA-2015_Dec-2015.pdf"
+
+[[sources]]
+id = "S-13"
+what = "Hand morphometry of 51 young adults (Anatomy and Cell Biology, 2024): finger length differences, thumb tip about 56 mm behind the index tip"
+url = "https://synapse.koreamed.org/articles/1516087497"
+
+[[sources]]
+id = "S-14"
+what = "Chopin's sketch for a piano method, as quoted: 'the long fingers will occupy the high keys, and the short fingers the low keys'"
+url = "https://spot.colorado.edu/~korevaar/Chopin%20talk.htm"
+
+[[sources]]
+id = "S-15"
+what = "Piano key dimensions: white key 23.5 mm, octave 164 to 165 mm (Wikipedia); black key widths of eight pianos (patent CA2921912, prior-art table); black keys about 12.5 mm high (piano technicians' list)"
+url = "https://en.wikipedia.org/wiki/Musical_keyboard"
+
+[[sources]]
+id = "S-16"
+what = "Goebl, Bresin and Galembo (2005): touch, key travel and loudness on a grand piano"
+url = "https://iwk.mdw.ac.at/goebl/papers/Goebl-Bresin-Galembo_JASA2005_PianoAction.pdf"
+
+[[sources]]
+id = "S-17"
+what = "A haptic grand piano key (Machines, 2020): 9.5 mm dip, finger forces"
+url = "https://www.mdpi.com/2075-1702/8/4/76"
+
+[[sources]]
+id = "S-18"
+what = "Nakamura, moments of inertia of piano actions (the basis of Claude's estimate of hundreds of grams felt at the key)"
+url = ""
+note = "The research kept no address for this PDF."
+
+[[sources]]
+id = "S-19"
+what = "Finger drummers on pads against keys (Quest for Groove forum): short travel preferred"
+url = "https://questforgroove.discourse.group/t/what-advantages-of-a-pad-controller-over-regular-keyboard/703"

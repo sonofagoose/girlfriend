@@ -1,0 +1,124 @@
+"""Checks spec/instrument.toml.
+
+Recomputes every value in [derived] from the design values and fails on a mismatch,
+an unknown status, a duplicate id or a reference to a decision, question or source
+that does not exist.
+
+Usage: python3 tools/check.py
+"""
+import re
+import sys
+import tomllib
+from pathlib import Path
+
+SPEC = Path(__file__).resolve().parent.parent / "spec" / "instrument.toml"
+STATUSES = {"owner", "proposed", "open", "rejected", "superseded"}
+
+
+def main() -> int:
+    spec = tomllib.loads(SPEC.read_text())
+    errors: list[str] = []
+
+    # ids
+    ids: dict[str, set[str]] = {}
+    for table, prefix in [("requirements", "R-"), ("decisions", "D-"), ("open_questions", "Q-"),
+                          ("hard_problems", "HP-"), ("sources", "S-")]:
+        seen: set[str] = set()
+        for item in spec.get(table, []):
+            i = item["id"]
+            if not i.startswith(prefix):
+                errors.append(f"{table}: id {i} should start with {prefix}")
+            if i in seen:
+                errors.append(f"{table}: duplicate id {i}")
+            seen.add(i)
+        ids[prefix] = seen
+
+    # statuses, anywhere in the file
+    def walk(node, where):
+        if isinstance(node, dict):
+            st = node.get("status")
+            if st is not None and st not in STATUSES:
+                errors.append(f"{where}: unknown status {st!r}")
+            for k, v in node.items():
+                walk(v, f"{where}.{k}")
+        elif isinstance(node, list):
+            for n, v in enumerate(node):
+                walk(v, f"{where}[{n}]")
+    walk(spec, "spec")
+
+    # every id mentioned anywhere must exist
+    text = SPEC.read_text()
+    for m in sorted(set(re.findall(r"\b((?:R|D|Q|HP|S)-\d{2,3})\b", text))):
+        prefix = m.split("-")[0] + "-"
+        if m not in ids.get(prefix, set()):
+            errors.append(f"reference to {m}, which does not exist")
+
+    # derived values
+    k, body, hood = spec["keys"], spec["body"], spec["hood"]
+    octave = 7 * k["white_pitch"]
+    slot = octave / 12
+    tail_cde = k["white_pitch"] - 2 * slot / 3
+    tail_fgab = k["white_pitch"] - 3 * slot / 4
+    expect = {
+        "octave": octave,
+        "black_slot": slot,
+        "tail_c_d_e": tail_cde,
+        "tail_f_g_a_b": tail_fgab,
+        "gap_cs_ds": tail_cde + slot - k["black_width"],
+        "gap_fs_gs": tail_fgab + slot - k["black_width"],
+        "finger_sink_between_blacks": k["black_height"] + k["travel"],
+        "black_key_clearance": k["black_height"] - k["travel"],
+        "body_width": 2 * body["cheek"] + 12 * k["white_pitch"],
+        "body_depth": body["front_lip"] + 2 * k["key_length"] + hood["depth"] + body["back_wall"],
+        "footprint_vs_orchid": (2 * body["cheek"] + 12 * k["white_pitch"])
+        * (body["front_lip"] + 2 * k["key_length"] + hood["depth"] + body["back_wall"])
+        / (body["reference_orchid"]["width"] * body["reference_orchid"]["depth"]),
+    }
+    for name, value in expect.items():
+        stated = spec["derived"].get(name)
+        if stated is None or abs(stated - value) > 0.006:
+            errors.append(f"derived.{name}: file says {stated}, computed {value:.3f}")
+    if body["width"] != round(expect["body_width"]):
+        errors.append(f"body.width {body['width']} does not match {expect['body_width']}")
+    if body["depth"] != round(expect["body_depth"]):
+        errors.append(f"body.depth {body['depth']} does not match {expect['body_depth']}")
+    if k["white_front"] + k["black_length"] != k["key_length"]:
+        errors.append("keys: white_front + black_length must equal key_length")
+    if k["black_height"] - k["travel"] < 2:
+        errors.append("keys: a pressed black key must clear the white keys by at least 2 mm")
+
+    # the hood
+    knobs = hood["knobs"]
+    track_ids = [t["id"] for t in spec["tracks"]["list"]]
+    if knobs["count"] != len(knobs["order"]):
+        errors.append("hood.knobs: count does not match order")
+    if sorted(knobs["order"]) != sorted(track_ids + ["master"]):
+        errors.append("hood.knobs.order must hold every track and master once")
+    for hold in ("hold_track", "hold_master"):
+        if len(knobs[hold]["other_knobs"]) != knobs["count"] - 1:
+            errors.append(f"hood.knobs.{hold}: needs {knobs['count'] - 1} names")
+    bars = hood["bar_indicator"]
+    d021 = next(d for d in spec["decisions"] if d["id"] == bars["decision"])
+    if bars["current"] not in {o["id"] for o in d021.get("options", [])}:
+        errors.append("hood.bar_indicator.current is not one of its decision's options")
+
+    # the count of hard problems
+    unconditional = [h for h in spec["hard_problems"] if "conditional" not in h]
+    if spec["power_and_problems"]["hard_problem_count"] != len(unconditional):
+        errors.append("power_and_problems.hard_problem_count does not match [[hard_problems]]")
+
+    if errors:
+        print("spec check FAILED")
+        for e in errors:
+            print("  -", e)
+        return 1
+    tally: dict[str, int] = {}
+    for d in spec["decisions"]:
+        tally[d["status"]] = tally.get(d["status"], 0) + 1
+    print(f"spec check passed: revision {spec['revision']}, {len(spec['decisions'])} decisions "
+          + ", ".join(f"{n} {s}" for s, n in sorted(tally.items())))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

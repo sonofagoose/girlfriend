@@ -1,5 +1,6 @@
-// Renders drawings/screen-options.png from spec/instrument.toml: the options of the open decision about the
-// screen (D-030), each at true size in the hood, all showing the same moment: key of G, C/E sounding.
+// Renders drawings/screen-options.png from spec/instrument.toml: the options weighed for the screen (D-030),
+// each at true size in the hood as it was then, all showing the same moment: key of G, C/E sounding. The owner
+// chose D; drawings/screen.js draws the screen as it now stands.
 // The room each option takes, its knob spacing, hood depth and staff size come from the spec.
 // Usage: DSF=2 node drawings/screens.js
 const fs = require('fs');
@@ -11,10 +12,13 @@ const SPEC = loadSpec();
 
 const f = (n) => (Math.round(n * 100) / 100).toString();
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const D = decision(SPEC, 'D-030');
+const D = decision(SPEC, 'D-030'), D_BASE = D;
 const D28 = decision(SPEC, 'D-028');
-const BW = SPEC.body.width, CHEEK = SPEC.body.cheek, HOOD = SPEC.hood.depth + SPEC.body.back_wall;
+// The options were weighed against the hood as it was before the choice: 44 deep (revisions 1 to 3).
+const BW = SPEC.body.width, CHEEK = SPEC.body.cheek, HOOD = D_BASE.baseline_hood_depth + SPEC.body.back_wall;
 const KNOBS = SPEC.hood.knobs;
+// The body's depth when the options were weighed: today's, less what the chosen option added.
+const BASE_BODY = SPEC.body.depth - D.options.find((o) => o.id === D.decided).hood_extra;
 const TR = {};
 for (const t of SPEC.tracks.list) TR[t.id] = t.colour;
 TR.master = SPEC.tracks.master.colour;
@@ -75,7 +79,7 @@ function hood(ox, oy, depth, opening) {
       : `<line x1="${f(ox + el.x0)}" y1="${f(oy + 2.9)}" x2="${f(ox + el.x1)}" y2="${f(oy + 2.9)}" stroke="${el.col}" stroke-width="${el.w}" opacity="${el.op}"/>`;
     s += shape; if (el.glow) glow += shape;
   }
-  const pitch = Math.min(KNOBS.pitch, (BW / 2 - opening / 2 - D.knob_clearance - CHEEK) / 4);
+  const pitch = Math.min(D.baseline_knob_pitch, (BW / 2 - opening / 2 - D.knob_clearance - CHEEK) / 4);
   const ky = oy + depth / 2 + 1.5;
   const centres = [0, 1, 2, 3].map((i) => CHEEK + pitch * (i + 0.5));
   centres.push(...[3, 2, 1, 0].map((i) => BW - CHEEK - pitch * (i + 0.5)));
@@ -84,7 +88,7 @@ function hood(ox, oy, depth, opening) {
     for (let j = 0; j < KNOBS.ring_leds; j++) {
       const th = (225 - j * (KNOBS.ring_arc_degrees / (KNOBS.ring_leds - 1))) * Math.PI / 180;
       const on = j <= Math.round(LEVEL[id] * (KNOBS.ring_leds - 1)) && LEVEL[id] > 0;
-      s += `<circle cx="${f(cx + 11 * Math.cos(th))}" cy="${f(ky - 11 * Math.sin(th))}" r="0.95" fill="${on ? TR[id] : '#2a2a33'}"/>`;
+      s += `<circle cx="${f(cx + KNOBS.ring_radius * Math.cos(th))}" cy="${f(ky - KNOBS.ring_radius * Math.sin(th))}" r="${KNOBS.ring_light}" fill="${on ? TR[id] : '#2a2a33'}"/>`;
     }
     s += `<circle cx="${f(cx)}" cy="${f(ky)}" r="${f(KNOBS.diameter / 2)}" fill="#23232b" stroke="#8c8c96" stroke-width="0.5"/>`;
   });
@@ -176,7 +180,7 @@ function circleOfFifths(cx, cy, w, h) {
 (async () => {
   const W = 300, ox = (W - BW) / 2;
   const PANEL = [48.96, 36.72];          // the 2.4-inch panel's picture (S-21)
-  let y = 30, body = '', glow = '';
+  let y = 36, body = '', glow = '';
   // the owner's app, for scale (D-028, S-20)
   const appR = D28.app_staff_circle / 2, appSp = D28.app_staff_space, acx = ox + appR + 1, acy = y + 2;
   body += `<circle cx="${f(acx)}" cy="${f(acy)}" r="${f(appR)}" fill="#050507" stroke="#9a988f" stroke-width="0.4" stroke-dasharray="1.2 1"/>`;
@@ -202,7 +206,7 @@ function circleOfFifths(cx, cy, w, h) {
     }
     if (Math.abs(pitch - o.knob_pitch) > 0.05) throw new Error(`option ${o.id}: drawn knob pitch ${pitch} vs spec ${o.knob_pitch}`);
     const numbers = `${o.staves === 2 ? 'a staff for each row' : 'one staff'}, lines ${o.staff_space} mm apart (the owner's app: ${D28.app_staff_space}); `
-      + `knobs ${o.knob_pitch} mm apart; ${o.hood_extra ? `hood ${o.hood_extra} mm deeper, body ${SPEC.body.depth + o.hood_extra} mm deep` : 'hood and body as today'}.`;
+      + `knobs ${o.knob_pitch} mm apart; ${o.hood_extra ? `hood ${o.hood_extra} mm deeper, body ${BASE_BODY + o.hood_extra} mm deep` : `hood and body as they were, ${D.baseline_hood_depth} and ${BASE_BODY} mm deep`}.`;
     let ly = y - 2;
     const rows = [['', o.what], ['Numbers', numbers], ...(o.panel ? [['Panel', o.panel]] : []), ...(o.size ? [['Size', o.size]] : []),
       ['For the hand and eye', o.human], ['Cost', o.cost], ['Elegance', o.elegance]];
@@ -227,7 +231,8 @@ function circleOfFifths(cx, cy, w, h) {
     .scrs { font-weight: 600; fill: #b8b8c2; }
   </style>
   <rect width="100%" height="100%" fill="#0b0b0d"/>
-  <text x="${W / 2}" y="13" text-anchor="middle" class="head">${esc(D.title)}: the options (${esc(D.id)}, ${esc(D.status)})</text>
+  <text x="${W / 2}" y="13" text-anchor="middle" class="head">${esc(D.title)}: the options (${esc(D.id)}${D.status === 'owner' ? `, the owner chose ${esc(D.decided)}` : `, ${esc(D.status)}`})</text>
+  ${D.status === 'owner' ? wrap(D.amendment_note, 120).map((line, i) => `<text x="${W / 2}" y="${f(19.5 + i * 5.6)}" text-anchor="middle" class="lab">${esc(line)}</text>`).join('') : ''}
   ${body}
   <g filter="url(#glow)" opacity="0.85">${glow}</g>
   <text x="${W / 2}" y="${f(H_total - 5)}" text-anchor="middle" class="lab">Rendered from spec/instrument.toml, revision ${SPEC.revision}. Every screen shows the same moment: key of G, C/E sounding (IV, first inversion).</text>

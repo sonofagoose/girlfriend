@@ -8,7 +8,7 @@ A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on w
 |---|---|
 | `spec/instrument.toml` | The canonical design. The single source of truth: requirements in the owner's words, every dimension and control, the decision log, open questions, hard problems and sources. |
 | `drawings/` | Drawings rendered from the spec. Never edited by hand. |
-| `tools/check.py` | Checks the spec: recomputes the derived values, and fails on a bad status, a duplicate id or a reference to something that doesn't exist. |
+| `tools/check.py` | Checks the spec: recomputes the derived values, checks that the screen's picture clears the knobs' lights and that its glass is mounted where it can be, and fails on a bad status, a duplicate id or a reference to something that doesn't exist. |
 | `tools/spec.js` | Loads the spec for the drawing scripts. |
 
 ## How a change gets made
@@ -29,8 +29,11 @@ python3 tools/check.py
 DSF=2 node drawings/face.js        # the face, the side and one key cut through
 DSF=2 node drawings/hood.js        # the hood at rest, holding a track, holding Master
 DSF=2 node drawings/bars.js        # the bar-light options (decision D-021, decided)
-DSF=2 node drawings/screens.js     # the screen-shape options (decision D-030, open)
+DSF=2 node drawings/screens.js     # the screen-shape options (decision D-030, decided)
+DSF=2 node drawings/screen.js      # the screen's one picture, its holds, the open area and the glass (D-032 to D-037)
 ```
+
+`drawings/picture.js` draws the screen's picture for every drawing that shows it, and `drawings/openarea.js` the open area. A drawing fails if a name or label overflows the room it has, and the picture fails if a note, key signature or numeral would leave its staff or run into another.
 
 You need Python 3.11 or newer and Node with Playwright and its Chromium.
 

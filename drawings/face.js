@@ -5,6 +5,8 @@ const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 const { loadSpec, decision, wrap, cap } = require('../tools/spec.js');
+const { picture, knobCentres, checkFit, PICTURE_CSS, SCENE_FACE } = require('./picture.js');
+const { openArea } = require('./openarea.js');
 const SPEC = loadSpec();
 
 const f = (n) => (Math.round(n * 100) / 100).toString();
@@ -24,9 +26,9 @@ const P = {
   orchid: { w: B.reference_orchid.width, d: B.reference_orchid.depth, h: B.reference_orchid.height },
 };
 P.bodyW = 2 * P.cheek + 12 * P.w;                       // 266
-P.bodyD = P.lip + P.Ln + P.Lf + P.hood + P.back;        // 174
-P.yFar = P.lip + P.Ln;                                  // 56
-P.yHood = P.yFar + P.Lf;                                // 128
+P.bodyD = P.lip + P.Ln + P.Lf + P.hood + P.back;        // 154
+P.yFar = P.lip + P.Ln;                                  // 54
+P.yHood = P.yFar + P.Lf;                                // 104
 P.hF = P.hN + P.step;                                   // 23
 
 const T = {
@@ -39,8 +41,6 @@ for (const t of SPEC.tracks.list) TR[t.id] = { name: t.name, col: t.colour };
 TR.master = { name: SPEC.tracks.master.name, col: SPEC.tracks.master.colour };
 const KNOBS = SPEC.hood.knobs.order;
 T.rec = SPEC.tracks.capturing_colour; T.muted = SPEC.tracks.muted_colour;
-const hueOf = (pc) => ((pc * 7) % 12) * 30;
-const noteCol = (pc, l = 62) => `hsl(${hueOf(pc)}, 92%, ${l}%)`;
 
 const NAT_PC = [0, 2, 4, 5, 7, 9, 11];
 
@@ -136,20 +136,17 @@ function topView(ox, oy, st) {
     s += shape; if (el.glow) glow += shape;
   }
 
-  // ---- hood: 4 knobs, compass, 4 knobs ----
+  // ---- hood: 4 knobs, the screen, 4 knobs ----
   const hy = P.yHood + P.hood / 2 - 1.5;
   const cxC = P.bodyW / 2;
-  const zoneL = [P.cheek, cxC - 21.5], zoneR = [cxC + 21.5, P.bodyW - P.cheek];
-  const centres = [];
-  for (let i = 0; i < 4; i++) centres.push(zoneL[0] + (zoneL[1] - zoneL[0]) * (i + 0.5) / 4);
-  for (let i = 0; i < 4; i++) centres.push(zoneR[0] + (zoneR[1] - zoneR[0]) * (i + 0.5) / 4);
-  const ringR = 11.0, discR = 8.0, nL = 15;
+  const centres = knobCentres();
+  const KN = SPEC.hood.knobs, ringR = KN.ring_radius, discR = KN.diameter / 2, nL = KN.ring_leds, lightR = KN.ring_light;
   centres.forEach((cx, i) => {
     const key = KNOBS[i], t = TR[key], ks = st.knobs[key];
     for (let k = 0; k < nL; k++) {
       const th = (225 - k * (270 / (nL - 1))) * Math.PI / 180;
       const lx = cx + ringR * Math.cos(th), ly = hy + ringR * Math.sin(th);
-      let col = '#2a2a33', op = 1, r = 0.95;
+      let col = '#2a2a33', op = 1, r = lightR;
       const on = ks.kind !== 'empty' && k <= Math.round(ks.level * (nL - 1));
       if (on) {
         col = ks.kind === 'muted' ? T.muted : ks.kind === 'capturing' ? T.rec : t.col;
@@ -162,50 +159,17 @@ function topView(ox, oy, st) {
     s += circ(cx + 3.3, hy + 3.3, 1.4, `fill="#0f0f13" stroke="#3b3b46" stroke-width="0.3"`);
     s += `<text x="${f(X(cx))}" y="${f(Y(hy - ringR - 6.2))}" text-anchor="middle" class="tiny" fill="${t.col}">${t.name}</text>`;
   });
-  // compass: round screen inside a turning ring
-  const cR = 19;
-  s += circ(cxC, hy, cR, `fill="#2a2a33" stroke="${T.metal}" stroke-width="0.6"`);
-  for (let k = 0; k < 12; k++) { const a = k / 12 * 2 * Math.PI; s += `<line x1="${f(X(cxC + 16.8 * Math.sin(a)))}" y1="${f(Y(hy + 16.8 * Math.cos(a)))}" x2="${f(X(cxC + 18.6 * Math.sin(a)))}" y2="${f(Y(hy + 18.6 * Math.cos(a)))}" stroke="#5a5a66" stroke-width="0.5"/>`; }
-  s += circ(cxC, hy, 15.2, `fill="#050507" stroke="#000" stroke-width="0.4"`);
-  for (let k = 0; k < 12; k++) {
-    const pc = (k * 7) % 12, a0 = (k - 0.5) / 12 * 2 * Math.PI, a1 = (k + 0.5) / 12 * 2 * Math.PI;
-    const r0 = 9.6, r1 = 14.2, gap = 0.035;
-    const p = (r, a) => `${f(X(cxC + r * Math.sin(a)))},${f(Y(hy + r * Math.cos(a)))}`;
-    const on = st.inKey.has(pc);
-    const d = `M ${p(r0, a0 + gap)} L ${p(r1, a0 + gap)} A ${r1} ${r1} 0 0 1 ${p(r1, a1 - gap)} L ${p(r0, a1 - gap)} A ${r0} ${r0} 0 0 0 ${p(r0, a0 + gap)} Z`;
-    s += `<path d="${d}" fill="${noteCol(pc, on ? 58 : 30)}" opacity="${pc === st.chordRoot ? 1 : on ? 0.55 : 0.16}"/>`;
-  }
-  s += `<text x="${f(X(cxC))}" y="${f(Y(hy) + 1.3)}" text-anchor="middle" class="cname">${st.chordName}</text>`;
-  s += `<text x="${f(X(cxC))}" y="${f(Y(hy) + 6.2)}" text-anchor="middle" class="csub">${st.chordSub}</text>`;
+  // the screen (D-030, D-032), at true size
+  s += picture(X(cxC), Y(hy), SCENE_FACE);
 
-  // ---- front-right area ----
-  const pk = { x: px + 2.5, y: P.lip + 0.2 };
-  s += rect(pk.x, pk.y + 1.2, 12.5, 33.5, `rx="3.5" fill="#1b1b22" stroke="${T.rec}" stroke-width="0.8"`);
-  s += rect(pk.x + 4.4, pk.y + 5.7, 3.7, 24.5, `rx="1.8" fill="${T.rec}" opacity="0.85"`);
-  s += rect(pk.x, pk.y + 37.6, 12.5, 9.4, `rx="3" fill="#1b1b22" stroke="${T.faint}" stroke-width="0.6"`);
-  s += `<path d="M ${f(X(pk.x + 8.6))} ${f(Y(pk.y + 42.9))} a 2.4 2.4 0 1 0 -2.2 2.6" fill="none" stroke="${T.dim}" stroke-width="0.6"/><path d="M ${f(X(pk.x + 5.6))} ${f(Y(pk.y + 44.7))} l 0.9 -1.6 l 1.0 1.5 z" fill="${T.dim}"/>`;
-  const ckx = pk.x + 15.5, cky = pk.y + 1.0, cp = 12.0, cw = 11.0;
-  const CH = [['Maj', '6'], ['Min', '7'], ['Sus', 'M7'], ['Dim', '9']];
-  CH.forEach((pair, r) => pair.forEach((lab, c) => {
-    const x = ckx + c * cp, y = cky + (3 - r) * cp;
-    s += rect(x, y, cw, cw - 0.3, `rx="2.2" fill="#1b1b22" stroke="${T.faint}" stroke-width="0.5"`);
-    s += `<text x="${f(X(x + cw / 2))}" y="${f(Y(y + cw / 2) + 1.3)}" text-anchor="middle" class="tiny" fill="${T.dim}">${lab}</text>`;
-  }));
-  // voicing roller (detented, seen from above)
-  const vx = ckx + 2 * cp + 2.2, vy0 = pk.y + 1.0, vh = 46.8;
-  s += rect(vx, vy0, 8, vh, `rx="2.2" fill="#121217" stroke="${T.faint}" stroke-width="0.5"`);
-  s += rect(vx + 1.2, vy0 + 8, 5.6, vh - 16, `rx="1.4" fill="#2c2c35" stroke="${T.metal}" stroke-width="0.4"`);
-  for (let k = 0; k < 13; k++) { const yy = vy0 + 9.2 + k * 2.4; s += seg(vx + 1.6, yy, vx + 6.4, yy, `stroke="#55555f" stroke-width="0.45"`); }
-  // morph wheel
-  const wx = vx + 8 + 3.2 + 22, wy = pk.y + 24.2, wr = 22;
-  s += circ(wx, wy, wr, `fill="#1a1a21" stroke="${T.metal}" stroke-width="0.6"`);
-  for (let k = 0; k < 24; k++) { const a = (k + 0.5) / 24 * 2 * Math.PI; const on = k < 9; const el = circ(wx + (wr - 3) * Math.sin(a), wy + (wr - 3) * Math.cos(a), on ? 1.15 : 0.8, `fill="${on ? TR.mic.col : '#33333d'}" opacity="${on ? 0.95 : 1}"`); s += el; if (k === 8) glow += el; }
-  s += circ(wx, wy, wr - 7, `fill="#111116" stroke="#3b3b46" stroke-width="0.4"`);
-  s += circ(wx + 7.5, wy + 7.5, 2.2, `fill="#0b0b0f" stroke="#3b3b46" stroke-width="0.35"`);
+  // ---- the open area (D-023), as the spec has it now ----
+  const OAV = decision(SPEC, 'D-034').status === 'owner' ? 'holds' : 'roller';
+  const oa = openArea(SPEC, X, Y, 1, OAV, T, TR.mic.col);
+  s += oa.svg; glow += oa.glow;
 
   const marks = {
-    knob: [centres[0], hy], master: [centres[7], hy], compass: [cxC, hy], crest: [(centres[1] + centres[2]) / 2, crestY],
-    capture: [pk.x + 6.2, pk.y + 18], chord: [ckx + cp - 0.5, cky + 2 * cp - 0.6], roller: [vx + 4, vy0 + vh / 2], wheel: [wx, wy],
+    knob: [centres[0], hy], master: [centres[7], hy], compass: [cxC - 28.6, hy - 17.2], crest: [(centres[1] + centres[2]) / 2, crestY],
+    capture: oa.marks.capture, chord: oa.marks.chord, roller: oa.marks.roller || oa.marks.voicing, wheel: oa.marks.wheel,
   };
   return { svg: s, glow, X, Y, marks };
 }
@@ -309,7 +273,6 @@ function vdim(x, y1, y2, label, side = 1) {
   // left ring finger on front-row C3, right hand on back-row E5; bar 6 of 16.
   const st = {
     inKey: new Set([7, 9, 11, 0, 2, 4, 6]), chordTones: new Set([0, 4, 7]), chordRoot: 0,
-    chordName: 'C', chordSub: 'IV in G',
     pressed: { nw0: 1, fw9: 1 },
     bar: 5, beat: 1,
     knobs: {
@@ -322,7 +285,7 @@ function vdim(x, y1, y2, label, side = 1) {
   const tv = topView(topOx, topOy, st);
   const m = tv.marks;
   const tag = (n, p, dx = 0, dy = 0) => `<g><circle cx="${f(tv.X(p[0]) + dx)}" cy="${f(tv.Y(p[1]) + dy)}" r="3.3" fill="${T.bg}" stroke="${T.ink}" stroke-width="0.5"/><text x="${f(tv.X(p[0]) + dx)}" y="${f(tv.Y(p[1]) + dy + 1.6)}" text-anchor="middle" class="tagn">${n}</text></g>`;
-  const tags = tag(1, m.knob, -11.6, -9.6) + tag(2, m.master, 11.4, -9.6) + tag(3, m.compass, 17.5, 12.5) + tag(4, m.crest, 0, 0) + tag(5, m.capture) + tag(6, m.chord) + tag(7, m.roller) + tag(8, m.wheel);
+  const tags = tag(1, m.knob, -11.6, -9.6) + tag(2, m.master, 11.4, -9.6) + tag(3, m.compass, 0, 0) + tag(4, m.crest, 0, 0) + tag(5, m.capture) + tag(6, m.chord) + tag(7, m.roller) + tag(8, m.wheel);
 
   // lights key
   const lkY = tv.Y(0) + 10;
@@ -342,11 +305,14 @@ function vdim(x, y1, y2, label, side = 1) {
     ['', `Hold one: the other knobs become its sound (${HT.other_knobs.join(', ')}); the wheel ${HT.wheel}; touch a key and ${HT.touch_a_key}.`],
     ['2', `Master. Turn: ${AR.master_turn}. Click: ${AR.master_click}. Four taps: ${AR.master_four_taps}.`],
     ['', `Hold it: the other knobs become ${HM.other_knobs.join(', ')}.`],
-    ['3', `Compass, ${CO.screen}. Turn: ${CO.ring_turn}. Press: ${CO.press}.`],
+    ['3', `Screen (the owner's, ${CO.decisions.join(', ')}): ${CO.screen}. ${cap(CO.picture)}. In the middle: ${CO.middle}.`],
+    ['', `Drawn as proposed: the division, names only in the cells, the chord's name over the staves and its numeral between them (D-033). Proposed but not drawn here: nothing presses the screen; Key and Voicing keys in the roller's place hand their jobs to the wheel (D-034, drawn in screen.png).`],
     ['4', BI.status === 'owner' ? `The ${SPEC.tracks.loop_length_bars} bars (${BI.decision}, the owner's choice): ${barOpt.what.charAt(0).toLowerCase() + barOpt.what.slice(1)}` : `The ${SPEC.tracks.loop_length_bars} bars, still ${BI.status} (${BI.decision}); shown: option ${BI.current}, ${barOpt.what.charAt(0).toLowerCase() + barOpt.what.slice(1)}`],
     ['5', `Capture, ${OA.capture.what}: ${OA.capture.does}. Undo, ${OA.undo.what}: ${OA.undo.does}.`],
     ['6', `Chord types, the Orchid's eight. Tap: ${OA.chord_types.tap}. Hold: ${OA.chord_types.hold}.`],
-    ['7', `Voicing roller: ${OA.voicing_roller.does}.`],
+    decision(SPEC, 'D-034').status === 'owner'
+      ? ['7', `Key and Voicing: hold one and the wheel changes it (D-034).`]
+      : ['7', `Voicing roller: ${OA.voicing_roller.does}. (${'D-034'}, proposed, would put Key and Voicing keys here.)`],
     ['8', `Morph wheel. Turn: ${OA.morph_wheel.turn}. Press down: ${OA.morph_wheel.press_down}.`],
   ];
   const LEG = [];
@@ -403,8 +369,7 @@ function vdim(x, y1, y2, label, side = 1) {
     .tiny { font-size: 3.5px; font-weight: 600; }
     .zone { font-size: 4.4px; font-weight: 700; }
     .tagn { font-size: 4.2px; font-weight: 700; }
-    .cname { font-size: 7.5px; font-weight: 700; }
-    .csub { font-size: 3.1px; fill: ${T.dim}; font-weight: 600; }
+    ${PICTURE_CSS}
     .dim line { stroke: ${T.dim}; stroke-width: 0.4; }
     .dim text { font-size: 5.6px; fill: ${T.dim}; }
   </style>
@@ -433,6 +398,8 @@ function vdim(x, y1, y2, label, side = 1) {
   const page = await browser.newPage({ viewport: { width: W * 4, height: Math.ceil(H_total * 4) }, deviceScaleFactor: Number(process.env.DSF || 1) });
   await page.setContent(`<html><body style="margin:0;background:${T.bg}">${svg}</body></html>`);
   await page.waitForTimeout(300);
+  const over = await checkFit(page);
+  if (over.length) throw new Error('text overflows its cell: ' + over.join('; '));
   await page.screenshot({ path: out + '.png' });
   await browser.close();
   console.log('wrote', out + '.png', 'size', W * 4, 'x', Math.ceil(H_total * 4));

@@ -101,11 +101,34 @@ def main() -> int:
     d030 = next((d for d in spec["decisions"] if d["id"] == "D-030"), None)
     for o in (d030 or {}).get("options", []):
         room = (body["width"] / 2 - o["opening"] / 2 - d030["knob_clearance"] - body["cheek"]) / 4
-        pitch = min(knobs["pitch"], room)
+        pitch = min(d030["baseline_knob_pitch"], room)
         if abs(o["knob_pitch"] - pitch) > 0.05:
             errors.append(f"D-030 option {o['id']}: knob_pitch {o['knob_pitch']}, computed {pitch:.2f}")
         if pitch < knobs["pitch_minimum"]:
             errors.append(f"D-030 option {o['id']}: knobs {pitch:.2f} mm apart, under the {knobs['pitch_minimum']} mm minimum")
+    if d030 and d030.get("status") == "owner":
+        chosen = next(o for o in d030["options"] if o["id"] == d030["decided"])
+        if abs(knobs["pitch"] - chosen["knob_pitch"]) > 0.05:
+            errors.append(f"hood.knobs.pitch {knobs['pitch']} does not match the chosen screen's {chosen['knob_pitch']} (D-030)")
+        if abs(hood["depth"] - (d030["baseline_hood_depth"] + chosen["hood_extra"])) > 0.05:
+            errors.append(f"hood.depth {hood['depth']} is not {d030['baseline_hood_depth']} + the chosen screen's {chosen['hood_extra']} (D-030)")
+    # the screen between knobs 4 and 5: the picture must clear the knobs' ring lights, and a glass
+    # wider than the gap between the rings needs a way under them (D-037)
+    compass = hood["compass"]
+    ring_outer = knobs["ring_radius"] + knobs["ring_light"]
+    knob4 = body["cheek"] + knobs["pitch"] / 2 + 3 * knobs["pitch"]
+    ring_edge = knob4 + ring_outer                      # the right edge of knob 4's ring lights
+    centre = body["width"] / 2
+    clearance = centre - compass["picture_size"][0] / 2 - ring_edge
+    if clearance < 1.0:
+        errors.append(f"hood.compass: the picture clears the ring lights of knobs 4 and 5 by {clearance:.2f} mm, under 1 mm")
+    glass_overlap = ring_edge - (centre - compass["panel_glass"][0] / 2)
+    if glass_overlap > 0:
+        mount = compass.get("glass_mount") or compass.get("proposed", {}).get("glass_mount")
+        if mount != "under the light board":
+            errors.append(f"hood.compass: the panel's glass reaches {glass_overlap:.2f} mm under each knob ring, "
+                          "so it needs glass_mount = 'under the light board' (D-037)")
+
     bars = hood["bar_indicator"]
     d021 = next(d for d in spec["decisions"] if d["id"] == bars["decision"])
     if bars["current"] not in {o["id"] for o in d021.get("options", [])}:

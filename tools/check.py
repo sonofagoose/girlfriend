@@ -97,6 +97,15 @@ def main() -> int:
     for hold in ("hold_track", "hold_master"):
         if len(knobs[hold]["other_knobs"]) != knobs["count"] - 1:
             errors.append(f"hood.knobs.{hold}: needs {knobs['count'] - 1} names")
+    # the screen's options (D-030): each option's knob spacing follows from the room it takes
+    d030 = next((d for d in spec["decisions"] if d["id"] == "D-030"), None)
+    for o in (d030 or {}).get("options", []):
+        room = (body["width"] / 2 - o["opening"] / 2 - d030["knob_clearance"] - body["cheek"]) / 4
+        pitch = min(knobs["pitch"], room)
+        if abs(o["knob_pitch"] - pitch) > 0.05:
+            errors.append(f"D-030 option {o['id']}: knob_pitch {o['knob_pitch']}, computed {pitch:.2f}")
+        if pitch < knobs["pitch_minimum"]:
+            errors.append(f"D-030 option {o['id']}: knobs {pitch:.2f} mm apart, under the {knobs['pitch_minimum']} mm minimum")
     bars = hood["bar_indicator"]
     d021 = next(d for d in spec["decisions"] if d["id"] == bars["decision"])
     if bars["current"] not in {o["id"] for o in d021.get("options", [])}:

@@ -22,7 +22,7 @@
 #   ("cord" is chord, "base" is bass).
 
 schema = "instrument-spec/1"
-revision = 2
+revision = 3
 updated = "2026-12-17"
 name = "untitled"
 summary = """A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person \
@@ -310,6 +310,7 @@ decision = "D-015"
 count = 8
 diameter = 16
 pitch = 26                       # centre to centre; US military guidance minimum is 25, preferred 51 (S-10)
+pitch_minimum = 25               # US military guidance (S-10); tools/check.py holds every option to it
 ring_leds = 15
 ring_arc_degrees = 270
 sensing = "contactless (magnetic angle sensor), so they outlast mechanical encoders"
@@ -363,6 +364,7 @@ press = "turns chords in the key on or off (one finger plays the key's own chord
 screen_shows = ["the chord and the key", "the name of a touched knob", "a sound's name while choosing", "the tempo while setting it"]
 no_menus = true
 daylight = "fades in full sun, so nothing depends on it"
+circle_of_fifths = "two rings: the 12 major keys outside, their relative minors inside (D-031, owner)"
 pending = ["D-028", "D-029", "D-030"]   # proposed or open; nothing above changes until the owner decides
 
 [open_area]
@@ -554,7 +556,7 @@ decides = "name"
 [[open_questions]]
 id = "Q-14"
 asked = "2026-12-17"
-question = "Screen: round in the turning ring, a rectangle without the ring, or a bigger round one with a deeper hood (D-030)?"
+question = "Screen: A, B, C or D (D-030)? D is the owner's rectangle whose picture changes."
 decides = "hood.compass"
 
 # --------------------------------------------------------------------------------------
@@ -831,7 +833,10 @@ status = "proposed"
 title = "The screen always shows a staff"
 what = "The compass screen always shows a staff with the key signature and the notes sounding now: the chord, and whatever is being pressed. The chord's name and Roman numeral sit with it; a touched knob's name or a sound's name appears over it for as long as it is touched or chosen."
 why = "R-20 and R-04: reading notes and key signatures is learned by seeing them every time a chord sounds. The owner's app does this in its centre (S-20)."
-note = "The owner's app draws its staff in a circle about 20 mm across (Claude's estimate from the screenshots, assuming a phone about 68 mm wide). A 30 mm round screen gives it about 1.5 times that."
+app_staff_circle = 19.5   # mm across: the owner's app's centre circle (S-20)
+app_staff_space = 1.67    # mm between staff lines in the owner's app (S-20)
+note = "Claude measured the screenshots (S-20): the centre circle is about 310 of 1080 pixels across and the staff lines about 26.5 pixels apart; a 1080 x 2400 phone of 6.4 to 6.7 inches is 67 to 70 mm wide, so taking 68 mm, the circle is about 19.5 mm and the lines about 1.7 mm apart."
+history = ["Revision 2's scale drawing drew the app's staff with lines 0.7 mm apart, far too small; revision 3 uses the measured 1.67 mm."]
 
 [[decisions]]
 id = "D-029"
@@ -850,30 +855,79 @@ status = "open"
 title = "The screen's shape"
 owner_quote = "is that a screen and if it is then would it not just be cheaper and more powerful to have just like a rectangular screen instead of that circular one that could do more now and or in the future?"
 space = "Between knobs 4 and 5 the hood has about 45 x 40 mm. The turning ring takes about 4 mm all round, so it roughly halves the screen."
-recommendation = "A"
+knob_clearance = 1.1   # mm kept between the screen's opening and the zone of knobs 1 to 4 (and 5 to 8)
+# Each option gives: opening = the width it takes between knobs 4 and 5, ring included;
+# knob_pitch = min(hood.knobs.pitch, (body.width / 2 - opening / 2 - knob_clearance - body.cheek) / 4),
+# checked by tools/check.py against the 25 mm minimum (S-10); hood_extra = how much deeper the hood
+# gets; staves and staff_space = what the drawing fits (compare app_staff_space in D-028).
+owner_quote_2 = "What if the screen was rectangle, but what was displayed in it changes? I mean, that wouldn't make our circle any smaller. That would just mean that sometimes the rectangular screen is only displaying that circle of fifths. Or, you know, maybe that circle of fifths is stretched to be a rectangle of fifths with the two rings. You know, the major outer and minor inner. But then that gives us more real estate for an actual double staff there in the middle."
+recommendation = "D"
 recommendation_by = "Claude"
-recommendation_why = "The ring makes the circle of fifths a thing you turn (R-04, D-022), and the app the owner likes already fits a staff in a circle smaller than A's screen. If A's staff proves too small on a mock-up, C keeps the ring and grows the screen."
+recommendation_why = "Claude first picked A. The owner's D keeps both rings in view and gives each row its own staff, about as large as the owner's app draws its single one; the turning ring was what cost screen. D's costs: the knobs close up to about 25 mm apart, the hood grows 4 mm, and the key is set by holding the screen and touching a note instead of turning a ring."
+history = [
+  "Claude proposed A, B and C, and picked A.",
+  "The owner proposed D: a rectangle whose picture changes, with a rectangle of fifths around a double staff. Claude now picks D.",
+  "Before the owner saw revision 3: after D-031, A and C print both rings on the turning ring; B became the same real 2.4-inch panel as D (its 43 x 36 mm picture was not a common panel); every option now states its knob spacing, hood depth and staff size, measured against the owner's app (D-028); D's hood grows 4 mm, not 8, for its 43 mm of glass; and a minor key is set by touching the same note twice, not by also holding Min, which needed a third hand.",
+]
 
 [[decisions.options]]
 id = "A"
-what = "A round screen about 30 mm across inside the turning ring. The 12 key names are printed on the ring and lit from below; the top of the ring lights the key's chords as a wedge, like the owner's app. The whole screen is free for the staff and the chord's name."
-human = "The key is under your hand: one click moves the band a fifth and the signature on the staff changes with it. The staff is small, about 1.5 times the owner's app's."
-cost = "A mass-produced round screen (watches use them) plus the ring, a part about as complex as one knob, and about a dozen LEDs under it. Not priced."
+what = "A round screen about 30 mm across inside a 38 mm turning ring. The ring carries both rings of the circle (D-031), the majors in an outer row and their relative minors in an inner row, printed and lit from below; it lights the key's chords as a wedge, like the owner's app. The screen shows one staff and the chord's name."
+opening = 38
+hood_extra = 0
+knob_pitch = 26.0
+staves = 1
+staff_space = 1.7
+human = "The key is under your hand: one click moves the band a fifth and the signature on the staff changes with it. With two rows in a 4 mm ring the names are fine print, letters about 1 mm tall. One staff, so the front row's notes hang on ledger lines below it."
+cost = "A mass-produced round screen (watches use them) plus the ring, a part about as complex as one knob, and 12 to 24 LEDs under it. Not priced."
 elegance = "One round thing at the centre of the face, like the Rotation Station's wheel."
 
 [[decisions.options]]
 id = "B"
-what = "A rectangular screen about 43 x 36 mm in the same place, with no ring."
-human = "About twice the screen: room for a staff for each row, longer names and, later, other views. The key moves to a knob, so the circle of fifths becomes a picture instead of a thing you turn."
-cost = "A mass-produced rectangular screen, probably about the price of A's round one; no ring. The key needs a control of its own or a place under a hold. Not priced."
+what = "The same 2.4-inch rectangular screen as D, with no ring and no circle of fifths: a double staff and the chord's name, as large as they fit."
+opening = 48.96
+hood_extra = 4
+knob_pitch = 25.1
+staves = 2
+staff_space = 2.4
+human = "The biggest staff of the four, one for each row. The key moves to a knob or under a hold, and the circle of fifths is nowhere on the instrument (R-04)."
+cost = "A mass-produced rectangular screen, probably about the price of A's round one; no ring. The body grows from 150 to 154 mm deep. Not priced."
 elegance = "Reads as a gadget screen. More screen is also the easiest road back to menus (D-025)."
 
 [[decisions.options]]
 id = "C"
-what = "A round screen about 38 mm across inside the turning ring, with the hood 8 mm deeper."
-human = "The ring and about 1.6 times A's screen."
+what = "A, bigger: a round screen about 38 mm across inside a 46 mm turning ring, with the hood 8 mm deeper."
+opening = 46
+hood_extra = 8
+knob_pitch = 25.5
+staves = 1
+staff_space = 2.1
+human = "The ring as in A, and a staff about 1.25 times A's. The names on the ring are still fine print."
 cost = "The same parts as A, slightly larger; the body grows from 150 to 158 mm deep, still well under the Orchid's 190."
 elegance = "A bigger round centrepiece; the face gets a little deeper."
+
+[[decisions.options]]
+id = "D"
+proposed_by = "owner"
+what = "A rectangular screen with no ring, whose picture changes. Most of the time it shows a rectangle of fifths, majors on the outer band and minors on the inner one (D-031), with the key's chords lit, around a double staff: the back row on the treble staff, the front row on the bass staff, the chord's name above. While you hold the screen, it shows the whole two-ring circle. Press the screen: chords in the key on or off (a press counts only if no note was touched, like the knobs). Hold it and touch a note: that note's major key; touch the same note again for its minor."
+panel = "2.4 inches, 320 x 240 pixels: 48.96 x 36.72 mm of picture; the glass is about 58.5 to 60.3 x 42.7 mm with the driver's ledge at one end, which has to tuck under the hood's top beside knob 4 or 5 (S-21)"
+opening = 48.96
+hood_extra = 4
+knob_pitch = 25.1
+staves = 2
+staff_space = 1.65
+size = "The 2.4-inch panel, with the hood 4 mm deeper for its 43 mm of glass (Claude's estimate; the mechanical layout decides). A 2-inch panel (about 41 x 31 mm of picture, not checked against a datasheet) keeps today's hood and 26 mm knobs, but its double staff comes out about seven tenths the size of the owner's app's."
+human = "Both rings and a staff for each row, always in view, the staff about the size of the owner's app's. Setting the key is one touch on the note you want instead of turning a ring a fifth at a time; the rectangle of fifths shows which keys are neighbours. The knobs close up from 26 to about 25 mm apart, the minimum in US military guidance (S-10)."
+cost = "A mass-produced rectangular screen and a click switch under it; no ring and no LEDs under one. The body grows from 150 to 154 mm deep. Not priced."
+elegance = "A lit loop of keys around the music, like a score in a window. The face's one round thing becomes the morph wheel."
+
+[[decisions]]
+id = "D-031"
+date = "2026-12-17"
+status = "owner"
+title = "The circle of fifths has two rings"
+what = "Wherever the circle of fifths is shown, the 12 major keys are on the outer ring and their relative minors on the inner ring, as in the owner's app (S-20)."
+owner_quote = "notice how in the app screenshots that I sent, there's like the outer ring of the major keys and then the inner ring of the minors. Like, that's the circle of fifths I'm familiar with, and I think we should go with."
 
 # --------------------------------------------------------------------------------------
 # Sources. Web pages were read through a summarising page reader; check a figure at its
@@ -977,6 +1031,13 @@ id = "S-20"
 what = "Screenshots of the owner's circle-of-fifths phone app (shared 2026-12-17): the wheel's key chords lit as a wedge, a staff with the key signature and the chord in the centre, Roman numeral buttons below"
 url = ""
 note = "Screenshots, not a web page."
+
+[[sources]]
+id = "S-21"
+what = "2.4-inch 320 x 240 TFT panels: 36.72 x 48.96 mm of picture; glass 42.72 x 58.50 (Orient AFY240320A1), 42.72 x 59.46 (Displaytech DT024DTFT) and 42.72 x 60.26 mm (4D Systems)"
+url = "https://www.mouser.com/catalog/specsheets/Displaytech_08232016_DT024DTFT.pdf"
+also = ["https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/AFY240320A1_2D00_2.4INTH_2D00_spec.pdf", "https://www.mouser.com/catalog/specsheets/4D_Systems_LCD-24-240-320-Series_Datasheet_1.pdf"]
+note = "Figures from a web search's summaries of these datasheets (2026-12-17); the datasheets were not read in full."
 
 [[sources]]
 id = "S-19"

@@ -17,7 +17,7 @@ const BI = SPEC.hood.bar_indicator, D = decision(SPEC, BI.decision);
   const x0 = CHEEK + 1.5, x1 = BW - CHEEK - 1.5;
   let y = 30, body = '', glow = '';
   for (const o of D.options) {
-    const mark = [o.id === BI.current ? 'shown in the drawings now' : '', o.id === D.recommendation ? `${D.recommendation_by}'s pick` : ''].filter(Boolean).join(', ');
+    const mark = [o.id === BI.current ? (D.status === 'owner' ? 'chosen by the owner' : 'shown in the drawings now') : '', o.id === D.recommendation ? `${D.recommendation_by}'s pick` : ''].filter(Boolean).join(', ');
     body += `<text x="${f(ox)}" y="${f(y)}" class="sub">${esc(o.id)}${mark ? ` <tspan class="dimc">(${esc(mark)})</tspan>` : ''}</text>`;
     body += `<rect x="${f(ox + CHEEK - 3)}" y="${f(y + 3)}" width="${f(BW - 2 * (CHEEK - 3))}" height="9" rx="2.5" fill="#1c1c23" stroke="#3a3a44" stroke-width="0.4"/>`;
     for (const el of barLights(o.id, x0, x1, { bar: 5, beat: 2 })) {
@@ -45,7 +45,7 @@ const BI = SPEC.hood.bar_indicator, D = decision(SPEC, BI.decision);
     .labw { font-size: 4.9px; fill: #ece9e2; }
   </style>
   <rect width="100%" height="100%" fill="#0b0b0d"/>
-  <text x="${W / 2}" y="13" text-anchor="middle" class="head">${esc(D.title)}: the options (${esc(D.id)}, ${esc(D.status)})</text>
+  <text x="${W / 2}" y="13" text-anchor="middle" class="head">${esc(D.title)}: the options (${esc(D.id)}, ${D.status === 'owner' ? 'decided: ' + esc(D.decided) : esc(D.status)})</text>
   <text x="${W / 2}" y="20" text-anchor="middle" class="lab">Actual width across the crest. Each shows bar 6, beat 3.</text>
   ${body}
   <g filter="url(#glow)" opacity="0.85">${glow}</g>

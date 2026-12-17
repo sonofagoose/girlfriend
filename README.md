@@ -28,7 +28,8 @@ The statuses are `owner` (the owner decided or asked for it, quoted in the decis
 python3 tools/check.py
 DSF=2 node drawings/face.js        # the face, the side and one key cut through
 DSF=2 node drawings/hood.js        # the hood at rest, holding a track, holding Master
-DSF=2 node drawings/bars.js        # the options for the bar lights (decision D-021)
+DSF=2 node drawings/bars.js        # the bar-light options (decision D-021, decided)
+DSF=2 node drawings/screens.js     # the screen-shape options (decision D-030, open)
 ```
 
 You need Python 3.11 or newer and Node with Playwright and its Chromium.

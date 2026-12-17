@@ -160,7 +160,7 @@ if (require.main === module) (async () => {
   </style>
   <rect width="100%" height="100%" fill="${T.bg}"/>
   <text x="${W / 2}" y="12" text-anchor="middle" class="head">The hood: one surface, two holds</text>
-  <text x="${W / 2}" y="${f(H_total - 5)}" text-anchor="middle" class="lab">Rendered from spec/instrument.toml, revision ${SPEC.revision} (${SPEC.updated}). Bar lights: option ${H.bar_indicator.current}, still ${H.bar_indicator.status} (${H.bar_indicator.decision}).</text>
+  <text x="${W / 2}" y="${f(H_total - 5)}" text-anchor="middle" class="lab">Rendered from spec/instrument.toml, revision ${SPEC.revision} (${SPEC.updated}). Bar lights: option ${H.bar_indicator.current}, ${H.bar_indicator.status === 'owner' ? 'the owner\'s choice' : 'still ' + H.bar_indicator.status} (${H.bar_indicator.decision}).</text>
   ${body}
   <g filter="url(#glow)" opacity="0.85">${glow}</g>
   </svg>`;

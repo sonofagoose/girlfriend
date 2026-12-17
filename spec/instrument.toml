@@ -22,7 +22,7 @@
 #   ("cord" is chord, "base" is bass).
 
 schema = "instrument-spec/1"
-revision = 1
+revision = 2
 updated = "2026-12-17"
 name = "untitled"
 summary = """A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person \
@@ -171,6 +171,14 @@ date = "2026-12-17"
 status = "owner"
 text = "Cut manufacturing cost while staying sleek, elegant, powerful and tuned to flow state."
 quote = "cut manufacturing costs but keep this thing sleek and elegant and powerful and tuned into a flow state"
+
+[[requirements]]
+id = "R-20"
+date = "2026-12-17"
+status = "owner"
+text = "Show the notes on a staff at all times, the way the owner's circle-of-fifths app does."
+quote = "I also brought up the idea of like showing notes on a staff at all times and like you know showing things that way and I've included some images of this app I have that is the circle of fence that also shows like you know the staff"
+source = "S-20"
 
 # --------------------------------------------------------------------------------------
 # The design. Each table names the decision(s) it rests on.
@@ -337,12 +345,12 @@ other_knobs = ["Tempo", "Swing", "Bars", "Mic in", "Line in", "Click", "Lights"]
 let_go = "back to the mix"
 
 [hood.bar_indicator]
-status = "open"
+status = "owner"
 decision = "D-021"
-current = "A"                    # what the drawings show until the owner picks
+current = "B"                    # the owner's choice (2026-12-17)
 lights = 64
-grouping = "even"                # A: even; B: groups of four; C: 16 lights
-bar_mark = "each bar's first beat brighter"
+grouping = "16 groups of four, one per bar"
+bar_mark = "a small gap between bars"
 playhead = "the beat now, brightest, with a short fading trail"
 
 [hood.compass]
@@ -355,6 +363,7 @@ press = "turns chords in the key on or off (one finger plays the key's own chord
 screen_shows = ["the chord and the key", "the name of a touched knob", "a sound's name while choosing", "the tempo while setting it"]
 no_menus = true
 daylight = "fades in full sun, so nothing depends on it"
+pending = ["D-028", "D-029", "D-030"]   # proposed or open; nothing above changes until the owner decides
 
 [open_area]
 status = "proposed"
@@ -494,6 +503,7 @@ id = "Q-04"
 asked = "2026-12-17"
 question = "Bar indicator: A, B or C (D-021)?"
 decides = "hood.bar_indicator"
+answer = "B, 64 lights in groups of four (2026-12-17)"
 
 [[open_questions]]
 id = "Q-05"
@@ -540,6 +550,12 @@ decides = "tracks"
 id = "Q-13"
 question = "The product's name."
 decides = "name"
+
+[[open_questions]]
+id = "Q-14"
+asked = "2026-12-17"
+question = "Screen: round in the turning ring, a rectangle without the ring, or a bigger round one with a deeper hood (D-030)?"
+decides = "hood.compass"
 
 # --------------------------------------------------------------------------------------
 # Decision log. Newest decisions may supersede older ones; nothing is deleted.
@@ -718,12 +734,15 @@ why = "Faders break in shipping (some EP-133s arrived with broken ones); a touch
 [[decisions]]
 id = "D-021"
 date = "2026-12-17"
-status = "open"
+status = "owner"
 title = "Bar indicator on the hood crest"
+decided = "B"
+owner_decision_quote = "go with 64 lights in groups of four"
 history = [
   "Claude proposed 64 lights, one per beat, each bar's first beat brighter (option A).",
   "Claude then changed the drawing to 16 lights as a cost cut, mentioned in one line, without the owner's approval.",
-  "The owner caught it as drift. The drawings are back on option A until the owner decides.",
+  "The owner caught it as drift. The drawings went back to option A while the options were weighed.",
+  "The owner chose B (revision 2).",
 ]
 owner_quote = "that's the kind of drift we can't afford with this kind of product design ... before you just, like, sneak something into being canonical, we need to, you know, actually ask ourselves, what's the logistics of that? How would that piece work? Best for a human and this instrument, and also best for production cost and, like, elegance."
 recommendation = "B"
@@ -804,6 +823,57 @@ status = "owner"
 title = "A canonical spec, and no drift"
 what = "This file is the source of truth. Changes are proposed and weighed (for the human playing, production cost and elegance), recorded here, and approved by the owner before they reach the design sections or the drawings. Drawings are rendered from this file."
 owner_quote = "All of these things need to be recorded in a document, not just, like, in a picture. You know, there should be a ... canonical data file that holds everything about this, that, like, is easily parsed by LLMs"
+
+[[decisions]]
+id = "D-028"
+date = "2026-12-17"
+status = "proposed"
+title = "The screen always shows a staff"
+what = "The compass screen always shows a staff with the key signature and the notes sounding now: the chord, and whatever is being pressed. The chord's name and Roman numeral sit with it; a touched knob's name or a sound's name appears over it for as long as it is touched or chosen."
+why = "R-20 and R-04: reading notes and key signatures is learned by seeing them every time a chord sounds. The owner's app does this in its centre (S-20)."
+note = "The owner's app draws its staff in a circle about 20 mm across (Claude's estimate from the screenshots, assuming a phone about 68 mm wide). A 30 mm round screen gives it about 1.5 times that."
+
+[[decisions]]
+id = "D-029"
+date = "2026-12-17"
+status = "proposed"
+title = "Inversions named as you roll the voicing"
+what = "Each click of the voicing roller moves to the next inversion. The screen names it three ways at once: R, 1, 2 (and 3 for a seventh chord) for root position and the inversions; the chord as a slash chord (C/E, C/G); and the classical figure under the Roman numeral (IV6, IV64). The staff shows the notes."
+idea_from = "a friend of the owner's who knows theory, relayed by the owner"
+owner_quote = "says that I sure remember something about chord inversions having something to do with the like chord voicings having something to do with a framework for like notating chord inversions like r1 r2 or something like that"
+note = "These are the standard notations as far as Claude knows them: figured bass writes first inversion as 6 and second as 6/4 (7, 6/5, 4/3 and 4/2 for sevenths); chord charts write the bass note after a slash. Not looked up for this file."
+
+[[decisions]]
+id = "D-030"
+date = "2026-12-17"
+status = "open"
+title = "The screen's shape"
+owner_quote = "is that a screen and if it is then would it not just be cheaper and more powerful to have just like a rectangular screen instead of that circular one that could do more now and or in the future?"
+space = "Between knobs 4 and 5 the hood has about 45 x 40 mm. The turning ring takes about 4 mm all round, so it roughly halves the screen."
+recommendation = "A"
+recommendation_by = "Claude"
+recommendation_why = "The ring makes the circle of fifths a thing you turn (R-04, D-022), and the app the owner likes already fits a staff in a circle smaller than A's screen. If A's staff proves too small on a mock-up, C keeps the ring and grows the screen."
+
+[[decisions.options]]
+id = "A"
+what = "A round screen about 30 mm across inside the turning ring. The 12 key names are printed on the ring and lit from below; the top of the ring lights the key's chords as a wedge, like the owner's app. The whole screen is free for the staff and the chord's name."
+human = "The key is under your hand: one click moves the band a fifth and the signature on the staff changes with it. The staff is small, about 1.5 times the owner's app's."
+cost = "A mass-produced round screen (watches use them) plus the ring, a part about as complex as one knob, and about a dozen LEDs under it. Not priced."
+elegance = "One round thing at the centre of the face, like the Rotation Station's wheel."
+
+[[decisions.options]]
+id = "B"
+what = "A rectangular screen about 43 x 36 mm in the same place, with no ring."
+human = "About twice the screen: room for a staff for each row, longer names and, later, other views. The key moves to a knob, so the circle of fifths becomes a picture instead of a thing you turn."
+cost = "A mass-produced rectangular screen, probably about the price of A's round one; no ring. The key needs a control of its own or a place under a hold. Not priced."
+elegance = "Reads as a gadget screen. More screen is also the easiest road back to menus (D-025)."
+
+[[decisions.options]]
+id = "C"
+what = "A round screen about 38 mm across inside the turning ring, with the hood 8 mm deeper."
+human = "The ring and about 1.6 times A's screen."
+cost = "The same parts as A, slightly larger; the body grows from 150 to 158 mm deep, still well under the Orchid's 190."
+elegance = "A bigger round centrepiece; the face gets a little deeper."
 
 # --------------------------------------------------------------------------------------
 # Sources. Web pages were read through a summarising page reader; check a figure at its
@@ -901,6 +971,12 @@ id = "S-18"
 what = "Nakamura, moments of inertia of piano actions (the basis of Claude's estimate of hundreds of grams felt at the key)"
 url = ""
 note = "The research kept no address for this PDF."
+
+[[sources]]
+id = "S-20"
+what = "Screenshots of the owner's circle-of-fifths phone app (shared 2026-12-17): the wheel's key chords lit as a wedge, a staff with the key signature and the chord in the centre, Roman numeral buttons below"
+url = ""
+note = "Screenshots, not a web page."
 
 [[sources]]
 id = "S-19"

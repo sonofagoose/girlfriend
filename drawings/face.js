@@ -343,7 +343,7 @@ function vdim(x, y1, y2, label, side = 1) {
     ['2', `Master. Turn: ${AR.master_turn}. Click: ${AR.master_click}. Four taps: ${AR.master_four_taps}.`],
     ['', `Hold it: the other knobs become ${HM.other_knobs.join(', ')}.`],
     ['3', `Compass, ${CO.screen}. Turn: ${CO.ring_turn}. Press: ${CO.press}.`],
-    ['4', `The ${SPEC.tracks.loop_length_bars} bars, still ${BI.status} (${BI.decision}); shown: option ${BI.current}, ${barOpt.what.charAt(0).toLowerCase() + barOpt.what.slice(1)}`],
+    ['4', BI.status === 'owner' ? `The ${SPEC.tracks.loop_length_bars} bars (${BI.decision}, the owner's choice): ${barOpt.what.charAt(0).toLowerCase() + barOpt.what.slice(1)}` : `The ${SPEC.tracks.loop_length_bars} bars, still ${BI.status} (${BI.decision}); shown: option ${BI.current}, ${barOpt.what.charAt(0).toLowerCase() + barOpt.what.slice(1)}`],
     ['5', `Capture, ${OA.capture.what}: ${OA.capture.does}. Undo, ${OA.undo.what}: ${OA.undo.does}.`],
     ['6', `Chord types, the Orchid's eight. Tap: ${OA.chord_types.tap}. Hold: ${OA.chord_types.hold}.`],
     ['7', `Voicing roller: ${OA.voicing_roller.does}.`],

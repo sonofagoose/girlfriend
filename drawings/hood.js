@@ -129,7 +129,7 @@ if (require.main === module) (async () => {
     y += 4 + HH + 7 + lines.length * 6.4 + 12;
   }
   // the footer, wrapped to the page and checked like every other label
-  const footer = `Rendered from spec/instrument.toml, revision ${SPEC.revision} (${SPEC.updated}). Bar lights: option ${H.bar_indicator.current}, ${H.bar_indicator.status === 'owner' ? 'the owner\'s choice' : 'still ' + H.bar_indicator.status} (${H.bar_indicator.decision}). Screen: the owner's one view (D-032), divided and sized as D-033 proposes.`;
+  const footer = `Rendered from spec/instrument.toml, revision ${SPEC.revision} (${SPEC.updated}). Bar lights: option ${H.bar_indicator.current}, ${H.bar_indicator.status === 'owner' ? 'the owner\'s choice' : 'still ' + H.bar_indicator.status} (${H.bar_indicator.decision}). Screen: the owner's one view (D-032), laid out and coloured as D-033 ${decision(SPEC, 'D-033').status === 'owner' ? 'decides (the owner\'s)' : 'proposes'}.`;
   const footLines = wrap(footer, 112);
   const H_total = y + footLines.length * 6.4 + 4;
   const foot = footLines.map((line, i) => `<text x="${W / 2}" y="${f(y + i * 6.4)}" text-anchor="middle" class="lab" data-maxw="${f(W - 2 * 8)}">${esc(line)}</text>`).join('');

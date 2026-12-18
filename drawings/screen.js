@@ -13,11 +13,12 @@ const SPEC = loadSpec();
 
 const f = (n) => (Math.round(n * 100) / 100).toString();
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const [D30, D32, D33, D34, D35, D36, D37] = ['D-030', 'D-032', 'D-033', 'D-034', 'D-035', 'D-036', 'D-037'].map((id) => decision(SPEC, id));
+const [D29, D30, D31, D32, D33, D34, D35, D36, D37] = ['D-029', 'D-030', 'D-031', 'D-032', 'D-033', 'D-034', 'D-035', 'D-036', 'D-037'].map((id) => decision(SPEC, id));
 const L = D33.layout, F = L.fonts, LL = literalLayout();
 const T = { bg: '#0b0b0d', ink: '#ece9e2', dim: '#9a988f', faint: '#4a4a54', metal: '#8c8c96', rec: SPEC.tracks.capturing_colour, accent: '#7fd1ff' };
 const TRACK = Object.fromEntries(SPEC.tracks.list.map((t) => [t.id, t]));
 const status = (d) => (d.status === 'owner' ? "the owner's" : d.status);
+const tag = (d) => `${d.id}, ${status(d)}`;                 // what each mark says about who decided it
 const capMm = (size) => f(size * 0.73);                         // Inter's capitals are 0.73 of the font size
 const arcmin = (size, cm) => size * 0.73 / (cm * 10 * Math.tan(Math.PI / 180 / 60));
 
@@ -56,13 +57,13 @@ const MITRE = (t) => [R0[0][0] + t * (R0[2][0] - R0[0][0]), R0[0][1] + t * (R0[2
 const MARKS = [[1, 21.0, -20.6, 21.0, -17.3], [2, -6.0, -20.6, -6.0, -17.3], [3, -29.2, -3.6, -21.7, -3.6], [4, ...MITRE(-0.22), ...MITRE(0.15)],
   [5, 7.2, -9.8], [6, 6.4, 2.04, -0.1, 2.04], [7, 10.0, 2.04, 3.5, 6.4]];
 const MARK_TEXT = [
-  'The key\'s six chords, each lit in its function\'s colour from the owner\'s app (key of G: G is I, C is IV, D is V).',
-  'The chord sounding lights white, as a pressed key does: C.',
-  'Majors outside, their relative minors inside (D-031). Every key keeps its place, C at the top.',
-  'At each corner one line runs from the screen\'s corner to the middle\'s corner, like a picture frame\'s mitre.',
-  'The chord\'s name, alone on the top row.',
-  'Its numeral and figure, between the staves: IV6, the IV chord in first inversion (D-029).',
-  `Each note on the staff of its pitch (${D36.id}): G4 and C5 on the treble staff, E3 on the bass. The key signature follows the key.`,
+  `The key's six chords, each lit in its function's colour from the owner's app (${tag(D33)}). Key of G: G is I, C is IV, D is V.`,
+  `The chord sounding lights white, as a pressed key does: C (${tag(D33)}).`,
+  `Majors outside, their relative minors inside (${tag(D31)}). Every key keeps its place, C at the top (${tag(D33)}).`,
+  `At each corner one line runs from the screen's corner to the middle's corner, like a picture frame's mitre (${tag(D33)}).`,
+  `The chord's name over the staves, as in D-030's option D (the owner's), alone on the top row (${tag(D33)}).`,
+  `Its numeral and figure between the staves: IV6, the IV chord in first inversion (${tag(D29)}; placed by ${D33.id}).`,
+  `Each note on the staff of its pitch (${tag(D36)}): G4 and C5 on the treble staff, E3 on the bass. The staves carry the key's signature, where the owner's app shows each chord's own (${tag(D33)}).`,
 ];
 
 (async () => {
@@ -75,13 +76,16 @@ const MARK_TEXT = [
   const pixels = (await px.screenshot({ type: 'png' })).toString('base64');
   await px.close();
 
-  const named = [[D30, 'the panel'], [D32, 'its one view'], [D33, 'the division and sizes'], [D34, 'the holds'], [D36, 'notes on the staff of their pitch'], [D37, 'the glass under the light board']];
+  const named = [[D30, 'the panel'], [D32, 'its one view'], [D33, 'how it is laid out and coloured'], [D34, 'the holds'], [D36, 'notes on the staff of their pitch'], [D37, 'the glass under the light board']];
   const list = (xs) => xs.map(([d, what]) => `${what} (${d.id})`).join(', ').replace(/, ([^,]*)$/, ' and $1');
   const owned = named.filter(([d]) => d.status === 'owner'), rest = named.filter(([d]) => d.status !== 'owner');
   const subtitle = [owned.length ? `${cap(list(owned))} ${owned.length > 1 ? 'are' : 'is'} the owner's` : '', rest.length ? `${owned.length ? '' : 'All '}${list(rest)} ${rest.length > 1 ? 'are' : 'is'} proposed` : ''].filter(Boolean).join('; ') + '.';
-  let body = '', y = 19.5 + wrap(subtitle, 120).length * 5.4 + 6;
-  const text = (x, yy, s, cls = 'lab', anchor = 'start') => `<text x="${f(x)}" y="${f(yy)}" text-anchor="${anchor}" class="${cls}">${esc(s)}</text>`;
-  const para = (s, x, yy, width, cls = 'lab', lh = 6.0) => { let out = ''; const lines = wrap(s, width); lines.forEach((line, i) => { out += text(x, yy + i * lh, line, cls); }); return { svg: out, h: lines.length * lh }; };
+  // a line of 4.7 px Inter averages about 2.3 mm a character; wrap to the room there is, at 2.45 to be safe
+  const fitWrap = (s, width, x) => wrap(s, Math.min(width, Math.floor((W - M - x) / 2.45)));
+  let body = '', y = 19.5 + fitWrap(subtitle, 120, M).length * 5.4 + 6;
+  // maxw: the room a label has, which checkFit() measures in the browser
+  const text = (x, yy, s, cls = 'lab', anchor = 'start', maxw) => `<text x="${f(x)}" y="${f(yy)}" text-anchor="${anchor}" class="${cls}"${maxw ? ` data-maxw="${f(maxw)}"` : ''}>${esc(s)}</text>`;
+  const para = (s, x, yy, width, cls = 'lab', lh = 6.0) => { let out = ''; const lines = fitWrap(s, width, x); lines.forEach((line, i) => { out += text(x, yy + i * lh, line, cls, 'start', W - M - x); }); return { svg: out, h: lines.length * lh }; };
   const mark = (cx, cy, n) => `<circle cx="${f(cx)}" cy="${f(cy)}" r="3.4" fill="${T.bg}" stroke="${T.ink}" stroke-width="0.5"/><text x="${f(cx)}" y="${f(cy + 1.55)}" text-anchor="middle" class="tagn">${n}</text>`;
 
   // 1. at rest, four times size
@@ -100,8 +104,9 @@ const MARK_TEXT = [
   y += bh + 14;
   MARK_TEXT.forEach((s, i) => {
     body += `<circle cx="${f(M + 3.2)}" cy="${f(y - 1.8)}" r="2.9" fill="none" stroke="${T.dim}" stroke-width="0.45"/><text x="${f(M + 3.2)}" y="${f(y - 0.25)}" text-anchor="middle" class="tagn" style="fill:${T.dim}">${i + 1}</text>`;
-    body += text(M + 9, y, s, 'labw');
-    y += 6.6;
+    const p = para(s, M + 9, y, 116, 'labw', 5.6);
+    body += p.svg;
+    y += p.h + 1.0;
   });
   y += 8;
 
@@ -128,7 +133,8 @@ const MARK_TEXT = [
   body += `<g transform="translate(${f(x1a + w1 / 2)} ${f(y + h1 / 2)}) scale(${K1})">${picture(0, 0, SCENE_AT_REST)}</g>`;
   body += `<g transform="translate(${f(x1b + w1 / 2)} ${f(y + h1 / 2)}) scale(${K1})">${picture(0, 0, SCENE_AT_REST, LL)}</g>`;
   const capA = `${D33.id}: side bands ${L.side_ratio} times as thick as the top ones, so the side names fit as large as the top ones. The corner lines miss the centre by ${f(dv.miss)} mm, and side cells come out ${dv.larger[0][0]} to ${dv.larger[0][1]}% larger than top ones in the outer band, ${dv.larger[1][0]} to ${dv.larger[1][1]}% in the inner. Capitals ${capMm(F.major)} and ${capMm(F.minor)} mm.`;
-  const capB = `Taken literally: every line through the centre, every cell in a band the same size. Capitals ${capMm(LL.fonts.major)} and ${capMm(LL.fonts.minor)} mm (${f(arcmin(LL.fonts.major, 60))} and ${f(arcmin(LL.fonts.minor, 60))} minutes of arc at 60 cm).`;
+  const midW = (lay) => 2 * frame(lay).rects[2][0];
+  const capB = `Taken literally: every line through the centre, every cell in a band the same size. Capitals ${capMm(LL.fonts.major)} and ${capMm(LL.fonts.minor)} mm (${f(arcmin(LL.fonts.major, 60))} and ${f(arcmin(LL.fonts.minor, 60))} minutes of arc at 60 cm). Its middle is ${f(midW(LL))} mm wide against ${f(midW(L))}, more room along the staves.`;
   const pa = para(capA, x1a, y + h1 + 6, 44, 'lab', 5.4), pb = para(capB, x1b, y + h1 + 6, 44, 'lab', 5.4);
   body += pa.svg + pb.svg;
   if (dl.miss > 0.01) throw new Error(`the literal alternative's corner lines miss the centre by ${dl.miss} mm`);
@@ -138,8 +144,9 @@ const MARK_TEXT = [
   body += text(M, y, `While something is held (${D34.id}, ${status(D34)})`, 'sub');
   y += 4;
   const holdsText = `${D34.grammar} ${D34.screen}`;
-  body += para(holdsText, M, y + 4, 118, 'lab', 5.6).svg;
-  y += 4 + wrap(holdsText, 118).length * 5.6 + 4;
+  const hp = para(holdsText, M, y + 4, 118, 'lab', 5.6);
+  body += hp.svg;
+  y += 4 + hp.h + 4;
   const K2 = 2, cw2 = PANEL[0] * K2, ch2 = PANEL[1] * K2, colX = [M + 6, W - M - 6 - cw2];
   for (let r = 0; r < 2; r++) {
     let rowH = 0;
@@ -165,7 +172,7 @@ const MARK_TEXT = [
     const ox = i === 0 ? M : W / 2 + 4, oy = y + 4;
     const X = (x) => ox + (x - probe.x0) * K3, Y = (yy) => oy + (probe.y1 - yy) * K3;
     const oa = openArea(SPEC, X, Y, K3, variant, T, wheelCol);
-    body += text(ox, y, variant === 'roller' ? 'As it stands: the voicing roller' : `${D34.id}: Key above Voicing, in the roller's place`, 'labw');
+    body += text(ox, y, variant === 'roller' ? 'As it stands: the voicing roller' : `${D34.id} (${status(D34)}): Key above Voicing, in the roller's place`, 'labw');
     body += oa.svg; glow += oa.glow;
     areaH = Math.max(areaH, (probe.y1 - probe.y0) * K3 + 8);
   }
@@ -178,7 +185,7 @@ const MARK_TEXT = [
     ['For the hand', D34.human],
     ['Placement', D34.placement],
     ['Cost', D34.cost],
-    ['Rules', `${D34.rules.length} more in the spec: one hold at a time, what counts as a tap, a 40 ms grace window, the wheel's press, notes while Key is held, when a new key lands and what loops do, and what a touched knob shows.`],
+    ['Rules', `${D34.rules.length} more in the spec: one hold at a time, what counts as a tap, a 40 ms grace either side of a hold, the wheel's press, notes while Key is held, when a new key lands and what loops do, what chords in the key means, and what a touched knob shows.`],
   ];
   for (const [label, s] of extra) { const p = para(`${label}: ${s}`, M, y, 118, 'lab', 5.6); body += p.svg; y += p.h + 1.5; }
   y += 8;
@@ -193,9 +200,12 @@ const MARK_TEXT = [
   const farBorder = 1.5, glassX0 = mid - pw / 2 - farBorder;                     // the ledge at the right-hand end
   let g = `<rect x="${f(GX(x0))}" y="${f(GY(-gh / 2))}" width="${f((x1 - x0) * K4)}" height="${f(gh * K4)}" fill="#1c1c23"/>`;
   g += `<rect x="${f(GX(glassX0))}" y="${f(GY(-ghh / 2))}" width="${f(gw * K4)}" height="${f(ghh * K4)}" fill="${T.accent}" fill-opacity="0.08" stroke="${T.accent}" stroke-width="0.5" stroke-dasharray="2 1.4"/>`;
-  g += `<rect x="${f(GX(mid - pw / 2))}" y="${f(GY(-ph / 2))}" width="${f(pw * K4)}" height="${f(ph * K4)}" fill="#0d0d10" stroke="${T.ink}" stroke-width="0.4"/>`;
-  g += text(GX(mid), GY(-7) + 1.6, 'picture (the window in the light board)', 'labw', 'middle');
-  g += text(GX(glassX0 + gw) - 1.5, GY(-ghh / 2) + 5.5, 'glass, ledge at this end', 'lab', 'end');
+  const [wmS, wmF] = CO.window_margin || CO.proposed.window_margin;            // sides and back; front edge
+  const wx0 = mid - pw / 2 - wmS, ww = pw + 2 * wmS, wy0 = -ph / 2 - wmS, wh = ph + wmS + wmF;
+  g += `<rect x="${f(GX(wx0))}" y="${f(GY(wy0))}" width="${f(ww * K4)}" height="${f(wh * K4)}" fill="#0d0d10" stroke="${T.ink}" stroke-width="0.4"/>`;
+  g += `<rect x="${f(GX(mid - pw / 2))}" y="${f(GY(-ph / 2))}" width="${f(pw * K4)}" height="${f(ph * K4)}" fill="#16161c" stroke="${T.dim}" stroke-width="0.3" stroke-dasharray="1 0.8"/>`;
+  g += text(GX(mid), GY(-7) + 1.6, 'picture (dashed) in the window (solid)', 'labw', 'middle', pw * K4 - 4);
+  g += text(GX(glassX0 + gw) - 1.5, GY(-ghh / 2) - 1.3, 'glass, ledge at this end', 'lab', 'end');   // in the board, just behind the glass
   // where the glass runs under knob 5's ring, shaded
   g += `<clipPath id="ring5"><circle cx="${f(GX(k5))}" cy="${f(GY(0))}" r="${f(ringOuter * K4)}"/></clipPath>`;
   g += `<rect x="${f(GX(glassX0))}" y="${f(GY(-ghh / 2))}" width="${f(gw * K4)}" height="${f(ghh * K4)}" fill="${T.accent}" fill-opacity="0.3" clip-path="url(#ring5)"/>`;
@@ -210,8 +220,9 @@ const MARK_TEXT = [
   // the clearance between knob 4's lights and the picture, on the knobs' centre line, named inside the picture
   const clear = mid - pw / 2 - (k4 + ringOuter), reach = glassX0 + gw - (k5 - ringOuter);
   const tick = (x) => `<line x1="${f(GX(x))}" y1="${f(GY(0) - 1.3)}" x2="${f(GX(x))}" y2="${f(GY(0) + 1.3)}" stroke="${T.ink}" stroke-width="0.4"/>`;
-  g += `<line x1="${f(GX(k4 + ringOuter))}" y1="${f(GY(0))}" x2="${f(GX(mid - pw / 2))}" y2="${f(GY(0))}" stroke="${T.ink}" stroke-width="0.4"/>` + tick(k4 + ringOuter) + tick(mid - pw / 2);
-  g += text(GX(mid - pw / 2) + 2.2, GY(0) + 1.6, `${f(clear)} mm from knob 4's lights`, 'labw');
+  g += `<line x1="${f(GX(k4 + ringOuter))}" y1="${f(GY(0))}" x2="${f(GX(mid - pw / 2))}" y2="${f(GY(0))}" stroke="${T.ink}" stroke-width="0.4"/>` + tick(k4 + ringOuter) + tick(wx0) + tick(mid - pw / 2);
+  g += text(GX(mid - pw / 2) + 2.2, GY(0) + 1.6, `${f(clear - wmS)} mm to the window, ${f(clear)} to the picture,`, 'labw', 'start', pw * K4 - 4.4);
+  g += text(GX(mid - pw / 2) + 2.2, GY(0) + 7.2, "from knob 4's lights", 'labw', 'start', pw * K4 - 4.4);
   // how far the glass reaches under knob 5's ring, named below the board with a line up to the shading
   const footX = glassX0 + gw - 1.8, tipV = Math.sqrt(ringOuter ** 2 - (k5 - footX) ** 2) - 1.2;
   g += `<line x1="${f(GX(footX))}" y1="${f(GY(gh / 2) + 6)}" x2="${f(GX(footX))}" y2="${f(GY(tipV))}" stroke="${T.ink}" stroke-width="0.4"/><circle cx="${f(GX(footX))}" cy="${f(GY(tipV))}" r="1.0" fill="${T.ink}" stroke="${T.bg}" stroke-width="0.45"/>`;

@@ -22,8 +22,8 @@
 #   ("cord" is chord, "base" is bass).
 
 schema = "instrument-spec/1"
-revision = 4
-updated = "2026-12-17"
+revision = 5
+updated = "2026-12-18"
 name = "untitled"
 summary = """A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person \
 builds a looping band live, layer by layer, plays over it, and can walk away to play guitar while it loops. \
@@ -363,7 +363,7 @@ screen = "a 2.4-inch rectangular screen, 320 x 240 pixels, 48.96 x 36.72 mm of p
 picture_size = [48.96, 36.72]     # mm of picture: 320 x 240 pixels at 0.153 mm each (S-21)
 pixel = 0.153                     # mm from one pixel to the next
 panel_glass = [60.3, 42.7]        # the largest glass among the panels found, driver's ledge included (S-21)
-picture = "one view, never two: the circle of fifths shaped to the screen fills its border, each key split up evenly into a cell that takes up as much room as it can, with straight lines between the cells pointing toward the centre and a white or black line between them; majors outside, their relative minors inside; no bubbles (D-032, owner)"
+picture = "one view, never two: the circle of fifths shaped to the screen fills its border, each key split up evenly into a coloured cell that takes up as much room as it can, with straight lines between the cells pointing toward the centre and a white or black line between them; majors outside, their relative minors inside; no bubbles (D-032, owner)"
 middle = "the double staff with the chord's name above it (D-030's option D); while something is being changed, that thing instead (D-032, owner)"
 circle_of_fifths = "two rings: the 12 major keys outside, their relative minors inside (D-031, owner)"
 pending = ["D-028", "D-029", "D-033", "D-034", "D-035", "D-036", "D-037"]   # proposed; nothing above changes until the owner decides
@@ -375,7 +375,8 @@ touched_knob = "touching a knob names it in the middle while it is touched (D-01
 no_menus = true                   # D-025
 touch = "nothing presses or holds the screen; D-034 gives those jobs to a Key key and the wheel"
 glass_mount = "under the light board"   # D-037: the glass sits under the board that carries the knobs' lights
-daylight = "open (Q-08): IPS panels of this size reach 850 to 1200 nits, about where a screen starts to hold up outdoors (S-30); nothing should depend on the screen in full sun"
+window_margin = [0.5, 2.0]               # D-037: the window in that board is larger than the picture by this much at the sides and the back, and at the front edge
+daylight = "open (Q-08): standard IPS panels of this size give about 350 nits; bright versions reach 850 to 1200, about where a screen starts to hold up outdoors (S-30); nothing should depend on the screen in full sun"
 
 [open_area]
 status = "proposed"
@@ -582,7 +583,13 @@ answer = "D, with the 2.4-inch panel (2026-12-17)"
 id = "Q-15"
 asked = "2026-12-17"
 question = "How does the owner change voicings: on nearly every chord, or once to set where a progression sits and then let it follow?"
-decides = "D-034: a hold on the wheel suits the second; the first wants the roller kept. On the Orchid the voicing dial is flicked or thumbed while a chord is held, and reviewers and owners call it the standout feature (S-22)."
+decides = "D-034: a hold on the wheel suits the second; the first wants the roller kept. On the Orchid the voicing dial is flicked or thumbed while a chord is held, and owners and reviewers single it out (S-22)."
+
+[[open_questions]]
+id = "Q-16"
+asked = "2026-12-18"
+question = "In a minor key, is the chord on the fifth major (E in A minor), as classical harmony makes it at a cadence, or minor (Em), as in the natural minor, much pop and the owner's app?"
+decides = "D-033's minor keys and D-034's move to the relative minor or major. With a minor fifth the move changes no chord the keys play, only the home chord, the numerals and the name; with a major fifth one chord changes, so the move is heard."
 
 # --------------------------------------------------------------------------------------
 # Decision log. Newest decisions may supersede older ones; nothing is deleted.
@@ -884,7 +891,7 @@ status = "owner"
 title = "The screen's shape"
 decided = "D"
 owner_decision_quote = "go with the 2.4-inch screen"
-amended_by = ["D-032", "D-034"]
+amended_by = ["D-032", "D-033", "D-034", "D-036", "D-037"]
 amendment_note = "In the message that chose D, the owner asked for one view instead of D's two (D-032, owner) and asked why the screen should be touched at all; D-034, proposed, would replace D's press and hold."
 owner_quote = "is that a screen and if it is then would it not just be cheaper and more powerful to have just like a rectangular screen instead of that circular one that could do more now and or in the future?"
 space = "Between knobs 4 and 5 the hood has about 45 x 40 mm. The turning ring takes about 4 mm all round, so it roughly halves the screen."
@@ -904,6 +911,7 @@ history = [
   "The owner proposed D: a rectangle whose picture changes, with a rectangle of fifths around a double staff. Claude now picks D.",
   "Before the owner saw revision 3: after D-031, A and C print both rings on the turning ring; B became the same real 2.4-inch panel as D (its 43 x 36 mm picture was not a common panel); every option now states its knob spacing, hood depth and staff size, measured against the owner's app (D-028); D's hood grows 4 mm, not 8, for its 43 mm of glass; and a minor key is set by touching the same note twice, not by also holding Min, which needed a third hand.",
   "The owner chose D with the 2.4-inch panel (revision 4): the hood is 48 deep, the body 154, the knobs 25.1 mm apart.",
+  "Found after the choice, in the review of revision 4: with the knobs 25.1 mm apart there are 52.4 mm between the lights of knobs 4 and 5, less than the panel's 58.5 to 60.3 mm of glass, so the choice stands only if the glass sits under the light board (D-037, proposed).",
 ]
 
 [[decisions.options]]
@@ -970,7 +978,7 @@ id = "D-032"
 date = "2026-12-17"
 status = "owner"
 title = "One view: the circle of fifths is the screen's border"
-what = "The screen has one view, not two. Its border is always the circle of fifths shaped to the rectangle: majors in the outer band, their relative minors in the inner band (D-031). Each key is split up evenly into a cell, squarish or trapezoidal, that takes up as much of the border as it can, with straight lines between the cells pointing toward the screen's centre and a thin line, white or black, between them. No bubbles or rounded pills: lit keys are lit cells. The middle shows the double staff, or whatever is being changed while it is changed."
+what = "The screen has one view, not two. Its border is always the circle of fifths shaped to the rectangle: majors in the outer band, their relative minors in the inner band (D-031). Each key is split up evenly into a coloured cell, squarish or trapezoidal, that takes up as much of the border as it can, with straight lines between the cells pointing toward the screen's centre and a thin line, white or black, between them. No bubbles or rounded pills: lit keys are lit cells. The middle shows the double staff, or whatever is being changed while it is changed."
 supersedes = "option D's two views and its bubble cells (D-030)"
 owner_quote = "between the two views of option D that you're showing me, like, can't they essentially be combined into one thing? Where, like, you know, and also ditch the, like, bubble lettering and the bubble cells around it, like the highlighted, like, keys that are bubbles. That's ugly. Like, embrace the, you know, rectangular nature of the thing and have each key split up evenly and aesthetically pleasing in a way around the, you know, to make the border of the display just, like, you know, like with straight lines going from the outside of the ring pointing towards the center of the, like, rectangular screen. So it's like the cells are all, you know, taking up as much space as possible with just like a white line between them or like a black line between them. You see what I'm saying? That way it's like there doesn't have to be two different views."
 owner_quote_2 = "But, like, why not always have the, you know, outside, like, border of the screen just be, like, a nice, evenly spaced and colored, like, squarish, like, trapezoidal, whatever, you know, cells of the circle of fifths just morphed to fit a rectangular space better."
@@ -983,16 +991,17 @@ status = "proposed"
 title = "How the picture is laid out"
 implements = "D-032 (owner)"
 what = "Three keys along each side, with the corners as dividers: F, C, G along the top, C in the middle where the owner's app has it; D, A, E down the right; B, F♯, D♭ along the bottom; A♭, E♭, B♭ up the left. Majors in the outer band, their relative minors in the inner band. Along each side the lines between cells point at the screen's centre; at each corner one straight line runs from the screen's corner to the middle's corner, like the mitre of a picture frame. The side bands are 1.8 times as thick as the top and bottom ones, so the names on the sides fit as large as those on top. Black lines between cells. The key's six chords light in the owner's app's colours; the chord sounding lights white, as a pressed key does; the rest are dark grey with light names. Cells carry names only. In the middle the chord's name sits alone on the top row, centred over the double staff; its Roman numeral and figure (IV6) sit between the staves, just after the clef, and the chord's notes stand to their right."
-bends = "This bends two of the owner's words in D-032. The four corner lines miss the centre by about 4 mm. And the cells are not all even: on the outer ring the side cells are about 30 to 45 percent larger than the top ones, and on the inner ring up to 75 percent larger. Taken literally, with every line at the centre and the cells in each band equal, the names come out about a fifth smaller. screen.png draws both."
+bends = "This bends two of the owner's words in D-032. The four corner lines miss the centre by about 4 mm. And the cells are not all even: on the outer ring the side cells are about 30 to 45 percent larger than the top ones, and on the inner ring up to 75 percent larger. Taken literally, with every line at the centre and the cells in each band equal, the names come out about a fifth smaller, though the middle gains about 6 mm of width. screen.png draws both."
 lit_cells = "A chord lights the cell of its root in the ring of its third: major and sus chords outside, minor and diminished ones inside. A cell keeps its own name: Bm's cell reads Bm while B° sounds, and C's reads C while C7 or Csus4 sounds. The middle gives the full name."
-minor_keys = "In a minor key the six lit chords are the natural minor's (i, iv, v, III, VI and VII): the same six cells as its relative major's, in the same colours, since a chord keeps its colour when you move between a major key and its relative minor, as in the owner's app. A diminished chord lights only while it sounds."
-spelling = "In a key with sharps the bottom cells read F♯ and C♯ (D♯m and A♯m inside); in a key with flats, G♭ and D♭ (E♭m and B♭m); in C and A minor, F♯ and D♭, as the owner's app spells them. The key signature on the staves uses the same sharps or flats."
+minor_keys = "In a minor key the six lit chords are the natural minor's (i, iv, v, III, VI and VII): the same six cells as its relative major's, in the same colours, since a chord keeps its colour when you move between a major key and its relative minor, as in the owner's app. A diminished chord lights only while it sounds. Whether the fifth should be major is open (Q-16)."
+spelling = "In a key with sharps the bottom cells read F♯ and C♯ (D♯m and A♯m inside); in a key with flats, G♭ and D♭ (E♭m and B♭m); in C and A minor, F♯ and D♭, as the owner's app spells them. The key signature on the staves uses the same sharps or flats: the key's, as a score has it. The owner's app instead shows each chord under its own key's signature (in C, Em with one sharp and F with one flat); see the alternatives."
+coloured = "The owner asked for coloured cells (D-032). Read as the owner's app colours them: the key's six chords lit in their functions' colours and the other eighteen dark, so the key stands out at a glance. Every cell in its own colour, a rainbow round the circle, is the other reading; it is among the alternatives."
 human = "The key's chords light as one block of six cells in a fixed frame, so the eye finds them by colour and place before reading. C sits top centre and every key keeps its place, so after a while the frame reads like a clock face. Sizes, as capital heights: the chord's name 3.07 mm (20 pixels); its numeral 2.48 mm; names in the border 2.19 mm for majors and 1.75 mm for minors; what is held 3.07 mm, a number 4.38 mm. Staff lines are 10 pixels (1.53 mm) apart, so every line falls on a row of pixels."
 legibility = "Seated at a table the screen is about 50 to 72 cm from the eyes, typically 60, looking 40 to 60 degrees down; a phone is read at about 33 to 37 cm (S-25). Standards ask for capitals of at least 16 minutes of arc where reading matters, 20 to 22 preferred, and at least 10 where reading is not time-critical, measured from the farthest expected distance (S-23, S-24); a glance-reading study found 15 minutes much slower to read than 20 (S-25). At 60 cm the chord's name is 17.6 minutes, its numeral 14.2, the border's majors 12.5 and minors 10.0; at 70 cm the chord's name is 15.1. So the chord's name clears the 16-minute floor at the usual distance but not at the farthest, and the border names clear only the 10-minute one: labels found by place and colour, read by leaning in (at 45 cm the majors are 16.7). There is no room to go larger without shrinking the staff. Numerals inside the cells would stand about 1 mm tall for ii, iii and vi, under every floor, so the cells carry names only. Each stave is 6.1 mm tall, near the 6.3 mm of printed song books and under the 6.9 mm average of printed music (S-25); at 60 cm it looks about half the size of the owner's app's staff on a phone."
 cost = "Nothing: a picture on the 2.4-inch panel D-030 already pays for."
 elegance = "No bubbles and no rounded pills (D-032): a frame of 24 cells, edge to edge, lit like stained glass around the music."
 alternatives = [
-  "Every line exactly at the centre, the bands scaled with the screen (sides 1.33 times as thick), so the cells in each band are equal: truest to D-032's words, but the names come out about a fifth smaller, capitals 1.70 mm for majors and 1.36 mm for minors against 2.19 and 1.75, which is 9.7 and 7.8 minutes of arc at 60 cm. Drawn beside D-033 in screen.png.",
+  "Every line exactly at the centre, the bands scaled with the screen (sides 1.33 times as thick), so the cells in each band are equal: truest to D-032's words, but the names come out about a fifth smaller, capitals 1.70 mm for majors and 1.36 mm for minors against 2.19 and 1.75, which is 9.7 and 7.8 minutes of arc at 60 cm. In return its middle is 31.8 mm wide against 25.9, about 6 mm more room along the staves. Drawn beside D-033 in screen.png.",
   "Four keys along the top and bottom and two on each side: C could not sit top centre.",
   "Five keys along the top and bottom and one on each side: C top centre and a wider middle, but each side cell comes out about five times the size of a top one, far from split up evenly.",
   "Equal angles, 30 degrees a key, as on a round circle: the keys at the corners bend round them and become five-sided.",
@@ -1000,6 +1009,8 @@ alternatives = [
   "A white outline round the chord sounding instead of a white cell: drawn and set aside; in a 3 mm cell the outline crowds the name.",
   "Numerals in the lit cells, as revision 4 first drew them: too small to read at arm's length, and the colour already carries the function.",
   "Staff lines 1.65 mm apart, as D-030's option D drew them: 10.8 pixels, so the lines fall between pixel rows and blur or space unevenly. Ten pixels keeps them sharp and frees room for a chord name that clears the 16-minute floor.",
+  "Each chord under its own key's signature, as the owner's app does: every chord then shows its own place on the circle, a key-signature lesson with each chord; but the signature changes with every chord of a song, and notes outside the song's key no longer stand out as accidentals.",
+  "Every cell in its own colour, a colour wheel round the border: reads at once as a circle, but the key's chords could then stand out only by brightness, and the colours would no longer mean functions as in the owner's app.",
 ]
 
 [decisions.layout]
@@ -1067,10 +1078,10 @@ taps = [
 rules = [
   "One hold at a time: the first key or knob held owns the wheel and the notes until it is let go; a second hold meanwhile does nothing.",
   "A tap is a press and release with no turn of the wheel, no press of it and no note between, however long, like the knobs' click (hood.knobs.click_rule).",
-  "A hold takes the wheel only once its key is fully down, and wheel steps within about 40 ms of pressing or letting go count for the job the turn began in, so a thumb landing or lifting mid-turn does not step the wrong thing (S-27).",
-  "Pressing the wheel counts only under Key, only past a firm threshold, so a hand resting on it does not flip the key, and only if the wheel was not turned during the press; under the other holds a press does nothing.",
+  "A hold takes the wheel once its key is fully down, and the wheel forgives the thumb's timing both ways: steps from about 40 ms before the key lands count for the held job, and so do steps within about 40 ms after it is let go; the morph gives back what it took in those 40 ms. In a study of a pen's held button, 93 percent of the errors on entering a mode came from pressing the button late and 7 percent from letting go early, and a 37 ms window would have removed half of them (S-27).",
+  "Among the holds, pressing the wheel counts only under Key, only past a firm threshold, so a hand resting on it does not flip the key, and only if the wheel was not turned during the press; under the other holds a press does nothing. With nothing held the press is morphing's, as now (open_area.morph_wheel).",
   "While Key is held, touching a note sets the key; each further touch of the same note flips between its major and minor while Key stays held. While a track is held, touching a note makes a split instead (D-017).",
-  "A new key lands when Key is let go, on the next bar, as mutes do (D-016), so turning from C to A does not play G and D on the way; Elektron stages tempo changes the same way, committing them on release (S-28). Loops played on the keys follow: a move round the circle shifts them by the distance between the two keys, the shorter way; a move to the relative minor or major shifts no notes, only which chords the keys play. Mic and line loops are sound and stay as recorded.",
+  "A new key lands when Key is let go, on the next bar, as mutes do (D-016), so turning from C to A does not play G and D on the way; Elektron stages tempo changes the same way, committing them on release (S-28). Loops played on the keys follow: a move round the circle shifts them by the distance between the two keys, the shorter way; a move to the relative minor or major shifts no notes, and since a minor key plays its natural minor's chords (D-033), which are its relative major's, it changes no chord the keys play either: only the home chord, the numerals and the name change. Whether a minor key's fifth should be major, so that the move is heard, is Q-16. Mic and line loops are sound and stay as recorded.",
   "Chords in the key means one finger plays the key's own chord on each of its seven notes, as the Orchid's Key Mode does (S-22). The Orchid snaps the other five notes to a nearby chord in the key; what they play here is open.",
   "A touched or turned knob takes the middle while it is touched, then gives it back (D-015).",
 ]
@@ -1080,12 +1091,13 @@ steps = "Steps are felt only if the wheel can click, and D-035 (proposed) gives 
 screen = "Held Key: the key's name on the name row and its key signature on both staves. Held Voicing: the chord on the staves, with R, 1, 2 (and 3 for a seventh) between them and the current one lit (D-029). Held Master: the tempo, large. Held track: the sound's name, large. During the last two the border dims, since nothing in it is changing."
 removes = ["the voicing roller (D-023)", "pressing and holding the screen (D-030's option D)"]
 tempo_key = "The owner floated a Tempo key too. Without it, holding Master gives the wheel the tempo, one key fewer; but Master sits about 99 mm behind the wheel, so that takes two hands, where a Tempo key beside Key and Voicing would set the tempo with one. Left out here and listed as an alternative."
-not_a_shift_key = "The interaction principle rules out a shift key. These are not one: each key is labelled with what it changes, the screen shows that thing while it is held, and letting go always brings you back. The complaints the research found are about unmarked combinations that can only be learnt from the manual, and about holds that need two hands (S-28)."
-human = "One rule for every deep control, and it always lets go back to the mix (the interaction principle). Walking the key a fifth at a time comes back without a ring (it was D-022's best part), and the whole circle stays in view while it turns. What it costs: re-voicing becomes thumb-and-wheel instead of one finger on a roller. Reviewers and owners call the Orchid's voicing dial its standout feature, flicked or thumbed while a chord is held (S-22). And a thumb holding a key while the fingers turn is the trackball's drag, which more than quadrupled errors in a 1991 study (S-27). Two more losses: no holding a chord type with the thumb while re-voicing, and no re-voicing without taking the wheel off morphing. Q-15 decides."
-placement = "The keys sit 1.7 mm from the chord types and from the wheel's rim, where the roller had 3.2, and 1 mm from each other, like keyboard keys. FAA and US military guidance asks for 13 mm between a push button and a rotary control, and 25 mm between buttons pressed by the thumb (S-23, S-24); it guards against accidental presses on panels, and no standard covers a thumb that holds one control on purpose while the fingers turn another. A 1:1 printed mock-up across hand sizes decides; if the thumb catches the wheel, the keys sit lower than its rim."
+not_a_shift_key = "Claude's proposed interaction principle ([interaction], not yet the owner's) avoids a shift key, and these keys are not one: each is labelled with what it changes, the screen shows that thing while it is held, and letting go always brings you back. What players complain about in other instruments' holds and modifiers: combinations that are unmarked and learnt only from the manual (S-28); holds that tie up a hand; a held modifier and the wrong key wiping a pattern; tempo knocked by accident; touch-sensitive controls jumping modes; and modes they got stuck in (S-31). Labels answer the first. Here a hold cannot stick, since letting go ends it; nothing under a hold erases anything; no knob at rest changes the tempo; and a touched knob only borrows the middle. A hold does tie up the right thumb (see human)."
+human = "One rule for every deep control, and it always lets go back to the mix (the interaction principle). Walking the key a fifth at a time comes back without a ring (it was D-022's best part), and the whole circle stays in view while it turns. What it costs: re-voicing becomes thumb-and-wheel instead of one finger on a roller. On the Orchid the voicing dial is flicked or thumbed while a chord is held; one owner calls it a standout feature, another 'wonderful and wonderfully implemented', and MusicRadar praises its 'simple flick of the wrist' (S-22). And a thumb holding a key while the fingers turn is the trackball's drag, which more than quadrupled errors in a 1991 study (S-27). Two more losses: no holding a chord type with the thumb while re-voicing, and no re-voicing without taking the wheel off morphing. Q-15 decides."
+placement = "The keys sit 1.7 mm from the chord types and from the wheel's rim, where the roller had 3.2, and 1 mm from each other, like keyboard keys. FAA and US military guidance asks for 13 mm between a push button and a rotary control, and 25 mm between buttons pressed by the thumb (S-23, S-24). Key and Voicing are two thumb buttons 1 mm apart, so they break the second rule outright, and both sit well inside the first. The guidance guards against accidental presses on panels; no standard covers a thumb that holds one control on purpose while the fingers turn another. A 1:1 printed mock-up across hand sizes decides: whether the thumb finds Key or Voicing without looking and without catching the other, and whether it catches the wheel; if it does, the keys sit lower than the wheel's rim."
 cost = "Two plain keys instead of a detented roller. The screen needs no switch under it (option D had one, D-030). How the wheel's steps feel is D-035's cost."
 elegance = "Fewer kinds of control: keys, knobs and one wheel. The wheel becomes the instrument's single big hand control, as the screen is its single picture."
 alternatives = [
+  "A Shift key, as the owner first suggested: one key instead of two, and under it the wheel, the knobs and the notes could each take a second job. The second jobs are unmarked unless printed beside each control, which is where the research found most complaints (S-28, S-31), and the wheel could take only one of the two jobs, so the key would move to Shift and a note.",
   "Keep the roller and add only Key: voicing stays one finger and can be flicked while a chord sounds, as on the Orchid; the face keeps a second kind of turning control.",
   "A Tempo key as well as Key and Voicing, as the owner floated: tempo with one hand, one key more.",
   "Press and hold the screen, as in D-030's option D: the owner asked why the screen should be touched at all.",
@@ -1098,7 +1110,7 @@ date = "2026-12-17"
 status = "proposed"
 title = "A wheel that feels like its job"
 what = "The morph wheel turns on a small flat motor that makes its feel in software, as SmartKnob, Native Instruments' Traktor S4 MK3 jog wheels and Melbourne Instruments' Roto-Control do (S-29). Morphing: smooth and free. Key held: 12 firm clicks a turn, one a fifth. Voicing held: 24 lighter clicks, with a deeper notch at root position. Master held: a light click a beat per minute. A track held: a click a sound. A soft stop at the end of any range. Strain gauges under the motor sense the press that morphing uses, as SmartKnob senses presses."
-why = "Guidance asks for detents wherever a control moves in steps (MIL-STD-1472H 5.1.1.1.4, S-24). In a study of choosing from a menu on a rotary control, clicks with the picture gave 0.1 overshoots per ten choices, against 0.7 with the picture alone and 4.2 with clicks alone (S-26): the hand and the eye together. D-034's holds move in steps and morphing must stay smooth: only a motor gives one wheel both."
+why = "Guidance asks for detents wherever a control moves in steps (MIL-STD-1472H 5.1.1.1.4, S-24). In a study of choosing from a menu on a rotary control, clicks with the picture gave 0.1 overshoots per ten choices, against 0.7 with the picture alone and 4.2 with clicks alone (S-26): the hand and the eye together. D-034's holds move in steps and morphing must stay smooth. A switchable ratchet or a brake could give one wheel both (alternatives); only a motor gives each job its own clicks, stops and push-back."
 human = "The wheel tells your hand which job it is doing. You feel the key move a fifth at a time and know without looking that a full turn brought you home: 30 degrees a click, inside the range guidance gives for finding positions by touch (S-24)."
 cost = "A flat 32 mm brushless motor, 12 to 16 mm tall, under the wheel; a three-phase driver (TMC6300 class); a magnetic angle sensor (MT6701 class); strain gauges; a control loop at about 1 kHz on the main processor or a small one beside it. A hobby motor costs US$46 one-off, and BMW's 2001 iDrive used motors of about US$2.50 in car volumes (S-29); Claude's guess at a few thousand units is US$8 to 20 for motor, driver and sensor, not quoted. Power, estimated from datasheets: about 0.25 to 0.6 W at the peak of a click (10 mN·m), about half that on average while turning; near zero at rest if the sensor is switched off and the driver sleeps until a hand touches the wheel. Height: proven motors this size stand 12.75 to 16 mm, and with sensor and wheel the stack is about 17 to 21 mm, where the body is 14 mm tall (HP-5)."
 hard_problem = "HP-5"
@@ -1116,7 +1128,7 @@ date = "2026-12-17"
 status = "proposed"
 title = "Each note on the staff of its pitch"
 amends = "D-030's option D (owner), which puts the back row on the treble staff and the front row on the bass staff"
-what = "Each note is written on the staff its pitch falls on, split at middle C (C4 and up on the treble staff), whichever row or track played it. The Bass track is written an octave above its sound, as bass parts are, so it stays on the staff. A note too high or too low for the room is written an octave nearer, marked 8va or 8vb as printed music does. Drum hits are not written. With every track at the keys' own pitch this is exactly option D's rows, since the front row is C3 to B3 and the back row C4 to G5."
+what = "Each note is written on the staff its pitch falls on, split at middle C (C4 and up on the treble staff), whichever row or track played it. A note too high or too low for the room is written an octave nearer, marked 8va or 8vb as printed music does. Drum hits are not written. With every track at the keys' own pitch this is exactly option D's rows, since the front row is C3 to B3 and the back row C4 to G5."
 why = "Each track plays in its own register on either row ([interaction] octave), and a held knob splits a row between tracks ([interaction] splits). By rows, a bass line played on the back row would be written on the treble staff under a pile of ledger lines, and a lead played on the front row on the bass staff."
 human = "The staff shows the music, not which hand played it, so it reads like any piano score."
 cost = "Nothing: a drawing rule."
@@ -1132,15 +1144,15 @@ date = "2026-12-17"
 status = "proposed"
 title = "The screen's glass sits under the knobs' light board"
 found_by = "the review of revision 4: the knobs' spacing was worked out from the picture's width, not the glass's"
-what = "The 2.4-inch panel's glass, 58.5 to 60.3 mm wide with its driver's ledge at one end (S-21), is wider than the 52.4 mm between the lights of knobs 4 and 5. So it sits one layer down, under the circuit board that carries the knobs' lights and their magnetic sensors, and its picture shows through a window in that board. Nothing of a knob may reach below that board, so that the glass's ledge can run under knob 4's or 5's ring. The window is cut a little larger than the picture, so the border's outer cells stay in view at a slant."
-fit = "From the spec (tools/check.py): the picture clears the lights of knobs 4 and 5 by 1.72 mm a side. Centred, the glass would reach 3.0 to 4.0 mm under each ring; with its ledge at one end it reaches up to about 8 mm under one ring, to within about 4 mm of that knob's centre, if the far border is about 1.5 mm (the datasheets read did not give it)."
+what = "The 2.4-inch panel's glass, 58.5 to 60.3 mm wide with its driver's ledge at one end (S-21), is wider than the 52.4 mm between the lights of knobs 4 and 5. So it sits one layer down, under the circuit board that carries the knobs' lights and their magnetic sensors, and its picture shows through a window in that board. Nothing of a knob may reach below that board, so that the glass's ledge can run under knob 4's or 5's ring. The window is cut 0.5 mm larger than the picture at the sides and the back, which leaves 1.2 mm to the knobs' lights, and about 2 mm larger at the front edge, where the board's edge would otherwise hide the nearest cells from an eye looking down at a slant."
+fit = "From the spec (tools/check.py): the picture clears the lights of knobs 4 and 5 by 1.72 mm a side, and the window by 1.22. Centred, the glass would reach 3.0 to 4.0 mm under each ring; with its ledge at one end it reaches up to about 8 mm under one ring, to within about 4 mm of that knob's centre, if the far border is about 1.5 mm (the datasheets read did not give it)."
 human = "Nothing changes for the player: the knobs stay 25.1 mm apart and the picture where it is."
 cost = "A window in the light board, a frame that holds the panel from below, and the panel's cable folded down past the knob. The picture sits a millimetre or two below the top surface. Needs a mechanical layout to confirm; not priced."
 elegance = "Only the picture shows, with no glass border round it, so the knobs can stand close."
 alternatives = [
   "The glass beside the rings, at one level: it fits only if the knobs close up to 24.0 to 24.2 mm apart, or 23.7 to 23.9 with a millimetre of clearance each side, under the 25 mm minimum (S-10).",
   "A panel whose driver chip sits on its cable instead of its glass, with a ledge of a few millimetres: none found at this size and resolution so far.",
-  "The 2-inch panel: fits beside the rings, but the owner chose 2.4 inches.",
+  "The 2-inch panel: its picture, about 41 x 31 mm by D-030's estimate and not checked against a datasheet, would leave room beside the rings, but its glass may not, the same trap as here; the owner chose 2.4 inches.",
 ]
 
 # --------------------------------------------------------------------------------------
@@ -1242,7 +1254,7 @@ note = "The research kept no address for this PDF."
 
 [[sources]]
 id = "S-20"
-what = "Screenshots of the owner's circle-of-fifths phone app (shared 2026-12-17): the wheel's key chords lit as a wedge, a staff with the key signature and the chord in the centre, Roman numeral buttons below"
+what = "Screenshots of the owner's circle-of-fifths phone app (shared 2026-12-17): the wheel's key chords lit as a wedge; in the centre a staff with the chord chosen, under the signature of that chord's own key (in C: C with none, Em with one sharp, F with one flat); Roman numeral buttons below, the minor row in the natural minor (i, ii°, III, iv, v, VI, VII)"
 url = ""
 note = "Screenshots, not a web page."
 
@@ -1260,9 +1272,9 @@ url = "https://questforgroove.discourse.group/t/what-advantages-of-a-pad-control
 
 [[sources]]
 id = "S-22"
-what = "The Orchid's operation manual (v4.0.1, November 2026) and reviews: a tap of the Key dial turns Key Mode on or off and a turn picks the key; in Key Mode one finger plays the key's chord on each note, and out-of-key notes snap to a nearby chord in the key; reviewers and owners call the voicing dial the standout feature, played while chords are held"
+what = "The Orchid's operation manual (v4.0.1, November 2026) and reviews: a tap of the Key dial turns Key Mode on or off and a turn picks the key; in Key Mode one finger plays the key's chord on each note, and out-of-key notes snap to a nearby chord in the key; owners call the voicing dial 'a standout feature' and 'wonderful and wonderfully implemented', and MusicRadar praises cycling through inversions 'with a simple flick of the wrist'; it is played while chords are held"
 url = "https://www.scribd.com/document/1093936077/Orchid-Manual-Telepathic-Instruments"
-also = ["https://www.musicradar.com/music-tech/digital-synths/telepathic-instruments-orchid-orc-1-review", "https://futuremusic.com/2026/08/telepathic-instruments-orchid-orc-1-review/", "https://www.soundonsound.com/reviews/telepathic-instruments-orc-1-orchid", "https://www.elektronauts.com/t/telepathic-instruments-orchid/224087/296", "https://www.elektronauts.com/t/telepathic-instruments-orchid/224087/366"]
+also = ["https://www.musicradar.com/music-tech/digital-synths/telepathic-instruments-orchid-orc-1-review", "https://futuremusic.com/2026/08/telepathic-instruments-orchid-orc-1-review/", "https://www.soundonsound.com/reviews/telepathic-instruments-orc-1-orchid", "https://www.elektronauts.com/t/telepathic-instruments-orchid/224087/296", "https://www.elektronauts.com/t/telepathic-instruments-orchid/224087/364", "https://www.elektronauts.com/t/telepathic-instruments-orchid/224087/366"]
 note = "The maker's support site refuses automated reading, so the manual was read from a copy a third party uploaded."
 
 [[sources]]
@@ -1277,9 +1289,9 @@ url = "https://everyspec.com/MIL-STD/MIL-STD-1400-1499/download.php?spec=MIL-STD
 
 [[sources]]
 id = "S-25"
-what = "Reading distance and size: phones are read at about 37 cm (Boccardo 2021, 233 people); a glance-reading study found capitals of 15 minutes of arc much slower to read than 20 (Dobres 2016); printed staves average 6.9 mm across 63 scores, and keyboard players read at about 0.5 m (Essex, 2014); engravers' staff sizes, 6.3 mm for song books and 7.0 mm standard (LilyPond)"
+what = "Reading distance and size: phones are read at about 33 to 37 cm (Boccardo 2021, 233 people, 37 cm; Boccardo 2023, 217 people, 33 cm before presbyopia and 40 after; Chen 2022, 600 people photographed in public, 34 cm); a glance-reading study found capitals of 15 minutes of arc much slower to read than 20 (Dobres 2016); printed staves average 6.9 mm across 63 scores, and keyboard players read at about 0.5 m (Essex, 2014); engravers' staff sizes, 6.3 mm for song books and 7.0 mm standard (LilyPond)"
 url = "https://pmc.ncbi.nlm.nih.gov/articles/PMC8093538"
-also = ["https://pmc.ncbi.nlm.nih.gov/articles/PMC5213401", "https://repository.essex.ac.uk/12644/1/2014-221.pdf", "https://lilypond.org/doc/v2.24/Documentation/notation/setting-the-staff-size", "https://hf.tc.faa.gov/hfds/download-hfds/hfds_pdfs/App_B_Tech_Ops_Anthropometrics.pdf", "https://www.hfes.org/Portals/0/Uploads/BSR%20HFES%20100-2026%20Draft%20%28003%29.pdf"]
+also = ["https://pmc.ncbi.nlm.nih.gov/articles/PMC9030495", "https://flore.unifi.it/retrieve/1ccf5197-8c5b-4392-aee1-4d4976eda58b/journal.pone.0282947%20%282%29.pdf", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5213401", "https://repository.essex.ac.uk/12644/1/2014-221.pdf", "https://lilypond.org/doc/v2.24/Documentation/notation/setting-the-staff-size", "https://hf.tc.faa.gov/hfds/download-hfds/hfds_pdfs/App_B_Tech_Ops_Anthropometrics.pdf", "https://www.hfes.org/Portals/0/Uploads/BSR%20HFES%20100-2026%20Draft%20%28003%29.pdf"]
 note = "The 50 to 72 cm seated distance and the 40 to 60 degree view were worked out from surveyed eye heights (FAA) and seat and table heights (HFES 100 draft), not measured."
 
 [[sources]]
@@ -1308,6 +1320,13 @@ note = "Power, heat and the 4.3 degree cogging period are the research's own cal
 
 [[sources]]
 id = "S-30"
-what = "2.4-inch IPS panels: 80 degrees each way, 850 to 1200 nits (Newhaven NHD-2.4-240320AF-CSXP, US$13.94; Crystalfontz CFAF240320A0-024SN, US$14.20 at 1000); sunlight needs about 800 nits and low reflection; TN panels of the same size reach only 50 to 55 degrees"
+what = "2.4-inch IPS panels: 80 degrees each way; standard versions about 350 nits, up to 480 (Newhaven NHD-2.4-240320AF-CTXP), bright versions 850 to 1200 (Newhaven NHD-2.4-240320AF-CSXP, US$13.94; Crystalfontz CFAF240320A0-024SN, 850 nits, US$14.20 at 1000); sunlight needs about 800 nits and low reflection; TN panels of the same size reach only 50 to 55 degrees"
 url = "https://newhavendisplay.com/content/specs/NHD-2.4-240320AF-CSXP.pdf"
 also = ["https://crystalfontz.com/product/cfaf240320a0024sn", "https://www.crystalfontz.com/blog/sunlight-readable-tft-is-no-longer-a-specialty-spec/", "https://riverdi.com/blog/sunlight-readable-displays-the-most-important-parameters-of-outdoor-lcd-displays-you-need-to-know", "https://wordpress-courses2527.wolfware.ncsu.edu/ece-460560-fall-2025-emb-sys-arch/wp-content/uploads/sites/27/2020/01/NHD-2.4-240320CF-CTXI-FT.pdf"]
+
+[[sources]]
+id = "S-31"
+what = "Players' complaints about holds and modifiers on other instruments: Elektronauts forum posts on held FUNC slips that wiped or reloaded patterns, on holds that tie up a hand and requests to latch them, on tempo moved by an unnoticed knob bump, and on modes owners got stuck in; Sound On Sound on Polyend Play's touch-sensitive encoders jumping modes"
+url = "https://www.elektronauts.com/t/220246/1"
+also = ["https://www.elektronauts.com/t/54691/58", "https://www.elektronauts.com/t/240578/12", "https://www.elektronauts.com/t/182604/1", "https://www.elektronauts.com/t/171209/963", "https://www.elektronauts.com/t/159380/14", "https://www.elektronauts.com/t/238306/1342", "https://www.elektronauts.com/t/359/1910", "https://www.elektronauts.com/t/181438/1", "https://www.elektronauts.com/t/184559/4", "https://www.soundonsound.com/reviews/polyend-play"]
+note = "Single owners' reports, not counts."

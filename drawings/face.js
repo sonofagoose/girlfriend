@@ -306,7 +306,8 @@ function vdim(x, y1, y2, label, side = 1) {
     ['2', `Master. Turn: ${AR.master_turn}. Click: ${AR.master_click}. Four taps: ${AR.master_four_taps}.`],
     ['', `Hold it: the other knobs become ${HM.other_knobs.join(', ')}.`],
     ['3', `Screen (the owner's, ${CO.decisions.join(', ')}): ${CO.screen}. ${cap(CO.picture)}. In the middle: ${CO.middle}.`],
-    ['', `Drawn as proposed: the division, names only in the cells, the chord's name over the staves and its numeral between them (D-033). Proposed but not drawn here: nothing presses the screen; Key and Voicing keys in the roller's place hand their jobs to the wheel (D-034, drawn in screen.png).`],
+    ['', `${decision(SPEC, 'D-033').status === 'owner' ? 'Drawn as the owner decided' : 'Drawn as proposed'} (D-033): the division and its lines, the key's chords in the app's colours, the chord sounding in white, names only in the cells, the chord's name over the staves and its numeral between them. `
+      + (decision(SPEC, 'D-034').status === 'owner' ? 'Nothing presses the screen; Key and Voicing keys hand their jobs to the wheel (D-034, the owner\'s).' : 'Proposed but not drawn here: nothing presses the screen; Key and Voicing keys in the roller\'s place hand their jobs to the wheel (D-034, drawn in screen.png).')],
     ['4', BI.status === 'owner' ? `The ${SPEC.tracks.loop_length_bars} bars (${BI.decision}, the owner's choice): ${barOpt.what.charAt(0).toLowerCase() + barOpt.what.slice(1)}` : `The ${SPEC.tracks.loop_length_bars} bars, still ${BI.status} (${BI.decision}); shown: option ${BI.current}, ${barOpt.what.charAt(0).toLowerCase() + barOpt.what.slice(1)}`],
     ['5', `Capture, ${OA.capture.what}: ${OA.capture.does}. Undo, ${OA.undo.what}: ${OA.undo.does}.`],
     ['6', `Chord types, the Orchid's eight. Tap: ${OA.chord_types.tap}. Hold: ${OA.chord_types.hold}.`],

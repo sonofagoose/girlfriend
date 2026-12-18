@@ -8,7 +8,7 @@ A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on w
 |---|---|
 | `spec/instrument.toml` | The canonical design. The single source of truth: requirements in the owner's words, every dimension and control, the decision log, open questions, hard problems and sources. |
 | `drawings/` | Drawings rendered from the spec. Never edited by hand. |
-| `tools/check.py` | Checks the spec: recomputes the derived values, checks that the screen's picture clears the knobs' lights and that its glass is mounted where it can be, and fails on a bad status, a duplicate id or a reference to something that doesn't exist. |
+| `tools/check.py` | Checks the spec: recomputes the derived values, checks that the screen's picture and its window clear the knobs' lights and that its glass is mounted where it can be, and fails on a bad status, a duplicate id or a reference to something that doesn't exist. It notes when a pass rests on something only proposed. |
 | `tools/spec.js` | Loads the spec for the drawing scripts. |
 
 ## How a change gets made

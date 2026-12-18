@@ -18,6 +18,7 @@ STATUSES = {"owner", "proposed", "open", "rejected", "superseded"}
 def main() -> int:
     spec = tomllib.loads(SPEC.read_text())
     errors: list[str] = []
+    notes: list[str] = []                               # what a pass rests on that is only proposed
 
     # ids
     ids: dict[str, set[str]] = {}
@@ -122,12 +123,23 @@ def main() -> int:
     clearance = centre - compass["picture_size"][0] / 2 - ring_edge
     if clearance < 1.0:
         errors.append(f"hood.compass: the picture clears the ring lights of knobs 4 and 5 by {clearance:.2f} mm, under 1 mm")
+    proposed = compass.get("proposed", {})
+    margin = compass.get("window_margin") or proposed.get("window_margin")
+    if margin:                                          # the window in the light board, wider than the picture
+        window_clear = clearance - margin[0]
+        if window_clear < 1.0:
+            errors.append(f"hood.compass: the window in the light board clears the ring lights by {window_clear:.2f} mm, under 1 mm")
+        if "window_margin" not in compass:
+            notes.append(f"the window clears the ring lights by {window_clear:.2f} mm with the margin D-037 proposes")
     glass_overlap = ring_edge - (centre - compass["panel_glass"][0] / 2)
     if glass_overlap > 0:
-        mount = compass.get("glass_mount") or compass.get("proposed", {}).get("glass_mount")
+        mount = compass.get("glass_mount") or proposed.get("glass_mount")
         if mount != "under the light board":
             errors.append(f"hood.compass: the panel's glass reaches {glass_overlap:.2f} mm under each knob ring, "
                           "so it needs glass_mount = 'under the light board' (D-037)")
+        elif "glass_mount" not in compass:
+            notes.append(f"the glass, {compass['panel_glass'][0]} mm wide, fits between knobs 4 and 5 only under the light board, "
+                         "which D-037 proposes and the owner has not approved; the owner's knob spacing (D-030) depends on it")
 
     bars = hood["bar_indicator"]
     d021 = next(d for d in spec["decisions"] if d["id"] == bars["decision"])
@@ -149,6 +161,8 @@ def main() -> int:
         tally[d["status"]] = tally.get(d["status"], 0) + 1
     print(f"spec check passed: revision {spec['revision']}, {len(spec['decisions'])} decisions "
           + ", ".join(f"{n} {s}" for s, n in sorted(tally.items())))
+    for n in notes:                                     # passes that rest on something only proposed
+        print("  note:", n)
     return 0
 
 

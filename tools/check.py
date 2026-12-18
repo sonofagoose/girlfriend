@@ -151,6 +151,11 @@ def main() -> int:
     if spec["power_and_problems"]["hard_problem_count"] != len(unconditional):
         errors.append("power_and_problems.hard_problem_count does not match [[hard_problems]]")
 
+    # the colours D-041 measures
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import colours
+    errors += colours.check(spec)
+
     if errors:
         print("spec check FAILED")
         for e in errors:

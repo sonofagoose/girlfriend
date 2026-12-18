@@ -28,7 +28,7 @@ const HELD = [
     key: 'D', mode: 'major', sounding: null, middle: { kind: 'staff', name: 'D major' } } },
   { who: 'Holding Voicing, one step up from root position', rule: D34.holds[4], scene: {
     key: 'G', mode: 'major', sounding: 'C',
-    middle: { kind: 'staff', name: 'C/E', strip: { items: ['R', '1', '2'], at: 1 }, treble: [2, 5], bass: [5] } } },
+    middle: { kind: 'staff', name: 'C/E', strip: { items: ['R', '1', '2'], at: 1 }, notes: ['E3', 'G4', 'C5'] } } },
   { who: 'Holding Master', rule: D34.holds[2], scene: {
     key: 'G', mode: 'major', sounding: 'C', dim: 0.35, middle: { kind: 'text', big: '96 BPM', big_size: F.held_number, small: ['Tempo'] } } },
   { who: `Holding the ${TRACK.chords.name} knob`, rule: D34.holds[1], scene: {

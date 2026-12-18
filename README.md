@@ -10,6 +10,7 @@ A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on w
 | `drawings/` | Drawings rendered from the spec. Never edited by hand. |
 | `tools/check.py` | Checks the spec: recomputes the derived values, checks that the screen's picture and its window clear the knobs' lights and that its glass is mounted where it can be, and fails on a bad status, a duplicate id or a reference to something that doesn't exist. It notes when a pass rests on something only proposed. |
 | `tools/spec.js` | Loads the spec for the drawing scripts. |
+| `tools/colours.py` | Measures the colours: the tracks' against the chords' and against each other, under normal sight and simulated colour blindness, and the screen's contrast. `check.py` runs it, and it fails if the numbers a decision states differ from what it measures. |
 
 ## How a change gets made
 
@@ -31,6 +32,8 @@ DSF=2 node drawings/hood.js        # the hood at rest, holding a track, holding 
 DSF=2 node drawings/bars.js        # the bar-light options (decision D-021, decided)
 DSF=2 node drawings/screens.js     # the screen-shape options (decision D-030, decided)
 DSF=2 node drawings/screen.js      # the screen's one picture, its holds, the open area and the glass (D-032 to D-037)
+DSF=2 node drawings/chords.js      # rich chords on the screen, and every chord the keys make measured on the staff (D-039, D-040)
+DSF=2 node drawings/audit.js       # the colours, the wheel's ring under Key and the corners (D-041 to D-043)
 ```
 
 `drawings/picture.js` draws the screen's picture for every drawing that shows it, and `drawings/openarea.js` the open area. A drawing fails if a name or label overflows the room it has, and the picture fails if a note, key signature or numeral would leave its staff or run into another.

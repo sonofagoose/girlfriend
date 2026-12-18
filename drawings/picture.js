@@ -132,15 +132,96 @@ function spanAt(points, y) {
   return xs.length >= 2 ? [Math.min(...xs), Math.max(...xs)] : null;
 }
 
-// A staff whose middle line is at cy; sp is the distance between lines; sig the key's sharps (+) or flats (-);
-// the chord's notes stand at nx. Glyph placement measured from FreeSerif's ink: treble clef -0.9 to +0.285 em
-// from the baseline, bass clef -0.755 to -0.175, sharp -0.68 to +0.28 (its middle 0.2 em up), flat -0.81 to
-// +0.04 (its belly's middle 0.14 em up).
-function staff(x, cy, width, sp, clef, notes, sig, nx) {
+// Spelled notes, written letter, accidental, octave: 'A3', 'F♯4', 'B♭2'. Spelling is the chord's or the key's
+// (D-040); the renderer only writes what it is given.
+const LETTERS = 'CDEFGAB';
+const ALT = { '': 0, '♯': 1, '♭': -1, '𝄪': 2, '𝄫': -2 };
+function parseNote(s) {
+  const m = /^([A-G])(♯|♭|𝄪|𝄫)?(-?\d)$/u.exec(s);
+  if (!m) throw new Error(`not a spelled note: ${s}`);
+  return { name: s, letter: m[1], alt: ALT[m[2] || ''], dia: +m[3] * 7 + LETTERS.indexOf(m[1]) };
+}
+// The key signature's accidental on a letter: +1, -1 or 0.
+function keyAlt(letter, sig) {
+  if (sig > 0) return 'FCGDAEB'.slice(0, sig).includes(letter) ? 1 : 0;
+  if (sig < 0) return 'BEADGCF'.slice(0, -sig).includes(letter) ? -1 : 0;
+  return 0;
+}
+
+// Engraving, in staff spaces. Accidentals are FreeSerif at 2.5 spaces, as in the key signature; each entry
+// gives the glyph, how far its baseline sits below the note's middle (so its middle lands on the note), and its
+// ink measured in Chromium: left and right of the glyph's origin, and below and above the note's middle.
+const ACC = {
+  '1': { g: '♯', down: 0.506, l: 0.125, r: 0.913, lo: -1.204, hi: 1.182 },
+  '-1': { g: '♭', down: 0.35, l: 0.14, r: 0.823, lo: -0.435, hi: 1.655 },
+  '0': { g: '♮', down: 0.481, l: 0.14, r: 0.81, lo: -1.206, hi: 1.207 },
+  '2': { g: '𝄪', down: 0.449, l: 0.093, r: 1.033, lo: -0.467, hi: 0.466 },
+  '-2': { g: '𝄫', down: 0.35, l: 0.14, r: 1.398, lo: -0.435, hi: 1.655 },
+};
+const HEAD = 0.743;          // a whole note's ink, either side of its middle (ellipse 0.66 x 0.46, turned 18 degrees, stroke 0.2)
+const SECOND = 1.44;         // how far right the upper note of a second sits, so the two heads do not touch
+const LEDGER = 1.0;          // a ledger line's reach either side of a head's middle
+const ACC_GAP = 0.3;         // from an accidental's ink to the head's, clear of the ledger line's end
+const ACC_COL_GAP = 0.12;    // between columns of accidentals
+const ACC_CLEAR = 0.1;       // least room between two accidentals in one column
+const AFTER_KEY = 0.95;      // from the key signature's last ink to the chord's first
+
+// One staff's notes, engraved as printed music does: a second's upper note to the right of the lower (in a run
+// of seconds, alternately), and accidentals in columns to the left, the highest nearest the notes, then the
+// lowest, then the next highest, each in the first column where it clears the others (the usual zig-zag).
+// Returns the notes with col (0 left, 1 right) and accidentals with their column's right edge, and how far the
+// whole chord reaches left and right of the left column's middle.
+function engraveStaff(notes) {
+  const n = [...notes].sort((a, b) => a.step - b.step);
+  n.forEach((note, i) => {
+    if (i && note.step === n[i - 1].step) throw new Error(`two notes on one line or space: ${n[i - 1].name} and ${note.name}`);
+    note.col = i && note.step - n[i - 1].step === 1 ? 1 - n[i - 1].col : 0;
+  });
+  const acc = n.filter((note) => note.acc !== null), order = [];
+  for (let lo = 0, hi = acc.length - 1, top = true; lo <= hi; top = !top) order.push(top ? acc[hi--] : acc[lo++]);
+  const cols = [];
+  const clash = (a, b) => {
+    const A = ACC[a.acc], B = ACC[b.acc], ya = a.step / 2, yb = b.step / 2;
+    return ya + A.lo < yb + B.hi + ACC_CLEAR && yb + B.lo < ya + A.hi + ACC_CLEAR;
+  };
+  for (const note of order) {
+    let c = 0;
+    while (cols[c] && cols[c].some((o) => clash(o, note))) c++;
+    (cols[c] = cols[c] || []).push(note);
+    note.accCol = c;
+  }
+  const ledgered = (note) => note.step <= -2 || note.step >= 10;
+  let edge = -(HEAD + ACC_GAP), left = n.some((note) => note.col === 0 && ledgered(note)) ? LEDGER : HEAD;
+  const colRight = cols.map((col) => {
+    const right = edge, w = Math.max(...col.map((o) => ACC[o.acc].r - ACC[o.acc].l));
+    edge -= w + ACC_COL_GAP;
+    left = Math.max(left, -(right - w));
+    return right;
+  });
+  const right = n.length ? Math.max(...n.map((note) => note.col * SECOND + (ledgered(note) ? LEDGER : HEAD))) : 0;
+  return { notes: n, colRight, left: n.length ? left : 0, right };
+}
+
+// The notes of a chord on the double staff: each on the staff of its pitch, C4 and up on the treble (D-036);
+// an accidental wherever the note differs from the key signature.
+function placeNotes(names, sig) {
+  const staves = { treble: [], bass: [] };
+  for (const s of names) {
+    const p = parseNote(s), treble = p.dia >= 28;
+    const step = p.dia - (treble ? 30 : 18);                // treble from E4, bass from G2, the bottom lines
+    staves[treble ? 'treble' : 'bass'].push({ name: s, step, acc: p.alt === keyAlt(p.letter, sig) ? null : String(p.alt) });
+  }
+  return staves;
+}
+
+// A staff whose middle line is at cy; sp is the distance between lines; sig the key's sharps (+) or flats (-).
+// Glyph placement measured from FreeSerif's ink: treble clef -0.9 to +0.285 em from the baseline, bass clef
+// -0.755 to -0.175, sharp -0.68 to +0.28 (its middle 0.2 em up), flat -0.81 to +0.04 (its belly's middle 0.14
+// em up). The chord's engraved notes (engraveStaff) stand with their left column at nx.
+function staff(x, cy, width, sp, clef, sig, eng, nx) {
   let s = '';
   const yOf = (step) => cy + 2 * sp - step * sp / 2;
   const stroke = `stroke="#cfcfd6" stroke-width="${f(sp * 0.08)}"`;
-  const ledger = (l) => `<line x1="${f(nx - sp)}" y1="${f(yOf(l))}" x2="${f(nx + sp)}" y2="${f(yOf(l))}" ${stroke}/>`;
   for (let i = 0; i < 5; i++) s += `<line x1="${f(x)}" y1="${f(yOf(2 * i))}" x2="${f(x + width)}" y2="${f(yOf(2 * i))}" ${stroke}/>`;
   s += clef === 'treble'
     ? `<text x="${f(x + sp * 0.2)}" y="${f(cy + sp * 1.664)}" class="mus" font-size="${f(sp * 5.74)}" style="fill:#ececf2">\u{1D11E}</text>`
@@ -150,19 +231,70 @@ function staff(x, cy, width, sp, clef, notes, sig, nx) {
     const kx = x + sp * (4.3 + i), up = sig > 0 ? 0.506 : 0.35;
     s += `<text x="${f(kx)}" y="${f(yOf(st) + sp * up)}" class="mus" font-size="${f(sp * 2.5)}" style="fill:#ececf2">${sig > 0 ? '♯' : '♭'}</text>`;
   });
-  for (const st of notes) {
-    for (let l = -2; l >= st; l -= 2) s += ledger(l);
-    for (let l = 10; l <= st; l += 2) s += ledger(l);
-    s += `<ellipse cx="${f(nx)}" cy="${f(yOf(st))}" rx="${f(sp * 0.66)}" ry="${f(sp * 0.46)}" fill="none" stroke="#ffffff" stroke-width="${f(sp * 0.2)}" transform="rotate(-18 ${f(nx)} ${f(yOf(st))})"/>`;
+  if (!eng || !eng.notes.length) return s;
+  // ledger lines, each as long as the heads it serves
+  const ledgers = new Map();
+  for (const note of eng.notes) {
+    const ls = [];
+    for (let l = -2; l >= note.step; l -= 2) ls.push(l);
+    for (let l = 10; l <= note.step; l += 2) ls.push(l);
+    for (const l of ls) { const r = ledgers.get(l) || [Infinity, -Infinity]; ledgers.set(l, [Math.min(r[0], note.col), Math.max(r[1], note.col)]); }
+  }
+  for (const [l, [c0, c1]] of ledgers) s += `<line x1="${f(nx + (c0 * SECOND - LEDGER) * sp)}" y1="${f(yOf(l))}" x2="${f(nx + (c1 * SECOND + LEDGER) * sp)}" y2="${f(yOf(l))}" ${stroke}/>`;
+  for (const note of eng.notes) {
+    const hx = nx + note.col * SECOND * sp, hy = yOf(note.step);
+    s += `<ellipse cx="${f(hx)}" cy="${f(hy)}" rx="${f(sp * 0.66)}" ry="${f(sp * 0.46)}" fill="none" stroke="#ffffff" stroke-width="${f(sp * 0.2)}" transform="rotate(-18 ${f(hx)} ${f(hy)})"/>`;
+    if (note.acc !== null) {
+      const A = ACC[note.acc], ax = nx + (eng.colRight[note.accCol] - A.r) * sp;
+      s += `<text x="${f(ax)}" y="${f(hy + A.down * sp)}" class="mus" font-size="${f(sp * 2.5)}" style="fill:#ececf2">${A.g}</text>`;
+    }
   }
   return s;
 }
 
-// The middle while nothing is held, or while Key or Voicing is: the chord's name centred on the top row, over
-// the treble and bass staves (each note on the staff of its pitch, D-036). Between the staves, just after the
-// clef: the chord's Roman numeral and figure, or while Voicing is held the R, 1, 2 strip with the current one
-// lit (D-029). The notes stand right of both, and right of the key signature.
-function middleStaff(scene, box, L) {
+// Advance widths of Inter Bold in em, measured in Chromium, for the chord's name; checkFit() measures the real
+// thing.
+const NAME_EM = {
+  A: 0.7466, B: 0.6616, C: 0.7397, D: 0.7222, E: 0.6074, F: 0.5869, G: 0.7505, m: 0.9126, a: 0.5806, j: 0.271,
+  s: 0.5601, u: 0.6226, d: 0.6304, o: 0.6133, '°': 0.4595, 'ø': 0.6133, '0': 0.6743, '1': 0.4312, '2': 0.6299,
+  '3': 0.6455, '4': 0.6763, '5': 0.6392, '6': 0.6494, '7': 0.5815, '8': 0.6509, '9': 0.6494, '/': 0.3882,
+  '(': 0.377, ')': 0.377, '♯': 0.5, '♭': 0.4717, '+': 0.6787, ',': 0.27,   // a comma alone is 0.334, kerned between digits 0.214
+  ' ': 0.2368, r: 0.4072, i: 0.271, n: 0.6226,      // a key's name while Key is held: D major, A minor
+};
+const nameWidth = (s, size) => [...s].reduce((a, ch) => {
+  if (!(ch in NAME_EM)) throw new Error(`no measured width for '${ch}' in a chord's name`);
+  return a + NAME_EM[ch];
+}, 0) * size;
+const SUPER = 0.62;          // a raised extension's size, against the name's
+const NAME_FLOOR = 0.8;      // the least a name may shrink to, after raising its extension
+
+// The chord's name on the middle's top row (D-040): as it is if it fits; else with everything between the root
+// and the slash raised and smaller, as chord charts often print it (Am11 becomes A m11 raised); else, rarely,
+// the whole name smaller, down to NAME_FLOOR of its size.
+function nameRow(name, cx, base, room, size) {
+  if (nameWidth(name, size) <= room) return `<text x="${f(cx)}" y="${f(base)}" text-anchor="middle" font-size="${f(size)}" class="scr" data-maxw="${f(room)}">${esc(name)}</text>`;
+  const m = /^([A-G][♯♭]?)(.*?)((?:\/[A-G][♯♭]?)?)$/u.exec(name);
+  if (!m) throw new Error(`cannot split the chord name ${name}`);
+  const [, root, ext, slash] = m;
+  const width = (z) => nameWidth(root, z) + nameWidth(ext, z * SUPER) + nameWidth(slash, z);
+  const z = Math.min(size, size * room / width(size));
+  if (z < size * NAME_FLOOR) throw new Error(`the name ${name} needs ${f(width(size))} mm where the row gives ${f(room)}`);
+  const raise = z * 0.73 * (1 - SUPER);                    // the raised part's capitals top out with the root's
+  return `<text x="${f(cx)}" y="${f(base)}" text-anchor="middle" font-size="${f(z)}" class="scr" data-maxw="${f(room)}">${esc(root)}`
+    + `<tspan dy="${f(-raise)}" font-size="${f(z * SUPER)}">${esc(ext)}</tspan><tspan dy="${f(raise)}">${esc(slash)}</tspan></text>`;
+}
+
+// Inter SemiBold's proportional figures and signs, for an extension written beside a numeral (ii11, IV13).
+const EXT_EM = { '0': 0.6597, '1': 0.4229, '2': 0.623, '3': 0.6362, '4': 0.666, '5': 0.6289, '6': 0.6396, '7': 0.5762, '8': 0.6401, '9': 0.6396, '♭': 0.4717, '♯': 0.5, '+': 0.6729 };
+const extWidth = (s, size) => [...s].reduce((a, ch) => {
+  if (!(ch in EXT_EM)) throw new Error(`no measured width for '${ch}' in an extension`);
+  return a + EXT_EM[ch];
+}, 0) * size;
+
+// Where everything in the middle goes, without drawing it: the rows, the numeral's or strip's reach, and the
+// chord's place. The staves start at x; the chord's left column stands at nx. need is how far right of x the
+// chord's ink would have to reach, against the staff's width; over is by how much it would run past the end.
+function middleLayout(scene, box, L) {
   const m = scene.middle, sp = L.staff_space, F = L.fonts, x = box.x + 0.7, width = box.w - 1.4;
   const nameBase = box.y + 0.4 + F.name * 0.73;
   const topLine = nameBase + 1.5 * sp + 0.15;            // the treble clef's top stays just under the name
@@ -171,39 +303,66 @@ function middleStaff(scene, box, L) {
   const sig = m.sig !== undefined ? m.sig : signature(scene.key, scene.mode);
   const col = x + 4.3 * sp;                                // after the clef: the key signature's column
   const top = gapTop + 0.35 * sp;                          // the numeral's or the strip's top
-  let s = `<text x="${f(box.x + box.w / 2)}" y="${f(nameBase)}" text-anchor="middle" font-size="${f(F.name)}" class="scr" data-maxw="${f(width)}">${esc(m.name)}</text>`;
-  let colEnd = col, between = '';
+  let colEnd = col;
   if (m.strip) {
-    const n = m.strip.items.length, sw = F.small * 1.45, gap = 0.3, h = F.small * 1.35;
+    if (m.strip.items.length > 4) throw new Error('a strip of more than R, 1, 2, 3: an extended chord inverts by its root, third, fifth and seventh only (D-040)');
+    const n = m.strip.items.length, sw = F.small * 1.45, gap = 0.3;
+    colEnd = col + n * sw + (n - 1) * gap;
+  } else if (m.numeral) {
+    const nz = F.numeral, fz = nz * 0.55, figs = [...(m.figure || '')];
+    if (figs.length && m.ext) throw new Error('a numeral takes a figure (an inversion) or an extension, not both (D-040)');
+    const fx = col + numeralWidth(m.numeral, nz) + 0.12;
+    colEnd = figs.length ? fx + TABULAR_DIGIT_EM * fz : m.ext ? fx + extWidth(m.ext, fz) : col + numeralWidth(m.numeral, nz);
+  }
+  const staves = placeNotes(m.notes || [], sig);
+  const eng = { treble: engraveStaff(staves.treble), bass: engraveStaff(staves.bass) };
+  const any = eng.treble.notes.length + eng.bass.notes.length > 0;
+  const left = Math.max(eng.treble.left, eng.bass.left) * sp, right = Math.max(eng.treble.right, eng.bass.right) * sp;
+  // the key signature's last ink, then room before the chord; and clear of the numeral or strip between the staves
+  const keyEnd = Math.abs(sig) ? col + (Math.abs(sig) - 1) * sp + (sig > 0 ? ACC['1'].r : ACC['-1'].r) * sp : col - 0.09 * sp;
+  const leftmost = Math.max(keyEnd + AFTER_KEY * sp, colEnd + 0.4 + (LEDGER - HEAD) * sp);
+  let nx = Math.max(x + width * 0.6, leftmost + left);
+  if (nx + right > x + width) nx = Math.max(x + width - right, leftmost + left);
+  const need = leftmost + left + right - x, over = any ? Math.max(0, nx + right - (x + width)) : 0;
+  return { sp, F, x, width, nameBase, topLine, tm, bm, gapTop, gapBottom, sig, col, top, colEnd, eng, nx, need: any ? need : 0, over };
+}
+
+// The middle while nothing is held, or while Key or Voicing is: the chord's name centred on the top row, over
+// the treble and bass staves (each note on the staff of its pitch, D-036). Between the staves, just after the
+// clef: the chord's Roman numeral with its figure or extension, or while Voicing is held the R, 1, 2 strip with
+// the current one lit (D-029). The notes stand right of both, and right of the key signature.
+function middleStaff(scene, box, L) {
+  const m = scene.middle, P = middleLayout(scene, box, L), { sp, F, x, width, tm, bm, gapBottom, sig, col, top } = P;
+  let s = m.name ? nameRow(m.name, box.x + box.w / 2, P.nameBase, width, F.name) : '', between = '';
+  if (m.strip) {
+    const sw = F.small * 1.45, gap = 0.3, h = F.small * 1.35;
     m.strip.items.forEach((it, i) => {
       const sx = col + i * (sw + gap), on = i === m.strip.at;
       between += `<rect x="${f(sx)}" y="${f(top)}" width="${f(sw)}" height="${f(h)}" fill="${on ? '#ffffff' : '#2a2a31'}"/>`;
       between += `<text x="${f(sx + sw / 2)}" y="${f(top + h / 2 + F.small * 0.365)}" text-anchor="middle" font-size="${f(F.small)}" class="scrs" data-maxw="${f(sw - 0.2)}" style="fill:${on ? '#111114' : '#9a9aa4'}">${esc(it)}</text>`;
     });
-    colEnd = col + n * sw + (n - 1) * gap;
     if (top + h > gapBottom - 1.15) throw new Error('the strip comes too near the bass staff\'s key signature');
   } else if (m.numeral) {
     const nz = F.numeral, cap = nz * 0.73, base = top + cap, fz = nz * 0.55, fcap = fz * 0.73;
     const figs = [...(m.figure || '')], fx = col + numeralWidth(m.numeral, nz) + 0.12;
-    colEnd = figs.length ? fx + TABULAR_DIGIT_EM * fz : col + numeralWidth(m.numeral, nz);
-    const fig = (ch, y) => `<tspan x="${f(fx)}" y="${f(y)}" font-size="${f(fz)}" style="font-feature-settings:'tnum'">${ch}</tspan>`;
+    const fig = (ch, y, tnum = true) => `<tspan x="${f(fx)}" y="${f(y)}" font-size="${f(fz)}"${tnum ? ` style="font-feature-settings:'tnum'"` : ''}>${esc(ch)}</tspan>`;
     let body = esc(m.numeral);
-    if (figs.length === 1) body += fig(figs[0], top + fcap);
+    if (m.ext) body += fig(m.ext, top + fcap, false);       // an extension reads across: ii11, IV13
+    else if (figs.length === 1) body += fig(figs[0], top + fcap);
     else if (figs.length === 2) body += fig(figs[0], top + fcap - 0.25) + fig(figs[1], base + 0.25);
     else if (figs.length > 2) throw new Error(`a figure of ${figs.length} digits`);
-    between += `<text x="${f(col)}" y="${f(base)}" font-size="${f(nz)}" class="num" data-maxw="${f(colEnd - col + 0.3)}" style="fill:#e6e6ee">${body}</text>`;
+    between += `<text x="${f(col)}" y="${f(base)}" font-size="${f(nz)}" class="num" data-maxw="${f(P.colEnd - col + 0.3)}" style="fill:#e6e6ee">${body}</text>`;
     if (base + (figs.length === 2 ? 0.25 : 0) > gapBottom - 1.15) throw new Error('the numeral comes too near the bass staff\'s key signature');
   }
-  const nx = Math.max(x + width * 0.6, col + Math.abs(sig) * sp + 1.6 * sp, colEnd + 0.4 + sp);
-  const treble = m.treble || [], bass = m.bass || [];
-  s += staff(x, tm, width, sp, 'treble', treble, sig, nx) + staff(x, bm, width, sp, 'bass', bass, sig, nx) + between;
+  s += staff(x, tm, width, sp, 'treble', sig, P.eng.treble, P.nx) + staff(x, bm, width, sp, 'bass', sig, P.eng.bass, P.nx) + between;
   s += `<line x1="${f(x)}" y1="${f(tm - 2 * sp)}" x2="${f(x)}" y2="${f(bm + 2 * sp)}" stroke="#cfcfd6" stroke-width="${f(sp * 0.12)}"/>`;
   // what the code can check itself: room above, below and to the right
-  if (Math.max(...treble, 0) > 10) throw new Error('a treble note above the room: write it an octave lower with 8va (D-036)');
-  if (Math.min(...bass, 9) < 0) throw new Error('a bass note below the room: write it an octave higher with 8vb (D-036)');
+  // the room: G5, the back row's top key, just above the treble staff; A5's head would touch the chord's name
+  if (P.eng.treble.notes.some((n) => n.step > 9)) throw new Error('a treble note above G5, the room: write it an octave lower with 8va (D-036)');
+  if (P.eng.bass.notes.some((n) => n.step < 0)) throw new Error('a bass note below the room: write it an octave higher with 8vb (D-036)');
   const lowest = bm + 2 * sp + (sig <= -5 ? 0.45 * sp : 0);  // the fifth flat sits on the bass staff's bottom line
   if (lowest > box.y + box.h - 0.05) throw new Error(`the double staff overflows the middle by ${f(lowest - box.y - box.h + 0.05)} mm`);
-  if ((treble.length || bass.length) && nx + sp > x + width) throw new Error('the chord runs past the end of the staff');
+  if (P.over > 0.001 && !m.allow_over) throw new Error(`the chord runs ${f(P.over)} mm past the end of the staff`);
   return s;
 }
 
@@ -222,10 +381,16 @@ function middleText(m, box, L) {
   return s;
 }
 
+// The middle's box, inside the dark line round it, for a picture centred at (cx, cy).
+function middleBox(cx, cy, L) {
+  const [mw, mh] = frame(L).rects[2];
+  return { x: cx - mw + L.line / 2, y: cy - mh + L.line / 2, w: 2 * mw - L.line, h: 2 * mh - L.line };
+}
+
 // The picture, centred at (cx, cy). scene: { key, mode, sounding, dim, middle }: the key's six chords light in
 // their colours, the sounding chord's cell lights white (as a pressed key does), and middle is
-//   { kind: 'staff', name, numeral, figure | strip: { items, at }, treble, bass }  (staff steps from each
-//     staff's bottom line; the key signature follows the key unless middle.sig overrides it)
+//   { kind: 'staff', name, numeral, figure | ext | strip: { items, at }, notes }  (notes spelled, as 'F♯4';
+//     the key signature follows the key unless middle.sig overrides it)
 //   or { kind: 'text', big, big_size, small: [lines], accent, bar }.
 function picture(cx, cy, scene, L = layoutFromSpec()) {
   const { W2, H2, rects } = frame(L), F = L.fonts, C = L.colours;
@@ -245,11 +410,13 @@ function picture(cx, cy, scene, L = layoutFromSpec()) {
       const ink = hit || now ? C.lit_ink : band === 0 ? C.unlit_ink_outer : C.unlit_ink_inner;
       const y = my + fz * 0.365, a = spanAt(inner, y - fz * 0.73), b = spanAt(inner, y);
       const room = a && b ? Math.min(a[1], b[1]) - Math.max(a[0], b[0]) - 2 * L.pad : 0;
-      labels += `<text x="${f(mx)}" y="${f(y)}" text-anchor="middle" font-size="${f(fz)}" class="cell" data-maxw="${f(room)}" style="fill:${ink}">${esc(spell(name, sig))}</text>`;
+      // a minor's m may be set smaller than its letter (D-033's minor_m), so the names fit the equal rings (D-038)
+      const shown = spell(name, sig), mm = band === 1 && L.minor_m && L.minor_m !== 1 && shown.endsWith('m');
+      const body = mm ? `${esc(shown.slice(0, -1))}<tspan font-size="${f(fz * L.minor_m)}">m</tspan>` : esc(shown);
+      labels += `<text x="${f(mx)}" y="${f(y)}" text-anchor="middle" font-size="${f(fz)}" class="cell" data-maxw="${f(room)}" style="fill:${ink}">${body}</text>`;
     });
   }
-  const [mw, mh] = rects[2];
-  const box = { x: cx - mw + L.line / 2, y: cy - mh + L.line / 2, w: 2 * mw - L.line, h: 2 * mh - L.line };
+  const box = middleBox(cx, cy, L);
   s += `<rect x="${f(box.x)}" y="${f(box.y)}" width="${f(box.w)}" height="${f(box.h)}" fill="${C.middle}"/>`;
   s += `<g opacity="${scene.dim || 1}">${cells}${labels}</g>`;
   s += scene.middle.kind === 'staff' ? middleStaff(scene, box, L) : middleText(scene.middle, box, L);
@@ -279,21 +446,21 @@ const PICTURE_CSS = `
     .scr { font-family: Inter, sans-serif; font-weight: 700; fill: #ffffff; }
     .scrs { font-family: Inter, sans-serif; font-weight: 600; fill: #b8b8c2; }`;
 
-// The moment most drawings show: key of G, C/E sounding (IV6, first inversion). Staff steps count from each
-// staff's bottom line: treble G4 and C5 from the back row, bass E3 from the front row.
+// The moment most drawings show: key of G, C/E sounding (IV6, first inversion): G4 and C5 from the back row on
+// the treble staff, E3 from the front row on the bass.
 const SCENE_AT_REST = {
   key: 'G', mode: 'major', sounding: 'C',
-  middle: { kind: 'staff', name: 'C/E', numeral: 'IV', figure: '6', treble: [2, 5], bass: [5] },
+  middle: { kind: 'staff', name: 'C/E', numeral: 'IV', figure: '6', notes: ['E3', 'G4', 'C5'] },
 };
 
 // The moment the face and hood drawings show: key of G; the left hand holds C3 on the front row (Chords, so a
 // C chord, root position) and the right hand E5 on the back row (Lead).
 const SCENE_FACE = {
   key: 'G', mode: 'major', sounding: 'C',
-  middle: { kind: 'staff', name: 'C', numeral: 'IV', treble: [7], bass: [3, 5, 7] },
+  middle: { kind: 'staff', name: 'C', numeral: 'IV', notes: ['C3', 'E3', 'G3', 'E5'] },
 };
 
 module.exports = {
   picture, keyChords, knobCentres, checkFit, frame, bandCells, signature, spell, literalLayout, layoutFromSpec,
-  PANEL, PICTURE_CSS, SCENE_AT_REST, SCENE_FACE, MAJ, MIN,
+  middleBox, middleLayout, nameWidth, parseNote, keyAlt, PANEL, PICTURE_CSS, SCENE_AT_REST, SCENE_FACE, MAJ, MIN, SIG,
 };

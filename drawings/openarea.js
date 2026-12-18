@@ -6,7 +6,9 @@ const f = (n) => (Math.round(n * 100) / 100).toString();
 
 // variant: 'roller' (D-023 as it stands) or 'holds' (D-034: Key and Voicing keys in the roller's place).
 // T: colours { faint, dim, metal, rec }; wheelCol: the colour of the track the wheel is working on.
-function openArea(SPEC, X, Y, k, variant, T, wheelCol) {
+// opts.lit: chord-type keys shown latched, lit white as a pressed key is (D-039, proposed).
+function openArea(SPEC, X, Y, k, variant, T, wheelCol, opts = {}) {
+  const lit = new Set(opts.lit || []);
   const OA = SPEC.open_area, K = SPEC.keys, B = SPEC.body;
   const rect = (x, y, w, h, extra) => `<rect x="${f(X(x))}" y="${f(Y(y + h))}" width="${f(w * k)}" height="${f(h * k)}" ${extra}/>`;
   const circ = (x, y, r, extra) => `<circle cx="${f(X(x))}" cy="${f(Y(y))}" r="${f(r * k)}" ${extra}/>`;
@@ -29,8 +31,10 @@ function openArea(SPEC, X, Y, k, variant, T, wheelCol) {
   const names = OA.chord_types.keys, half = names.length / 2;
   for (let r = 0; r < half; r++) for (let c = 0; c < 2; c++) {
     const x = ckx + c * cp, y = cky + (half - 1 - r) * cp;
-    s += rect(x, y, cw, cw - 0.3, `rx="${f(2.2 * k)}" fill="#1b1b22" stroke="${T.faint}" ${sw(0.5)}`);
-    s += label(x + cw / 2, y + (cw - 0.3) / 2, names[c * half + r], cw - 1.4);
+    const on = lit.has(names[c * half + r]);
+    const el = rect(x, y, cw, cw - 0.3, `rx="${f(2.2 * k)}" fill="${on ? '#f4f4f8' : '#1b1b22'}" stroke="${on ? '#ffffff' : T.faint}" ${sw(0.5)}`);
+    s += el;
+    s += label(x + cw / 2, y + (cw - 0.3) / 2, names[c * half + r], cw - 1.4, 3.5, on ? '#111114' : T.dim);
   }
   // the voicing control: the roller (D-023), or Key above Voicing (D-034)
   const vx = ckx + 2 * cp + 2.2, vy0 = pk.y + 1.0, [rw, rh] = OA.voicing_roller.size;

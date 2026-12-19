@@ -22,7 +22,7 @@
 #   ("cord" is chord, "base" is bass).
 
 schema = "instrument-spec/1"
-revision = 9
+revision = 10
 updated = "2026-12-19"
 name = "untitled"
 summary = """A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person \
@@ -193,6 +193,14 @@ date = "2026-12-19"
 status = "owner"
 text = "Its character: high-quality and classy, and a little groovy, a little rock-n-roll and a little psychedelic."
 quote = "a product that feels and looks high-quality and classy and a little groovy, a little rock-n-roll, and a little psychedelic"
+
+[[requirements]]
+id = "R-23"
+date = "2026-12-19"
+status = "owner"
+text = "When looping a part, the owner plays it round until it sits, rather than keeping one pass."
+quote = "Round until it sits"
+asked = "When you loop a part: one pass, or round until it sits?"
 
 # --------------------------------------------------------------------------------------
 # The design. Each table names the decision(s) it rests on.
@@ -1477,8 +1485,8 @@ date = "2026-12-19"
 status = "proposed"
 title = "What Capture takes"
 found = "open_area.capture says only that Capture 'loops what both rows just played into their tracks, starting on the bar'. How many bars, from where, and what becomes of a phrase five bars long are not written down. No hardware read makes capture after the fact the only way to record: Ableton's Move and Push catch notes just played, never sound, and keep a record button (S-49). They also have to guess the tempo, which this instrument need not: its clock is already running."
-what = "The clock runs from the first tempo taps on, and the bar lights show it (D-021). A phrase starts with the first note played after two silent bars, or after the last capture. As it grows, the bar lights behind the playhead glow dim red over what Capture would take, so the eye sees it before the thumb moves. Capture keeps whole bars, counted from the bar the phrase began on: the longest run of 1, 2, 4, 8 or 16 that the phrase fills, never longer than the loop (D-014), and the latest such run if the phrase went round more than once. It goes into every track the keys played in those bars. Holding Capture and turning the wheel changes the run before letting go, a bar a step, and the red bars follow (D-034's rule). Undo takes a capture back (D-023). This is a first rule to be tried in the plugin (D-026), not a settled one."
-human = "Play until it sits, glance at the crest, press. Nothing is armed beforehand and nothing is counted in. The red bars are the instrument saying what it heard as the phrase."
+what = "The clock runs from the first tempo taps on, and the bar lights show it (D-021). The owner plays a part round until it sits (R-23), so Capture keeps the last pass, not the first. A phrase starts with the first note played after two silent bars, or after the last capture. While it goes round, the instrument finds its length: the shortest of 1, 2, 4, 8 or 16 bars at which what is played comes round again, or, if nothing repeats yet, the longest whole run the phrase fills, never longer than the loop (D-014). The bar lights glow dim red over the last full pass of that length, and the red moves forward each time round, so whenever the part sits, a press takes the pass just played. Holding Capture and turning the wheel steps back a pass at a time, for when the one before was the one, and forward again; the red bars follow (D-034's rule). The capture goes into every track the keys played in that pass. Undo takes it back (D-023). The length rule is a first rule, to be tried in the plugin (D-026)."
+human = "Go round until it sits, then press: the pass just played is the loop. Nothing is armed beforehand and nothing is counted in. If the pass before was better, hold Capture and turn back one. The red bars are the instrument saying what it heard as the phrase."
 production_power = "Arrangement: every layer of the band is made this way."
 cost = "Nothing: the bar lights and the wheel are there. Software."
 elegance = "The bar lights already count the loop; now they also show the take."
@@ -1487,7 +1495,9 @@ alternatives = [
   "Always take the whole loop length, 16 bars (D-014): simplest, and wrong for a two-bar drum pattern, which would be kept with 14 bars of whatever came before it.",
   "A record button pressed before playing, as loop pedals have: certain, and the thing the instrument set out not to need.",
   "Guess the phrase with no light to show the guess: what D-023 implies now.",
+  "Keep the first pass, or the whole stretch played: wrong for a player who goes round until it sits (R-23).",
 ]
+amended = "2026-12-19, revision 10: rewritten round the owner's answer, R-23. Still proposed."
 
 [[decisions]]
 id = "D-047"

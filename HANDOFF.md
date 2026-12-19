@@ -1,6 +1,6 @@
 # Hand-off
 
-For a session that has seen none of the work so far. Written on 2026-12-19 at revision 9 of the spec, after the audit of that day. Wherever this page and the spec differ, the spec is right.
+For a session that has seen none of the work so far. Written on 2026-12-19 at revision 10 of the spec, after the audit of that day. Wherever this page and the spec differ, the spec is right.
 
 ## The instrument
 
@@ -74,6 +74,7 @@ The 14 proposals: what Capture takes (D-046); a click on an empty track fills it
 
 What the next session should know:
 
+- **The owner's answer since:** asked whether they loop a part in one pass or go round until it sits, they said "Round until it sits" (R-23). D-046 was rewritten round it at revision 10; it is still proposed.
 - **Three tests would settle more than any further paper**: three keys on a bench (D-050) and a tray of real key switches (D-051); Sonido's worst case timed on a cheap RK3566 board (D-057); and Capture and the track clicks tried in the plugin (D-046, D-047, D-026).
 - **The parts list is data.** Change `research/2026-12-19-audit/parts.toml` and run `python3 tools/parts.py`; it works out every sum. `python3 tools/parts.py --check` fails if `parts.md` is stale.
 - **Rendering without a browser.** The session of 2026-12-19 had no Chromium. It printed `spec/sheet.pdf` with WeasyPrint and made the drawings' PNGs with librsvg, at the same sizes; the pictures match the earlier ones to the eye. The drawings' own check that every label fits its room runs in the browser and did not run; only the revision number changed in them. Render again with Playwright when it is there.

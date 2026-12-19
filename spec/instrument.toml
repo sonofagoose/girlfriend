@@ -22,7 +22,7 @@
 #   ("cord" is chord, "base" is bass).
 
 schema = "instrument-spec/1"
-revision = 7
+revision = 8
 updated = "2026-12-19"
 name = "untitled"
 summary = """A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person \
@@ -179,6 +179,20 @@ status = "owner"
 text = "Show the notes on a staff at all times, the way the owner's circle-of-fifths app does."
 quote = "I also brought up the idea of like showing notes on a staff at all times and like you know showing things that way and I've included some images of this app I have that is the circle of fence that also shows like you know the staff"
 source = "S-20"
+
+[[requirements]]
+id = "R-21"
+date = "2026-12-19"
+status = "owner"
+text = "Cut production cost as far as it will go, while the instrument still feels and looks high-quality and classy."
+quote = "ridiculously reduce production cost while maintaining a product that feels and looks high-quality and classy"
+
+[[requirements]]
+id = "R-22"
+date = "2026-12-19"
+status = "owner"
+text = "Its character: high-quality and classy, and a little groovy, a little rock-n-roll and a little psychedelic."
+quote = "a product that feels and looks high-quality and classy and a little groovy, a little rock-n-roll, and a little psychedelic"
 
 # --------------------------------------------------------------------------------------
 # The design. Each table names the decision(s) it rests on.
@@ -467,6 +481,26 @@ black_height = 12.5
 travel = 10
 gap_at_white_surface = [15.3, 16.5]
 finger_sink_between_blacks = 22.5
+
+# --------------------------------------------------------------------------------------
+# Deliverables: which papers a hardware product needs exist yet. Not design: the state of
+# the paperwork. tools/sheet.py prints it on the spec sheet.
+# --------------------------------------------------------------------------------------
+
+[deliverables]
+requirements = "started: [[requirements]] in this file, in the owner's words"
+engineering_spec = "started: the design sections of this file; most of it proposed, not yet the owner's"
+decision_log = "started: [[decisions]] in this file"
+drawings = "started: drawings/, rendered from this file"
+spec_sheet = "started: spec/SHEET.md and spec/sheet.pdf, rendered from this file by tools/sheet.py"
+research_records = "started: research/"
+parts_list_with_costs = "not started"
+cad = "not started: no model of the body or the key"
+electronics = "not started: no processor chosen (Q-07), no power budget (Q-06), no schematic"
+firmware = "not started on the instrument; Sonido, the engine it runs, is the owner's own and exists"
+test_plans = "not started; the hard problems say what needs testing first"
+certification = "not started: the radio and safety marks each market needs"
+plugin = "not started: the free plugin comes before the hardware campaign (D-026)"
 
 # --------------------------------------------------------------------------------------
 # Hard problems: things with no known good answer yet.

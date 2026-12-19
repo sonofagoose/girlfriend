@@ -1,8 +1,9 @@
 """Checks spec/instrument.toml.
 
 Recomputes every value in [derived] from the design values and fails on a mismatch,
-an unknown status, a duplicate id or a reference to a decision, question or source
-that does not exist.
+an unknown status, a duplicate id, a reference to a decision, question or source
+that does not exist, or a spec sheet (spec/SHEET.md, spec/sheet.html) that no longer
+matches the spec.
 
 Usage: python3 tools/check.py
 """
@@ -155,6 +156,13 @@ def main() -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import colours
     errors += colours.check(spec)
+
+    # the spec sheet is rendered from this file and must still match it
+    import sheet
+    for path, text in sheet.render(spec, SPEC.read_text()).items():
+        if not path.exists() or path.read_text() != text:
+            errors.append(f"{path.relative_to(SPEC.parent.parent)} is out of date: run python3 tools/sheet.py "
+                          "and node tools/sheet-pdf.js")
 
     if errors:
         print("spec check FAILED")

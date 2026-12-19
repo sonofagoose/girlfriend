@@ -22,8 +22,8 @@
 #   ("cord" is chord, "base" is bass).
 
 schema = "instrument-spec/1"
-revision = 6
-updated = "2026-12-18"
+revision = 7
+updated = "2026-12-19"
 name = "untitled"
 summary = """A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person \
 builds a looping band live, layer by layer, plays over it, and can walk away to play guitar while it loops. \
@@ -33,7 +33,7 @@ It runs Sonido, the owner's Rust audio engine, and teaches harmony as it is play
 # Answered up front for every direction, by the owner's rule.
 production_power = "Sound and arrangement, played live: Sonido's engines and effects on seven tracks, built up and muted on the bar. Sampling is the looped mic and line inputs."
 hard_problem_count = 3
-hard_problem_count_note = "Four if the instrument has built-in speakers (see HP-4 and Q-01); one more if the wheel gets a motor (HP-5, D-035); one more if the keys get spinning weights (HP-6, D-044)."
+hard_problem_count_note = "Four if the instrument has built-in speakers (see HP-4 and Q-01); one more if the wheel gets a motor (HP-5, D-035); one more if the keys get spinning weights (HP-6, D-044); one more if each key gets a latch that frees its weight (HP-7, D-045)."
 
 # --------------------------------------------------------------------------------------
 # Requirements: the owner's own words. Newer words win over older ones.
@@ -239,7 +239,7 @@ force_from_top = 50              # grams, a preloaded spring; about a grand pian
 force_rise = "nearly even to the bottom"
 click = "two small magnets pass each other about two thirds down: a soft click, about where a piano's hammer lets go"
 moving_mass = "the steel carrier under the cap, about 10 g (solidity on hard hits, not piano weight)"
-pending = ["D-044"]               # proposed: a spinning disc under each key for felt mass
+pending = ["D-044", "D-045"]      # proposed: a spinning disc under each key for felt mass, and a latch that frees it where the keys play Drums
 no_click_at_the_top = "a click at the very top would make light drum taps go unheard"
 
 [keys.sensing]
@@ -505,6 +505,12 @@ title = "A spinning weight under each key"
 conditional = "only if the keys get D-044's discs"
 problem = "No keybed is known to do it. The steep cam must turn the disc smoothly and quietly through millions of presses, a steel cam on a plastic hub or the reverse; at a friction coefficient of 0.2 a 40-degree helix loses about a third of the push (Claude's sums). The disc must fit beside each key's guide and coil without upsetting the coil's reading (D-011). And felt mass slows the key's return: 150 g under the 50 g spring takes about 50 ms to come fully back, before friction (Claude's sums)."
 
+[[hard_problems]]
+id = "HP-7"
+title = "A latch under every key"
+conditional = "only if the keys get D-044's discs and D-045's latches"
+problem = "32 latches that never miss a pulse, never rattle while the keys are played, and sit beside each key's disc and coil without upsetting the coil's reading (D-011): a solenoid's magnet or a moving steel part beside the coil changes what it reads. A latch that sticks leaves a key feeling wrong for its track. No keybed is known to do it."
+
 # --------------------------------------------------------------------------------------
 # Open questions.
 # --------------------------------------------------------------------------------------
@@ -600,6 +606,12 @@ id = "Q-16"
 asked = "2026-12-18"
 question = "In a minor key, is the chord on the fifth major (E in A minor), as classical harmony makes it at a cadence, or minor (Em), as in the natural minor, much pop and the owner's app?"
 decides = "D-033's minor keys and D-034's move to the relative minor or major. With a minor fifth the move changes no chord the keys play, only the home chord, the numerals and the name; with a major fifth one chord changes, so the move is heard."
+
+[[open_questions]]
+id = "Q-17"
+asked = "2026-12-18"
+question = "When the owner plays a beat in, do both hands drum, or does one hand keep another part going beside it, such as a bassline?"
+decides = "D-045's mechanism: one switch for the whole keybed if a beat always has the keys to itself; a latch under each key if a beat shares them with another track."
 
 # --------------------------------------------------------------------------------------
 # Decision log. Newest decisions may supersede older ones; nothing is deleted.
@@ -1348,6 +1360,27 @@ alternatives = [
   "Pivoted keys, as the owner asked: the cheapest mechanism there is, but uneven on 50 mm keys, 3 times the force at the middle of a black key, unless the pivot sits under the other row.",
   "A weighted lever, as every hammer-action keybed has: 12.5 g at 4 to 1 feels like 200 g and gives the 50 g static weight by gravity, with no spring (S-36). Proven, but its weight swings 16 mm, more room than the body's 14 mm front holds, so one identical part under every key (D-005) would put all 32 levers under the hood, reached by links from both rows.",
   "D-010 as it stands, force without mass: cheapest and lightest, and fast, but nothing resists the hand's speed (HP-2).",
+]
+
+[[decisions]]
+id = "D-045"
+date = "2026-12-18"
+status = "proposed"
+title = "Each key feels like the track it plays"
+amends = "D-044 (proposed), whose disc cannot come off"
+owner_quote = "And drums is a dedicated track... Just like the rest..."
+found = "Asked how much the keys would be drummed on, the owner said drums is a dedicated track, just like the rest; read here as the keys being the kit as often as they are anything else (R-17). D-044's disc cannot come off, so every tap has to spin it. A soft tap that reaches 0.3 m/s within the first millimetre, where a drum hit fires (D-011), takes about 7.7 N of push against the disc's felt 150 g and the carrier's 10 g, and about 0.9 N against the carrier alone, eight times less. Under the 50 g spring a key comes back in about 50 ms with the disc and 13 ms without (Claude's sums, before friction). Finger drummers comparing pads with keys prefer short travel (S-19)."
+what = "A small latch under each key couples its disc (D-044) or frees it. The touch that gives a row to a track from a key rightwards (D-017) sets the latches as it sets the lights (D-013): keys playing Drums run free of their discs, light and quick like pads, and keep the spring, the click and the soft floor (D-010); keys playing any other track turn their discs and feel weighted. The latch is bistable: one pulse sets it, one clears it, and nothing holds it. It moves only when a split is made, a few times a song, so it can be slow. A freed disc sits in a detent so it cannot rattle."
+human = "Hold Drums and touch a key: from there the keys glow in Drums' colour and go light under the fingers, quick enough for ghost notes and rolls, and pushing past the click still gives a second sound such as an open hi-hat (D-011). Give them back to Bass and they are weighted again. A split can be felt as well as seen, and with the left hand on the kit and the right on a bassline, each hand gets the key it wants."
+production_power = "Sound and arrangement, through expression: beats played in with a pad's speed and soft ghost notes, and chords and lines with a weighted key's control of loudness, from the same 32 keys, even both at once across a split."
+cost = "32 latches and their drivers: a latching solenoid, or a shape-memory wire flipping a toggle, under each key (Claude's estimate, not priced). If a beat always has the keys to itself, one switch for the whole keybed does instead (Q-17)."
+elegance = "One rule for every key: it looks and feels like the track it plays. One part under every key, the same in both rows (D-005)."
+hard_problem = "HP-7"
+alternatives = [
+  "One fixed weight for every key, chosen in the mock-up with a beat as one of the tests: cheapest, and a compromise for drums and chords alike.",
+  "One switch for all 32 keys: one part under the whole keybed, freeing every disc while every key plays Drums. Enough if a beat always has the keys to itself (Q-17).",
+  "One switch per row: two parts, but wrong whenever a split falls partway along a row, as D-017's splits can.",
+  "A motor in every key, so each sound could have its own feel: the most capable, and by far the largest and dearest, since each motor would have to push as hard as the disc resists (Claude's reading).",
 ]
 
 # --------------------------------------------------------------------------------------

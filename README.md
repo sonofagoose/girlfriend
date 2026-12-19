@@ -8,6 +8,7 @@ A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on w
 |---|---|
 | `spec/instrument.toml` | The canonical design. The single source of truth: requirements in the owner's words, every dimension and control, the decision log, open questions, hard problems and sources. |
 | `drawings/` | Drawings rendered from the spec. Never edited by hand. |
+| `research/` | The research reports and reviews the design rests on, as the agents handed them back. Evidence, not design. |
 | `tools/check.py` | Checks the spec: recomputes the derived values, checks that the screen's picture and its window clear the knobs' lights and that its glass is mounted where it can be, and fails on a bad status, a duplicate id or a reference to something that doesn't exist. It notes when a pass rests on something only proposed. |
 | `tools/spec.js` | Loads the spec for the drawing scripts. |
 | `tools/colours.py` | Measures the colours: the tracks' against the chords' and against each other, under normal sight and simulated colour blindness, and the screen's contrast. `check.py` runs it, and it fails if the numbers a decision states differ from what it measures. |
@@ -50,4 +51,5 @@ You need Python 3.11 or newer and Node with Playwright and its Chromium.
 | Drawings with a revision mark | `drawings/`, each marked with the spec revision it came from |
 | Bill of materials with costs | not started |
 | CAD for the body and the key | not started |
+| Research and review records | `research/` |
 | Test plans for the risky parts | not started; the hard problems in the spec say what needs testing |

@@ -1,0 +1,33 @@
+# Research
+
+The reports the design rests on, as research agents handed them back. Only local file paths were removed. They are evidence, not design: what the instrument is lives in `spec/instrument.toml`, and its `[[sources]]` are the citations of record. Check a figure at its source before relying on it.
+
+| File | What it covers | Where it went |
+|---|---|---|
+| `2026-12-17-key-length.md` | Key lengths on pianos, organs, harpsichords, accordions, mini keyboards and the Orchid, and what players say about short keys | D-005, D-006, the `[keys]` dimensions |
+| `2026-12-17-key-mechanisms-and-stacked-rows.md` | How stacked manuals nest; synth keybeds, pivot against visible key; short keys on long levers; double-keyboard pianos and terraced layouts | D-001, D-004, D-009 |
+| `2026-12-17-keys-and-controls/` | Six reports run together, and a seventh agent's check of them: straight-down mechanisms, weighted feel in short travel, sensing, key lights, grooveboxes and menu diving, ring-lit encoders and other controls | D-004, D-010 to D-013, D-015 to D-022, D-025 |
+| `2026-12-17-wheel-and-screen/` | Five reports run together: the Orchid's key and voicing controls, named holds on other instruments, motor-made feel for the wheel, human factors of modes and reading, small screens and glass | D-033 to D-035, D-037, HP-5 |
+| `2026-12-17-review-of-revision-4.md` | 21 findings against revision 4, each tested by a second agent (19 confirmed, 2 in part) | Revision 5 |
+| `2026-12-17-second-review-of-revision-4.md` | An independent review of the same revision | Revision 5 |
+| `2026-12-18-key-widths-and-mechanisms.md` | Key widths against standards and finger sizes, pivots against level keys, felt mass, hinges, prices, reviews | D-007, D-008, D-010, D-044, HP-6, S-32 to S-41 |
+| `2026-12-18-key-widths-and-mechanisms-notes.md` | Every claim behind the report above, with its URL and exact quote | The report above |
+
+## Reading the tags
+
+The agents marked how they knew each thing:
+
+- **[page]**, or confidence **read**: wording returned for a page the agent fetched. Pages were read through a summarising page reader, so wording can drift; where a report says a quote was matched against a direct copy, it was checked character by character.
+- **[WF]**: a quote seen only through that page reader, because a direct fetch was refused.
+- **[search]**: seen only in a search result, often the search engine's paraphrase.
+- Confidence **inferred**: not read straight off a page: from a search excerpt, a secondary source, or the agent's reading of what a page implies.
+- **[mine]** or **[MINE]**: the agent's own arithmetic or reading. No source states it.
+- **[memory]**: the agent's own unverified recall, not read anywhere in the session.
+
+Each report lists the pages it could not read. Sites that refused automated reading were left alone.
+
+## Not here
+
+- The hand-geometry agent of 2026-12-17 stopped at a usage limit before reporting. Its ground was covered again by the key-widths report of 2026-12-18.
+- The research and audit for the rich chords and the colours, 2026-12-18 (seven agents), returned nothing for the same reason. That work was done directly instead: `drawings/chords.js` measures every chord on the staff (D-040), and `tools/colours.py` measures the colours (D-041).
+- The owner's original brief. The requirements in the spec quote it in the owner's words.

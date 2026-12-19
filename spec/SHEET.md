@@ -2,9 +2,9 @@
 
 A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person builds a looping band live, layer by layer, plays over it, and can walk away to play guitar while it loops. It runs Sonido, the owner's Rust audio engine, and teaches harmony as it is played.
 
-Revision 8, 2026-12-19. Name: untitled. Rendered from spec/instrument.toml by tools/sheet.py; never edited by hand. Where this sheet and the spec differ, the spec is right.
+Revision 9, 2026-12-19. Name: untitled. Rendered from spec/instrument.toml by tools/sheet.py; never edited by hand. Where this sheet and the spec differ, the spec is right.
 
-45 decisions: 14 owner, 30 proposed, 1 superseded. 22 requirements in the owner's words. 17 questions, 15 open and 2 answered. 7 hard problems, 3 of them certain and 4 only if an option that causes them is taken.
+59 decisions: 14 owner, 44 proposed, 1 superseded. 22 requirements in the owner's words. 21 questions, 19 open and 2 answered. 9 hard problems, 5 of them certain and 4 only if an option that causes them is taken.
 
 | Status | Means |
 |---|---|
@@ -26,7 +26,7 @@ Revision 8, 2026-12-19. Name: untitled. Rendered from spec/instrument.toml by to
 | Keys | 32 keys in two identical rows: front C3 to B3, back C4 to G5, the back row 8 mm higher | proposed | D-001 (owner), D-005 (owner), D-009 (proposed) |
 | Key size | 21 mm white pitch (147 mm octave), 50 mm long; black keys 8.5 mm wide and 6.5 mm high; 4 mm travel | proposed | D-006 (owner), D-007 (proposed), D-008 (proposed) |
 | Mechanism | Two short steel arms with spring-steel hinges form a parallelogram, so the key sinks level with no pivot. Nothing slides, so nothing rattles. | proposed | D-004 (proposed) |
-| Feel | 50 g from the top, nearly even to the bottom; two small magnets pass each other about two thirds down: a soft click, about where a piano's hammer lets go | proposed | D-010 (proposed); pending: D-044 (proposed), D-045 (proposed) |
+| Feel | 50 g from the top, nearly even to the bottom; two small magnets pass each other about two thirds down: a soft click, about where a piano's hammer lets go | proposed | D-010 (proposed); pending: D-044 (proposed), D-045 (proposed), D-050 (proposed), D-051 (proposed) |
 | Sensing | a flat coil in the circuit board reads the height of each key's steel carrier (inductive sensing); 8000 readings a second per key; velocity, release velocity, pressure (into the soft floor) | proposed | D-011 (proposed) |
 | Key lights | one LED lights a line along the key and down its front face, so a hand does not hide it | proposed | D-012 (proposed), D-013 (proposed) |
 | Tracks | Drums, Bass, Chords, Lead, Pad, Mic, Line, and Master; loops are 16 bars by default | proposed | D-024 (proposed), D-014 (owner) |
@@ -42,7 +42,7 @@ Revision 8, 2026-12-19. Name: untitled. Rendered from spec/instrument.toml by to
 
 Sound and arrangement, played live: Sonido's engines and effects on seven tracks, built up and muted on the bar. Sampling is the looped mic and line inputs.
 
-Hard problems: 3 certain. Four if the instrument has built-in speakers (see HP-4 and Q-01); one more if the wheel gets a motor (HP-5, D-035); one more if the keys get spinning weights (HP-6, D-044); one more if each key gets a latch that frees its weight (HP-7, D-045).
+Hard problems: 5 certain. Three in the hardware (HP-1 to HP-3) and two in how it behaves (HP-8, HP-9), which the audit of 2026-12-19 found missing. Six if the instrument has built-in speakers (see HP-4 and Q-01); one more if the wheel gets a motor (HP-5, D-035); one more if the keys get spinning weights (HP-6, D-044); one more if each key gets a latch that frees its weight (HP-7, D-045). D-051, if taken, puts one new problem in place of HP-1.
 
 | Id | Problem | Applies | What makes it hard |
 |---|---|---|---|
@@ -53,12 +53,14 @@ Hard problems: 3 certain. Four if the instrument has built-in speakers (see HP-4
 | HP-5 | A wheel smooth enough to morph and crisp enough to click | only if the wheel gets a motor (D-035) | Small motors cog: SmartKnob's 12-slot, 14-pole motor ripples every 4.3 degrees, and people feel torque ripple as small as 0.13 mN·m (S-29). Morphing needs almost none; clicks need crisp torque. It takes a motor with very little cogging, a skewed rotor or cogging compensation, and careful tuning, and such motors are scarce: SmartKnob's 'motor out of stock' issue has hundreds of comments. And proven motors this size stand 12.75 to 16 mm tall; with the sensor and the wheel the stack is about 17 to 21 mm, where the body is 14 mm tall. |
 | HP-6 | A spinning weight under each key | only if the keys get D-044's discs | No keybed is known to do it. The steep cam must turn the disc smoothly and quietly through millions of presses, a steel cam on a plastic hub or the reverse; at a friction coefficient of 0.2 a 40-degree helix loses about a third of the push (Claude's sums). The disc must fit beside each key's guide and coil without upsetting the coil's reading (D-011). And felt mass slows the key's return: 150 g under the 50 g spring takes about 50 ms to come fully back, before friction (Claude's sums). |
 | HP-7 | A latch under every key | only if the keys get D-044's discs and D-045's latches | 32 latches that never miss a pulse, never rattle while the keys are played, and sit beside each key's disc and coil without upsetting the coil's reading (D-011): a solenoid's magnet or a moving steel part beside the coil changes what it reads. A latch that sticks leaves a key feeling wrong for its track. No keybed is known to do it. |
+| HP-8 | Capture that takes what you meant | always | Nothing is recorded on purpose: after the fact, the instrument must decide which bars the player meant and where the loop starts, for notes and for sound. No hardware read makes this the only way to record (S-49). A wrong guess loses the take at the moment it matters. D-046 is a first rule; only playing will show whether it is the right one. |
+| HP-9 | A bass that follows the chords and still grooves | always | Following the chord's root is solved: the Orchid's bass does it, and arranger keyboards have for decades (S-50). A bass line with feel that follows chords played freely, bar by bar, with no library of styles, is not (R-12, D-047). |
 
 ## The design, part by part
 
 ### Body
 
-Status: proposed. Rests on D-005 (owner), D-006 (owner), D-008 (proposed), D-018 (owner), D-030 (owner).
+Status: proposed. Rests on D-005 (owner), D-006 (owner), D-008 (proposed), D-018 (owner), D-030 (owner). Proposals pending: D-054 (proposed).
 
 | Item | Value | Status |
 |---|---|---|
@@ -124,7 +126,7 @@ Status: proposed.
 
 #### Mechanism
 
-Status: proposed. Rests on D-004 (proposed).
+Status: proposed. Rests on D-004 (proposed). Proposals pending: D-051 (proposed).
 
 | Item | Value | Status |
 |---|---|---|
@@ -135,7 +137,7 @@ Status: proposed. Rests on D-004 (proposed).
 
 #### Feel
 
-Status: proposed. Rests on D-010 (proposed). Proposals pending: D-044 (proposed), D-045 (proposed).
+Status: proposed. Rests on D-010 (proposed). Proposals pending: D-044 (proposed), D-045 (proposed), D-050 (proposed), D-051 (proposed).
 
 | Item | Value | Status |
 |---|---|---|
@@ -147,7 +149,7 @@ Status: proposed. Rests on D-010 (proposed). Proposals pending: D-044 (proposed)
 
 #### Sensing
 
-Status: proposed. Rests on D-011 (proposed).
+Status: proposed. Rests on D-011 (proposed). Proposals pending: D-051 (proposed).
 
 | Item | Value | Status |
 |---|---|---|
@@ -161,7 +163,7 @@ Status: proposed. Rests on D-011 (proposed).
 
 ### Key lights
 
-Status: proposed. Rests on D-012 (proposed), D-013 (proposed).
+Status: proposed. Rests on D-012 (proposed), D-013 (proposed). Proposals pending: D-054 (proposed), D-055 (proposed).
 
 | Item | Value | Status |
 |---|---|---|
@@ -228,7 +230,7 @@ Status: proposed. Rests on D-003 (owner), D-015 (proposed), D-016 (proposed), D-
 
 #### Knobs
 
-Status: proposed. Rests on D-015 (proposed).
+Status: proposed. Rests on D-015 (proposed). Proposals pending: D-049 (proposed), D-055 (proposed), D-056 (proposed).
 
 | Item | Value | Status |
 |---|---|---|
@@ -248,7 +250,7 @@ Status: proposed. Rests on D-015 (proposed).
 
 #### Knobs at rest
 
-Status: proposed. Rests on D-016 (proposed).
+Status: proposed. Rests on D-016 (proposed). Proposals pending: D-047 (proposed), D-049 (proposed).
 
 | Item | Value | Status |
 |---|---|---|
@@ -332,7 +334,7 @@ Status: proposed. Rests on D-023 (proposed).
 
 #### Capture bar
 
-Status: proposed.
+Status: proposed. Proposals pending: D-046 (proposed).
 
 | Item | Value | Status |
 |---|---|---|
@@ -374,7 +376,7 @@ Status: proposed.
 
 #### Morph wheel
 
-Status: proposed. Proposals pending: D-043 (proposed).
+Status: proposed. Proposals pending: D-043 (proposed), D-052 (proposed).
 
 | Item | Value | Status |
 |---|---|---|
@@ -387,7 +389,7 @@ Status: proposed. Proposals pending: D-043 (proposed).
 
 ### Interaction
 
-Status: proposed. Rests on D-002 (owner), D-017 (proposed), D-023 (proposed), D-025 (proposed).
+Status: proposed. Rests on D-002 (owner), D-017 (proposed), D-023 (proposed), D-025 (proposed). Proposals pending: D-059 (proposed).
 
 | Item | Value | Status |
 |---|---|---|
@@ -409,7 +411,7 @@ Status: proposed.
 
 ### Inputs and outputs
 
-Status: open.
+Status: open. Proposals pending: D-048 (proposed), D-053 (proposed).
 
 | Item | Value | Status |
 |---|---|---|
@@ -418,7 +420,7 @@ Status: open.
 
 ### Power
 
-Status: open.
+Status: open. Proposals pending: D-057 (proposed), D-058 (proposed).
 
 | Item | Value | Status |
 |---|---|---|
@@ -465,10 +467,10 @@ Status: open.
 | Q-03 | open | When you change a sound mid-set, do you know which one you want, or scroll until something grabs you? | the wheel scrolls through sounds, or the knobs hold favourites |  |
 | Q-04 | answered | Bar indicator: A, B or C (D-021)? | hood.bar\_indicator | Answered: B, 64 lights in groups of four (2026-12-17) |
 | Q-05 | open | When you play a melody, how often does it run past one octave? | how much the jump between rows matters |  |
-| Q-06 | open | Battery size and life; the power budget. | power |  |
-| Q-07 | open | Which processor runs Sonido in the instrument. | platform, cost, battery life |  |
+| Q-06 | open | Battery size and life; the power budget. | power | Found: The 2026-12-19 audit proposes D-058: two 21700 cells, about 32 Wh, for about 8 to 9 hours of normal play at about 3.5 W (Claude's sums). |
+| Q-07 | open | Which processor runs Sonido in the instrument. | platform, cost, battery life | Found: The 2026-12-19 audit proposes D-057: a Rockchip RK3566 that sleeps and never switches off, with a small second processor for keys, knobs and lights. Two gates: Sonido measured on the chip, and waking from sleep shown. |
 | Q-08 | open | Screen technology: a bright emissive screen (beautiful, weak in full sun) or a reflective one (reads in sun, needs a front light at night). | hood.compass.screen | Research: 2.4-inch 240 x 320 IPS panels are common, from at least six vendors at about US$14 to 20 one-off, 80 degrees of view all round, and 850 to 1200-nit versions exist. A screen starts to hold up in bright light at about 800 nits and outdoors above 1000; reflection decides the rest, so an anti-reflective cover bonded to the panel matters as much (S-30). TN panels of the size see only 50 to 55 degrees, too little for a screen read at a slant on a table. |
-| Q-09 | open | Connectors and the rest of the inputs and outputs. | io |  |
+| Q-09 | open | Connectors and the rest of the inputs and outputs. | io | Found: The 2026-12-19 audit proposes D-053 (the back panel) and D-048 (a footswitch socket). |
 | Q-10 | open | What the laptop editor edits besides preset beats (R-13). | interaction.menus |  |
 | Q-11 | open | Time signatures other than 4/4 (R-13). | the bar indicator and the clock |  |
 | Q-12 | open | The seventh track: is Pad right? | tracks |  |
@@ -476,7 +478,11 @@ Status: open.
 | Q-14 | answered | Screen: A, B, C or D (D-030)? D is the owner's rectangle whose picture changes. | hood.compass | Answered: D, with the 2.4-inch panel (2026-12-17) |
 | Q-15 | open | How does the owner change voicings: on nearly every chord, or once to set where a progression sits and then let it follow? | D-034: a hold on the wheel suits the second; the first wants the roller kept. On the Orchid the voicing dial is flicked or thumbed while a chord is held, and owners and reviewers single it out (S-22). |  |
 | Q-16 | open | In a minor key, is the chord on the fifth major (E in A minor), as classical harmony makes it at a cadence, or minor (Em), as in the natural minor, much pop and the owner's app? | D-033's minor keys and D-034's move to the relative minor or major. With a minor fifth the move changes no chord the keys play, only the home chord, the numerals and the name; with a major fifth one chord changes, so the move is heard. |  |
-| Q-17 | open | When the owner plays a beat in, do both hands drum, or does one hand keep another part going beside it, such as a bassline? | D-045's mechanism: one switch for the whole keybed if a beat always has the keys to itself; a latch under each key if a beat shares them with another track. |  |
+| Q-17 | open | When the owner plays a beat in, do both hands drum, or does one hand keep another part going beside it, such as a bassline? | D-045's mechanism: one switch for the whole keybed if a beat always has the keys to itself; a latch under each key if a beat shares them with another track. | Found: The 2026-12-19 audit: the answer costs something only while D-044's discs stay. With D-050 or D-051 no key needs a latch either way. |
+| Q-18 | open | Which of the audit's further directions is worth more than a paragraph: a row that plays the looped voice or guitar as its own instrument, voices on the microphone that follow the chords, two takes a track with Undo flipping between them, or the wheel strumming a held chord? | where more production power comes from: sampling, sound or arrangement (research/2026-12-19-audit/2-possibility-space.md) |  |
+| Q-19 | open | What should still be there after sleep, after a flat battery, and the next day: nothing, the last set, or several? | storage, and what D-057's sleep must keep | Found: Ableton's Move keeps 32 sets and saves by itself; owners complained when the Orchid kept no loops (S-49, S-50). |
+| Q-20 | open | When the tempo changes, what should a looped voice or guitar do: stretch to follow, stay as recorded, or hold the tempo where it is? | whether the instrument stretches recorded sound, and the processor's load (D-057) |  |
+| Q-21 | open | Does the hood hold everything asked of it: the sockets (D-053), two cells (D-058), the screen, eight knobs and the main board? | the hood's depth and height (D-003, D-030), and so the body's; a drawing of the hood in section | Found: No drawing shows the hood in section. By Claude's sums the sockets take about 140 mm of the back, two cells side by side 43 x 70 mm, and a full-size microphone socket is about 26 mm across and, as recalled, about 35 mm deep, under a face that slopes down. It may all fit only one way round. |
 
 ## Paperwork
 
@@ -489,12 +495,12 @@ Status: open.
 | Decision log | started: [[decisions]] in this file |
 | Drawings | started: drawings/, rendered from this file |
 | Spec sheet | started: spec/SHEET.md and spec/sheet.pdf, rendered from this file by tools/sheet.py |
-| Research records | started: research/ |
-| Parts list with costs | not started |
+| Research records | started: research/, with the audit of 2026-12-19 in research/2026-12-19-audit/ |
+| Parts list with costs | started: research/2026-12-19-audit/parts.md, rendered from parts.toml by tools/parts.py: 86 lines priced at 1,000 and at 10,000 instruments for three builds. Most prices are Claude's estimates and none is a quote |
 | Cad | not started: no model of the body or the key |
-| Electronics | not started: no processor chosen (Q-07), no power budget (Q-06), no schematic |
+| Electronics | not started: a processor (D-057), a battery (D-058) and the sockets (D-053) are proposed, with a power budget in Claude's sums; no schematic |
 | Firmware | not started on the instrument; Sonido, the engine it runs, is the owner's own and exists |
-| Test plans | not started; the hard problems say what needs testing first |
+| Test plans | not started; the hard problems say what needs testing first, and D-050 names the first test: three keys on a bench |
 | Certification | not started: the radio and safety marks each market needs |
 | Plugin | not started: the free plugin comes before the hardware campaign (D-026) |
 
@@ -578,6 +584,20 @@ Status: open.
 | D-043 | proposed | 2026-12-18 | The wheel's ring shows what it is turning | The ring of 24 lights round the morph wheel shows the job of whatever is held (D-034). Key held: the circle of fifths, C at the top as on the screen, two lights a key, centred where the key sits: each of the key's three major chords lights the first of its pair and its relative minor the second, in the owner's colours, as the screen's border lights them, and the chord sounding lights white. One step of the wheel moves the six lights round by one key, so the hand turns the circle the eye sees. Voicing held: one light at the voicing's place, moving a light a step, brighter where the chord is in root position. Master held: the whole ring pulses on each beat. A track held: one light at the sound's place in the track's list. Nothing held: the track's colour, as now. |
 | D-044 | proposed | 2026-12-18 | Weight from a spinning disc under each key | Keep the keys sinking level (D-004), and put the turning part under the key instead of in it: each key turns a small steel disc lying flat beneath it, through a steep helical cam on the key's carrier, as a push drill turns its bit. A disc 18 mm across and 3 mm thick, 6 g, turned half a turn by the key's 4 mm, feels like 150 g at the key wherever the key is pressed (Claude's sums; no keybed found that does it). The spring, the click and the soft floor stay (D-010): the disc adds the inertia they lack, the part of a heavy key that resists being played fast. Its half turn ends against felt at each end, with the key's own stops. |
 | D-045 | proposed | 2026-12-18 | Each key feels like the track it plays | A small latch under each key couples its disc (D-044) or frees it. The touch that gives a row to a track from a key rightwards (D-017) sets the latches as it sets the lights (D-013): keys playing Drums run free of their discs, light and quick like pads, and keep the spring, the click and the soft floor (D-010); keys playing any other track turn their discs and feel weighted. The latch is bistable: one pulse sets it, one clears it, and nothing holds it. It moves only when a split is made, a few times a song, so it can be slow. A freed disc sits in a detent so it cannot rattle. |
+| D-046 | proposed | 2026-12-19 | What Capture takes | The clock runs from the first tempo taps on, and the bar lights show it (D-021). A phrase starts with the first note played after two silent bars, or after the last capture. As it grows, the bar lights behind the playhead glow dim red over what Capture would take, so the eye sees it before the thumb moves. Capture keeps whole bars, counted from the bar the phrase began on: the longest run of 1, 2, 4, 8 or 16 that the phrase fills, never longer than the loop (D-014), and the latest such run if the phrase went round more than once. It goes into every track the keys played in those bars. Holding Capture and turning the wheel changes the run before letting go, a bar a step, and the red bars follow (D-034's rule). Undo takes a capture back (D-023). This is a first rule to be tried in the plugin (D-026), not a settled one. |
+| D-047 | proposed | 2026-12-19 | Click an empty track to fill it | A click on an empty track's knob fills it, on the next bar. Drums: its beat starts, the owner's own from the laptop editor or the default (R-13). Bass: an automatic bass starts and follows the chords in the Chords loop, whether Chords is heard or muted (R-12). Mic and Line: the phrase just sung or played loops, taken by D-046's rule from sound the instrument always remembers. Chords, Lead and Pad: as Capture, for that track alone. Once a track holds something its click mutes and unmutes it as before; on Mic and Line the click mutes the loop, and the live voice or guitar is turned down with the knob. Hold a track and press Undo to empty it. As a first answer to which beat: while Drums is held the eight chord keys choose among eight beats, and while Bass is held among eight ways for the bass to move. Playing a beat or a bass line in on the keys stays as it is (D-017) and replaces what the click started. |
+| D-048 | proposed | 2026-12-19 | A footswitch socket | One 6.35 mm socket on the back for a two-switch pedal of the common kind. First switch: fill or capture the track last touched (D-046, D-047). Second switch: Undo. Nothing on the instrument needs the pedal. |
+| D-049 | proposed | 2026-12-19 | A hold is never a click | A press shorter than about a third of a second, with the knob turned less than about ten degrees, is a click, and that small turn is ignored. A longer press is a hold and never a click, whatever was or was not turned. On Master, a second tap within two seconds cancels the stop the first one asked for and begins the tempo taps. The third of a second and the ten degrees are Claude's starting values, for the mock-up to tune. |
+| D-050 | proposed | 2026-12-19 | Weight from a magnet's drag, in place of the discs and latches | Take the disc and the latch out. Give each key's carrier a small aluminium fin that passes through the gap of a fixed magnet as the key sinks. The magnet drags on the moving fin: nothing at rest, more the faster the key goes, about 0.35 to 1.8 N for each metre a second (Claude's sums from a magnet maker's formula, S-47; an order of size, not a design). A soft drum tap at 0.3 m/s meets 0.1 to 0.5 N and a hard chord at 1 m/s up to 1.8 N, beside the spring's 0.5 N. The spring, the click and the soft floor stay (D-010). Before any tool is cut, three keys are built on a bench: D-010 alone, D-010 with the drag, and D-010 with D-044's disc. The owner's hands decide between them. |
+| D-051 | proposed | 2026-12-19 | The key from keyboard switches | Keep the caps exactly as they are: piano-shaped, 21 mm pitch, 50 mm long, black keys 8.5 mm wide, lines of light (D-006, D-007, D-008, D-012). Under each cap put a low-profile magnetic key switch in a steel plate, read by a sensor on the board. Each white cap gets a greased wire stabiliser along its length, so it sinks level wherever it is pressed; the short black caps need none. The spring's weight is chosen on a bench from what switch makers sell, 30 to 60 g. A soft pad under each stem gives D-010's floor, read as pressure by the same sensor. |
+| D-052 | proposed | 2026-12-19 | The wheel ticks | Under the wheel, a small tapper of the kind in phones and in Microsoft's Surface Dial (S-51) gives one tick a step: a firm tick a fifth under Key; a lighter one under Voicing, doubled at root position; one a beat a minute under Master; one a sound under a track. Morphing stays smooth and silent. The wheel's press is read by a sprung gap and a magnetic sensor. If a flat motor that fits is found later, D-035 can come back and nothing else changes. |
+| D-053 | proposed | 2026-12-19 | The back panel | On the hood's back: a locking microphone socket that takes XLR or 6.35 mm plugs, with 48 volts on a small switch beside it; a 6.35 mm input with a switch for guitar or line; left and right outputs on 6.35 mm, the left alone giving mono (R-09); the footswitch (D-048); headphones on 3.5 mm, which also carry the click; MIDI in and out on 3.5 mm; USB-C for charging, for MIDI and for sound to and from a computer; a power key. No radio. |
+| D-054 | proposed | 2026-12-19 | A body of metal and glass, and its character | The body is one aluminium extrusion: floor, front lip, the step under the back row, the hood's back and its sloped face, cut to 266 mm, machined for the screen, knobs, bar lights and sockets, and anodised black. The face over the keys' board and the open area is 4 mm smoked cast acrylic, laser-cut, its legends printed on its back; the circuit board under it is the picture, black, with its gold drawn as art. Two end cheeks of 7 mm cast acrylic close the ends. Then six touches, each to be taken or left on its own: (a) the cheeks in one fluorescent colour, whose cut edges glow with no light of their own; (b) gold op-art in the board, rings round the wheel and a sunburst behind the knobs, kept off the keys' coils; (c) pale sharps on dark naturals, as the Vox Continental reversed its keys; (d) a red jewel lens closing the line of bar lights, lit while capturing; (e) a strip of amplifier covering set into the hood's back, with the name in gold foil; (f) the tray anodised in one deep colour in place of black. |
+| D-055 | proposed | 2026-12-19 | Cheaper parts the player never meets | (a) Lights: plain colour lights driven in a grid by fast driver chips, 29,000 dimming cycles a second, in place of lights with a chip in each, which dim at 1,000 to 4,000 and draw 50 to 95 mA in all while dark (S-43); the key lines on their own driver, in a brighter package. (b) Knobs: two plain magnetic sensors under each knob's magnet, read by the second processor, in place of an angle-sensor chip; still contactless (D-015). (c) Microphone preamp: two quiet transistors and an op-amp in place of a preamp chip, in the same noise class on paper. (d) The battery pack bought from a maker that already holds the shipping test reports. |
+| D-056 | proposed | 2026-12-19 | Under a hold, the screen names the eight knobs | While a track or Master is held, the screen's middle shows the eight knobs as two groups of four, left and right, in the order the knobs sit either side of the screen, each with its name under the hold and its value as a bar; the held knob shows the track's name and its sound. Let go and the staff is back (D-032). |
+| D-057 | proposed | 2026-12-19 | A processor that sleeps and never switches off | A Rockchip RK3566, four cores at 1.8 GHz, on the main board with its own power chip (RK817: supply rails, charger, battery gauge, clock), 1 GB of memory and 8 GB of storage, running Linux with a real-time kernel. The power key puts it to sleep, never off, so the loops and the layout are still there when it wakes. A small second processor (RP2350) reads the keys, knobs and wheel, drives the lights, and lights the keys within a twentieth of a second of the power key while the main one wakes. Two gates before this is canon: Sonido's worst case measured on a cheap RK3566 board, and waking from sleep shown with sound, screen and USB alive. If the first fails, the next chip up (RK3576), not a bought module. |
+| D-058 | proposed | 2026-12-19 | Two cells in the hood | Two 21700 lithium cells side by side in the hood, about 32 Wh and 140 g, bought as a finished pack with its protection and its shipping reports. Charged through USB-C at 5 volts, about three hours from empty. About 8 to 9 hours of normal play and 5 to 6 of hard play (Claude's sums). Asleep, weeks. |
+| D-059 | proposed | 2026-12-19 | What the keys play when it wakes | It wakes as it slept: the same loops, splits, sounds, key and tempo (D-057). The first time, and after a flat battery, both rows play Chords, in C, with the clock stopped and nothing looping. The chord keys and chords in the key act on whichever track a key is playing, except Drums, where they do nothing. |
 
 ## Sources
 
@@ -624,3 +644,13 @@ Status: open.
 | S-39 | Sound On Sound review of the CME Xkey37: keys 'depressing in exactly the same way no matter where you press along their length' | <https://www.soundonsound.com/reviews/cme-xkey37> |
 | S-40 | Telepathic Instruments' Orchid page: chord type buttons over chord modifier buttons; 'Combine chord type buttons to discover them all' | <https://telepathicinstruments.com/products/orchid-orc-1> |
 | S-41 | MusicRadar review of the Orchid: 'The keyboard feels cheap and lightweight' | <https://www.musicradar.com/music-tech/digital-synths/telepathic-instruments-orchid-orc-1-review> |
+| S-42 | Keys read by magnets, as gaming keyboards build them: NuPhy's Air75 HE (12.8 mm tall at the front, 18.4 at the back, read 8,000 times a second, plate-mounted stabilisers, US$129.95); Gateron's low-profile Magnetic Jade switch (3.5 mm of travel, 30 g, a firing point anywhere from 0.1 to 3.3 mm, 100 million presses); Keychron on how such keyboards work Note: Read for the 2026-12-19 audit; research/2026-12-19-audit/agents/keybed-and-making.md and key-feasibility.md. | <https://nuphy.com/collections/vendors/products/nuphy-air75-he-magnetic-switch-gaming-keyboard> |
+| S-43 | Light drivers: Lumissil's IS31FL3741A and IS31FL3743B dim at 29 kHz and draw about 1 to 2 millionths of an amp shut down; lights with a chip in each (SK6805) dim at 1 kHz, or 4 kHz in the smallest, and draw 0.3 to 0.5 mA each while dark Note: research/2026-12-19-audit/agents/ui-parts.md. | <https://www.mouser.com/datasheet/2/198/IS31FL3743B_DS-1949553.pdf> |
+| S-44 | Processors: Raspberry Pi's Compute Module 5 from US$67.50 and its price rises of February 2026; Rockchip's RK817-5 power chip at US$1.54; the RP2350A at US$0.80 on a reel; the RK3326 out of stock. No price for the RK3566 could be read Note: research/2026-12-19-audit/agents/electronics-core.md. That Raspberry Pi's modules cannot sleep with their memory alive is recalled there, not read. | <https://raspberrypi.com/products/compute-module-5> |
+| S-45 | Battery: Molicel's P45B 21700 cell (4.5 Ah, 70 g, 21.55 x 70.15 mm, US$7.99 one-off); what testing a battery pack of one's own design costs (UN 38.3 about US$5,000 to 7,000, IEC 62133 about US$6,000 to 10,000) | <https://www.18650batterystore.com/products/molicel-p45b> |
+| S-46 | Hewlett-Packard Application Note 1015: what makes a lit display readable in sunlight (contrast against the lit background, and dark filters over the light) Note: The sums for a 1 mm line under smoked plastic are the research's own; research/2026-12-19-audit/agents/key-feasibility.md. | <https://www.hpmemoryproject.org/an/pdf/an_1015.pdf> |
+| S-47 | K&J Magnetics on eddy-current brakes: the drag of a magnet on a moving sheet of metal, and a formula for its size Note: An order-of-size sum only; research/2026-12-19-audit/agents/key-feasibility.md. | <https://www.kjmagnetics.com/blog/eddy-current-brakes> |
+| S-48 | Bodies and finishes: what an aluminium extrusion costs (Gabrian); JLCPCB's price for gold over more than 30 percent of a board; Sound On Sound on Teenage Engineering's Pocket Operators, 'a bare skeleton circuit board' of 'toy-like construction'; Reverb's history of the Vox Continental (reversed keys, orange lid, chrome legs) Note: research/2026-12-19-audit/agents/body-and-finish.md. No page on Negative's Rotation Station was found. | <https://www.gabrian.com/cost-of-custom-aluminum-extrusions/> |
+| S-49 | Loopers and band boxes on sale in December 2026: Boss RC-505mkII (48 volts, 1 megohm instrument inputs, five faders); DigiTech Trio+ manual (worked by foot; bass and drums made from a guitar's chords, one chord a beat); Ableton Move manual and shop page (Capture catches notes, not sound; a microphone or guitar needs an outside preamp; 4 hours); Sound On Sound's review of the Akai MPC Live III; Synthstrom's Deluge (6 hours); Loopy Pro's App Store page (sound captured after the fact) Note: research/2026-12-19-audit/agents/market-loop-bands.md, which says what was read of each. | <https://www.boss.info/US/products/rc-505mk2/> |
+| S-50 | Chord instruments on sale in December 2026: Future Music's review of the Orchid (chords kept inside one octave, a bass that follows the chord's root, 20 fixed beats, no clock in, a small output socket); Roland's GO:KEYS 5 (a microphone input with harmony voices, parts that mute); Sound On Sound's review of the OP-XY (16 hours, a built-in microphone, US$2,299) Note: research/2026-12-19-audit/agents/market-chords.md, which says what was read of each. | <https://futuremusic.com/2026/08/telepathic-instruments-orchid-orc-1-review/> |
+| S-51 | A tapper under a dial: iFixit's teardown of Microsoft's Surface Dial; the DRV2605L tapper driver at US$2.30 Note: research/2026-12-19-audit/agents/key-feasibility.md and ui-parts.md. | <https://www.ifixit.com/Teardown/Microsoft+Surface+Dial+Teardown/74808> |

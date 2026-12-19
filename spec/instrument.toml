@@ -22,7 +22,7 @@
 #   ("cord" is chord, "base" is bass).
 
 schema = "instrument-spec/1"
-revision = 8
+revision = 9
 updated = "2026-12-19"
 name = "untitled"
 summary = """A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person \
@@ -32,8 +32,8 @@ It runs Sonido, the owner's Rust audio engine, and teaches harmony as it is play
 [power_and_problems]
 # Answered up front for every direction, by the owner's rule.
 production_power = "Sound and arrangement, played live: Sonido's engines and effects on seven tracks, built up and muted on the bar. Sampling is the looped mic and line inputs."
-hard_problem_count = 3
-hard_problem_count_note = "Four if the instrument has built-in speakers (see HP-4 and Q-01); one more if the wheel gets a motor (HP-5, D-035); one more if the keys get spinning weights (HP-6, D-044); one more if each key gets a latch that frees its weight (HP-7, D-045)."
+hard_problem_count = 5
+hard_problem_count_note = "Three in the hardware (HP-1 to HP-3) and two in how it behaves (HP-8, HP-9), which the audit of 2026-12-19 found missing. Six if the instrument has built-in speakers (see HP-4 and Q-01); one more if the wheel gets a motor (HP-5, D-035); one more if the keys get spinning weights (HP-6, D-044); one more if each key gets a latch that frees its weight (HP-7, D-045). D-051, if taken, puts one new problem in place of HP-1."
 
 # --------------------------------------------------------------------------------------
 # Requirements: the owner's own words. Newer words win over older ones.
@@ -201,6 +201,7 @@ quote = "a product that feels and looks high-quality and classy and a little gro
 [body]
 status = "proposed"
 decisions = ["D-005", "D-006", "D-008", "D-018", "D-030"]
+pending = ["D-054"]               # proposed: an extruded aluminium body, the board as the face under smoked acrylic
 width = 266          # derived: 2 x cheek + 12 naturals x pitch
 depth = 154          # derived: front lip + 2 x key length + hood + back wall (150 until revision 3)
 height_at_hood = 44
@@ -241,6 +242,7 @@ note = "Runs on over the open area, where the right hand plays."
 [keys.mechanism]
 status = "proposed"
 decision = "D-004"
+pending = ["D-051"]               # proposed: the key built from keyboard switches instead
 guide = "Two short steel arms with spring-steel hinges form a parallelogram, so the key sinks level with no pivot. Nothing slides, so nothing rattles."
 arms_prebent = "by half the travel, so the hinges are flat at mid-travel"
 same_part_under_every_key = true
@@ -253,12 +255,13 @@ force_from_top = 50              # grams, a preloaded spring; about a grand pian
 force_rise = "nearly even to the bottom"
 click = "two small magnets pass each other about two thirds down: a soft click, about where a piano's hammer lets go"
 moving_mass = "the steel carrier under the cap, about 10 g (solidity on hard hits, not piano weight)"
-pending = ["D-044", "D-045"]      # proposed: a spinning disc under each key for felt mass, and a latch that frees it where the keys play Drums
+pending = ["D-044", "D-045", "D-050", "D-051"]   # proposed: a spinning disc under each key and a latch that frees it for Drums; or a magnet's drag in their place; or the key from keyboard switches
 no_click_at_the_top = "a click at the very top would make light drum taps go unheard"
 
 [keys.sensing]
 status = "proposed"
 decision = "D-011"
+pending = ["D-051"]               # proposed: magnets and sensors, as gaming keyboards read their keys
 method = "a flat coil in the circuit board reads the height of each key's steel carrier (inductive sensing)"
 rate_per_key_hz = 8000
 velocity = "from timed thresholds, interpolated between samples"
@@ -270,6 +273,7 @@ why_not_magnets = "a coil is not thrown off by magnets in speakers or pedals nea
 [lights]
 status = "proposed"
 decisions = ["D-012", "D-013"]
+pending = ["D-054", "D-055"]      # proposed: pale sharps on dark naturals; plain lights on fast drivers
 caps = "black, smoked; white keys a satin charcoal, black keys gloss black"
 per_key = "one LED lights a line along the key and down its front face, so a hand does not hide it"
 brightness = "an ambient light sensor sets it for sun, stage or a dark room"
@@ -323,6 +327,7 @@ no_touchscreen = true
 [hood.knobs]
 status = "proposed"
 decision = "D-015"
+pending = ["D-049", "D-055", "D-056"]   # proposed: a hold is never a click; two plain sensors a knob; the screen names the knobs under a hold
 count = 8
 diameter = 16
 pitch = 25.1                     # centre to centre; 26 until revision 3; closed up for the 2.4-inch screen (D-030, owner)
@@ -340,6 +345,7 @@ compass_between = ["lead", "pad"]
 [hood.knobs.at_rest]
 status = "proposed"
 decision = "D-016"
+pending = ["D-047", "D-049"]      # proposed: a click on an empty track fills it; tempo taps never stop the music
 track_turn = "level"
 track_click = "mute or unmute on the next bar"
 track_push_and_turn = "filter"
@@ -402,6 +408,7 @@ width = 105
 depth = 50
 
 [open_area.capture]
+pending = ["D-046"]               # proposed: what Capture takes, and how the bar lights show it first
 what = "a long bar under either thumb"
 does = "loops what both rows just played into their tracks, starting on the bar"
 size = [12.5, 33.5]
@@ -430,11 +437,12 @@ turn = "morphs the effects of the last track held"
 press_down = "more of it: Morph and Energy under one hand, as in Handy, the owner's chord synth prototype on Sonido"
 feel = "smooth; D-035 (proposed) would give it a motor so that it clicks while a hold gives it steps"
 ring_colour = "the colour of the track it is working on"
-pending = ["D-043"]               # proposed: what the ring shows while something is held
+pending = ["D-043", "D-052"]      # proposed: what the ring shows while something is held; a tapper that ticks at each step
 
 [interaction]
 status = "proposed"
 decisions = ["D-002", "D-017", "D-023", "D-025"]
+pending = ["D-059"]               # proposed: what the keys play when it wakes
 principle = "At rest the surface always means the same thing. Depth is one hold away, and letting go always brings you back. No shift key, no pages, no menus on the device."
 holds = ["hold a track: its sound", "hold Master: the instrument's settings"]
 splits = "hold a track's knob and touch a key: that row plays the track from that key rightwards"
@@ -449,11 +457,13 @@ macros = ["Tone", "Shape", "Attack", "Release", "Space", "Echo", "Drive"]
 
 [io]
 status = "open"
+pending = ["D-048", "D-053"]      # proposed: a footswitch socket; the back panel
 required = ["microphone in, with a preamp (R-09)", "line in (R-10)", "stereo out, left alone works as mono (R-09)", "MIDI clock in (R-08)"]
 undecided = ["MIDI out", "USB audio and MIDI", "headphones", "built-in speakers (Q-01)", "connectors"]
 
 [power]
 status = "open"
+pending = ["D-057", "D-058"]      # proposed: a processor that sleeps and never switches off; two cells in the hood
 note = "Battery and power budget not yet discussed. A hammock means a battery."
 
 # --------------------------------------------------------------------------------------
@@ -493,12 +503,12 @@ engineering_spec = "started: the design sections of this file; most of it propos
 decision_log = "started: [[decisions]] in this file"
 drawings = "started: drawings/, rendered from this file"
 spec_sheet = "started: spec/SHEET.md and spec/sheet.pdf, rendered from this file by tools/sheet.py"
-research_records = "started: research/"
-parts_list_with_costs = "not started"
+research_records = "started: research/, with the audit of 2026-12-19 in research/2026-12-19-audit/"
+parts_list_with_costs = "started: research/2026-12-19-audit/parts.md, rendered from parts.toml by tools/parts.py: 86 lines priced at 1,000 and at 10,000 instruments for three builds. Most prices are Claude's estimates and none is a quote"
 cad = "not started: no model of the body or the key"
-electronics = "not started: no processor chosen (Q-07), no power budget (Q-06), no schematic"
+electronics = "not started: a processor (D-057), a battery (D-058) and the sockets (D-053) are proposed, with a power budget in Claude's sums; no schematic"
 firmware = "not started on the instrument; Sonido, the engine it runs, is the owner's own and exists"
-test_plans = "not started; the hard problems say what needs testing first"
+test_plans = "not started; the hard problems say what needs testing first, and D-050 names the first test: three keys on a bench"
 certification = "not started: the radio and safety marks each market needs"
 plugin = "not started: the free plugin comes before the hardware campaign (D-026)"
 
@@ -510,6 +520,7 @@ plugin = "not started: the free plugin comes before the hardware campaign (D-026
 id = "HP-1"
 title = "The key's motion"
 problem = "Level, quiet and lasting through years of drumming on spring-steel hinges. Hinge fatigue is untested, and bare steel rings, so the stops must be damped."
+audit = "2026-12-19: the arms' and hinges' sizes are not in this file, and the hinge's life depends on them: 0.1 mm steel on a 3 mm hinge is stressed to about 330 MPa, on a 2 mm hinge to about 500 (Claude's sums). The whole stack under a key must also fit in 14 mm; a keyboard built on magnetic switches is 12.8 mm at its front edge (S-42)."
 
 [[hard_problems]]
 id = "HP-2"
@@ -520,6 +531,7 @@ problem = "Weight made from force (a preloaded spring, a click, a soft floor) ra
 id = "HP-3"
 title = "Lights you can read under your hands, in daylight"
 problem = "Lines of light on black keys and lit key fronts are the answer on paper. Nobody has measured them."
+audit = "2026-12-19: on paper a full-white line 1 mm wide under smoke that passes a fifth of the light reads at 10,000 lux, and a dim single colour does not (S-46; the research's own sums). So the 'in the key: dim' state will not be seen in sun. The light must also cross a gap that closes by 4 mm without leaking into the next key."
 
 [[hard_problems]]
 id = "HP-4"
@@ -544,6 +556,18 @@ id = "HP-7"
 title = "A latch under every key"
 conditional = "only if the keys get D-044's discs and D-045's latches"
 problem = "32 latches that never miss a pulse, never rattle while the keys are played, and sit beside each key's disc and coil without upsetting the coil's reading (D-011): a solenoid's magnet or a moving steel part beside the coil changes what it reads. A latch that sticks leaves a key feeling wrong for its track. No keybed is known to do it."
+
+[[hard_problems]]
+id = "HP-8"
+title = "Capture that takes what you meant"
+raised = "2026-12-19, by the audit"
+problem = "Nothing is recorded on purpose: after the fact, the instrument must decide which bars the player meant and where the loop starts, for notes and for sound. No hardware read makes this the only way to record (S-49). A wrong guess loses the take at the moment it matters. D-046 is a first rule; only playing will show whether it is the right one."
+
+[[hard_problems]]
+id = "HP-9"
+title = "A bass that follows the chords and still grooves"
+raised = "2026-12-19, by the audit; it was in the count of 2026-12-16 and had dropped out of this file"
+problem = "Following the chord's root is solved: the Orchid's bass does it, and arranger keyboards have for decades (S-50). A bass line with feel that follows chords played freely, bar by bar, with no library of styles, is not (R-12, D-047)."
 
 # --------------------------------------------------------------------------------------
 # Open questions.
@@ -585,11 +609,13 @@ decides = "how much the jump between rows matters"
 id = "Q-06"
 question = "Battery size and life; the power budget."
 decides = "power"
+found = "The 2026-12-19 audit proposes D-058: two 21700 cells, about 32 Wh, for about 8 to 9 hours of normal play at about 3.5 W (Claude's sums)."
 
 [[open_questions]]
 id = "Q-07"
 question = "Which processor runs Sonido in the instrument."
 decides = "platform, cost, battery life"
+found = "The 2026-12-19 audit proposes D-057: a Rockchip RK3566 that sleeps and never switches off, with a small second processor for keys, knobs and lights. Two gates: Sonido measured on the chip, and waking from sleep shown."
 
 [[open_questions]]
 id = "Q-08"
@@ -601,6 +627,7 @@ research = "2.4-inch 240 x 320 IPS panels are common, from at least six vendors 
 id = "Q-09"
 question = "Connectors and the rest of the inputs and outputs."
 decides = "io"
+found = "The 2026-12-19 audit proposes D-053 (the back panel) and D-048 (a footswitch socket)."
 
 [[open_questions]]
 id = "Q-10"
@@ -646,6 +673,33 @@ id = "Q-17"
 asked = "2026-12-18"
 question = "When the owner plays a beat in, do both hands drum, or does one hand keep another part going beside it, such as a bassline?"
 decides = "D-045's mechanism: one switch for the whole keybed if a beat always has the keys to itself; a latch under each key if a beat shares them with another track."
+found = "The 2026-12-19 audit: the answer costs something only while D-044's discs stay. With D-050 or D-051 no key needs a latch either way."
+
+[[open_questions]]
+id = "Q-18"
+asked = "2026-12-19"
+question = "Which of the audit's further directions is worth more than a paragraph: a row that plays the looped voice or guitar as its own instrument, voices on the microphone that follow the chords, two takes a track with Undo flipping between them, or the wheel strumming a held chord?"
+decides = "where more production power comes from: sampling, sound or arrangement (research/2026-12-19-audit/2-possibility-space.md)"
+
+[[open_questions]]
+id = "Q-19"
+asked = "2026-12-19"
+question = "What should still be there after sleep, after a flat battery, and the next day: nothing, the last set, or several?"
+decides = "storage, and what D-057's sleep must keep"
+found = "Ableton's Move keeps 32 sets and saves by itself; owners complained when the Orchid kept no loops (S-49, S-50)."
+
+[[open_questions]]
+id = "Q-20"
+asked = "2026-12-19"
+question = "When the tempo changes, what should a looped voice or guitar do: stretch to follow, stay as recorded, or hold the tempo where it is?"
+decides = "whether the instrument stretches recorded sound, and the processor's load (D-057)"
+
+[[open_questions]]
+id = "Q-21"
+asked = "2026-12-19"
+question = "Does the hood hold everything asked of it: the sockets (D-053), two cells (D-058), the screen, eight knobs and the main board?"
+decides = "the hood's depth and height (D-003, D-030), and so the body's; a drawing of the hood in section"
+found = "No drawing shows the hood in section. By Claude's sums the sockets take about 140 mm of the back, two cells side by side 43 x 70 mm, and a full-size microphone socket is about 26 mm across and, as recalled, about 35 mm deep, under a face that slopes down. It may all fit only one way round."
 
 # --------------------------------------------------------------------------------------
 # Decision log. Newest decisions may supersede older ones; nothing is deleted.
@@ -1417,6 +1471,249 @@ alternatives = [
   "A motor in every key, so each sound could have its own feel: the most capable, and by far the largest and dearest, since each motor would have to push as hard as the disc resists (Claude's reading).",
 ]
 
+[[decisions]]
+id = "D-046"
+date = "2026-12-19"
+status = "proposed"
+title = "What Capture takes"
+found = "open_area.capture says only that Capture 'loops what both rows just played into their tracks, starting on the bar'. How many bars, from where, and what becomes of a phrase five bars long are not written down. No hardware read makes capture after the fact the only way to record: Ableton's Move and Push catch notes just played, never sound, and keep a record button (S-49). They also have to guess the tempo, which this instrument need not: its clock is already running."
+what = "The clock runs from the first tempo taps on, and the bar lights show it (D-021). A phrase starts with the first note played after two silent bars, or after the last capture. As it grows, the bar lights behind the playhead glow dim red over what Capture would take, so the eye sees it before the thumb moves. Capture keeps whole bars, counted from the bar the phrase began on: the longest run of 1, 2, 4, 8 or 16 that the phrase fills, never longer than the loop (D-014), and the latest such run if the phrase went round more than once. It goes into every track the keys played in those bars. Holding Capture and turning the wheel changes the run before letting go, a bar a step, and the red bars follow (D-034's rule). Undo takes a capture back (D-023). This is a first rule to be tried in the plugin (D-026), not a settled one."
+human = "Play until it sits, glance at the crest, press. Nothing is armed beforehand and nothing is counted in. The red bars are the instrument saying what it heard as the phrase."
+production_power = "Arrangement: every layer of the band is made this way."
+cost = "Nothing: the bar lights and the wheel are there. Software."
+elegance = "The bar lights already count the loop; now they also show the take."
+hard_problem = "HP-8"
+alternatives = [
+  "Always take the whole loop length, 16 bars (D-014): simplest, and wrong for a two-bar drum pattern, which would be kept with 14 bars of whatever came before it.",
+  "A record button pressed before playing, as loop pedals have: certain, and the thing the instrument set out not to need.",
+  "Guess the phrase with no light to show the guess: what D-023 implies now.",
+]
+
+[[decisions]]
+id = "D-047"
+date = "2026-12-19"
+status = "proposed"
+title = "Click an empty track to fill it"
+found = "Three things the owner asked for have no control at revision 8: a ready-made beat (R-13), an automatic bass (R-12), and a loop of the voice or of the line input (R-09, R-10 and the performance behind them); open_area.capture takes the keys only. A track's click mutes it on the next bar (D-016), which means nothing while the track is empty. Walked through the design, four steps of the owner's own performance cannot be done (research/2026-12-19-audit/3-experience.md)."
+what = "A click on an empty track's knob fills it, on the next bar. Drums: its beat starts, the owner's own from the laptop editor or the default (R-13). Bass: an automatic bass starts and follows the chords in the Chords loop, whether Chords is heard or muted (R-12). Mic and Line: the phrase just sung or played loops, taken by D-046's rule from sound the instrument always remembers. Chords, Lead and Pad: as Capture, for that track alone. Once a track holds something its click mutes and unmutes it as before; on Mic and Line the click mutes the loop, and the live voice or guitar is turned down with the knob. Hold a track and press Undo to empty it. As a first answer to which beat: while Drums is held the eight chord keys choose among eight beats, and while Bass is held among eight ways for the bass to move. Playing a beat or a bass line in on the keys stays as it is (D-017) and replaces what the click started."
+human = "Chords looping, one trip to the hood: click Drums, click Bass, and there is a band. Sing a line, click Mic, and it is in the loop. The keys never had to be handed over, so the hands go back to what they were playing."
+production_power = "Arrangement, and sampling: the voice and the guitar become parts like the others."
+cost = "Nothing in parts. Remembering sound takes about 12 MB of memory for each input for 16 bars at 120 beats a minute (Claude's sums: 48 kHz, stereo, 32 bits), which 1 GB holds many times over (D-057)."
+elegance = "No new control. An empty track's ring is dark (D-016); a dark knob now means: click here to start this part."
+hard_problem = "HP-9"
+alternatives = [
+  "Capture alone, with the keys handed to each track first (D-017): what the spec has. Each handover takes two hands, and the beat, the automatic bass, the voice and the guitar still have no way in.",
+  "A row of start keys in the open area: more controls on the face and a second place to look.",
+  "Mic and Line recorded by a key held while singing: a record button by another name.",
+]
+
+[[decisions]]
+id = "D-048"
+date = "2026-12-19"
+status = "proposed"
+title = "A footswitch socket"
+found = "Every loop pedal read is worked by foot, and so is the one box that makes a bass and drums from a guitarist's chords (S-49). The owner's performance loops a guitar, and any press takes a hand off it. A foot was listed on 2026-12-16 as one way to choose a part and never looked into."
+what = "One 6.35 mm socket on the back for a two-switch pedal of the common kind. First switch: fill or capture the track last touched (D-046, D-047). Second switch: Undo. Nothing on the instrument needs the pedal."
+human = "Play sixteen bars of guitar, step, and it loops; the hands never leave the strings. In the hammock there is no pedal and nothing is missing."
+production_power = "Sampling: the guitar gets into the band without stopping."
+cost = "One socket: about 1.80 dollars at 1,000 and 1.50 at 10,000 (Claude's estimate). About 16 mm of the back panel."
+elegance = "A socket, not a control. The face does not change."
+alternatives = [
+  "No pedal: a hand leaves the guitar once the phrase is over. Capture after the fact makes that possible, since the press comes after the playing.",
+  "The second switch mutes the track last touched instead of Undo.",
+  "A pedal by radio: no socket, and a radio the spec does not otherwise need.",
+]
+
+[[decisions]]
+id = "D-049"
+date = "2026-12-19"
+status = "proposed"
+title = "A hold is never a click"
+found = "hood.knobs.click_rule says a press counts as a click only if the knob was not turned. Holding a track to see its sound or to take the wheel (D-017), then letting go, is therefore a click, and the part mutes. A click with a slight twist becomes push-and-turn: the filter moves and the mute is lost. And one click on Master stops the music on the bar while four taps set the tempo (D-019), so the first tap of four is a stop. Players of other instruments report each of these kinds of slip (S-31)."
+what = "A press shorter than about a third of a second, with the knob turned less than about ten degrees, is a click, and that small turn is ignored. A longer press is a hold and never a click, whatever was or was not turned. On Master, a second tap within two seconds cancels the stop the first one asked for and begins the tempo taps. The third of a second and the ten degrees are Claude's starting values, for the mock-up to tune."
+human = "Looking never mutes. A hurried click still mutes. Tapping a tempo never stops the song."
+cost = "Nothing: rules in the firmware."
+elegance = "One sentence each for a click, a hold and a tap, the same on all eight knobs."
+alternatives = [
+  "Leave the rule as it is, and turn something during every hold.",
+  "Mute on a double click: safe, slower, and unlike every mixer.",
+  "A mute key under each knob: eight more keys on the hood.",
+]
+
+[[decisions]]
+id = "D-050"
+date = "2026-12-19"
+status = "proposed"
+title = "Weight from a magnet's drag, in place of the discs and latches"
+would_replace = ["D-044", "D-045"]
+found = "D-044's sums hold: the disc feels like 150 g at the key (checked again). But no keybed read spins a mass under its key; the nearest patent hangs a fixed mass on a lever. The cam loses about a third of the push, the key takes about 50 ms to come back, and D-045 must then free every disc for drums with a latch nobody could find small enough: latching solenoids of the size are over 20 mm long, and shape-memory wire takes about a second (2026-12-19 key research). Together they cost about 19.84 dollars an instrument at 1,000 and 10.11 at 10,000, with 45,000 to 90,000 dollars of tools (Claude's estimates), and D-011's coil must read past them. D-010's key has not been felt without them."
+what = "Take the disc and the latch out. Give each key's carrier a small aluminium fin that passes through the gap of a fixed magnet as the key sinks. The magnet drags on the moving fin: nothing at rest, more the faster the key goes, about 0.35 to 1.8 N for each metre a second (Claude's sums from a magnet maker's formula, S-47; an order of size, not a design). A soft drum tap at 0.3 m/s meets 0.1 to 0.5 N and a hard chord at 1 m/s up to 1.8 N, beside the spring's 0.5 N. The spring, the click and the soft floor stay (D-010). Before any tool is cut, three keys are built on a bench: D-010 alone, D-010 with the drag, and D-010 with D-044's disc. The owner's hands decide between them."
+human = "The keys push back harder the faster they are played, as D-044 wanted, but far less, and with no weight to throw: a firm key, not a small piano's. A light tap stays light, so the same key drums, and every key feels the same whatever it plays."
+production_power = "Sound, through expression, as D-044: resistance to speed gives the hand finer control of loudness. Less of it than a disc gives."
+cost = "A stamped fin and a magnet a key: about 4.80 dollars an instrument at 1,000 and 2.56 at 10,000 (Claude's estimate, not priced), against 19.84 and 10.11. Tools for the keys fall by 42,000 to 85,000 dollars."
+elegance = "One fixed part under each key in place of a disc, a hub, a cam, a latch and its driver. Two hard problems go (HP-6, HP-7)."
+alternatives = [
+  "D-044 and D-045 as proposed: the most felt weight, at the cost above and two hard problems.",
+  "D-010 alone, with no drag: cheapest; the bench says whether anything is missing.",
+  "D-044's disc with one switch for the whole keybed (D-045's second alternative): the weight kept and a thirty-second of the latches; right only if a beat has the keys to itself (Q-17).",
+  "A weighted lever under the hood (D-044's second alternative): proven in every hammer action, and too tall for this body.",
+]
+
+[[decisions]]
+id = "D-051"
+date = "2026-12-19"
+status = "proposed"
+title = "The key from keyboard switches"
+would_replace = ["D-004", "D-010", "D-011", "D-044", "D-045"]
+found = "Every keyboard that reads its keys 8,000 times a second today does it with a magnet in the key and a sensor on the board (S-42). The switches are made by the million: one low-profile kind has 3.5 mm of travel, a 30 g spring, a firing point that can be set anywhere in the travel and moved while playing, and a rating of 100 million presses; a whole keyboard built on it is 12.8 mm tall at its front edge. D-004's level key needs 90,000 to 175,000 dollars of tools (Claude's estimate) and holds three unproven things: its motion (HP-1), its feel (HP-2) and a coil read at this speed (D-011). The first key idea of 2026-12-16 was turned down for its typing-shaped keys, not for its magnets."
+what = "Keep the caps exactly as they are: piano-shaped, 21 mm pitch, 50 mm long, black keys 8.5 mm wide, lines of light (D-006, D-007, D-008, D-012). Under each cap put a low-profile magnetic key switch in a steel plate, read by a sensor on the board. Each white cap gets a greased wire stabiliser along its length, so it sinks level wherever it is pressed; the short black caps need none. The spring's weight is chosen on a bench from what switch makers sell, 30 to 60 g. A soft pad under each stem gives D-010's floor, read as pressure by the same sensor."
+human = "A key that sinks straight down and level, 3.5 mm, smooth, at a weight the owner picks from real switches within a week. Drum mode is what these switches are sold for: a hit fires anywhere in the travel and fires again before the key is up. What goes: the flexure's silence (a stem slides, and a stabiliser can tick until it is greased), the click two thirds down, and half a millimetre of travel."
+production_power = "Sound, through expression: velocity, release and pressure from sensing already proven at this speed."
+cost = "About 24.69 dollars a keybed at 1,000 and 14.20 at 10,000, against 36.11 and 17.25 for the level key with D-050, and 51.15 and 24.80 as proposed (Claude's estimates). Tools: 30,000 to 50,000 dollars for caps and a plate, against 90,000 to 265,000."
+elegance = "The instrument's hardest part becomes a bought one, and the caps the hand meets do not change. HP-1, HP-6 and HP-7 go, and one new problem comes: a 50 mm cap on one stem that neither rattles nor rocks."
+alternatives = [
+  "The level key on flexures (D-004), with D-050: quieter, with its click, and the dearest tools in the instrument.",
+  "The level key read by a magnet and the same cheap sensor instead of a coil: keeps the flexure and drops the least proven part of D-011.",
+  "A switch made to order, with 4 mm of travel, a 50 g spring and a magnetic click: switch makers do this for keyboard brands (recalled, not read); nobody was asked.",
+  "A synth-action keybed bought whole, about 2.95 euros a key (S-38): pivoted, and too deep and too tall for two stacked rows.",
+]
+
+[[decisions]]
+id = "D-052"
+date = "2026-12-19"
+status = "proposed"
+title = "The wheel ticks"
+would_replace = ["D-035"]
+found = "D-035's motor, sensor and wheel stand 17 to 21 mm tall in a body 14 mm tall (HP-5). Nothing sold gives motor-made clicks in 14 mm: the nearest are a research motor with its coils in the circuit board, and a brake 24 mm tall (2026-12-19 key research). The motor is also the least sure price in the parts list."
+what = "Under the wheel, a small tapper of the kind in phones and in Microsoft's Surface Dial (S-51) gives one tick a step: a firm tick a fifth under Key; a lighter one under Voicing, doubled at root position; one a beat a minute under Master; one a sound under a track. Morphing stays smooth and silent. The wheel's press is read by a sprung gap and a magnetic sensor. If a flat motor that fits is found later, D-035 can come back and nothing else changes."
+human = "The hand feels each step and can count fifths without looking, as D-035 wanted. It does not feel a notch to rest in, a stop at the end of a range, or the wheel pushing back: between ticks the wheel spins free."
+cost = "About 3.20 dollars at 1,000 and 1.70 at 10,000 for tapper, driver and press sensing, against 9.25 and 6.00 for motor, driver and gauges (Claude's estimates; the tapper driver's price was read, S-51)."
+elegance = "It fits the body as drawn. HP-5 goes."
+alternatives = [
+  "D-035's motor, with the wheel raised or the floor lowered by 3 to 7 mm: the full feel, and a bump in the body.",
+  "A ring of magnets that makes fixed clicks, switched in and out as one mouse maker does (S-29): real notches, at one spacing only.",
+  "No feel at all, as the wheel is in the canon today: the screen and the ring (D-043) say which step it is on.",
+]
+
+[[decisions]]
+id = "D-053"
+date = "2026-12-19"
+status = "proposed"
+title = "The back panel"
+found = "The spec asks for a microphone input with a preamp, a line input, a stereo output and MIDI clock in (io) and leaves the rest open (Q-09). Instruments that take a singer and a guitarist seriously have 48 volts for condenser microphones and an input a guitar plugs straight into (S-49). Master's hold has a Click level (D-019) and there is nowhere private to hear it. Owners fault the Orchid's small output socket and its lack of clock in (S-50)."
+what = "On the hood's back: a locking microphone socket that takes XLR or 6.35 mm plugs, with 48 volts on a small switch beside it; a 6.35 mm input with a switch for guitar or line; left and right outputs on 6.35 mm, the left alone giving mono (R-09); the footswitch (D-048); headphones on 3.5 mm, which also carry the click; MIDI in and out on 3.5 mm; USB-C for charging, for MIDI and for sound to and from a computer; a power key. No radio."
+human = "A stage microphone, a condenser, a guitar and a pedal all plug straight in. The click is in the player's ears and nobody else's."
+production_power = "Sampling and sound: the quality of everything that comes in."
+cost = "Sockets about 11.60 dollars at 1,000 and 9.62 at 10,000; the 48 volt supply about 3.00 and 2.00 (Claude's estimates; the microphone socket's price was read). About 140 to 155 mm of the 266 mm back panel (Claude's sums)."
+elegance = "Everything on one edge, nothing on the sides (D-018)."
+alternatives = [
+  "No 48 volts: saves about 3 dollars and rules out condenser microphones.",
+  "Plain sockets: saves about 7.90 dollars at 1,000, and feels loose under a plug.",
+  "A microphone built in as well: cents, and no cable in the hammock; with speakers it is HP-4 (Q-01).",
+  "No headphones: the click goes to the audience or is not used.",
+]
+
+[[decisions]]
+id = "D-054"
+date = "2026-12-19"
+status = "proposed"
+title = "A body of metal and glass, and its character"
+found = "The spec gives the body's sizes and no material. R-16 asks for the best of the Orchid and of the Rotation Station made new, R-21 for high quality at the lowest cost, R-22 for a little groovy, a little rock-n-roll and a little psychedelic; nothing had been checked against R-22. One reviewer calls the Orchid's build cheap and plasticky for its price (S-41); a bare circuit board alone is reviewed as toy-like (S-48), and it is a thick clear cover over it that changes that (Claude's reading). The body's cross-section is the same from end to end."
+what = "The body is one aluminium extrusion: floor, front lip, the step under the back row, the hood's back and its sloped face, cut to 266 mm, machined for the screen, knobs, bar lights and sockets, and anodised black. The face over the keys' board and the open area is 4 mm smoked cast acrylic, laser-cut, its legends printed on its back; the circuit board under it is the picture, black, with its gold drawn as art. Two end cheeks of 7 mm cast acrylic close the ends. Then six touches, each to be taken or left on its own: (a) the cheeks in one fluorescent colour, whose cut edges glow with no light of their own; (b) gold op-art in the board, rings round the wheel and a sunburst behind the knobs, kept off the keys' coils; (c) pale sharps on dark naturals, as the Vox Continental reversed its keys; (d) a red jewel lens closing the line of bar lights, lit while capturing; (e) a strip of amplifier covering set into the hood's back, with the name in gold foil; (f) the tray anodised in one deep colour in place of black."
+human = "Cold metal under the palms, a sharp front edge, glass over a lit board. From across a room: a black slab with a line of light, two glowing ends and a red jewel."
+cost = "About 24.10 dollars a body at 1,000 and 16.90 at 10,000, with 2,800 to 9,000 dollars of tools, against 9.25 and 6.70 for moulded plastic with 12,000 to 50,000 of tools (Claude's estimates; no quote exists for a part this size). The same money in a run of 1,000; about 10 dollars more an instrument in a run of 10,000. Touches: (a) 1.50 the pair, (b) about 0.72 a board, (c) nothing, (d) 1.00, (e) 2.60, (f) nothing. About 0.8 kg of shell."
+elegance = "One die makes the whole shape. The board the instrument needs anyway becomes its face."
+note = "Touch (c) changes how D-012's lights look on the sharps, which would glow whole instead of showing a line. It needs the owner's yes on its own."
+alternatives = [
+  "Moulded plastic, textured: cheapest in a run of 10,000, and the Orchid's weak point.",
+  "Bent sheet aluminium: no tools at all, rounded bends, the look of an amplifier chassis.",
+  "Milled from solid: the finest, at 70 to 150 dollars a body.",
+  "A clear face in place of smoked: more of the Rotation Station, and every solder joint on show.",
+  "Walnut end cheeks in place of acrylic: 3 to 6 dollars the pair.",
+]
+
+[[decisions]]
+id = "D-055"
+date = "2026-12-19"
+status = "proposed"
+title = "Cheaper parts the player never meets"
+found = "Four parts can be swapped for cheaper ones without changing anything the spec says the player sees, hears or feels (2026-12-19 parts research)."
+what = "(a) Lights: plain colour lights driven in a grid by fast driver chips, 29,000 dimming cycles a second, in place of lights with a chip in each, which dim at 1,000 to 4,000 and draw 50 to 95 mA in all while dark (S-43); the key lines on their own driver, in a brighter package. (b) Knobs: two plain magnetic sensors under each knob's magnet, read by the second processor, in place of an angle-sensor chip; still contactless (D-015). (c) Microphone preamp: two quiet transistors and an op-amp in place of a preamp chip, in the same noise class on paper. (d) The battery pack bought from a maker that already holds the shipping test reports."
+human = "Nothing changes under the hands. The lights get better: no bands on a phone's video, as D-012 asks."
+cost = "Saves about 12.89 dollars an instrument at 1,000 and 9.04 at 10,000, and 11,000 to 17,000 dollars of battery testing (Claude's estimates)."
+elegance = "Fewer kinds of chip, and nothing awake while the lights are dark."
+alternatives = [
+  "Lights with a chip in each: simpler wiring, and flicker on video.",
+  "Mechanical knob encoders: about the same price now, and worn out in 30,000 turns (S-08).",
+  "A preamp chip: about 4 dollars more, and less to get wrong.",
+]
+
+[[decisions]]
+id = "D-056"
+date = "2026-12-19"
+status = "proposed"
+title = "Under a hold, the screen names the eight knobs"
+found = "While a track or Master is held the knobs mean other things (D-017, D-019). hood-states.png draws their labels changing, which printed labels cannot do. D-015 names only the one knob being touched."
+what = "While a track or Master is held, the screen's middle shows the eight knobs as two groups of four, left and right, in the order the knobs sit either side of the screen, each with its name under the hold and its value as a bar; the held knob shows the track's name and its sound. Let go and the staff is back (D-032)."
+human = "The names are where the eyes already are, in the order the knobs are in. Nothing to learn by heart."
+cost = "Nothing: a drawing rule."
+elegance = "It is D-032's own rule, 'while something is being changed, that thing instead', applied to a hold."
+alternatives = [
+  "Names only for the knob being touched (D-015): one at a time, found by feeling for it.",
+  "A line of small lit labels under the knobs: more parts, and clutter on the hood.",
+  "Printed labels for the held meanings beside the track names: they cannot be right for both Master and a track.",
+]
+
+[[decisions]]
+id = "D-057"
+date = "2026-12-19"
+status = "proposed"
+title = "A processor that sleeps and never switches off"
+found = "Sonido's worst case here, seven parts with a reverb each, comes to about 2.4 to 3.5 processor cores of the Cortex-A55 kind (Claude's sums from two timings in the engine's notes; to be measured). Instruments built on a microcontroller start at once and are shallow; those built on Linux are deep and start slowly. A processor that sleeps with its memory alive wakes in about a second. Raspberry Pi's modules cannot sleep that way and rose in price in 2026; the chip of the handheld that Sonido has run on is too weak for the worst case and hard to buy (S-44; 2026-12-19 electronics research)."
+what = "A Rockchip RK3566, four cores at 1.8 GHz, on the main board with its own power chip (RK817: supply rails, charger, battery gauge, clock), 1 GB of memory and 8 GB of storage, running Linux with a real-time kernel. The power key puts it to sleep, never off, so the loops and the layout are still there when it wakes. A small second processor (RP2350) reads the keys, knobs and wheel, drives the lights, and lights the keys within a twentieth of a second of the power key while the main one wakes. Two gates before this is canon: Sonido's worst case measured on a cheap RK3566 board, and waking from sleep shown with sound, screen and USB alive. If the first fails, the next chip up (RK3576), not a bought module."
+human = "Press the key and play: lights at once, sound in about a second, and last night's loop still there."
+production_power = "Sound: room for seven parts and their effects at once."
+cost = "About 24.54 dollars for processor, memory, storage and power chip at 1,000 and 20.30 at 10,000, and 1.30 and 1.10 for the second processor (Claude's estimates; two of the prices were read, S-44). A bought module would cost 18 to 43 dollars more. Laying out the board is 15,000 to 40,000 dollars of a design house's time, once (Claude's estimate)."
+elegance = "One board. The player never sees it start."
+alternatives = [
+  "Two fast microcontrollers and no Linux: on in a third of a second, a third of the power, and a third to a half of the sound, so thinner effects.",
+  "A Raspberry Pi Compute Module: the easiest board; it cannot sleep and wake at once, and it is dearer.",
+  "The eight-core RK3576: about 9 dollars more, for headroom the sums may not need.",
+]
+
+[[decisions]]
+id = "D-058"
+date = "2026-12-19"
+status = "proposed"
+title = "Two cells in the hood"
+found = "By Claude's sums the instrument draws about 3.5 W in normal play and 5.6 W with the screen at full brightness, 48 volts on and every part busy (2026-12-19 electronics research). Rivals state 4 hours (Ableton's Move, Akai's MPC Live III), 6 (Synthstrom's Deluge) and 16 (the OP-XY) (S-49, S-50)."
+what = "Two 21700 lithium cells side by side in the hood, about 32 Wh and 140 g, bought as a finished pack with its protection and its shipping reports. Charged through USB-C at 5 volts, about three hours from empty. About 8 to 9 hours of normal play and 5 to 6 of hard play (Claude's sums). Asleep, weeks."
+human = "An afternoon in the hammock and an evening's set on one charge."
+cost = "About 15 dollars at 1,000 and 11 at 10,000 (Claude's estimate; a name-brand cell is 7.99 dollars one-off, S-45)."
+elegance = "Round cells suit the hood's height. The 14 mm body under the keys is too thin for a useful flat one."
+note = "Whether the hood holds two cells beside the sockets, the screen and the knobs is Q-21."
+alternatives = [
+  "One cell: saves about 5 dollars and 70 g; about 4.5 hours.",
+  "Three cells: about 12 hours; the hood has not been shown to hold them.",
+  "A flat cell under the keys: nothing in the hood, and no room for it in 14 mm with the keys' travel above.",
+]
+
+[[decisions]]
+id = "D-059"
+date = "2026-12-19"
+status = "proposed"
+title = "What the keys play when it wakes"
+found = "The spec says how a row is given to a track (D-017). It does not say what the rows play before anyone has done that, nor which track the chord keys and chords in the key act on."
+what = "It wakes as it slept: the same loops, splits, sounds, key and tempo (D-057). The first time, and after a flat battery, both rows play Chords, in C, with the clock stopped and nothing looping. The chord keys and chords in the key act on whichever track a key is playing, except Drums, where they do nothing."
+human = "Pick it up and the first thing under the fingers is chords, which is how the owner's performance begins. Bare keys are single notes, so a tune needs no handover either."
+cost = "Nothing."
+elegance = "One sentence says what the instrument is before it is anything else."
+alternatives = [
+  "Front row Bass, back row Chords: a band at once, and the left hand's chord across both rows (D-002) is cut in two.",
+  "The back row's top eight keys on Lead from the start: a tune has its own sound, in very few keys.",
+  "Always wake blank: nothing to remember, and last night's idea is gone.",
+]
+
 # --------------------------------------------------------------------------------------
 # Sources. Web pages were read through a summarising page reader; check a figure at its
 # source before relying on it.
@@ -1642,3 +1939,70 @@ url = "https://telepathicinstruments.com/products/orchid-orc-1"
 id = "S-41"
 what = "MusicRadar review of the Orchid: 'The keyboard feels cheap and lightweight'"
 url = "https://www.musicradar.com/music-tech/digital-synths/telepathic-instruments-orchid-orc-1-review"
+
+[[sources]]
+id = "S-42"
+what = "Keys read by magnets, as gaming keyboards build them: NuPhy's Air75 HE (12.8 mm tall at the front, 18.4 at the back, read 8,000 times a second, plate-mounted stabilisers, US$129.95); Gateron's low-profile Magnetic Jade switch (3.5 mm of travel, 30 g, a firing point anywhere from 0.1 to 3.3 mm, 100 million presses); Keychron on how such keyboards work"
+url = "https://nuphy.com/collections/vendors/products/nuphy-air75-he-magnetic-switch-gaming-keyboard"
+also = ["https://www.thockking.com/products/gateron-magnetic-jade-he-low-profile-lp-switches", "https://keychron.com/blogs/news/hall-effect-keyboard"]
+note = "Read for the 2026-12-19 audit; research/2026-12-19-audit/agents/keybed-and-making.md and key-feasibility.md."
+
+[[sources]]
+id = "S-43"
+what = "Light drivers: Lumissil's IS31FL3741A and IS31FL3743B dim at 29 kHz and draw about 1 to 2 millionths of an amp shut down; lights with a chip in each (SK6805) dim at 1 kHz, or 4 kHz in the smallest, and draw 0.3 to 0.5 mA each while dark"
+url = "https://www.mouser.com/datasheet/2/198/IS31FL3743B_DS-1949553.pdf"
+also = ["https://static6.arrow.com/aropdfconversion/e21cec1178a749ffdf4a660493770bb9c510cceb/is31fl3741.pdf", "https://www.lcsc.com/product-detail/C2890035.html", "https://www.mikrocontroller.net/attachment/676735/SK6805-EC10-000_REV.01_EN.pdf"]
+note = "research/2026-12-19-audit/agents/ui-parts.md."
+
+[[sources]]
+id = "S-44"
+what = "Processors: Raspberry Pi's Compute Module 5 from US$67.50 and its price rises of February 2026; Rockchip's RK817-5 power chip at US$1.54; the RP2350A at US$0.80 on a reel; the RK3326 out of stock. No price for the RK3566 could be read"
+url = "https://raspberrypi.com/products/compute-module-5"
+also = ["https://raspberrypi.com/news/more-memory-driven-price-rises", "https://www.lcsc.com/product-detail/C5179490.html", "https://www.raspberrypi.com/news/rp2350-now-available-to-buy/", "https://www.lcsc.com/product-detail/C5182195.html"]
+note = "research/2026-12-19-audit/agents/electronics-core.md. That Raspberry Pi's modules cannot sleep with their memory alive is recalled there, not read."
+
+[[sources]]
+id = "S-45"
+what = "Battery: Molicel's P45B 21700 cell (4.5 Ah, 70 g, 21.55 x 70.15 mm, US$7.99 one-off); what testing a battery pack of one's own design costs (UN 38.3 about US$5,000 to 7,000, IEC 62133 about US$6,000 to 10,000)"
+url = "https://www.18650batterystore.com/products/molicel-p45b"
+also = ["https://www.epectec.com/batteries/battery-pack-certifications.html"]
+
+[[sources]]
+id = "S-46"
+what = "Hewlett-Packard Application Note 1015: what makes a lit display readable in sunlight (contrast against the lit background, and dark filters over the light)"
+url = "https://www.hpmemoryproject.org/an/pdf/an_1015.pdf"
+note = "The sums for a 1 mm line under smoked plastic are the research's own; research/2026-12-19-audit/agents/key-feasibility.md."
+
+[[sources]]
+id = "S-47"
+what = "K&J Magnetics on eddy-current brakes: the drag of a magnet on a moving sheet of metal, and a formula for its size"
+url = "https://www.kjmagnetics.com/blog/eddy-current-brakes"
+note = "An order-of-size sum only; research/2026-12-19-audit/agents/key-feasibility.md."
+
+[[sources]]
+id = "S-48"
+what = "Bodies and finishes: what an aluminium extrusion costs (Gabrian); JLCPCB's price for gold over more than 30 percent of a board; Sound On Sound on Teenage Engineering's Pocket Operators, 'a bare skeleton circuit board' of 'toy-like construction'; Reverb's history of the Vox Continental (reversed keys, orange lid, chrome legs)"
+url = "https://www.gabrian.com/cost-of-custom-aluminum-extrusions/"
+also = ["https://jlcpcb.com/help/article/in-what-cases-will-there-be-charged-extra", "https://www.soundonsound.com/reviews/teenage-engineering-pocket-operators", "https://reverb.com/news/a-history-of-the-vox-continental-combo-organ"]
+note = "research/2026-12-19-audit/agents/body-and-finish.md. No page on Negative's Rotation Station was found."
+
+[[sources]]
+id = "S-49"
+what = "Loopers and band boxes on sale in December 2026: Boss RC-505mkII (48 volts, 1 megohm instrument inputs, five faders); DigiTech Trio+ manual (worked by foot; bass and drums made from a guitar's chords, one chord a beat); Ableton Move manual and shop page (Capture catches notes, not sound; a microphone or guitar needs an outside preamp; 4 hours); Sound On Sound's review of the Akai MPC Live III; Synthstrom's Deluge (6 hours); Loopy Pro's App Store page (sound captured after the fact)"
+url = "https://www.boss.info/US/products/rc-505mk2/"
+also = ["https://www.juno.co.uk/downloads/manual/599334-01U.pdf/", "https://www.ableton.com/en/move/manual/", "https://ableton.com/shop/move/", "https://www.soundonsound.com/reviews/akai-mpc-live-iii", "https://synthstrom.com/product/deluge/", "https://apps.apple.com/app/id1492670451"]
+note = "research/2026-12-19-audit/agents/market-loop-bands.md, which says what was read of each."
+
+[[sources]]
+id = "S-50"
+what = "Chord instruments on sale in December 2026: Future Music's review of the Orchid (chords kept inside one octave, a bass that follows the chord's root, 20 fixed beats, no clock in, a small output socket); Roland's GO:KEYS 5 (a microphone input with harmony voices, parts that mute); Sound On Sound's review of the OP-XY (16 hours, a built-in microphone, US$2,299)"
+url = "https://futuremusic.com/2026/08/telepathic-instruments-orchid-orc-1-review/"
+also = ["https://www.roland.com/us/products/gokeys_5/", "https://www.soundonsound.com/reviews/teenage-engineering-op-xy?amp"]
+note = "research/2026-12-19-audit/agents/market-chords.md, which says what was read of each."
+
+[[sources]]
+id = "S-51"
+what = "A tapper under a dial: iFixit's teardown of Microsoft's Surface Dial; the DRV2605L tapper driver at US$2.30"
+url = "https://www.ifixit.com/Teardown/Microsoft+Surface+Dial+Teardown/74808"
+also = ["https://www.lcsc.com/product-detail/C425927.html"]
+note = "research/2026-12-19-audit/agents/key-feasibility.md and ui-parts.md."

@@ -18,6 +18,7 @@ New here? Read [`HANDOFF.md`](HANDOFF.md) first, then the [spec sheet](spec/SHEE
 | `tools/spec.js` | Loads the spec for the drawing scripts. |
 | `tools/sheet.py`, `tools/sheet-pdf.js` | Render the spec sheet from the spec, and print it to PDF. `check.py` fails if the sheet no longer matches the spec. |
 | `tools/colours.py` | Measures the colours: the tracks' against the chords' and against each other, under normal sight and simulated colour blindness, and the screen's contrast. `check.py` runs it, and it fails if the numbers a decision states differ from what it measures. |
+| `tools/parts.py` | Renders the costed parts list, `research/2026-12-19-audit/parts.md`, from `parts.toml` beside it, and works out its sums. With `--check` it fails if the list is stale. |
 
 ## How a change gets made
 
@@ -36,6 +37,7 @@ The statuses are `owner` (the owner decided or asked for it, quoted in the decis
 python3 tools/sheet.py             # spec/SHEET.md and spec/sheet.html, from the spec
 node tools/sheet-pdf.js            # spec/sheet.pdf, from spec/sheet.html
 python3 tools/check.py             # fails on a stale sheet, a wrong derived value or a dangling reference
+python3 tools/parts.py             # the costed parts list, from research/2026-12-19-audit/parts.toml
 DSF=2 node drawings/face.js        # the face, the side and one key cut through
 DSF=2 node drawings/hood.js        # the hood at rest, holding a track, holding Master
 DSF=2 node drawings/bars.js        # the bar-light options (decision D-021, decided)
@@ -59,4 +61,5 @@ You need Python 3.11 or newer and Node with Playwright and its Chromium.
 | Engineering change orders | `[[decisions]]` |
 | Drawings with a revision mark | `drawings/`, each marked with the spec revision it came from |
 | Research and review records | `research/` |
-| Bill of materials, CAD, electronics, firmware, test plans, certification | not started; `[deliverables]` in the spec keeps the state of each |
+| Bill of materials | `research/2026-12-19-audit/parts.md`, started: every part priced at 1,000 and at 10,000, mostly by estimate |
+| CAD, electronics, firmware, test plans, certification | not started; `[deliverables]` in the spec keeps the state of each |

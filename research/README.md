@@ -1,6 +1,6 @@
 # Research
 
-The reports the design rests on, as research agents handed them back. Only local file paths were removed. They are evidence, not design: what the instrument is lives in `spec/instrument.toml`, and its `[[sources]]` are the citations of record. Check a figure at its source before relying on it.
+The reports the design rests on, as research agents handed them back, and the audit of 2026-12-19, which Claude wrote from seven of them. Only local file paths were removed. They are evidence, not design: what the instrument is lives in `spec/instrument.toml`, and its `[[sources]]` are the citations of record. Check a figure at its source before relying on it.
 
 | File | What it covers | Where it went |
 |---|---|---|
@@ -12,6 +12,7 @@ The reports the design rests on, as research agents handed them back. Only local
 | `2026-12-17-second-review-of-revision-4.md` | An independent review of the same revision | Revision 5 |
 | `2026-12-18-key-widths-and-mechanisms.md` | Key widths against standards and finger sizes, pivots against level keys, felt mass, hinges, prices, reviews | D-007, D-008, D-010, D-044, HP-6, S-32 to S-41 |
 | `2026-12-18-key-widths-and-mechanisms-notes.md` | Every claim behind the report above, with its URL and exact quote | The report above |
+| `2026-12-19-audit/` | The audit the owner asked for on 2026-12-19, written by Claude from the reports beside it: `1-design.md`, `2-possibility-space.md`, `3-experience.md`, `4-only-this.md`, `5-cost.md`; the costed parts list `parts.md`, rendered from `parts.toml` by `tools/parts.py`; and in `agents/` seven research reports as handed back (the key's feasibility, the keybed and making it, lights and sensors, processor and power, body and finish, and two on what is on sale) | D-046 to D-059, HP-8, HP-9, Q-18 to Q-21, S-42 to S-51 |
 
 ## Reading the tags
 

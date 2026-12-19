@@ -267,18 +267,21 @@ def build(spec: dict, text: str) -> list:
         tally[d["status"]] = tally.get(d["status"], 0) + 1
     hp = spec["hard_problems"]
     certain = [h for h in hp if "conditional" not in h]
+    answered = sum(1 for q in spec["open_questions"] if q.get("answer"))
     B.append(("h", 1, "Spec sheet"))
     B.append(("p", " ".join(spec["summary"].split()), "lead"))
     B.append(("p", f"Revision {spec['revision']}, {spec['updated']}. Name: {spec['name']}. Rendered from "
               "spec/instrument.toml by tools/sheet.py; never edited by hand. Where this sheet and the spec "
               "differ, the spec is right.", "meta"))
     B.append(("p", f"{len(spec['decisions'])} decisions: " + ", ".join(f"{n} {s}" for s, n in sorted(tally.items()))
-              + f". {len(spec['requirements'])} requirements in the owner's words. {len(spec['open_questions'])} open "
-              f"questions. {len(hp)} hard problems, {len(certain)} of them certain and {len(hp) - len(certain)} only "
-              "if an option that causes them is taken.", "meta"))
+              + f". {len(spec['requirements'])} requirements in the owner's words. {len(spec['open_questions'])} "
+              f"questions, {len(spec['open_questions']) - answered} open and {answered} answered. {len(hp)} hard problems, "
+              f"{len(certain)} of them certain and {len(hp) - len(certain)} only if an option that causes them is taken.",
+              "meta"))
     B.append(("table", ["Status", "Means"], [[("status", s), w] for s, w in STATUS_WORDS.items()], ["22%", "78%"]))
-    B.append(("p", "Sizes are in millimetres and weights in grams unless a name says otherwise. A part's status "
-              "covers every line in it; the decisions it rests on carry their own.", "note"))
+    B.append(("p", "Sizes are in millimetres and weights in grams unless a name says otherwise. A line carries its "
+              "part's status, unless it names the decision or the open question it rests on: then it carries that one's.",
+              "note"))
 
     # at a glance
     body, keys, hood, oa = spec["body"], spec["keys"], spec["hood"], spec["open_area"]
@@ -298,7 +301,7 @@ def build(spec: dict, text: str) -> list:
                      f"{keys['travel']} mm travel", keys["status"], refs(["D-006", "D-007", "D-008"])),
         ("Mechanism", keys["mechanism"]["guide"], keys["mechanism"]["status"], refs(keys["mechanism"]["decision"])),
         ("Feel", f"{feel['force_from_top']} g from the top, {feel['force_rise']}; {feel['click']}",
-         feel["status"], refs([feel["decision"]] + feel.get("pending", []))),
+         feel["status"], refs(feel["decision"]) + ("; pending: " + refs(feel["pending"]) if feel.get("pending") else "")),
         ("Sensing", f"{sens['method']}; {sens['rate_per_key_hz']} readings a second per key; "
                     + ", ".join(sens["outputs"]), sens["status"], refs(sens["decision"])),
         ("Key lights", spec["lights"]["per_key"], spec["lights"]["status"], refs(spec["lights"]["decisions"])),
@@ -332,6 +335,22 @@ def build(spec: dict, text: str) -> list:
     # the design, part by part
     B.append(("h", 2, "The design, part by part"))
 
+    questions = {q["id"]: q for q in spec["open_questions"]}
+
+    def row_status(path: str, k: str, v, st: str) -> str:
+        """A line that names the decisions it rests on carries their status, where they agree; a line
+        that names only unanswered questions is open. Otherwise it carries its part's."""
+        if st == "reference":
+            return st
+        said = value_text(k, v) + " " + notes.get(f"{path}.{k}", "")
+        ds = {decisions[i]["status"] for i in re.findall(r"\bD-\d{3}\b", said) if i in decisions}
+        qs = [questions[i] for i in re.findall(r"\bQ-\d{2}\b", said) if i in questions]
+        if len(ds) == 1:
+            return ds.pop()
+        if not ds and qs and not any(q.get("answer") for q in qs):
+            return "open"
+        return st
+
     def part(path: str, node: dict, status: str, level: int, title: str):
         st = "reference" if path in REFERENCE else node.get("status", status)
         B.append(("h", level, title))
@@ -359,7 +378,7 @@ def build(spec: dict, text: str) -> list:
                 continue
             text_v = value_text(k, v)
             note = notes.get(f"{path}.{k}")
-            rows.append([human(k), text_v + (f" ({note})" if note else ""), ("status", st)])
+            rows.append([human(k), text_v + (f" ({note})" if note else ""), ("status", row_status(path, k, v, st))])
         B.append(("p", " ".join(line), "meta"))
         if rows:
             B.append(("table", ["Item", "Value", "Status"], rows, ["24%", "64%", "12%"]))
@@ -417,7 +436,7 @@ def build(spec: dict, text: str) -> list:
     # decisions
     B.append(("h", 2, "Decision log"))
     B.append(("p", "What each decision decides. Its reasons, costs, alternatives and the owner's words are in the spec.", "note"))
-    def decides(d):
+    def decided(d):
         if d.get("what"):
             return d["what"]
         chosen = next((o for o in d.get("options", []) if o["id"] == d.get("decided")), None)
@@ -426,6 +445,15 @@ def build(spec: dict, text: str) -> list:
         if d.get("why"):
             return d["why"]
         return "In the owner's words: “" + d["owner_quote"] + "”" if d.get("owner_quote") else ""
+
+    def decides(d):
+        out = [decided(d)]
+        if d.get("amended_by"):                         # what has changed it since, so an old wording is not read as current
+            note = d.get("amendment_note")
+            out.append("Amended since by " + refs(d["amended_by"]) + (": " + note[0].lower() + note[1:] if note else "."))
+        if d.get("superseded_by"):
+            out.append("Replaced by " + refs(d["superseded_by"]) + ".")
+        return " ".join(o for o in out if o)
     B.append(("table", ["Id", "Status", "Date", "Decision", "What it decides"],
               [[d["id"], ("status", d["status"]), d["date"], d["title"], decides(d)]
                for d in spec["decisions"]],
@@ -434,7 +462,8 @@ def build(spec: dict, text: str) -> list:
     # sources
     B.append(("h", 2, "Sources"))
     B.append(("table", ["Id", "Source", "Where"],
-              [[s["id"], s["what"], ("link", s["url"]) if s.get("url") else s.get("where", "")]
+              [[s["id"], s["what"] + (" Note: " + s["note"] if s.get("note") else ""),
+                ("link", s["url"]) if s.get("url") else s.get("where", "")]
                for s in spec["sources"]], ["7%", "58%", "35%"]))
     return B
 

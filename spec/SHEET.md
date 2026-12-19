@@ -4,7 +4,7 @@ A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on w
 
 Revision 8, 2026-12-19. Name: untitled. Rendered from spec/instrument.toml by tools/sheet.py; never edited by hand. Where this sheet and the spec differ, the spec is right.
 
-45 decisions: 14 owner, 30 proposed, 1 superseded. 22 requirements in the owner's words. 17 open questions. 7 hard problems, 3 of them certain and 4 only if an option that causes them is taken.
+45 decisions: 14 owner, 30 proposed, 1 superseded. 22 requirements in the owner's words. 17 questions, 15 open and 2 answered. 7 hard problems, 3 of them certain and 4 only if an option that causes them is taken.
 
 | Status | Means |
 |---|---|
@@ -15,7 +15,7 @@ Revision 8, 2026-12-19. Name: untitled. Rendered from spec/instrument.toml by to
 | rejected | the owner said no |
 | reference | a fact about another instrument, for comparison; not design |
 
-*Sizes are in millimetres and weights in grams unless a name says otherwise. A part's status covers every line in it; the decisions it rests on carry their own.*
+*Sizes are in millimetres and weights in grams unless a name says otherwise. A line carries its part's status, unless it names the decision or the open question it rests on: then it carries that one's.*
 
 ## At a glance
 
@@ -26,7 +26,7 @@ Revision 8, 2026-12-19. Name: untitled. Rendered from spec/instrument.toml by to
 | Keys | 32 keys in two identical rows: front C3 to B3, back C4 to G5, the back row 8 mm higher | proposed | D-001 (owner), D-005 (owner), D-009 (proposed) |
 | Key size | 21 mm white pitch (147 mm octave), 50 mm long; black keys 8.5 mm wide and 6.5 mm high; 4 mm travel | proposed | D-006 (owner), D-007 (proposed), D-008 (proposed) |
 | Mechanism | Two short steel arms with spring-steel hinges form a parallelogram, so the key sinks level with no pivot. Nothing slides, so nothing rattles. | proposed | D-004 (proposed) |
-| Feel | 50 g from the top, nearly even to the bottom; two small magnets pass each other about two thirds down: a soft click, about where a piano's hammer lets go | proposed | D-010 (proposed), D-044 (proposed), D-045 (proposed) |
+| Feel | 50 g from the top, nearly even to the bottom; two small magnets pass each other about two thirds down: a soft click, about where a piano's hammer lets go | proposed | D-010 (proposed); pending: D-044 (proposed), D-045 (proposed) |
 | Sensing | a flat coil in the circuit board reads the height of each key's steel carrier (inductive sensing); 8000 readings a second per key; velocity, release velocity, pressure (into the soft floor) | proposed | D-011 (proposed) |
 | Key lights | one LED lights a line along the key and down its front face, so a hand does not hide it | proposed | D-012 (proposed), D-013 (proposed) |
 | Tracks | Drums, Bass, Chords, Lead, Pad, Mic, Line, and Master; loops are 16 bars by default | proposed | D-024 (proposed), D-014 (owner) |
@@ -69,7 +69,7 @@ Status: proposed. Rests on D-005 (owner), D-006 (owner), D-008 (proposed), D-018
 | Cheek | 7 (side wall) | proposed |
 | Front lip | 4 | proposed |
 | Back wall | 2 | proposed |
-| Side controls | none (the side volume wheel was cut, D-018) | proposed |
+| Side controls | none (the side volume wheel was cut, D-018) | **owner** |
 
 #### The Orchid, for reference
 
@@ -89,9 +89,9 @@ Status: proposed. Rests on D-001 (owner), D-002 (owner), D-004 (proposed), D-005
 | Item | Value | Status |
 |---|---|---|
 | Layout | two rows of piano-pattern keys, the back row raised, lined up note for note an octave higher | proposed |
-| Rows identical | yes (D-005, owner) | proposed |
+| Rows identical | yes (D-005, owner) | **owner** |
 | White pitch | 21 (white key centre to centre; a piano is 23.6 (D-008)) | proposed |
-| Key length | 50 (every key, both rows (D-006, owner)) | proposed |
+| Key length | 50 (every key, both rows (D-006, owner)) | **owner** |
 | White front | 25 (white key front, before the black keys start) | proposed |
 | Black length | 25 | proposed |
 | Black width | 8.5 (straight-sided, rounded top edges (D-007)) | proposed |
@@ -204,7 +204,7 @@ Status: proposed. Rests on D-024 (proposed). Proposals pending: D-041 (proposed)
 | Line | `#e9d8a6` | proposed |
 | Capturing colour | `#ff3b30` | proposed |
 | Muted colour | `#8a8a94` | proposed |
-| Loop length bars | 16 (default (D-014, owner); changeable under Master (Bars)) | proposed |
+| Loop length bars | 16 (default (D-014, owner); changeable under Master (Bars)) | **owner** |
 
 #### Master
 
@@ -221,8 +221,8 @@ Status: proposed. Rests on D-003 (owner), D-015 (proposed), D-016 (proposed), D-
 
 | Item | Value | Status |
 |---|---|---|
-| Shape | a raised strip across the back, its face sloped toward the player, like the Orchid's; controls sit below its crest so nothing snags (D-003, owner) | proposed |
-| Depth | 48 (44 until revision 3; 4 mm more for the 2.4-inch screen's glass (D-030, owner)) | proposed |
+| Shape | a raised strip across the back, its face sloped toward the player, like the Orchid's; controls sit below its crest so nothing snags (D-003, owner) | **owner** |
+| Depth | 48 (44 until revision 3; 4 mm more for the 2.4-inch screen's glass (D-030, owner)) | **owner** |
 | No faders | yes | proposed |
 | No touchscreen | yes | proposed |
 
@@ -234,7 +234,7 @@ Status: proposed. Rests on D-015 (proposed).
 |---|---|---|
 | Count | 8 | proposed |
 | Diameter | 16 | proposed |
-| Pitch | 25.1 (centre to centre; 26 until revision 3; closed up for the 2.4-inch screen (D-030, owner)) | proposed |
+| Pitch | 25.1 (centre to centre; 26 until revision 3; closed up for the 2.4-inch screen (D-030, owner)) | **owner** |
 | Pitch minimum | 25 (US military guidance (S-10); tools/check.py holds every option to it) | proposed |
 | Ring LEDs | 15 | proposed |
 | Ring arc degrees | 270 | proposed |
@@ -318,7 +318,7 @@ Status: proposed. Rests on D-015 (proposed), D-025 (proposed), D-034 (proposed),
 | Touch | nothing presses or holds the screen; D-034 gives those jobs to a Key key and the wheel | proposed |
 | Glass mount | under the light board (D-037: the glass sits under the board that carries the knobs' lights) | proposed |
 | Window margin | 0.5, 2 (D-037: the window in that board is larger than the picture by this much at the sides and the back, and at the front edge) | proposed |
-| Daylight | open (Q-08): standard IPS panels of this size give about 350 nits; bright versions reach 850 to 1200, about where a screen starts to hold up outdoors (S-30); nothing should depend on the screen in full sun | proposed |
+| Daylight | open (Q-08): standard IPS panels of this size give about 350 nits; bright versions reach 850 to 1200, about where a screen starts to hold up outdoors (S-30); nothing should depend on the screen in full sun | open |
 
 ### Open area
 
@@ -554,7 +554,7 @@ Status: open.
 | D-019 | proposed | 2026-12-17 | Knob 8 is Master | Turn for volume; click to start or stop on the bar; tap four times to set the tempo. Hold it and the other knobs become Tempo, Swing, Bars, Mic in, Line in, Click and Lights. |
 | D-020 | proposed | 2026-12-17 | No faders, no touchscreen | Faders break in shipping (some EP-133s arrived with broken ones); a touchscreen is a menu. |
 | D-021 | **owner** | 2026-12-17 | Bar indicator on the hood crest | Option B: 64 lights in 16 groups of four, with a small gap between bars. |
-| D-022 | superseded | 2026-12-17 | The compass | A watch-size round screen inside a turning ring with 12 clicks. One click moves the whole band a fifth; pressing it turns chords in the key on or off. The screen names the chord, the key, a touched knob, a sound being chosen, and the tempo while it is set. No menus. |
+| D-022 | superseded | 2026-12-17 | The compass | A watch-size round screen inside a turning ring with 12 clicks. One click moves the whole band a fifth; pressing it turns chords in the key on or off. The screen names the chord, the key, a touched knob, a sound being chosen, and the tempo while it is set. No menus. Replaced by D-030 (owner), D-032 (owner). |
 | D-023 | proposed | 2026-12-17 | The open area | A capture bar under either thumb, undo above it, the Orchid's eight chord types (tap to set, hold to use while held), a clicky voicing roller, and a 44 mm morph wheel that also senses pressing down. |
 | D-024 | proposed | 2026-12-17 | Seven tracks and their colours | Drums, Bass, Chords, Lead, Pad, Mic, Line; Master white; red while capturing; grey when muted. |
 | D-025 | proposed | 2026-12-17 | No menus on the device | Anything that would need a menu lives in Sonido's browser editor on a laptop. |
@@ -562,10 +562,10 @@ Status: open.
 | D-027 | **owner** | 2026-12-17 | A canonical spec, and no drift | This file is the source of truth. Changes are proposed and weighed (for the human playing, production cost and elegance), recorded here, and approved by the owner before they reach the design sections or the drawings. Drawings are rendered from this file. |
 | D-028 | proposed | 2026-12-17 | The screen always shows a staff | The compass screen always shows a staff with the key signature and the notes sounding now: the chord, and whatever is being pressed. The chord's name and Roman numeral sit with it; a touched knob's name or a sound's name appears over it for as long as it is touched or chosen. |
 | D-029 | proposed | 2026-12-17 | Inversions named as you roll the voicing | Each click of the voicing roller moves to the next inversion. The screen names it three ways at once: R, 1, 2 (and 3 for a seventh chord) for root position and the inversions; the chord as a slash chord (C/E, C/G); and the classical figure under the Roman numeral (IV6, IV64). The staff shows the notes. |
-| D-030 | **owner** | 2026-12-17 | The screen's shape | Option D: A rectangular screen with no ring, whose picture changes. Most of the time it shows a rectangle of fifths, majors on the outer band and minors on the inner one (D-031), with the key's chords lit, around a double staff: the back row on the treble staff, the front row on the bass staff, the chord's name above. While you hold the screen, it shows the whole two-ring circle. Press the screen: chords in the key on or off (a press counts only if no note was touched, like the knobs). Hold it and touch a note: that note's major key; touch the same note again for its minor. |
+| D-030 | **owner** | 2026-12-17 | The screen's shape | Option D: A rectangular screen with no ring, whose picture changes. Most of the time it shows a rectangle of fifths, majors on the outer band and minors on the inner one (D-031), with the key's chords lit, around a double staff: the back row on the treble staff, the front row on the bass staff, the chord's name above. While you hold the screen, it shows the whole two-ring circle. Press the screen: chords in the key on or off (a press counts only if no note was touched, like the knobs). Hold it and touch a note: that note's major key; touch the same note again for its minor. Amended since by D-032 (owner), D-033 (proposed), D-034 (proposed), D-036 (proposed), D-037 (proposed): in the message that chose D, the owner asked for one view instead of D's two (D-032, owner) and asked why the screen should be touched at all; D-034, proposed, would replace D's press and hold. |
 | D-031 | **owner** | 2026-12-17 | The circle of fifths has two rings | Wherever the circle of fifths is shown, the 12 major keys are on the outer ring and their relative minors on the inner ring, as in the owner's app (S-20). |
 | D-032 | **owner** | 2026-12-17 | One view: the circle of fifths is the screen's border | The screen has one view, not two. Its border is always the circle of fifths shaped to the rectangle: majors in the outer band, their relative minors in the inner band (D-031). Each key is split up evenly into a coloured cell, squarish or trapezoidal, that takes up as much of the border as it can, with straight lines between the cells pointing toward the screen's centre and a thin line, white or black, between them. No bubbles or rounded pills: lit keys are lit cells. The middle shows the double staff, or whatever is being changed while it is changed. |
-| D-033 | proposed | 2026-12-17 | How the picture is laid out | Three keys along each side, with the corners as dividers: F, C, G along the top, C in the middle where the owner's app has it; D, A, E down the right; B, F♯, D♭ along the bottom; A♭, E♭, B♭ up the left. Majors in the outer band, their relative minors in the inner band. Along each side the lines between cells point at the screen's centre; at each corner one straight line runs from the screen's corner to the middle's corner, like the mitre of a picture frame. The side bands are 1.8 times as thick as the top and bottom ones, so the names on the sides fit as large as those on top, and the two rings are equally thick (D-038, owner). Black lines between cells. The key's six chords light in the owner's app's colours; the chord sounding lights white, as a pressed key does; the rest are dark grey with light names. Cells carry names only; a minor's m is set at 0.7 of its letter's size, so that C♯m and G♯m fit the inner ring's side cells now that the rings are equally thick. In the middle the chord's name sits alone on the top row, centred over the double staff; its Roman numeral and figure (IV6) sit between the staves, just after the clef, and the chord's notes stand to their right. |
+| D-033 | proposed | 2026-12-17 | How the picture is laid out | Three keys along each side, with the corners as dividers: F, C, G along the top, C in the middle where the owner's app has it; D, A, E down the right; B, F♯, D♭ along the bottom; A♭, E♭, B♭ up the left. Majors in the outer band, their relative minors in the inner band. Along each side the lines between cells point at the screen's centre; at each corner one straight line runs from the screen's corner to the middle's corner, like the mitre of a picture frame. The side bands are 1.8 times as thick as the top and bottom ones, so the names on the sides fit as large as those on top, and the two rings are equally thick (D-038, owner). Black lines between cells. The key's six chords light in the owner's app's colours; the chord sounding lights white, as a pressed key does; the rest are dark grey with light names. Cells carry names only; a minor's m is set at 0.7 of its letter's size, so that C♯m and G♯m fit the inner ring's side cells now that the rings are equally thick. In the middle the chord's name sits alone on the top row, centred over the double staff; its Roman numeral and figure (IV6) sit between the staves, just after the clef, and the chord's notes stand to their right. Amended since by D-038 (owner). |
 | D-034 | proposed | 2026-12-17 | Hold what you change; the wheel changes it | The screen only shows; nothing presses or holds it. Two keys, Key above Voicing, take the voicing roller's place just left of the morph wheel, under the right thumb. Whatever is held, the wheel changes it in steps and the screen's middle shows it; let go and the wheel morphs again. |
 | D-035 | proposed | 2026-12-17 | A wheel that feels like its job | The morph wheel turns on a small flat motor that makes its feel in software, as SmartKnob, Native Instruments' Traktor S4 MK3 jog wheels and Melbourne Instruments' Roto-Control do (S-29). Morphing: smooth and free. Key held: 12 firm clicks a turn, one a fifth. Voicing held: 24 lighter clicks, with a deeper notch at root position. Master held: a light click a beat per minute. A track held: a click a sound. A soft stop at the end of any range. Strain gauges under the motor sense the press that morphing uses, as SmartKnob senses presses. |
 | D-036 | proposed | 2026-12-17 | Each note on the staff of its pitch | Each note is written on the staff its pitch falls on, split at middle C (C4 and up on the treble staff), whichever row or track played it. A note too high or too low for the room is written an octave nearer, marked 8va or 8vb as printed music does. Drum hits are not written. With every track at the keys' own pitch this is exactly option D's rows, since the front row is C3 to B3 and the back row C4 to G5. |
@@ -592,7 +592,7 @@ Status: open.
 | S-07 | Sellen, Kurtenbach and Buxton (1992), 'The prevention of mode errors through sensory feedback': a held mode caused fewer mode errors than a latched one | <https://www.billbuxton.com/ModeErrors.html> |
 | S-08 | Bourns PEC11R encoder datasheet: 30,000 rotation cycles minimum | <https://www.bourns.com/docs/Product-Datasheets/PEC11R.pdf> |
 | S-09 | SK6812MINI-E RGB LED datasheet: light output and 1.2 kHz PWM | <https://akizukidenshi.com/goodsaffix/sk6812mini-e.pdf> |
-| S-10 | FAA human factors design guidance citing MIL-STD-1472G: knobs at least 25 mm apart centre to centre, 51 mm preferred, at least 13 mm high | <https://hf.tc.faa.gov/hfds/download-hfds/hfds_pdfs/Ch6_Controls_and_visual_indicators.pdf> |
+| S-10 | FAA human factors design guidance citing MIL-STD-1472G: knobs at least 25 mm apart centre to centre, 51 mm preferred, at least 13 mm high Note: The spacing table was read from a related FAA page; this PDF's exhibit is an image. | <https://hf.tc.faa.gov/hfds/download-hfds/hfds_pdfs/Ch6_Controls_and_visual_indicators.pdf> |
 | S-11 | Sound On Sound review of the CME Xkey: level-travel keys, about 3 mm of travel, limited nuance | <https://www.soundonsound.com/reviews/cme-xkey> |
 | S-12 | Boyle, Boyle and Booker (2015), pianist hand spans: mean 2-5 span 17.0 cm men, 15.7 cm women | <https://paskpiano.org/wp-content/uploads/2023/10/Boyle-Boyle-Booker-_APPCA-2015_Dec-2015.pdf> |
 | S-13 | Hand morphometry of 51 young adults (Anatomy and Cell Biology, 2024): finger length differences, thumb tip about 56 mm behind the index tip | <https://synapse.koreamed.org/articles/1516087497> |
@@ -600,20 +600,20 @@ Status: open.
 | S-15 | Piano key dimensions: white key 23.5 mm, octave 164 to 165 mm (Wikipedia); black key widths of eight pianos (patent CA2921912, prior-art table); black keys about 12.5 mm high (piano technicians' list) | <https://en.wikipedia.org/wiki/Musical_keyboard> |
 | S-16 | Goebl, Bresin and Galembo (2005): touch, key travel and loudness on a grand piano | <https://iwk.mdw.ac.at/goebl/papers/Goebl-Bresin-Galembo_JASA2005_PianoAction.pdf> |
 | S-17 | A haptic grand piano key (Machines, 2020): 9.5 mm dip, finger forces | <https://www.mdpi.com/2075-1702/8/4/76> |
-| S-18 | Nakamura, moments of inertia of piano actions (the basis of Claude's estimate of hundreds of grams felt at the key) |  |
-| S-20 | Screenshots of the owner's circle-of-fifths phone app (shared 2026-12-17): the wheel's key chords lit as a wedge; in the centre a staff with the chord chosen, under the signature of that chord's own key (in C: C with none, Em with one sharp, F with one flat); Roman numeral buttons below, the minor row in the natural minor (i, ii°, III, iv, v, VI, VII) |  |
-| S-21 | 2.4-inch 320 x 240 TFT panels: 36.72 x 48.96 mm of picture; glass 42.72 x 58.50 (Orient AFY240320A1), 42.72 x 59.46 (Displaytech DT024DTFT) and 42.72 x 60.26 mm (4D Systems) | <https://www.mouser.com/catalog/specsheets/Displaytech_08232016_DT024DTFT.pdf> |
+| S-18 | Nakamura, moments of inertia of piano actions (the basis of Claude's estimate of hundreds of grams felt at the key) Note: The research kept no address for this PDF. |  |
+| S-20 | Screenshots of the owner's circle-of-fifths phone app (shared 2026-12-17): the wheel's key chords lit as a wedge; in the centre a staff with the chord chosen, under the signature of that chord's own key (in C: C with none, Em with one sharp, F with one flat); Roman numeral buttons below, the minor row in the natural minor (i, ii°, III, iv, v, VI, VII) Note: Screenshots, not a web page. |  |
+| S-21 | 2.4-inch 320 x 240 TFT panels: 36.72 x 48.96 mm of picture; glass 42.72 x 58.50 (Orient AFY240320A1), 42.72 x 59.46 (Displaytech DT024DTFT) and 42.72 x 60.26 mm (4D Systems) Note: Figures from a web search's summaries of these datasheets (2026-12-17); the datasheets were not read in full. | <https://www.mouser.com/catalog/specsheets/Displaytech_08232016_DT024DTFT.pdf> |
 | S-19 | Finger drummers on pads against keys (Quest for Groove forum): short travel preferred | <https://questforgroove.discourse.group/t/what-advantages-of-a-pad-controller-over-regular-keyboard/703> |
-| S-22 | The Orchid's operation manual (v4.0.1, November 2026) and reviews: a tap of the Key dial turns Key Mode on or off and a turn picks the key; in Key Mode one finger plays the key's chord on each note, and out-of-key notes snap to a nearby chord in the key; owners call the voicing dial 'a standout feature' and 'wonderful and wonderfully implemented', and MusicRadar praises cycling through inversions 'with a simple flick of the wrist'; it is played while chords are held | <https://www.scribd.com/document/1093936077/Orchid-Manual-Telepathic-Instruments> |
+| S-22 | The Orchid's operation manual (v4.0.1, November 2026) and reviews: a tap of the Key dial turns Key Mode on or off and a turn picks the key; in Key Mode one finger plays the key's chord on each note, and out-of-key notes snap to a nearby chord in the key; owners call the voicing dial 'a standout feature' and 'wonderful and wonderfully implemented', and MusicRadar praises cycling through inversions 'with a simple flick of the wrist'; it is played while chords are held Note: The maker's support site refuses automated reading, so the manual was read from a copy a third party uploaded. | <https://www.scribd.com/document/1093936077/Orchid-Manual-Telepathic-Instruments> |
 | S-23 | FAA Human Factors Design Standard HF-STD-001B (2016): 13 mm edge to edge between a push button and a rotary control (Exhibit 5.4.1.1.3.8); 25 mm between push buttons pressed by the thumb (5.4.1.5.8.1); text at least 16 minutes of arc where legibility matters, 20 to 22 preferred, at least 10 where reading is not time-critical, from the farthest expected distance (5.6.2.5.6.5 to .9, 5.3.1.7.10) | <https://rosap.ntl.bts.gov/view/dot/71693/dot_71693_DS1.pdf> |
 | S-24 | MIL-STD-1472H: detents wherever a control works in steps (5.1.1.1.4); rotary selectors 15 to 40 degrees a step, 30 to 90 where positions are found by touch, at most 24 positions (Figure 6); the same control spacings as S-23 (Table III, Figure 14); characters at least 16 minutes of arc on dot-matrix displays (5.2.2.20.5) | <https://everyspec.com/MIL-STD/MIL-STD-1400-1499/download.php?spec=MIL-STD-1472H.057041.pdf> |
-| S-25 | Reading distance and size: phones are read at about 33 to 37 cm (Boccardo 2021, 233 people, 37 cm; Boccardo 2023, 217 people, 33 cm before presbyopia and 40 after; Chen 2022, 600 people photographed in public, 34 cm); a glance-reading study found capitals of 15 minutes of arc much slower to read than 20 (Dobres 2016); printed staves average 6.9 mm across 63 scores, and keyboard players read at about 0.5 m (Essex, 2014); engravers' staff sizes, 6.3 mm for song books and 7.0 mm standard (LilyPond) | <https://pmc.ncbi.nlm.nih.gov/articles/PMC8093538> |
+| S-25 | Reading distance and size: phones are read at about 33 to 37 cm (Boccardo 2021, 233 people, 37 cm; Boccardo 2023, 217 people, 33 cm before presbyopia and 40 after; Chen 2022, 600 people photographed in public, 34 cm); a glance-reading study found capitals of 15 minutes of arc much slower to read than 20 (Dobres 2016); printed staves average 6.9 mm across 63 scores, and keyboard players read at about 0.5 m (Essex, 2014); engravers' staff sizes, 6.3 mm for song books and 7.0 mm standard (LilyPond) Note: The 50 to 72 cm seated distance and the 40 to 60 degree view were worked out from surveyed eye heights (FAA) and seat and table heights (HFES 100 draft), not measured. | <https://pmc.ncbi.nlm.nih.gov/articles/PMC8093538> |
 | S-26 | Grane, thesis (Luleå University of Technology, 2012): choosing from a menu on a rotary control with a click between items, overshoots per ten choices were 4.2 with clicks alone, 0.7 with the picture alone and 0.1 with both | <https://www.diva-portal.org/smash/get/diva2:990419/FULLTEXT01.pdf> |
 | S-27 | MacKenzie, Sellen and Buxton (CHI 1991): dragging with a trackball, the thumb holding its button while the fingers roll the ball, raised errors from 3.9 to 17.3 percent; Li, Hinckley, Guan and Landay (CHI 2005): most errors entering a held mode came from pressing the button late, and a 37 ms grace window would have removed half of them | <https://www.yorku.ca/mack/CHI91.html> |
 | S-28 | Named holds on other instruments: Elektron's Digitakt II stages a tempo turned with FUNC held and applies it when FUNC is let go; Polyend Tracker's wheel sets the tempo while Song is held and the volume while Master is held; Ableton Move's wheel changes job under held keys; and an essay on the Synthstrom Deluge's unmarked combinations that can only be learnt from the manual | <https://www.elektron.se/media/2026/10/Digitakt-2-User-Manual_ENG_OS1.17_260930.pdf> |
-| S-29 | Motor-made feel: SmartKnob (32 mm motor, 15 mm tall with its magnet; strain gauges sense presses; a 1 kHz loop), its motor at US$45.95 (SparkFun ROB-20441), BMW's 2001 iDrive built on US$2.50 motors, Native Instruments' Traktor S4 MK3 jog wheels, Melbourne Instruments' Roto-Control, Logitech's switchable magnetic ratchet (patent US12032760B2), an electromagnetic-brake knob (DAFx 2021, under 10 euros at scale), and how small a torque ripple people feel (Tan 2008) | <https://raw.githubusercontent.com/scottbez1/smartknob/master/README.md> |
+| S-29 | Motor-made feel: SmartKnob (32 mm motor, 15 mm tall with its magnet; strain gauges sense presses; a 1 kHz loop), its motor at US$45.95 (SparkFun ROB-20441), BMW's 2001 iDrive built on US$2.50 motors, Native Instruments' Traktor S4 MK3 jog wheels, Melbourne Instruments' Roto-Control, Logitech's switchable magnetic ratchet (patent US12032760B2), an electromagnetic-brake knob (DAFx 2021, under 10 euros at scale), and how small a torque ripple people feel (Tan 2008) Note: Power, heat and the 4.3 degree cogging period are the research's own calculations from datasheets. | <https://raw.githubusercontent.com/scottbez1/smartknob/master/README.md> |
 | S-30 | 2.4-inch IPS panels: 80 degrees each way; standard versions about 350 nits, up to 480 (Newhaven NHD-2.4-240320AF-CTXP), bright versions 850 to 1200 (Newhaven NHD-2.4-240320AF-CSXP, US$13.94; Crystalfontz CFAF240320A0-024SN, 850 nits, US$14.20 at 1000); sunlight needs about 800 nits and low reflection; TN panels of the same size reach only 50 to 55 degrees | <https://newhavendisplay.com/content/specs/NHD-2.4-240320AF-CSXP.pdf> |
-| S-31 | Players' complaints about holds and modifiers on other instruments: Elektronauts forum posts on held FUNC slips that wiped or reloaded patterns, on holds that tie up a hand and requests to latch them, on tempo moved by an unnoticed knob bump, and on modes owners got stuck in; Sound On Sound on Polyend Play's touch-sensitive encoders jumping modes | <https://www.elektronauts.com/t/220246/1> |
+| S-31 | Players' complaints about holds and modifiers on other instruments: Elektronauts forum posts on held FUNC slips that wiped or reloaded patterns, on holds that tie up a hand and requests to latch them, on tempo moved by an unnoticed knob bump, and on modes owners got stuck in; Sound On Sound on Polyend Play's touch-sensitive encoders jumping modes Note: Single owners' reports, not counts. | <https://www.elektronauts.com/t/220246/1> |
 | S-32 | DS Standard Foundation: DS6.0 (152.4 mm octave) and DS5.5, the 7/8 keyboard (140.7 mm), keeping close to a conventional keyboard's natural-to-sharp ratio | <https://dsstandardfoundation.org/the-standards/> |
 | S-33 | PASK, players' feedback on smaller keyboards: they adapt 'generally within a few hours' and swap back and forth between sizes | <https://paskpiano.org/summary-of-feedback/> |
 | S-34 | AIST Japanese hand dimensions (327 men, 203 women; ISO 7250-1 items): finger breadths at the last joint, 5th, 50th and 95th percentiles | <https://www.airc.aist.go.jp/dhrt/hand/data/all.pdf> |

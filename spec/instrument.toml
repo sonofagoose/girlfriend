@@ -22,7 +22,7 @@
 #   ("cord" is chord, "base" is bass).
 
 schema = "instrument-spec/1"
-revision = 11
+revision = 12
 updated = "2026-12-22"
 name = "untitled"
 summary = """A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person \
@@ -32,8 +32,8 @@ It runs Sonido, the owner's Rust audio engine, and teaches harmony as it is play
 [power_and_problems]
 # Answered up front for every direction, by the owner's rule.
 production_power = "Arrangement and sampling, played live: eight tracks that hold anything, each looping at its own length on one clock (D-060), any of them the sound engine or a sampler (D-061), and, as the direction the owner agreed to, a loop whose chords can change while it plays (D-062). Sound is Sonido's engines and effects."
-hard_problem_count = 8
-hard_problem_count_note = "Three in the hardware (HP-1 to HP-3), two in how it behaves (HP-8, HP-9), one in the sampler the owner asked for (HP-10, D-061), and two that come with the agreed direction of a loop whose chords change (HP-11, HP-12, D-062). Nine if the instrument has built-in speakers (see HP-4 and Q-01); one more if the wheel gets a motor (HP-5, D-035); one more if the keys get spinning weights (HP-6, D-044); one more if each key gets a latch that frees its weight (HP-7, D-045). D-051, if taken, puts one new problem in place of HP-1."
+hard_problem_count = 3
+hard_problem_count_note = "Three, all in the hardware: the key's motion, the key's feel, and lights read in daylight (HP-1 to HP-3). The owner does not count software work as a hard problem (R-28), so capture (HP-8), the bass (HP-9), the sampler (HP-10) and the two that come with chords changing under a loop (HP-11, HP-12) stay listed as things to judge by ear and hand, not counted. Four if the instrument has built-in speakers (see HP-4 and Q-01); one more if the wheel gets a motor (HP-5, D-035); one more if the keys get spinning weights (HP-6, D-044); one more if each key gets a latch that frees its weight (HP-7, D-045). D-051, if taken, puts one new problem in place of HP-1."
 
 # --------------------------------------------------------------------------------------
 # Requirements: the owner's own words. Newer words win over older ones.
@@ -223,6 +223,20 @@ status = "owner"
 text = "The most comfortable compact key with a good feel that is cheap to make and high quality for the player. The owner half agrees with a view that familiar mini keys are the safe choice."
 quote = "I want the most comfortably compact and good-play-feel key design possible that maximizes our monetary and build efficiency (cheap for manufacturing and high quality for the user)"
 
+[[requirements]]
+id = "R-27"
+date = "2026-12-22"
+status = "owner"
+text = "A sound is found either way: known in advance, or flipped through. Synth, sound and effect patches and rigs are made in Sonido's web editor and loaded onto the instrument."
+quote = "Looking for a patch could be either/or. Should be able to create synth/sound/effect patches/rigs in the sonido web editor and load them up into the device."
+
+[[requirements]]
+id = "R-28"
+date = "2026-12-22"
+status = "owner"
+text = "Software work is not counted as a problem. Any design work on Sonido aims at the best possible flow state for the player."
+quote = "Any software work should be considered not a problem, I can have Claude Code design/implement/update any functionality/engine that we need. And if Sonido design is warranted it should be aimed to target the best possible user flow state"
+
 # --------------------------------------------------------------------------------------
 # The design. Each table names the decision(s) it rests on.
 # --------------------------------------------------------------------------------------
@@ -332,6 +346,7 @@ status = "proposed"
 decision = "D-024"
 slots = "eight, one under each hood knob, none of them a fixed part: whatever is played or sampled goes into any slot, in any order, each loop its own length, all on one clock (D-060)"
 engine_or_sampler = "any slot plays from the sound engine or is a sampler (D-061)"
+patches = "synth, sound and effect patches and rigs come from Sonido's web editor, loaded onto the instrument (D-068)"
 redraw = "the list below and the drawings still show D-024's seven named tracks and Master on knob 8; they wait to be redrawn for D-060 (Q-22)"
 list = [
   { id = "drums",  name = "Drums",  colour = "#ff8c42" },
@@ -594,30 +609,35 @@ problem = "32 latches that never miss a pulse, never rattle while the keys are p
 [[hard_problems]]
 id = "HP-8"
 title = "Capture that takes what you meant"
+conditional = "not counted: software, which the owner does not count as a hard problem (R-28); judged by ear and hand"
 raised = "2026-12-19, by the audit"
 problem = "Nothing is recorded on purpose: after the fact, the instrument must decide which bars the player meant and where the loop starts, for notes and for sound. No hardware read makes this the only way to record (S-49). A wrong guess loses the take at the moment it matters. D-046 is a first rule; only playing will show whether it is the right one."
 
 [[hard_problems]]
 id = "HP-9"
 title = "A bass that follows the chords and still grooves"
+conditional = "not counted: software, which the owner does not count as a hard problem (R-28); judged by ear and hand"
 raised = "2026-12-19, by the audit; it was in the count of 2026-12-16 and had dropped out of this file"
 problem = "Following the chord's root is solved: the Orchid's bass does it, and arranger keyboards have for decades (S-50). A bass line with feel that follows chords played freely, bar by bar, with no library of styles, is not (R-12, D-047)."
 
 [[hard_problems]]
 id = "HP-10"
 title = "A sampler that plays recorded sound well"
+conditional = "not counted: software, which the owner does not count as a hard problem (R-28); judged by ear and hand"
 raised = "2026-12-22, from the owner's R-25"
 problem = "Cutting a recorded loop of voice or guitar into pieces and playing them up and down the keys so they sound like an instrument, on the processor's budget beside every other track. Sonido has a looper, time-stretch, pitch-shift and grain effects but no sampler instrument (its code read on 2026-12-22, commit 544dc9e)."
 
 [[hard_problems]]
 id = "HP-11"
 title = "A melody that bends to new chords and still sounds like yours"
+conditional = "not counted: software, which the owner does not count as a hard problem (R-28); judged by ear and hand"
 raised = "2026-12-22, with the direction of D-062"
 problem = "When the chords under a loop change, a looped melody or bass line has to move to fit them. Moved by rule, it can stop sounding like what was played. Moving sequenced tracks to a held chord exists (the OP-XY, S-50); keeping a played line's character is not solved."
 
 [[hard_problems]]
 id = "HP-12"
 title = "A recorded loop whose chords clash with the new ones"
+conditional = "not counted: software, which the owner does not count as a hard problem (R-28); judged by ear and hand"
 raised = "2026-12-22, with the direction of D-062"
 problem = "A loop of guitar or voice carries the chords it was played over. Change the chords under it and it clashes. Notes can be moved; recorded sound can only be shifted, filtered or faded, and each of those changes how it sounds."
 
@@ -643,6 +663,7 @@ id = "Q-03"
 asked = "2026-12-17"
 question = "When you change a sound mid-set, do you know which one you want, or scroll until something grabs you?"
 asked_again = "2026-12-22, as: when you go looking for a patch, do you know the sound you want, or flip through until one grabs you?"
+answer = "Either (R-27, 2026-12-22). How the instrument offers both is proposed as D-069."
 decides = "the wheel scrolls through sounds, or the knobs hold favourites"
 
 [[open_questions]]
@@ -686,6 +707,7 @@ found = "The 2026-12-19 audit proposes D-053 (the back panel) and D-048 (a foots
 id = "Q-10"
 question = "What the laptop editor edits besides preset beats (R-13)."
 decides = "interaction.menus"
+found = "2026-12-22: synth, sound and effect patches and rigs are made in Sonido's web editor and loaded onto the instrument (R-27, D-068). What else it edits is still open."
 
 [[open_questions]]
 id = "Q-11"
@@ -1246,6 +1268,8 @@ id = "D-034"
 date = "2026-12-17"
 status = "proposed"
 title = "Hold what you change; the wheel changes it"
+amended_by = ["D-069"]
+amendment_note = "D-069 proposes a third key, Sound, beside Key and Voicing."
 idea_from = "owner"
 owner_quote = "Also, like, why have to touch the screen in the first place? Like, shouldn't there just be, like, since we have the big rotary encoder at the bottom right of the device, like, we got to think about the different things that could do, you know, like, maybe that thing, maybe we don't even need, like, a slider for chord voicings, but, like, you know, maybe, like, there's a shift button or, like, a chord voicing button that while you're holding the button, then the big rotary encoder is doing that. Or, like, you know, maybe there's, like, global key button or a global tempo button. And while you know, like, while you're doing that, then the rotary encoder is what's controlling that thing, and, like, the screen changes to show that."
 what = "The screen only shows; nothing presses or holds it. Two keys, Key above Voicing, take the voicing roller's place just left of the morph wheel, under the right thumb. Whatever is held, the wheel changes it in steps and the screen's middle shows it; let go and the wheel morphs again."
@@ -1882,6 +1906,34 @@ status = "proposed"
 title = "A muted loop keeps its place"
 what = "A muted loop keeps going round silently, so when it comes back it is where it would have been. Not yet put to the owner."
 cost = "Nothing."
+
+[[decisions]]
+id = "D-068"
+date = "2026-12-22"
+status = "owner"
+title = "Patches are made in Sonido's web editor and loaded onto the instrument"
+owner_quote = "Should be able to create synth/sound/effect patches/rigs in the sonido web editor and load them up into the device."
+what = "Synth, sound and effect patches and rigs are made in Sonido's web editor on a computer and loaded onto the instrument (R-27). A sound can be chosen either way on the instrument: one already known, or flipped through until one grabs the player."
+found = "Sonido's editor today exports a rig as a JSON patch or a pedal binary, and sends it to a pedal over USB; sending from the browser over Web Serial is built but untested against a pedal (Sonido's README, read 2026-12-22 at commit 544dc9e)."
+cost = "Software."
+
+[[decisions]]
+id = "D-069"
+date = "2026-12-22"
+status = "proposed"
+title = "A Sound key beside Key and Voicing"
+what = "A third key, Sound, beside Key and Voicing under the right thumb (D-034). Hold it and turn the wheel to flip through patches while the left hand plays; hold it and press one of the eight chord keys for one of eight favourites set in the editor. Holding a slot's knob gives the same two moves for that slot's loop of notes. It is needed because D-064 has the player choose a sound before any slot is chosen."
+human = "Both ways of finding a sound (R-27) under one thumb, without stopping the music."
+cost = "One key."
+note = "Room for a third key is not checked: D-034 fills the voicing roller's 46.8 mm with two keys, so a third changes that layout."
+
+[[decisions]]
+id = "D-070"
+date = "2026-12-22"
+status = "proposed"
+title = "One patch holds the whole sound"
+what = "One patch holds the synth or the sample, its effects, its morph and, for drums, a beat, so choosing a sound chooses all of it. Today Sonido's patch format (sonido-patch) describes effect rigs only."
+cost = "Software."
 
 # --------------------------------------------------------------------------------------
 # Sources. Web pages were read through a summarising page reader; check a figure at its

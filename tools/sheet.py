@@ -267,6 +267,7 @@ def build(spec: dict, text: str) -> list:
         tally[d["status"]] = tally.get(d["status"], 0) + 1
     hp = spec["hard_problems"]
     certain = [h for h in hp if "conditional" not in h]
+    uncounted = [h for h in hp if h.get("conditional", "").startswith("not counted")]
     answered = sum(1 for q in spec["open_questions"] if q.get("answer"))
     B.append(("h", 1, "Spec sheet"))
     B.append(("p", " ".join(spec["summary"].split()), "lead"))
@@ -276,7 +277,8 @@ def build(spec: dict, text: str) -> list:
     B.append(("p", f"{len(spec['decisions'])} decisions: " + ", ".join(f"{n} {s}" for s, n in sorted(tally.items()))
               + f". {len(spec['requirements'])} requirements in the owner's words. {len(spec['open_questions'])} "
               f"questions, {len(spec['open_questions']) - answered} open and {answered} answered. {len(hp)} hard problems, "
-              f"{len(certain)} of them certain and {len(hp) - len(certain)} only if an option that causes them is taken.",
+              f"{len(certain)} of them certain, {len(hp) - len(certain) - len(uncounted)} only if an option that causes them is taken"
+              + (f", and {len(uncounted)} in software, listed and not counted." if uncounted else "."),
               "meta"))
     B.append(("table", ["Status", "Means"], [[("status", s), w] for s, w in STATUS_WORDS.items()], ["22%", "78%"]))
     B.append(("p", "Sizes are in millimetres and weights in grams unless a name says otherwise. A line carries its "

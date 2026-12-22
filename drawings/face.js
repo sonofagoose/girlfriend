@@ -7,6 +7,7 @@ const { chromium } = require('playwright');
 const { loadSpec, decision, wrap, cap } = require('../tools/spec.js');
 const { picture, knobCentres, checkFit, PICTURE_CSS, SCENE_FACE } = require('./picture.js');
 const { openArea } = require('./openarea.js');
+const { SLOTS, pie } = require('./slots.js');
 const SPEC = loadSpec();
 
 const f = (n) => (Math.round(n * 100) / 100).toString();
@@ -141,35 +142,37 @@ function topView(ox, oy, st) {
   const cxC = P.bodyW / 2;
   const centres = knobCentres();
   const KN = SPEC.hood.knobs, ringR = KN.ring_radius, discR = KN.diameter / 2, nL = KN.ring_leds, lightR = KN.ring_light;
+  // eight free slots (D-060, the owner's); each ring times its own loop as a pie (D-060)
   centres.forEach((cx, i) => {
-    const key = KNOBS[i], t = TR[key], ks = st.knobs[key];
+    const sl = SLOTS[i], col0 = sl.kind ? TR[sl.kind].col : T.faint, lights = pie(sl, nL, st.bar, st.beat);
     for (let k = 0; k < nL; k++) {
       const th = (225 - k * (270 / (nL - 1))) * Math.PI / 180;
       const lx = cx + ringR * Math.cos(th), ly = hy + ringR * Math.sin(th);
       let col = '#2a2a33', op = 1, r = lightR;
-      const on = ks.kind !== 'empty' && k <= Math.round(ks.level * (nL - 1));
-      if (on) {
-        col = ks.kind === 'muted' ? T.muted : ks.kind === 'capturing' ? T.rec : t.col;
-        op = ks.kind === 'muted' ? 0.5 : 0.95;
+      if (lights[k].on) {
+        col = sl.state === 'muted' ? T.muted : col0;
+        op = sl.state === 'muted' ? 0.5 : lights[k].head ? 1 : 0.7;
+        if (lights[k].head) r = lightR * 1.25;
       }
-      s += circ(lx, ly, r, `fill="${col}" opacity="${op}"`);
+      const el = circ(lx, ly, r, `fill="${col}" opacity="${op}"`);
+      s += el; if (lights[k].head && sl.state === 'playing') glow += el;
     }
     s += circ(cx, hy, discR, `fill="#23232b" stroke="${T.metal}" stroke-width="0.5"`);
     s += circ(cx, hy, discR - 2.2, `fill="none" stroke="#3b3b46" stroke-width="0.4"`);
     s += circ(cx + 3.3, hy + 3.3, 1.4, `fill="#0f0f13" stroke="#3b3b46" stroke-width="0.3"`);
-    s += `<text x="${f(X(cx))}" y="${f(Y(hy - ringR - 6.2))}" text-anchor="middle" class="tiny" fill="${t.col}">${t.name}</text>`;
+    const lab = sl.state === 'empty' ? `${sl.n}` : `${sl.n} ${sl.what}`;
+    s += `<text x="${f(X(cx))}" y="${f(Y(hy - ringR - 6.2))}" text-anchor="middle" class="tiny" fill="${sl.state === 'empty' ? T.dim : sl.state === 'muted' ? T.muted : col0}">${lab}</text>`;
   });
   // the screen (D-030, D-032), at true size
   s += picture(X(cxC), Y(hy), SCENE_FACE);
 
-  // ---- the open area (D-023), as the spec has it now ----
-  const OAV = decision(SPEC, 'D-034').status === 'owner' ? 'holds' : 'roller';
-  const oa = openArea(SPEC, X, Y, 1, OAV, T, TR.mic.col);
+  // ---- the open area: the owner's grammar (D-071) as D-072 proposes it ----
+  const oa = openArea(SPEC, X, Y, 1, 'grammar', T, TR.mic.col);
   s += oa.svg; glow += oa.glow;
 
   const marks = {
-    knob: [centres[0], hy], master: [centres[7], hy], compass: [cxC - 28.6, hy - 17.2], crest: [(centres[1] + centres[2]) / 2, crestY],
-    capture: oa.marks.capture, chord: oa.marks.chord, roller: oa.marks.roller || oa.marks.voicing, wheel: oa.marks.wheel,
+    knob: [centres[0], hy], compass: [cxC + 28.6, hy - 17.2], crest: [(centres[1] + centres[2]) / 2, crestY],
+    undo: oa.marks.undo, chord: oa.marks.chord, holds: oa.marks.holds, wheel: oa.marks.wheel,
   };
   return { svg: s, glow, X, Y, marks };
 }
@@ -285,7 +288,8 @@ function vdim(x, y1, y2, label, side = 1) {
   const tv = topView(topOx, topOy, st);
   const m = tv.marks;
   const tag = (n, p, dx = 0, dy = 0) => `<g><circle cx="${f(tv.X(p[0]) + dx)}" cy="${f(tv.Y(p[1]) + dy)}" r="3.3" fill="${T.bg}" stroke="${T.ink}" stroke-width="0.5"/><text x="${f(tv.X(p[0]) + dx)}" y="${f(tv.Y(p[1]) + dy + 1.6)}" text-anchor="middle" class="tagn">${n}</text></g>`;
-  const tags = tag(1, m.knob, -11.6, -9.6) + tag(2, m.master, 11.4, -9.6) + tag(3, m.compass, 0, 0) + tag(4, m.crest, 0, 0) + tag(5, m.capture) + tag(6, m.chord) + tag(7, m.roller) + tag(8, m.wheel);
+  // FACE_ONLY=1 leaves the numbered tags off, for a picture of the face alone
+  const tags = process.env.FACE_ONLY ? '' : tag(1, m.knob, -11.6, -9.6) + tag(2, m.compass, 0, 0) + tag(3, m.crest, 0, 0) + tag(4, m.undo, 0, 14) + tag(5, m.chord) + tag(6, m.holds) + tag(7, m.wheel);
 
   // lights key
   const lkY = tv.Y(0) + 10;
@@ -295,26 +299,22 @@ function vdim(x, y1, y2, label, side = 1) {
     + sw(topOx + 57, TR.bass.col, 0.42, 1.5, states[0].name + ', in its track\'s colour')
     + sw(topOx + 148, TR.bass.col, 0.95, 2.1, states[1].name)
     + sw(topOx + 200, '#ffffff', 1, 2.6, states[2].name)
-    + `<text x="${f(topOx)}" y="${f(lkY + 7.6)}" class="lab dimc">Scene shown: key of G, a C chord playing. Front row on Chords, back row on Bass to B4 and Lead from C5.</text>`;
+    + `<text x="${f(topOx)}" y="${f(lkY + 7.6)}" class="lab dimc">Scene: key of G, a C chord playing, bar 6 of 16. Keys and slots coloured by kind of sound until Q-22 decides.</text>`;
 
   const legendY = lkY + 19;
   const AR = H.knobs.at_rest, HT = H.knobs.hold_track, HM = H.knobs.hold_master, CO = H.compass, BI = H.bar_indicator, OA = SPEC.open_area;
   const barOpt = decision(SPEC, BI.decision).options.find((o) => o.id === BI.current);
+  const D72 = decision(SPEC, 'D-072'), D71 = decision(SPEC, 'D-071');
   const LEG0 = [
-    ['1', `Seven tracks. Turn: ${AR.track_turn}. Click: ${AR.track_click}. Push and turn: ${AR.track_push_and_turn}.`],
-    ['', `Hold one: the other knobs become its sound (${HT.other_knobs.join(', ')}); the wheel ${HT.wheel}; touch a key and ${HT.touch_a_key}.`],
-    ['2', `Master. Turn: ${AR.master_turn}. Click: ${AR.master_click}. Four taps: ${AR.master_four_taps}.`],
-    ['', `Hold it: the other knobs become ${HM.other_knobs.join(', ')}.`],
-    ['3', `Screen (the owner's, ${CO.decisions.join(', ')}): ${CO.screen}. ${cap(CO.picture)}. In the middle: ${CO.middle}.`],
-    ['', `${decision(SPEC, 'D-033').status === 'owner' ? 'Drawn as the owner decided' : 'Drawn as proposed'} (D-033): the division and its lines, the key's chords in the app's colours, the chord sounding in white, names only in the cells, the chord's name over the staves and its numeral between them. `
-      + (decision(SPEC, 'D-034').status === 'owner' ? 'Nothing presses the screen; Key and Voicing keys hand their jobs to the wheel (D-034, the owner\'s).' : 'Proposed but not drawn here: nothing presses the screen; Key and Voicing keys in the roller\'s place hand their jobs to the wheel (D-034, drawn in screen.png).')],
-    ['4', BI.status === 'owner' ? `The ${SPEC.tracks.loop_length_bars} bars (${BI.decision}, the owner's choice): ${barOpt.what.charAt(0).toLowerCase() + barOpt.what.slice(1)}` : `The ${SPEC.tracks.loop_length_bars} bars, still ${BI.status} (${BI.decision}); shown: option ${BI.current}, ${barOpt.what.charAt(0).toLowerCase() + barOpt.what.slice(1)}`],
-    ['5', `Capture, ${OA.capture.what}: ${OA.capture.does}. Undo, ${OA.undo.what}: ${OA.undo.does}.`],
-    ['6', `Chord types, the Orchid's eight. Tap: ${OA.chord_types.tap}. Hold: ${OA.chord_types.hold}.`],
-    decision(SPEC, 'D-034').status === 'owner'
-      ? ['7', `Key and Voicing: hold one and the wheel changes it (D-034).`]
-      : ['7', `Voicing roller: ${OA.voicing_roller.does}. (${'D-034'}, proposed, would put Key and Voicing keys here.)`],
-    ['8', `Morph wheel. Turn: ${OA.morph_wheel.turn}. Press down: ${OA.morph_wheel.press_down}.`],
+    ['1', `Eight slots (D-060, the owner's): any part in any knob, in any order, each loop its own length, all on one clock. Each ring times its loop as it goes round, as Ableton's pie timers do; the brightest light is where the loop is now. Shown: drums 4 bars, bass and chords 16, guitar 8, a voice loop muted, three slots empty.`],
+    ['2', `Screen (the owner's, ${CO.decisions.join(', ')}): ${CO.screen}. ${cap(CO.picture)}. In the middle: ${CO.middle}.`],
+    ['', `${decision(SPEC, 'D-033').status === 'owner' ? 'Drawn as the owner decided' : 'Drawn as proposed'} (D-033): the division and its lines, the key's chords in the app's colours, the chord sounding in white, names only in the cells, the chord's name over the staves and its numeral between them.`],
+    ['3', BI.status === 'owner' ? `The ${SPEC.tracks.loop_length_bars} bars (${BI.decision}, the owner's choice): ${barOpt.what.charAt(0).toLowerCase() + barOpt.what.slice(1)}` : `The ${SPEC.tracks.loop_length_bars} bars, still ${BI.status} (${BI.decision}); shown: option ${BI.current}, ${barOpt.what.charAt(0).toLowerCase() + barOpt.what.slice(1)}`],
+    ['', `Every control works one way (${D71.id}, the owner's): hold a thing, pick with the eight keys, turn the wheel. Keys 4, 6 and 7 below are ${D72.id}, proposed.`],
+    ['4', `Undo, in the Capture bar's place: a part is kept by clicking an empty knob after playing it (D-064, proposed).`],
+    ['5', `The eight keys. At rest: chord types, the Orchid's eight (tap: ${OA.chord_types.tap}; hold: ${OA.chord_types.hold}). Under a hold: which one of eight; a lit key brings back what it holds, a dark one keeps what was just done (D-073, proposed).`],
+    ['6', `Hold keys, ${D72.hold_keys.join(', ')}: favourite patches, modes, kept chord shapes or moments on the eight; the wheel flips patches, walks the circle of fifths, rolls inversions or sets the tempo. Hold a slot's knob: its takes on the eight, its patch on the wheel.`],
+    ['7', `Wheel. At rest: ${OA.morph_wheel.turn}; press down: ${OA.morph_wheel.press_down}. Under a hold it changes what is held.`],
   ];
   const LEG = [];
   for (const [n, t] of LEG0) wrap(t, 104).forEach((line, i) => LEG.push([i === 0 ? n : '', line]));

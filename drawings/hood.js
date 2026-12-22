@@ -1,11 +1,12 @@
-// Renders drawings/hood-states.png from spec/instrument.toml: the hood at rest, while a track is held
-// (Chords, as the example) and while Master is held. To scale (mm). Edit the spec, not this drawing.
+// Renders drawings/hood-states.png from spec/instrument.toml: the hood's eight slots at rest (D-060), while a slot
+// is held (Chords, as the example) and while Song is held (D-072, proposed). To scale (mm). Edit the spec, not this drawing.
 // Usage: DSF=2 node drawings/hood.js
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 const { loadSpec, decision, wrap } = require('../tools/spec.js');
 const { picture, knobCentres, checkFit, PICTURE_CSS, SCENE_FACE } = require('./picture.js');
+const { SLOTS, pie } = require('./slots.js');
 const SPEC = loadSpec();
 const H = SPEC.hood;
 
@@ -69,10 +70,14 @@ function strip(ox, oy, cfg) {
     for (let j = 0; j < nL; j++) {
       const th = (225 - j * (270 / (nL - 1))) * Math.PI / 180;
       const lx = cx + ringR * Math.cos(th), ly = ky - ringR * Math.sin(th);
-      const on = k.kind !== 'empty' && j <= Math.round(k.level * (nL - 1));
-      let col = '#2a2a33', op = 1;
-      if (on) { col = k.kind === 'muted' ? T.muted : k.col; op = k.kind === 'muted' ? 0.5 : 0.95; }
-      s += circ(lx, ly, H.knobs.ring_light, `fill="${col}" opacity="${op}"`);
+      // a slot's ring is its pie (D-060); a knob turned to a sound's setting shows the setting as a level
+      const pl = k.pie ? k.pie[j] : null;
+      const on = k.kind !== 'empty' && (pl ? pl.on : j <= Math.round(k.level * (nL - 1)));
+      let col = '#2a2a33', op = 1, r = H.knobs.ring_light;
+      if (on) { col = k.kind === 'muted' ? T.muted : k.col; op = k.kind === 'muted' ? 0.5 : pl && !pl.head ? 0.7 : 0.95; }
+      if (on && pl && pl.head) r *= 1.25;
+      const el = circ(lx, ly, r, `fill="${col}" opacity="${op}"`);
+      s += el; if (on && pl && pl.head && k.kind === 'playing') glow += el;
     }
     s += circ(cx, ky, discR, `fill="#23232b" stroke="${k.held ? k.col : T.metal}" stroke-width="${k.held ? 0.9 : 0.5}"`);
     s += circ(cx, ky, discR - 2.2, `fill="none" stroke="#3b3b46" stroke-width="0.4"`);
@@ -84,36 +89,38 @@ function strip(ox, oy, cfg) {
   return { svg: s, glow, centres, ky };
 }
 
-const AR = H.knobs.at_rest, HT = H.knobs.hold_track, HM = H.knobs.hold_master;
-// The border dims while a knob or Master is held only if D-034 is approved; until then it stays as it is.
+const AR = H.knobs.at_rest, HT = H.knobs.hold_track;
+const D72 = decision(SPEC, 'D-072');
+// The border dims while a knob or a hold key is held only if D-034 is approved; until then it stays as it is.
 const D34 = decision(SPEC, 'D-034'), HOLD_DIM = D34.status === 'owner' ? 0.35 : 1;
-const playing = (key, level) => ({ kind: 'playing', level, col: TR[key].col, label: TR[key].name });
-const REST_LEVELS = { drums: 0.78, bass: 0.62, chords: 0.7, lead: 0.55, pad: 0, mic: 0.5, line: 0.66, master: 0.72 };
-const REST_KIND = { pad: 'empty', line: 'muted' };     // the example scene: Pad empty, Line muted
-function held(heldId, names, col, labCol, levels) {
-  let n = 0;
-  return KNOBS.map((id) => id === heldId
-    ? { kind: 'playing', level: REST_LEVELS[id] || 1, col: TR[id].col, label: TR[id].name, held: true }
-    : { kind: 'macro', level: levels[n], col, label: names[n++], labCol });
+const NOW = { bar: 5, beat: 1 };
+const slotKnob = (sl) => ({
+  kind: sl.state, col: sl.kind ? TR[sl.kind].col : T.faint, pie: pie(sl, H.knobs.ring_leds, NOW.bar, NOW.beat),
+  label: sl.state === 'empty' ? `${sl.n}` : `${sl.n} ${sl.what}`, labCol: sl.state === 'empty' ? T.dim : undefined,
+});
+function heldSlot(n, names, labCol, levels) {
+  let m = 0;
+  return SLOTS.map((sl) => sl.n === n ? { ...slotKnob(sl), held: true }
+    : { kind: 'macro', level: levels[m], col: slotKnob(SLOTS[n - 1]).col, label: names[m++], labCol });
 }
 const CFG = [
   {
-    title: 'At rest: the mix',
-    note: [`Track knobs. Turn: ${AR.track_turn}. Click: ${AR.track_click}. Push and turn: ${AR.track_push_and_turn}. Master. Turn: ${AR.master_turn}. Click: ${AR.master_click}.`, `Rings: ${AR.ring_shows}.`],
+    title: 'At rest: eight slots (D-060, the owner\'s)',
+    note: [`Any part in any knob, in any order, each loop its own length, all on one clock. Each ring times its loop as it goes round, as Ableton's pie timers do; the brightest light is where it is now. Shown: drums 4 bars, bass and chords 16, guitar 8, a voice loop muted, three slots empty. Turn: ${AR.track_turn}. Click: ${AR.track_click}. How the ring shows the level as well as the pie is not decided.`],
     scene: SCENE_FACE,
-    knobs: KNOBS.map((id) => REST_KIND[id] ? { kind: REST_KIND[id], level: REST_LEVELS[id], col: TR[id].col, label: TR[id].name } : playing(id, REST_LEVELS[id])),
+    knobs: SLOTS.map(slotKnob),
   },
   {
-    title: 'Holding Chords: its sound',
-    note: [`The other knobs shape the sound${HT.same_names_for_every_sound ? ', with the same names for every sound' : ''}. The wheel ${HT.wheel}. Touch a key and ${HT.touch_a_key}. Let go: ${HT.let_go}.`],
-    scene: { ...SCENE_FACE, dim: HOLD_DIM, middle: { kind: 'text', big: 'Glass Keys', small: [TR.chords.name], accent: TR.chords.col } },
-    knobs: held('chords', HT.other_knobs, TR.chords.col, '#bfe9c8', [0.45, 0.6, 0.2, 0.7, 0.35, 0.5, 0.25]),
+    title: 'Holding slot 3, the chords: its sound',
+    note: [`The other knobs shape the sound${HT.same_names_for_every_sound ? ', with the same names for every sound' : ''} (D-017, proposed). As ${D72.id} proposes, the eight keys are this slot's takes and the wheel changes its patch. Let go: ${HT.let_go}.`],
+    scene: { ...SCENE_FACE, dim: HOLD_DIM, middle: { kind: 'text', big: 'Glass Keys', small: ['Slot 3'], accent: TR.chords.col } },
+    knobs: heldSlot(3, HT.other_knobs, '#bfe9c8', [0.45, 0.6, 0.2, 0.7, 0.35, 0.5, 0.25]),
   },
   {
-    title: 'Holding Master: the instrument',
-    note: [`The other knobs become ${HM.other_knobs.join(', ')}. Let go: ${HM.let_go}.`],
+    title: `Holding Song (${D72.id}, proposed)`,
+    note: [`The eight keys are moments, such as a verse or a chorus, and the wheel is the tempo. No knob is Master now (D-060). Not worked out: where the master volume lives, starting and stopping beside tapping a tempo in, and what the knobs do while Song is held.`],
     scene: { ...SCENE_FACE, dim: HOLD_DIM, middle: { kind: 'text', big: '96 BPM', big_size: decision(SPEC, 'D-033').layout.fonts.held_number, small: ['Tempo'] } },
-    knobs: held('master', HM.other_knobs, '#ffffff', '#d9d9de', [0.3, 0.12, 1.0, 0.55, 0.5, 0.4, 0.7]),
+    knobs: SLOTS.map(slotKnob),
   },
 ];
 
@@ -145,7 +152,7 @@ if (require.main === module) (async () => {
     ${PICTURE_CSS}
   </style>
   <rect width="100%" height="100%" fill="${T.bg}"/>
-  <text x="${W / 2}" y="12" text-anchor="middle" class="head">The hood: one surface, two holds</text>
+  <text x="${W / 2}" y="12" text-anchor="middle" class="head">The hood: eight slots, and two holds</text>
   ${foot}
   ${body}
   <g filter="url(#glow)" opacity="0.85">${glow}</g>

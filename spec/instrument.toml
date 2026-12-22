@@ -22,7 +22,7 @@
 #   ("cord" is chord, "base" is bass).
 
 schema = "instrument-spec/1"
-revision = 14
+revision = 15
 updated = "2026-12-22"
 name = "untitled"
 summary = """A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person \
@@ -276,6 +276,23 @@ quote = "Sound, key, tempo, volume... Do those REALLY need to be dedicated butto
 note = "The quote stops before its last word, a strong no, because this page is public."
 asked = "What the owner's hands reach for that the face with the Shift bar (D-075) lacks."
 
+[[requirements]]
+id = "R-34"
+date = "2026-12-22"
+status = "owner"
+text = "A 3D model and a full product spec, once the parts, the design and the way it is played are worked out: the deepest flow state, high quality in the hand, the lowest cost to make, and an engine given room to do its work."
+quote = "Use 3d Builds to create the 3d model and full product spec after determining the parts list and design and UI/UX that enables the ultimate flow state in a user and feels super high quality to a user and also minimizes manufacturing cost and empowers the engine underneath"
+note = "3D Builds is the tool the model was made in. The model's source files, pictures, tests and parts list are in research/2026-12-22-model/."
+
+[[requirements]]
+id = "R-35"
+date = "2026-12-16"
+status = "owner"
+text = "Writing starts from the roots; the top note comes next, chosen for the melody, the harmony and the ease of the hand."
+quote = "I usually start from the roots and then when it comes to voice leading and melody / progression, that's when I start thinking about the top note and rearranging the voicing/shape of the chord to 1-make for great melody, 2-make for interesting Harmony, and 3-make things easy on my hands"
+asked = "When you write, do you find the top note first and hunt chords under it, or start from the roots?"
+note = "Said on 2026-12-16, and written down here on 2026-12-22, when D-079 came to rest on it."
+
 # --------------------------------------------------------------------------------------
 # The design. Each table names the decision(s) it rests on.
 # --------------------------------------------------------------------------------------
@@ -283,6 +300,7 @@ asked = "What the owner's hands reach for that the face with the Shift bar (D-07
 [body]
 status = "proposed"
 decisions = ["D-005", "D-006", "D-008", "D-018", "D-030"]
+pending = ["D-087", "D-088", "D-092"]   # proposed: how the extrusion is built and closed, 262 mm wide with 5 mm ends; the plates; the look
 material = "one aluminium extrusion, anodised, closed by two end cheeks; the circuit board is the face, under 4 mm of smoked cast acrylic (D-054)"
 width = 266          # derived: 2 x cheek + 12 naturals x pitch
 depth = 154          # derived: front lip + 2 x key length + hood + back wall (150 until revision 3)
@@ -324,7 +342,7 @@ note = "Runs on over the open area, where the right hand plays."
 [keys.mechanism]
 status = "proposed"
 decision = "D-004"
-pending = ["D-051"]               # proposed: the key built from keyboard switches instead
+pending = ["D-051", "D-086"]      # proposed: the key built from keyboard switches instead, with a wire that keeps it level
 guide = "Two short steel arms with spring-steel hinges form a parallelogram, so the key sinks level with no pivot. Nothing slides, so nothing rattles."
 arms_prebent = "by half the travel, so the hinges are flat at mid-travel"
 same_part_under_every_key = true
@@ -355,7 +373,7 @@ why_not_magnets = "a coil is not thrown off by magnets in speakers or pedals nea
 [lights]
 status = "proposed"
 decisions = ["D-012", "D-013"]
-pending = ["D-054", "D-055"]      # proposed: pale sharps on dark naturals; plain lights on fast drivers
+pending = ["D-054", "D-055", "D-091", "D-092"]   # proposed: pale sharps on dark naturals, as modelled; plain lights on fast drivers
 caps = "black, smoked; white keys a satin charcoal, black keys gloss black"
 per_key = "one LED lights a line along the key and down its front face, so a hand does not hide it"
 brightness = "an ambient light sensor sets it for sun, stage or a dark room"
@@ -399,7 +417,7 @@ list = [
 master = { name = "Master", colour = "#ffffff" }
 capturing_colour = "#ff3b30"
 muted_colour = "#8a8a94"
-pending = ["D-041", "D-062", "D-063", "D-064", "D-066", "D-067"]   # proposed: colours; chords that change under the loop; the room; play then click a slot; a loop across the keys; a muted loop keeps its place
+pending = ["D-041", "D-062", "D-063", "D-064", "D-066", "D-067", "D-081", "D-082", "D-085"]   # proposed: colours; chords that change under the loop; the room; play then click a slot; a loop across the keys; a muted loop keeps its place; keeping and the rings; the sound in your hands; sections
 loop_length_bars = 16            # default (D-014, owner); changeable under Master (Bars)
 
 [hood]
@@ -413,7 +431,7 @@ no_touchscreen = true
 [hood.knobs]
 status = "proposed"
 decision = "D-015"
-pending = ["D-049", "D-055", "D-056"]   # proposed: a hold is never a click; two plain sensors a knob; the screen names the knobs under a hold
+pending = ["D-049", "D-055", "D-056", "D-081", "D-082", "D-091"]   # proposed: a hold is never a click; two plain sensors a knob; the screen names the knobs under a hold; the ring as the whole loop; an empty knob finds the sound; solid brass
 count = 8
 diameter = 16
 pitch = 25.1                     # centre to centre; 26 until revision 3; closed up for the 2.4-inch screen (D-030, owner)
@@ -432,7 +450,7 @@ compass_between = ["lead", "pad"]
 status = "proposed"
 decision = "D-016"
 pie = "each knob's ring times its own loop as it goes round, as Ableton's pie timers do (D-060)"
-pending = ["D-047", "D-049"]      # proposed: a click on an empty track fills it; tempo taps never stop the music
+pending = ["D-047", "D-049", "D-081", "D-082"]   # proposed: a click on an empty track fills it; tempo taps never stop the music; keeping; the sound in your hands
 track_turn = "level"
 track_click = "mute or unmute on the next bar"
 track_push_and_turn = "filter"
@@ -453,7 +471,7 @@ let_go = "back to the mix; the last track held keeps the morph wheel"
 [hood.knobs.hold_master]
 status = "proposed"
 decision = "D-019"
-pending = ["Q-23"]                # with knob 8 a track (D-060), Master has no home; the owner refused D-072 and D-075
+pending = ["Q-23", "D-083", "D-084"]   # with knob 8 a track (D-060), Master has no home; the owner refused D-072 and D-075; proposed: key and tempo on two chord keys, volume and stop on the wheel
 other_knobs = ["Tempo", "Swing", "Bars", "Mic in", "Line in", "Click", "Lights"]
 let_go = "back to the mix"
 
@@ -492,7 +510,7 @@ daylight = "open (Q-08): standard IPS panels of this size give about 350 nits; b
 status = "proposed"
 decision = "D-023"
 grammar = "every control the same way: hold a thing, pick with the eight keys, turn the wheel (D-071)"
-pending = ["Q-23", "D-073", "D-074", "D-076"]   # where sound, key, tempo, volume and the rest live; proposed: a dark key keeps, a lit one brings back; finishing on it or in Ableton; chord types in two rows of four
+pending = ["Q-23", "D-073", "D-074", "D-076", "D-079", "D-080", "D-083", "D-084"]   # where sound, key, tempo, volume and the rest live; proposed: a dark key keeps, a lit one brings back; finishing on it or in Ableton; chord types in two rows of four; the top note on the back row; the wheel and the eight alone
 where = "front right, beside the front row, under the back row's right end"
 width = 105
 depth = 50
@@ -527,12 +545,12 @@ turn = "morphs the effects of the last track held"
 press_down = "more of it: Morph and Energy under one hand, as in Handy, the owner's chord synth prototype on Sonido"
 feel = "smooth; D-035 (proposed) would give it a motor so that it clicks while a hold gives it steps"
 ring_colour = "the colour of the track it is working on"
-pending = ["D-043", "D-052"]      # proposed: what the ring shows while something is held; a tapper that ticks at each step
+pending = ["D-043", "D-052", "D-084", "D-092"]   # proposed: what the ring shows while something is held; a tapper that ticks at each step; volume and stop; 40 mm
 
 [interaction]
 status = "proposed"
 decisions = ["D-002", "D-017", "D-023", "D-025"]
-pending = ["D-059"]               # proposed: what the keys play when it wakes
+pending = ["D-059", "D-079"]      # proposed: what the keys play when it wakes; the top note on the back row
 principle = "At rest the surface always means the same thing. Depth is one hold away, and letting go always brings you back. No shift key, no pages, no menus on the device."
 holds = ["hold a track: its sound", "hold Master: the instrument's settings"]
 splits = "hold a track's knob and touch a key: that row plays the track from that key rightwards"
@@ -547,13 +565,13 @@ macros = ["Tone", "Shape", "Attack", "Release", "Space", "Echo", "Drive"]
 
 [io]
 status = "open"
-pending = ["D-048", "D-053"]      # proposed: a footswitch socket; the back panel
+pending = ["D-048", "D-053", "D-085", "D-089", "D-090"]   # proposed: a footswitch socket and its jobs; the back panel; one board with every socket; two speakers
 required = ["microphone in, with a preamp (R-09)", "line in (R-10)", "stereo out, left alone works as mono (R-09)", "MIDI clock in (R-08)"]
 undecided = ["MIDI out", "USB audio and MIDI", "headphones", "built-in speakers (Q-01)", "connectors"]
 
 [power]
 status = "open"
-pending = ["D-057", "D-058"]      # proposed: a processor that sleeps and never switches off; two cells in the hood
+pending = ["D-057", "D-058", "D-089"]   # proposed: a processor that sleeps and never switches off; two cells in the hood, or a flat battery under the back row
 note = "Battery and power budget not yet discussed. A hammock means a battery."
 
 # --------------------------------------------------------------------------------------
@@ -593,12 +611,12 @@ engineering_spec = "started: the design sections of this file; most of it propos
 decision_log = "started: [[decisions]] in this file"
 drawings = "started: drawings/, rendered from this file"
 spec_sheet = "started: spec/SHEET.md and spec/sheet.pdf, rendered from this file by tools/sheet.py"
-research_records = "started: research/, with the audit of 2026-12-19 in research/2026-12-19-audit/"
-parts_list_with_costs = "started: research/2026-12-19-audit/parts.md, rendered from parts.toml by tools/parts.py: 86 lines priced at 1,000 and at 10,000 instruments for three builds. Most prices are Claude's estimates and none is a quote"
-cad = "not started: no model of the body or the key"
-electronics = "not started: a processor (D-057), a battery (D-058) and the sockets (D-053) are proposed, with a power budget in Claude's sums; no schematic"
+research_records = "started: research/, with the audit of 2026-12-19 in research/2026-12-19-audit/ and the 3D model in research/2026-12-22-model/"
+parts_list_with_costs = "started, twice: research/2026-12-19-audit/parts.md, three builds of revision 8; and research/2026-12-22-model/parts.md, the instrument as modelled, 79 lines at 1,000 and at 10,000. Both rendered by tools/parts.py. Most prices are Claude's estimates and none is a quote"
+cad = "started: a 3D model of the whole instrument, 343 bodies, in research/2026-12-22-model/ as source files and STEP. It follows D-079 to D-092, all proposed. Switches, sockets, cells and speakers are drawn from family drawings or from memory"
+electronics = "not started: a processor (D-057), a battery (D-058 or D-089) and the sockets (D-053) are proposed, with a power budget in Claude's sums; the boards' outlines are modelled (D-089); no schematic"
 firmware = "not started on the instrument; Sonido, the engine it runs, is the owner's own and exists"
-test_plans = "not started; the hard problems say what needs testing first, and D-050 names the first test: three keys on a bench"
+test_plans = "not started. The hard problems say what needs testing first: three keys on a bench (D-086). Four strength estimates were run on the 3D model; drops, wear and heat were not"
 certification = "not started: the radio and safety marks each market needs"
 plugin = "not started: the free plugin comes before the hardware campaign (D-026)"
 
@@ -691,6 +709,7 @@ id = "Q-01"
 asked = "2026-12-17"
 question = "In the hammock, does it play out loud or into headphones?"
 decides = "built-in speakers, hood space, HP-4"
+found = "Never answered. D-090 proposes two small speakers behind the ends, which take no room from anything else, and a live microphone that never plays through them."
 
 [[open_questions]]
 id = "Q-02"
@@ -817,20 +836,27 @@ id = "Q-21"
 asked = "2026-12-19"
 question = "Does the hood hold everything asked of it: the sockets (D-053), two cells (D-058), the screen, eight knobs and the main board?"
 decides = "the hood's depth and height (D-003, D-030), and so the body's; a drawing of the hood in section"
-found = "No drawing shows the hood in section. By Claude's sums the sockets take about 140 mm of the back, two cells side by side 43 x 70 mm, and a full-size microphone socket is about 26 mm across and, as recalled, about 35 mm deep, under a face that slopes down. It may all fit only one way round."
+found = "No drawing shows the hood in section. By Claude's sums the sockets take about 140 mm of the back, two cells side by side 43 x 70 mm, and a full-size microphone socket is about 26 mm across and, as recalled, about 35 mm deep, under a face that slopes down. It may all fit only one way round. Drawn in section on 2026-12-22 for the 3D model: it holds everything but the battery, which goes flat under the back row, where there is room (D-089, proposed)."
 
 [[open_questions]]
 id = "Q-22"
 asked = "2026-12-22"
 question = "With no fixed parts (D-060), what colour does a slot and its keys wear: one colour per slot, or a colour for the kind of sound it holds?"
 decides = "D-013, D-041 and the track list; and the redrawing of every drawing that shows the tracks"
+found = "D-082 proposes the kind of sound: the colour then says what is in a knob, and a row of keys wears the colour of what it plays."
 
 [[open_questions]]
 id = "Q-23"
 asked = "2026-12-22"
 question = "Where do these live, with no dedicated buttons and no large Shift: the sound for the next part, the key, the tempo, the output volume, start and stop, voicing, undo and takes, and moving between sections?"
 decides = "the open area, and with it the whole face; D-073, D-076 and D-078 wait on it"
-found = "Refused so far: four hold keys (D-072) and a Shift bar that relabels the chord types (D-075). The jobs, how often each comes up, and leads not yet shown to the owner are in research/2026-12-22-face/README.md."
+found = "Refused so far: four hold keys (D-072) and a Shift bar that relabels the chord types (D-075). The jobs, how often each comes up, and leads not yet shown to the owner are in research/2026-12-22-face/README.md. Proposed on 2026-12-22, and not yet shown to the owner: sound on an empty knob (D-082); key and tempo on two chord keys pressed together, both first set by the first loop (D-083); volume, stop and start on the wheel (D-084); voicing on the back row (D-079); takes under a held knob and no undo at all (D-081); sections by playing new chords (D-085)."
+
+[[open_questions]]
+id = "Q-24"
+asked = "2026-12-22"
+question = "When the roots are down and you go looking for the top note, what do your hands do?"
+decides = "D-079: whether one hand can hold a root in front and look for the top note behind, or the hands share it some other way"
 
 # --------------------------------------------------------------------------------------
 # Decision log. Newest decisions may supersede older ones; nothing is deleted.
@@ -2082,6 +2108,265 @@ cost = "Nothing: one key fewer."
 conflict = "D-016 gives push-and-turn to the slot's filter. One of the two has to move."
 note = "Shown to the owner; they have said nothing about it either way."
 
+[[decisions]]
+id = "D-079"
+date = "2026-12-22"
+status = "proposed"
+title = "You play the outside of the chord; it plays the inside"
+would_replace = ["D-029"]
+found = "The owner starts from the roots, then looks for the top note, for the melody, for the harmony and for the hand (R-35). A roller (D-023, D-029) has them hunt for that note by clicks, with the hand that should be free, and gives the back row nothing to do that the front row cannot."
+what = "With a kind of chord on (held, latched, or chords in the key), the front row gives the root and the back row picks the top note. The instrument fills the notes between, close under the top so that they hardly move from chord to chord, and lights them on the keys. One left hand does both (D-002), so the right hand is free. A back-row key on its own just plays its note. The top stays where it was left until another is played, and more notes held go into the chord too. When the back row wears another sound's colour it plays that sound, and the chord stays put. With no kind of chord on, both rows are bare keys (R-05). Voicing needs no control."
+filling_rule = "From the top note down, each step takes the nearest note of the chord that is not in it yet, at least three semitones below the last. The third goes in before any ninth or eleventh that would crowd it out: until it is in, those count as three semitones further away. When all are in, or the next would crowd the root, the fifth fills the gap (the flat fifth with Dim). Nothing sits closer than three semitones above the root, the root is never doubled, and there are three inside notes at most. With 7 and 9 both on, the fifth is left off the list but may still fill the gap. With Min and Sus together, the eleventh takes the fifth's place."
+examples = [
+  "Am11 under D5: A3 C4 G4 B4 D5. Under E5: A3 D4 G4 C5 E5.",
+  "D9 under E5: D3 A3 F#4 C5 E5. Under F#5: D3 A3 E4 C5 F#5.",
+  "Gmaj7 under D5: G3 D4 F#4 B4 D5. Cmaj7 under D5: C3 E4 G4 B4 D5.",
+  "Em9 under F#5: E3 B3 G4 D5 F#5. Dm11 under D5: D3 G3 C4 F4 D5.",
+]
+production_power = "Arrangement: a chord part with a melody on top and real voice leading, from one hand."
+human = "Hold a root with the thumb or little finger and walk the top note with the others. The chord follows underneath. Any front-row root to any top note from C4 to B4 is at most 126 mm across, and about 90 is comfortable (Claude's sums). What the fingers do is what the ear hears: the bass and the tune. The same root, top and kind always give the same chord, so the hand can learn it."
+cost = "Software, and one control fewer: no roller."
+elegance = "The second row gets a reason to exist that no other chord instrument has. The keys themselves are the voicing control."
+note = "Claude's idea; the owner has not heard it. In a count of 4,500 chords, putting the third first cut those without a third from 387 to 192. In 564 of 7,200, the root and the top are too close for anything between; dropping the root an octave there would keep the chord full, and has not been tried (Claude's sums). Over 468 changes between the seven sevenths of a key, with the top still or moving by up to two semitones, the rule moved the inside notes as little as any filling could in 93 of 100, and 1.8 semitones a note on average against the 1.7 that is possible (Claude's sums). The engine could weigh every filling and close the rest, at the price of a chord that depends on the one before it."
+alternatives = [
+  "The voicing roller (D-023, D-029) or a held Voicing key (D-034, D-072): one more control, worked by the hand that should be free.",
+  "The back row an octave above the front and nothing more, as now: a second row with no job of its own while chords are on.",
+]
+
+[[decisions]]
+id = "D-080"
+date = "2026-12-22"
+status = "proposed"
+title = "The open area holds the wheel and the eight, and nothing else"
+would_replace = ["D-023", "D-076"]
+amends = ["D-034", "D-039", "D-073"]
+found = "Two layouts gave each function a control and were refused (R-32, R-33). Begun from the hands instead: the left hand has the chord (D-079), so the right hand needs one place to rest where it is useful all the time."
+what = "Beside the front row, the wheel; to its right, the eight in two rows of four. The near row is Maj, Min, Sus, Dim; the far row M7, 7, 9, 6. The right thumb rests on the wheel and the fingers on the eight: the fingers say what kind of chord, the thumb morphs it. The eight sit 15.25 mm apart, each cap 14.25 x 24, so one finger on a seam presses two: Maj and M7 a major seventh, Min and 7 a minor seventh, Sus and 9 a sus with a ninth, Dim and 6 a diminished seventh. One finger where Min, Sus, 7 and 9 meet presses four, a minor eleventh. A dominant seventh takes two fingers, Maj and 7. No Capture bar, no Undo key, no roller, no hold keys, no Shift, no Master knob. What they did is in D-081 to D-085."
+human = "Nothing to look for. The right hand can stay in one place for a whole song."
+cost = "Eight more key switches at about 0.35 dollars each at 1,000 and one small cap mould, against a bar, an Undo key and a roller (Claude's estimate)."
+elegance = "Two things in the room where five were."
+note = "Counted on paper for the owner's performance (R-07): about 9 presses, 1 hold, 7 trips off the keys, 6 or 7 looks, no move that needs both hands and no missing step, against 14, 5, 10, 9, 4 and 4 at revision 8 (Claude's count). Pressing four keys with one fingertip needs light switches, 30 to 45 g each, and a mock-up before anyone believes it."
+alternatives = [
+  "D-076's order, 6, 7, M7, 9: the seams then give fewer of the chords people play.",
+  "The wheel on the right and the eight in the middle: the thumb is then on the wrong side of the hand.",
+]
+
+[[decisions]]
+id = "D-081"
+date = "2026-12-22"
+status = "proposed"
+title = "The ring is the whole loop, and red on it means a click keeps what you just played"
+would_replace = ["D-077", "D-078"]
+amends = ["D-015", "D-016", "D-046", "D-064", "D-067"]
+what = "Round each knob, sixteen windows in four groups of four, like the bar lights on the crest (D-021), and one thin ring hugging the knob. The windows always hold the whole loop, clockwise from the top: what has gone is bright, what is to come is dim. So a 16-bar loop shows a bar a window and a 4-bar loop a beat a window, and all of them come back to the top together. Four states: empty, dark. The sound in your hands (D-082), the thin ring alone. A loop playing, its windows. A loop muted, the thin ring bright and the windows very dim, so neither state rests on colour alone. When there is a pass worth keeping, red shows on the ring. Red means a click keeps it; no red means a click mutes or brings back. Kept on an empty knob, the pass loops there and the knob is that loop's level. Kept on a loop that is sounding, it goes on top. Kept on a loop that is muted, it takes its place. So a bad pass needs no undo: mute it, play it again, click. The older takes are lit on the eight while the knob is held (D-073)."
+human = "One click, whenever it sits. A click up to about a beat and a half late still catches the whole pass."
+production_power = "Arrangement and sampling: layers and takes, one hand, no mode to enter."
+cost = "20 lights a knob, 16 for the windows and 4 for the thin ring, against D-015's 15: about 50 cents more an instrument at 1,000, driven in a grid (D-055), behind one moulded black mask. No light guide (Claude's estimate)."
+elegance = "The crest and the knobs read the same way: four groups of four."
+size = "The windows run from 10.0 to 12.3 mm from the knob's centre, clear of the window over the screen by about 1 mm (Claude's sums)."
+note = "What D-077 had and this has not: a loop's length no longer shows in the size of its slices, only in how fast its ring goes round. Tried in the 3D model's own playable scene, which is a simulation and not hands: a loop kept from 0.3 beats early to 1.2 beats late played back every chord, and none of 120 clicks was read wrongly."
+alternatives = [
+  "D-077's closed pie, one slice a bar: a loop's length shows at a glance, but the slices change size from loop to loop, which needs a light guide and many more lights.",
+  "D-078's undo by push and turn: it takes the filter's place (D-016).",
+  "A Capture bar (D-023): one more thing to reach, and it does not say where the loop goes.",
+]
+
+[[decisions]]
+id = "D-082"
+date = "2026-12-22"
+status = "proposed"
+title = "One sound in your hands, found on an empty knob"
+amends = ["D-013", "D-016", "D-017", "D-047", "D-064"]
+found = "The owner does not want a button for sound (R-33) and finds a sound either way, known or flipped through (R-27). An empty knob has no level to turn."
+what = "There is always one sound in your hands. It sits on an empty knob, whose thin ring is lit in the colour of its kind: orange for drums, green for chords and so on. Turn any empty knob and sounds go by while the other hand plays. Hold an empty knob and the eight become kinds of sound, with the wheel running through the kind picked. Play, click that knob, and the part is kept there (D-081). Click an empty knob without playing and the sound starts its own part: the kit's beat, or a bass that follows the chords (D-047). A knob with a loop: turn for level, click to mute, push and turn for the filter, double-click and everything else drops out until the next. Hold it and the other seven shape its sound (D-017), the wheel changes its patch, and touching a key gives it the keys from there."
+human = "The hand that finds the sound is on the knob the part will live in."
+production_power = "Sound: flipping through patches while playing, with nothing stopped."
+cost = "Nothing."
+elegance = "Finding a sound, choosing its place and keeping the part are one knob and one hand."
+note = "Answers Q-22 with colour by kind of sound, not by slot. The weak point: a knob's turn means the sound while it is empty and the level once it is full. Which eight kinds the eight show is not settled."
+alternatives = [
+  "A Sound key (D-069, D-072) or Sound under a Shift (D-075): refused.",
+  "One colour a slot: it tells the knobs apart and not what is in them.",
+]
+
+[[decisions]]
+id = "D-083"
+date = "2026-12-22"
+status = "proposed"
+title = "The first loop sets the key and the tempo; one finger across two keys changes them"
+would_replace = ["D-019"]
+amends = ["D-034", "D-043", "D-052"]
+found = "Both are set once or twice a song. Neither earns a button (R-33), and neither may be lost: a dial, taps or MIDI clock is the owner's (R-08)."
+what = "The first loop kept sets both. To change the key, lay one finger across Maj and Min, printed KEY on the front lip, and roll the wheel: it walks the circle of fifths a fifth a step, ticking (D-052), with the wheel's lights and the screen showing it (D-043), and the band moves on the next bar. A push of the wheel swaps major and minor. A tap on the two turns chords in the key on or off. With the band stopped, touching a note sets it: the front row major, the back row minor. To change the tempo, lay one finger across Sus and Dim, printed TEMPO: tap four times, or hold and roll. While they are held the other six keys are the feel: straight, swung and the click. With MIDI clock coming in, the instrument follows it. The two must go down together, and the wheel is theirs only after about a third of a second, so a slip changes nothing."
+human = "Setting the key is a sentence said once: these two, and round."
+cost = "Two words marked on the metal."
+elegance = "No control is added. Maj with Min, and Sus with Dim, are not chords, so nothing is lost."
+note = "Nobody would guess a press of two keys, so it has to be printed. How well the first loop's key and tempo are heard is a matter for the ear."
+alternatives = [
+  "Key and Tempo keys, or a Shift with them on it: refused (D-072, D-075).",
+  "Tempo only by taps: R-08 asks for a dial too.",
+]
+
+[[decisions]]
+id = "D-084"
+date = "2026-12-22"
+status = "proposed"
+title = "Push the wheel: volume, stop and start"
+would_replace = ["D-019"]
+amends = ["D-016", "D-023"]
+found = "With eight free tracks (D-060) no knob is Master, there is no wheel on the side (D-018), and volume does not earn a button (R-33)."
+what = "At rest the wheel morphs. Push it in and turn, and it is the output volume. Push it and let go without turning (under a third of a second and ten degrees, by D-049's rule) and the band lands together on the next downbeat and rings out. Push again before then and it plays on. Push when stopped and it starts from the top. Printed small round the wheel: PUSH + TURN VOLUME at the back, PUSH STOP at the front."
+human = "The ending of a song is one push, and everything lands together."
+cost = "Nothing: the wheel already turns and presses."
+elegance = "Volume and stop sit where the hand already is, and all eight knobs stay tracks."
+note = "The least sure part of the face: a hand leaning on the wheel could stop the band. The push wants a firm threshold, found on a mock-up. If it fails, stopping can take two pushes. It also takes the press from D-023, where pressing harder gave the morph more."
+alternatives = [
+  "A volume knob on the back panel: out of reach in a performance, and one more part.",
+  "Knob 8 as Master (D-019), or a Master bar (D-065): it costs a track or the face.",
+]
+
+[[decisions]]
+id = "D-085"
+date = "2026-12-22"
+status = "proposed"
+title = "A new section is new chords"
+amends = ["D-048", "D-062"]
+what = "Play the same chords and they layer. Play different ones and the whole band follows your hands (D-062). Click an empty knob to keep them, and there are two sets of chords. From then on, one click on either set takes the band there on the next bar and brings back whoever was playing with it. On the pedal (D-048), the first switch keeps the pass and the second goes to the next chords; it was Undo, which D-081 no longer needs."
+human = "A verse and a chorus with no song mode, and both hands on the guitar."
+production_power = "Arrangement: sections, live, from the chords themselves."
+cost = "Software."
+elegance = "Nothing to set up and nothing to name."
+note = "Each set of chords takes a knob, so eight knobs fill sooner. Rests on D-062, whose way of working the owner has not heard."
+alternatives = [
+  "Moments on the eight, under a Song key (D-072): refused.",
+  "Scenes built beforehand: the arranger the owner ruled out on 2026-12-16 (R-06).",
+]
+
+[[decisions]]
+id = "D-086"
+date = "2026-12-22"
+status = "proposed"
+title = "The key on its switch, with a wire that keeps it level"
+amends = ["D-051"]
+what = "How D-051 is built, as modelled. Every key and each of the eight rides the same bought low-profile magnetic switch, 40 in all, in a steel plate 1.2 mm thick. A sensor on the underside of the board below reads each stem. Travel 3.5 mm in place of 4. Beside each white key's switch, a small greased black acetal rail holds a bent spring-steel wire, 1.5 mm thick. The cap hangs on the wire, so when one end goes down the other goes too. All 19 rails are alike and so are the 19 wires. Each rail's two legs snap through the plate and the board, so the rails also hold the board on: no screws. The sharps are short and need no wire."
+switch_centres = "From the front edge, white 19 and 69 mm, black 41.5 and 91.5. Across, white every 21 mm; black, from the octave's left edge, C# 18.96, D# 44.04, F# 80.94, G# 105.0, A# 129.06. drawings/face.js draws the black keys up to 0.75 mm off these; it stays as it is until the owner approves this."
+human = "Straight down, level, 3.5 mm, at a weight the owner picks from real switches, 30 to 45 g at the top. A drum hit can fire at the very top and again before the key is up."
+cost = "The keys and the eight together about 29.84 dollars at 1,000 and 17.38 at 10,000, with their steel plates and without their boards (Claude's estimate, research/2026-12-22-model/parts.md)."
+elegance = "One switch under everything the fingers press but the knobs and the wheel."
+hard_problem = "HP-1"
+note = "The far end of a white key sags about 0.15 mm for each newton pressed at the other end (Claude's sums). Whether a 50 mm cap on one stem and a wire neither rattles nor rocks is the first thing to prove: three keys on a bench. No maker's drawing of the low-profile magnetic switch was found, so its travel and height must be checked against one."
+alternatives = [
+  "Flexure arms (D-004): quieter, but soft when a key is pressed at its side, or dear to make.",
+  "Plain pins beside the switch: they bind when the key is pressed off centre.",
+  "The levelling wires sold for wide computer keys (S-60): their housings, 6 mm wide, do not fit beside the narrow end of a white key.",
+]
+
+[[decisions]]
+id = "D-087"
+date = "2026-12-22"
+status = "proposed"
+title = "One extrusion, three trays, two ends, eight screws"
+amends = ["D-054"]
+what = "How D-054's body is built, as modelled. One length of 6063-T5 aluminium, 252 mm, black anodised, is the floor, the front lip, the step, the hood and the back wall. Four screw channels run its whole length, so the end screws cut their own threads. Everything else slides in from the right-hand end as three trays: the front row with the wheel and the eight; the back row; the hood. Two ends of 5 mm sheet and eight screws close it. The metal floor cools the processor, so there is no fan."
+size = "262 x 156.5 x 47.8 mm with the ends and the feet, 71% of the Orchid's footprint (Claude's sums), against 266 x 154 x 44 in [body], which leaves the feet out and has 7 mm ends. White key tops 14.6 mm up in front and 22.6 behind; the front lip 10.2."
+weight = "About 1.24 kg without the flat cables, against the Orchid's 1.8 (S-02)."
+human = "It opens with four screws. Anyone can change the battery (D-089) or a cracked end."
+cost = "The body about 14.10 dollars at 1,000 and 10.04 at 10,000, with its smoked face, ends, feet and screws (Claude's estimate; no quote)."
+elegance = "No screw shows on the top or the front."
+safety = "Two findings of Claude's own check, not fixed. The acrylic ends burn (S-59) and break into sharp pieces, and in a drop they land first. And black metal in full sun and still air can reach about 60 degrees on a 25 degree day and 70 on a 35 degree one, hot to hold and at the battery's limit (Claude's sums). See research/2026-12-22-model/README.md."
+note = "In the model, a microphone cable yanked with 150 newtons is about two fifths of what the body can take (an estimate, not a test). Drops are not tested."
+alternatives = [
+  "Ends of 7 mm (D-054): 4 mm wider for nothing the hand can feel.",
+  "A lid screwed on from below: a dozen screws, and a seam to creak.",
+]
+
+[[decisions]]
+id = "D-088"
+date = "2026-12-22"
+status = "proposed"
+title = "Quiet, black steel under the keys"
+amends = ["D-051", "D-054"]
+what = "The two plates that hold the switches are 301 stainless steel, half hard, 1.2 mm, with a thin black coat; laser-cut in a run of 1,000 and stamped at 10,000. Their long edges lie on wide shelves in the extrusion, wrapped in four alike strips of silicone, so no metal touches metal and no screw holds them. Three acetal posts stand under the eight, where a palm lands. A sheet of silicone 1 mm thick under the front board stops it ringing. Three silicone strips, 240 x 6 mm, are the feet. Everything that shows between the keys is black."
+human = "Solid under a hard hit, and quiet: a key bottoms on something that does not ring."
+cost = "In the body's and the keys' lines of the parts list."
+elegance = "Sound comes from the speakers and not from the case."
+note = "In the model, the heel of a hand at 200 newtons on three keys of the back row is half of what the plate can take, and moves it 0.18 mm; on the eight it is a seventh, and 0.05 mm. Estimates, not tests. Years of drumming are not tested at all. The steel's strength is as listed (S-52)."
+alternatives = [
+  "Aluminium plates: lighter, and they bend about three times as far.",
+  "Plates screwed to the body: the metal rings with every key.",
+]
+
+[[decisions]]
+id = "D-089"
+date = "2026-12-22"
+status = "proposed"
+title = "One main board with every socket, and a flat battery in a steel tin"
+would_replace = ["D-058"]
+amends = ["D-053", "D-057"]
+found = "Drawn in section, the hood holds the main board, every socket, the screen, the knobs and their lights, and nothing more (Q-21). The room is under the back row, which stands 8 mm higher."
+what = "The main board, 220 x 36.4 mm, lies at the back of the floor with all the sockets on it and its processor underneath, against a pad on the metal. The battery is two flat cells end to end, 110.5 x 40 x 6.2 mm each, about 25 Wh, in a closed steel tin under the back row, with a safety board and a heat sensor at its left end. There is 1 mm to spare for the cells to swell as they age. It comes out at the left-hand end after four screws, by an orange ribbon."
+hours = "About 6.5 of normal play and 4 with everything on (Claude's sums), against 8 to 9 and 5 to 6 for D-058's round cells."
+back_panel = "From the microphone's end: microphone, 48 volt switch, guitar or line, footswitch, out left, out right, phones, MIDI in, MIDI out, USB-C, power. The guitar-or-line switch of D-053 goes: the instrument hears which it is and sets the level."
+human = "An evening on one charge, and a battery its owner can change."
+cost = "The battery, its tin and its safety parts are in the processor, sound and power lines of the parts list, 70.34 dollars at 1,000 (Claude's estimate). European rules want a battery the user can take out from 18 February 2027 (S-54)."
+elegance = "No wire runs from a socket to a board."
+safety = "Not fixed: the battery's lead lies in an open notch under the left-hand end, so refitting that end could pinch it, and its plug sits 1.2 mm from an end that can crack. Charging has to stop at 45 degrees and everything at 60 (S-58). See research/2026-12-22-model/README.md."
+note = "The heights of the sockets, the cells and the USB socket are partly from memory: get each maker's drawing first."
+alternatives = [
+  "Two round cells in the hood (D-058): more hours, and no room beside the sockets.",
+  "A battery glued in: a little thinner, and thrown away with the instrument.",
+]
+
+[[decisions]]
+id = "D-090"
+date = "2026-12-22"
+status = "proposed"
+title = "Two small speakers behind the ends"
+found = "Whether it plays aloud in the hammock was never answered (Q-01). The room behind each end is otherwise empty."
+what = "One 28 mm driver behind each end, playing through a spiral of small holes. The live microphone never goes to them, so they cannot howl: a voice comes out of the sockets and the headphones only, or loops back once it is recorded."
+human = "Pick it up and it makes a sound. Chords and tunes come through; deep bass needs headphones or a real speaker."
+cost = "2.84 dollars at 1,000 and 1.66 at 10,000 for the pair (Claude's estimate, below the 2.41 dollars each that one maker's like driver is listed at, S-53)."
+elegance = "Nothing on the face says speaker."
+note = "HP-4 stays out of the count, since the live microphone never plays through them. The driver's sound in this case is unknown."
+alternatives = [
+  "No speakers: 3 dollars saved, and silence without a cable.",
+  "One bigger speaker underneath: a lap covers it.",
+]
+
+[[decisions]]
+id = "D-091"
+date = "2026-12-22"
+status = "proposed"
+title = "Solid brass knobs in a hood made of flat sheets"
+amends = ["D-015", "D-037", "D-055"]
+changes_owner_decision = "The owner's yes to D-054 covers the board as the face under smoked acrylic. As modelled, a black mask lies between the hood's board and the smoked sheet, to keep each light in its own window, so the board is not seen there and the gold is printed on the back of the sheet instead (D-092). This needs the owner's own yes."
+what = "Each knob is one piece of lead-free brass (C69300), 16 mm across, about 9 g, with 60 fine grooves. It turns for ever in stiff grease in a milky bearing whose rim is D-081's thin ring of light, and clicks 0.3 mm. A magnet on its foot and two sensors on the board read it, so nothing touches and nothing wears. The hood is a stack of flat sheets: a smoked acrylic face, 3 mm; a black mask with the ring's windows; one board with every light; the screen's glass under a window in that board (D-037). The metal's own slots hold the stack, with a soft strip under each lip, and a press on the face still meets solid metal."
+lights = "288 in all: 20 a knob, 24 under the wheel, 8 in the eight, 32 in the keys and 64 on the crest, dimmed 29,000 times a second (S-43)."
+human = "Dense and squat, as the owner asked, with a turn like a good amplifier's."
+cost = "Knobs 11.20 dollars a set at 1,000 and 6.88 at 10,000 (Claude's estimate)."
+elegance = "One dark sheet over everything: switched off, a plain slab."
+note = "In the model, a thumb leaning on the screen at 100 newtons with 50 more between two knobs is two fifths of what the face can take, and bends it 0.45 mm (an estimate, not a test). Listed dark and light smoke pass about 41 and 61% of the light (S-56), so a 1,000 nit screen is about 410 or 610 through it (Claude's sums): choose the sheet over a lit screen in the sun (HP-3). Lead in brass loses its European allowance on 30 June 2027 (S-57)."
+alternatives = [
+  "Aluminium knobs: cheaper by a little, and light in the hand.",
+  "A cap pressed on a bought encoder: it wears out (S-08) and wobbles.",
+]
+
+[[decisions]]
+id = "D-092"
+date = "2026-12-22"
+status = "proposed"
+title = "The look, as modelled"
+amends = ["D-012", "D-052", "D-054"]
+what = "Black, with three things that are not. Touch (a), the ends: 5 mm fluorescent orange acrylic in a slow wave, whose cut edges glow with no light of their own. Touch (b), the gold: a sunburst behind the smoked face, stopping short of every light, and curling lines under the wheel, one set printed on the deck and one on the underside of the clear wheel curling the other way, so they shimmer as it turns. Touch (c), the sharps: pale, on dark naturals, and glowing whole. The naturals have their line of light. The words on the eight sit at each key's outer end, where a finger does not cover them. The wheel is 40 mm of clear acrylic, 4 smaller than D-052's, on a brass hub in an oil-filled bearing, with 24 lights shining up through it. Left out: (d), the red jewel, because red now means one thing, on the rings (D-081); and (e), the amplifier strip, because there is no name to put on it. (f), the coloured anodise: black for now."
+human = "Off, a black slab with gold behind the glass. Lit, a line of light and two glowing ends."
+cost = "In the parts list's lines for the body, the wheel and the hood."
+elegance = "Every bit of colour is a light or an edge."
+note = "Each touch still waits for the owner's own yes (D-054). The fluorescent sheet is sold for indoor use and fades in the sun (S-55). Walnut ends fit the same screws."
+alternatives = [
+  "Walnut ends: warmer, tougher in a drop, and no glow.",
+  "Dark sharps with a line of light (D-012): quieter, and harder to find in the dark.",
+]
+
 # --------------------------------------------------------------------------------------
 # Sources. Web pages were read through a summarising page reader; check a figure at its
 # source before relying on it.
@@ -2374,3 +2659,65 @@ what = "A tapper under a dial: iFixit's teardown of Microsoft's Surface Dial; th
 url = "https://www.ifixit.com/Teardown/Microsoft+Surface+Dial+Teardown/74808"
 also = ["https://www.lcsc.com/product-detail/C425927.html"]
 note = "research/2026-12-19-audit/agents/key-feasibility.md and ui-parts.md."
+
+[[sources]]
+id = "S-52"
+what = "301 stainless steel, half hard, for the key plates: McMaster-Carr lists 110,000 psi (758 MPa) at which it starts to bend for good; Online Metals lists 120,000 psi and its stiffness"
+url = "https://www.mcmaster.com/products/stainless-steel/specifications-met~sae-ams5518"
+also = ["https://www.onlinemetals.com/en/product-guide/alloy/301"]
+note = "Seen in search results on 2026-12-22, not opened."
+
+[[sources]]
+id = "S-53"
+what = "A 28 mm speaker, 5.2 mm thick, 2 W, 8 ohm (Same Sky CMS-28528N-L152): about US$2.41 each at 1,000 from TME"
+url = "https://www.tme.com/ca/en/details/cms-28528n-l152/speakers/same-sky-r/"
+note = "Seen in search results on 2026-12-22, not opened."
+
+[[sources]]
+id = "S-54"
+what = "The European Union's battery regulation, 2023/1542: from 18 February 2027 (Article 11) a portable battery must be one the user can take out and replace; and the Commission's guidance of 2026 on it"
+url = "https://eur-lex.europa.eu/eli/reg/2023/1542/2025-07-31/"
+also = ["https://eur-lex.europa.eu/eli/C/2026/5531/oj/eng"]
+note = "Seen in search results on 2026-12-22, not opened. Which tools and fasteners pass is in the guidance and was not read."
+
+[[sources]]
+id = "S-55"
+what = "Fluorescent acrylic sheet: Perspex recommends it for indoor use only and lists its orange in 3 mm as standard; 3A Composites lists fluorescent sheet from 3 to 15 mm; Simply Plastics sells 3, 5 and 10 mm, within 10% and 0.4 mm of its thickness"
+url = "https://www.perspex.co.uk/materials/perspex-cast-acrylic/fluorescent/"
+also = ["https://www.simplyplastics.com/catalog/sheet/cast-acrylic-sheet/fluorescent-cast-acrylic-sheet/c-24/c-83/p-239", "https://www.display.3acomposites.com/en/products/details/perspex-registered-brand-fluorescent-1011/"]
+note = "The first two pages were read on 2026-12-22; the third was seen in search results. No fluorescent polycarbonate sheet, which would not shatter, was found in stock."
+
+[[sources]]
+id = "S-56"
+what = "Smoked acrylic sheet: extruded sheet keeps within 5% of its thickness (Perspex, Simply Plastics); listed dark and light smoke pass about 41% and 61% of the light, and some greys 3 to 15%"
+url = "https://www.perspex.co.uk/products/extruded-acrylic"
+also = ["https://www.simplyplastics.com/guides/extruded-acrylic-sheet", "https://cutmy.co.uk/plastic/acrylic-perspex-sheets/tinted/dark-tint/3mm", "https://interstateam.com/acrylic_film_mask_sheet_transparent_2074_gray_50535.php", "https://www.usplastic.com/catalog/item.aspx?itemid=36386"]
+note = "The thickness was read on 2026-12-22; how much light passes was seen in search results."
+
+[[sources]]
+id = "S-57"
+what = "Lead-free brass C69300 (Concast: 0.02 to 0.09% lead, 8.3 grams a cubic centimetre, machinability 85); and the end of the European Union's allowance for lead in brass, 30 June 2027 (Directive 2025/2364, as LEMO tells its customers)"
+url = "https://www.concast.com/c69300.php"
+also = ["https://eur-lex.europa.eu/eli/dir_del/2025/2364/oj/eng", "https://www.lemo.com/en/lead-free-deadline-under-rohs-2-pushed-june-2027"]
+note = "Concast's page was read on 2026-12-22; the other two were seen in search results."
+
+[[sources]]
+id = "S-58"
+what = "Flat lithium cells: they swell with age, one patent saying 8 to 10% of their thickness over 500 cycles may be typical; one cell's sheet allows charging from 0 to 45 degrees and use from -20 to 60"
+url = "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11158897"
+also = ["https://frontiersin.org/journals/chemical-engineering/articles/10.3389/fceng.2022.828375/full", "https://datasheetspdf.com/datasheet/LIPO605080.html"]
+note = "Seen in search results on 2026-12-22, not opened. The cells in the model are not a maker's: get the maker's own sheet."
+
+[[sources]]
+id = "S-59"
+what = "How acrylic burns: UL 94 HB, the class that burns slowly and does not put itself out (Acrylite, Plaskolite)"
+url = "https://www.acrylite.co/resources/knowledge-base/article/what-are-the-flammability-ratings-and-test-results-of-acrylite-r"
+also = ["https://plaskolite.com/docs/default-source/tec/tec103_tuf_ul94_flame_ratings.pdf"]
+note = "Seen in search results on 2026-12-22, not opened."
+
+[[sources]]
+id = "S-60"
+what = "Makers' drawings behind the 3D model's sizes: Gateron's low-profile KS-33 switch (the low-profile magnetic one's own drawing was not found), its full-size magnetic KS-20 (a sensor under the board, centred under the stem) and its two-unit levelling wire (housings 6 mm wide); Neutrik's microphone and 6.35 mm sockets"
+url = "https://gateron.com/u_file/2311/10/file/GATERONKS-33LowProfile20RedSwitchBlackBottomHousing-KS-33H10B050NN-Y24.pdf"
+also = ["https://gateron.com/u_file/2312/26/file/GATERONMagneticOrangeSwitch-KS-20TO10B050NW-Y64.pdf", "https://gateron.com/u_file/2311/22/file/GATERONLowProfilePlateMountedStabilizer2U-KS-57B210T.pdf", "https://www.neutrik.com/en/product/ncj6fa-h.pdf", "https://www.neutrik.com/en/product/nmj6hcd2.pdf", "https://www.farnell.com/cad/3625194.pdf"]
+note = "Read on 2026-12-22."

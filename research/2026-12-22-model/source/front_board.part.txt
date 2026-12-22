@@ -1,0 +1,69 @@
+partdown 2
+part "Front key board" {
+  // Reads the front row, the wheel and the eight, and lights them.
+  // rough: the chips and lights are stand-ins of about the right size, in likely places.
+  material "FR4 circuit board, black" (density: 0.00185 g/mm3)
+  color "#33363d"
+  made by "circuit board" as "Four-layer circuit board, assembled"
+  or made by machine then solder
+
+  param length: length = 251.2 in 200..320 "Length"
+  param thick: length = 1.2 in 0.8..1.6 "Thickness"
+
+  let naturals = row(from: [-115.5, 19], to: [10.5, 19], count: 7)
+  let sharps = [[-107.04, 41.5], [-81.96, 41.5], [-45.06, 41.5], [-21, 41.5], [3.06, 41.5]]
+  let eight = [[72.125, 16.5], [87.375, 16.5], [102.625, 16.5], [117.875, 16.5], [72.125, 41.5], [87.375, 41.5], [102.625, 41.5], [117.875, 41.5]]
+  let wires = [[-124.5, 19], [-103.5, 19], [-82.5, 19], [-61.5, 19], [-40.5, 19], [-19.5, 19], [2, 19]]
+  let wheel = [42.5, 29]
+  // The same places as seen from below, where y runs the other way.
+  let mirrored_naturals = row(from: [-115.5, -19], to: [10.5, -19], count: 7)
+  let mirrored_sharps = [[-107.04, -41.5], [-81.96, -41.5], [-45.06, -41.5], [-21, -41.5], [3.06, -41.5]]
+  let mirrored_eight = [[72.125, -16.5], [87.375, -16.5], [102.625, -16.5], [117.875, -16.5], [72.125, -41.5], [87.375, -41.5], [102.625, -41.5], [117.875, -41.5]]
+
+  sketch plan on xy {
+    edge = rect(length, 46.8, center: [0, 30.1], corner: 0.5)
+    front_legs = repeat(rect(1.7, 2.3, center: [0, -5]), at: wires)
+    back_legs = repeat(rect(1.7, 2.3, center: [0, 5.5]), at: wires)
+    deck_legs = repeat(rect(2.3, 2.3), at: [[24.2, 8], [61.3, 8], [24.2, 50], [61.3, 50]])
+    posts = repeat(circle(d: 3.2), at: [[79.75, 29], [95, 29], [110.25, 29]])
+    outline = edge - front_legs - back_legs - deck_legs - posts
+  }
+  board = extrude(plan, thick)
+
+  // One colour light under each key, below the window in its switch, and 24 in a ring under the wheel.
+  sketch lights_plan on board.top {
+    one = rect(1.6, 1.5, center: [0, -5.2])
+    under_keys = repeat(one, at: naturals) + repeat(one, at: sharps) + repeat(one, at: eight)
+    under_wheel = move(spin(rect(1, 1, center: [15.8, 0]), count: 24), by: wheel)
+    outline = under_keys + under_wheel
+  }
+  lights = extrude(lights_plan, 0.55)
+  color lights.sides + lights.end "#f4f1e6"
+
+  // The second processor and the lights' drivers sit beside the wheel, where there is room above the board.
+  sketch chips_plan on board.top {
+    key_processor = rect(7, 7, center: [29, 13])
+    memory = rect(3, 2, center: [36, 9.5])
+    light_driver = rect(5, 5, center: [55.5, 13])
+    tapper_driver = rect(3, 3, center: [48, 9.5])
+    outline = key_processor + memory + light_driver + tapper_driver
+  }
+  chips = extrude(chips_plan, 0.85)
+  color chips.sides + chips.end "#26282d"
+
+  // A magnetic sensor lies under each switch, on the underside, and two under the wheel.
+  // why: 1.2 mm is all the room there is above the floor, so the sensors must be the thin kind.
+  sketch sensors_plan on board.bottom {
+    one = rect(1.6, 1.6)
+    outline = repeat(one, at: mirrored_naturals) + repeat(one, at: mirrored_sharps) + repeat(one, at: mirrored_eight) + repeat(one, at: [[47, -29], [42.5, -24.5]])
+  }
+  sensors = extrude(sensors_plan, 0.5)
+  color sensors.sides + sensors.end "#26282d"
+
+  // The flat cable from the back row's board plugs in here.
+  sketch plug_plan on board.bottom { outline = rect(12, 4, center: [117, -50]) }
+  cable_plug = extrude(plug_plan, 1)
+  color cable_plug.sides + cable_plug.end "#e8e2cf"
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

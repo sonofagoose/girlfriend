@@ -1,0 +1,14 @@
+partdown 2
+part "Rim light, chords" {
+  // The sound in your hands: chords, on an empty knob.
+  // rough: this is only the light on the rim of the knob's bearing. It is no part to make.
+  material "LED light" (density: 0.001 g/mm3)
+  color "#7bd88f"
+  bought
+  designation ""
+  mass 0 g
+
+  sketch plan on xy(-1.2) { outline = circle(r: 8.58) - circle(r: 7.92) }
+  rim_light = extrude(plan, 0.05)
+  frame seat = place(origin: [0, 0, -4.2], z: [0, 0, 1])
+}

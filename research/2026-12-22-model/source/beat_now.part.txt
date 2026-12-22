@@ -1,0 +1,18 @@
+partdown 2
+part "Beat light, now" {
+  // The one bright light on the crest says where the band is: here bar 6, beat 3.
+  // rough: this is only light. It is no part to make.
+  material "LED light" (density: 0.001 g/mm3)
+  color "#ffffff"
+  bought
+  designation ""
+  mass 0 g
+
+  param bar: count = 6 in 1..16 "Bar playing"
+  param beat: count = 3 in 1..4 "Beat playing"
+  let bars = row(from: [-114.375, 43.4], to: [114.375, 43.4], count: 16)
+  let beats = row(from: [-5.1, 0], to: [5.1, 0], count: 4)
+  sketch plan on xy(-4.5) { outline = circle(d: 1.8, center: [bars[bar - 1][0] + beats[beat - 1][0], 43.4]) }
+  dot = extrude(plan, 0.2)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

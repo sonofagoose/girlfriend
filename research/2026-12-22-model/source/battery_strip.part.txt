@@ -1,0 +1,15 @@
+partdown 2
+part "Battery strip" {
+  // Soft foam between the tin and the back row's board. It holds the tin down and quiets the row.
+  // why: 1.5 mm thick, squeezed to about 1. It runs between the sensors and the wire rails' legs, so nothing hard is behind it.
+  material "Polyurethane foam, soft" (density: 0.0003 g/mm3)
+  color "#26282d"
+  made by "cut" as "Knife-cut from foam sheet"
+  or made by laser
+  param length: length = 220 in 180..226 "Length"
+  param width: length = 10 in 6..11 "Width"
+  param squeezed: length = 1.05 in 0.6..1.5 "Thickness when squeezed"
+  sketch plan on xy { outline = rect(length, width, center: [-4, 83], corner: 1) }
+  strip = extrude(plan, squeezed)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

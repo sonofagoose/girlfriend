@@ -2,9 +2,9 @@
 
 A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person builds a looping band live, layer by layer, plays over it, and can walk away to play guitar while it loops. It runs Sonido, the owner's Rust audio engine, and teaches harmony as it is played.
 
-Revision 14, 2026-12-22. Name: untitled. Rendered from spec/instrument.toml by tools/sheet.py; never edited by hand. Where this sheet and the spec differ, the spec is right.
+Revision 15, 2026-12-22. Name: untitled. Rendered from spec/instrument.toml by tools/sheet.py; never edited by hand. Where this sheet and the spec differ, the spec is right.
 
-78 decisions: 19 owner, 53 proposed, 2 rejected, 4 superseded. 33 requirements in the owner's words. 23 questions, 19 open and 4 answered. 12 hard problems, 3 of them certain, 4 only if an option that causes them is taken, and 5 in software, listed and not counted.
+92 decisions: 19 owner, 67 proposed, 2 rejected, 4 superseded. 35 requirements in the owner's words. 24 questions, 20 open and 4 answered. 12 hard problems, 3 of them certain, 4 only if an option that causes them is taken, and 5 in software, listed and not counted.
 
 | Status | Means |
 |---|---|
@@ -63,7 +63,7 @@ Hard problems: 3 certain. Three, all in the hardware: the key's motion, the key'
 
 ### Body
 
-Status: proposed. Rests on D-005 (owner), D-006 (owner), D-008 (proposed), D-018 (owner), D-030 (owner).
+Status: proposed. Rests on D-005 (owner), D-006 (owner), D-008 (proposed), D-018 (owner), D-030 (owner). Proposals pending: D-087 (proposed), D-088 (proposed), D-092 (proposed).
 
 | Item | Value | Status |
 |---|---|---|
@@ -130,7 +130,7 @@ Status: proposed.
 
 #### Mechanism
 
-Status: proposed. Rests on D-004 (proposed). Proposals pending: D-051 (proposed).
+Status: proposed. Rests on D-004 (proposed). Proposals pending: D-051 (proposed), D-086 (proposed).
 
 | Item | Value | Status |
 |---|---|---|
@@ -167,7 +167,7 @@ Status: proposed. Rests on D-011 (proposed). Proposals pending: D-051 (proposed)
 
 ### Key lights
 
-Status: proposed. Rests on D-012 (proposed), D-013 (proposed). Proposals pending: D-054 (owner), D-055 (proposed).
+Status: proposed. Rests on D-012 (proposed), D-013 (proposed). Proposals pending: D-054 (owner), D-055 (proposed), D-091 (proposed), D-092 (proposed).
 
 | Item | Value | Status |
 |---|---|---|
@@ -197,7 +197,7 @@ Status: proposed.
 
 ### Tracks
 
-Status: proposed. Rests on D-024 (superseded). Proposals pending: D-041 (proposed), D-062 (proposed), D-063 (proposed), D-064 (proposed), D-066 (proposed), D-067 (proposed).
+Status: proposed. Rests on D-024 (superseded). Proposals pending: D-041 (proposed), D-062 (proposed), D-063 (proposed), D-064 (proposed), D-066 (proposed), D-067 (proposed), D-081 (proposed), D-082 (proposed), D-085 (proposed).
 
 | Item | Value | Status |
 |---|---|---|
@@ -238,7 +238,7 @@ Status: proposed. Rests on D-003 (owner), D-015 (proposed), D-016 (proposed), D-
 
 #### Knobs
 
-Status: proposed. Rests on D-015 (proposed). Proposals pending: D-049 (proposed), D-055 (proposed), D-056 (proposed).
+Status: proposed. Rests on D-015 (proposed). Proposals pending: D-049 (proposed), D-055 (proposed), D-056 (proposed), D-081 (proposed), D-082 (proposed), D-091 (proposed).
 
 | Item | Value | Status |
 |---|---|---|
@@ -258,7 +258,7 @@ Status: proposed. Rests on D-015 (proposed). Proposals pending: D-049 (proposed)
 
 #### Knobs at rest
 
-Status: proposed. Rests on D-016 (proposed). Proposals pending: D-047 (proposed), D-049 (proposed).
+Status: proposed. Rests on D-016 (proposed). Proposals pending: D-047 (proposed), D-049 (proposed), D-081 (proposed), D-082 (proposed).
 
 | Item | Value | Status |
 |---|---|---|
@@ -285,7 +285,7 @@ Status: proposed. Rests on D-017 (proposed).
 
 #### Holding Master
 
-Status: proposed. Rests on D-019 (proposed). Proposals pending: Q-23.
+Status: proposed. Rests on D-019 (proposed). Proposals pending: Q-23, D-083 (proposed), D-084 (proposed).
 
 | Item | Value | Status |
 |---|---|---|
@@ -333,7 +333,7 @@ Status: proposed. Rests on D-015 (proposed), D-025 (proposed), D-034 (proposed),
 
 ### Open area
 
-Status: proposed. Rests on D-023 (proposed). Proposals pending: Q-23, D-073 (proposed), D-074 (proposed), D-076 (proposed).
+Status: proposed. Rests on D-023 (proposed). Proposals pending: Q-23, D-073 (proposed), D-074 (proposed), D-076 (proposed), D-079 (proposed), D-080 (proposed), D-083 (proposed), D-084 (proposed).
 
 | Item | Value | Status |
 |---|---|---|
@@ -386,7 +386,7 @@ Status: proposed.
 
 #### Morph wheel
 
-Status: proposed. Proposals pending: D-043 (proposed), D-052 (proposed).
+Status: proposed. Proposals pending: D-043 (proposed), D-052 (proposed), D-084 (proposed), D-092 (proposed).
 
 | Item | Value | Status |
 |---|---|---|
@@ -399,7 +399,7 @@ Status: proposed. Proposals pending: D-043 (proposed), D-052 (proposed).
 
 ### Interaction
 
-Status: proposed. Rests on D-002 (owner), D-017 (proposed), D-023 (proposed), D-025 (proposed). Proposals pending: D-059 (proposed).
+Status: proposed. Rests on D-002 (owner), D-017 (proposed), D-023 (proposed), D-025 (proposed). Proposals pending: D-059 (proposed), D-079 (proposed).
 
 | Item | Value | Status |
 |---|---|---|
@@ -421,7 +421,7 @@ Status: proposed.
 
 ### Inputs and outputs
 
-Status: open. Proposals pending: D-048 (proposed), D-053 (proposed).
+Status: open. Proposals pending: D-048 (proposed), D-053 (proposed), D-085 (proposed), D-089 (proposed), D-090 (proposed).
 
 | Item | Value | Status |
 |---|---|---|
@@ -430,7 +430,7 @@ Status: open. Proposals pending: D-048 (proposed), D-053 (proposed).
 
 ### Power
 
-Status: open. Proposals pending: D-057 (proposed), D-058 (proposed).
+Status: open. Proposals pending: D-057 (proposed), D-058 (proposed), D-089 (proposed).
 
 | Item | Value | Status |
 |---|---|---|
@@ -472,7 +472,7 @@ Status: open. Proposals pending: D-057 (proposed), D-058 (proposed).
 
 | Id | State | Question | Decides | So far |
 |---|---|---|---|---|
-| Q-01 | open | In the hammock, does it play out loud or into headphones? | built-in speakers, hood space, HP-4 |  |
+| Q-01 | open | In the hammock, does it play out loud or into headphones? | built-in speakers, hood space, HP-4 | Found: Never answered. D-090 proposes two small speakers behind the ends, which take no room from anything else, and a live microphone that never plays through them. |
 | Q-02 | open | When you play a black key fast on your Yamaha, does your fingertip ever slip off the side? | black\_width 8.5 or wider | Found: No study read measures fingertips slipping off narrow black keys or an ideal width (keys research, 2026-12-18; D-007's checked). The owner's answer or a 1:1 mock-up decides. |
 | Q-03 | answered | When you change a sound mid-set, do you know which one you want, or scroll until something grabs you? | the wheel scrolls through sounds, or the knobs hold favourites | Answered: Either (R-27, 2026-12-22). How the instrument offers both is proposed as D-069. |
 | Q-04 | answered | Bar indicator: A, B or C (D-021)? | hood.bar\_indicator | Answered: B, 64 lights in groups of four (2026-12-17) |
@@ -492,9 +492,10 @@ Status: open. Proposals pending: D-057 (proposed), D-058 (proposed).
 | Q-18 | open | Which of the audit's further directions is worth more than a paragraph: a row that plays the looped voice or guitar as its own instrument, voices on the microphone that follow the chords, two takes a track with Undo flipping between them, or the wheel strumming a held chord? | where more production power comes from: sampling, sound or arrangement (research/2026-12-19-audit/2-possibility-space.md) | Found: 2026-12-22: sampling is the owner's (R-25, D-061), and the row that plays the looped voice is proposed as D-066. The owner agreed to a direction beyond this list, a loop whose chords change while it plays (D-062). |
 | Q-19 | open | What should still be there after sleep, after a flat battery, and the next day: nothing, the last set, or several? | storage, and what D-057's sleep must keep | Found: Ableton's Move keeps 32 sets and saves by itself; owners complained when the Orchid kept no loops (S-49, S-50). |
 | Q-20 | open | When the tempo changes, what should a looped voice or guitar do: stretch to follow, stay as recorded, or hold the tempo where it is? | whether the instrument stretches recorded sound, and the processor's load (D-057) |  |
-| Q-21 | open | Does the hood hold everything asked of it: the sockets (D-053), two cells (D-058), the screen, eight knobs and the main board? | the hood's depth and height (D-003, D-030), and so the body's; a drawing of the hood in section | Found: No drawing shows the hood in section. By Claude's sums the sockets take about 140 mm of the back, two cells side by side 43 x 70 mm, and a full-size microphone socket is about 26 mm across and, as recalled, about 35 mm deep, under a face that slopes down. It may all fit only one way round. |
-| Q-22 | open | With no fixed parts (D-060), what colour does a slot and its keys wear: one colour per slot, or a colour for the kind of sound it holds? | D-013, D-041 and the track list; and the redrawing of every drawing that shows the tracks |  |
-| Q-23 | open | Where do these live, with no dedicated buttons and no large Shift: the sound for the next part, the key, the tempo, the output volume, start and stop, voicing, undo and takes, and moving between sections? | the open area, and with it the whole face; D-073, D-076 and D-078 wait on it | Found: Refused so far: four hold keys (D-072) and a Shift bar that relabels the chord types (D-075). The jobs, how often each comes up, and leads not yet shown to the owner are in research/2026-12-22-face/README.md. |
+| Q-21 | open | Does the hood hold everything asked of it: the sockets (D-053), two cells (D-058), the screen, eight knobs and the main board? | the hood's depth and height (D-003, D-030), and so the body's; a drawing of the hood in section | Found: No drawing shows the hood in section. By Claude's sums the sockets take about 140 mm of the back, two cells side by side 43 x 70 mm, and a full-size microphone socket is about 26 mm across and, as recalled, about 35 mm deep, under a face that slopes down. It may all fit only one way round. Drawn in section on 2026-12-22 for the 3D model: it holds everything but the battery, which goes flat under the back row, where there is room (D-089, proposed). |
+| Q-22 | open | With no fixed parts (D-060), what colour does a slot and its keys wear: one colour per slot, or a colour for the kind of sound it holds? | D-013, D-041 and the track list; and the redrawing of every drawing that shows the tracks | Found: D-082 proposes the kind of sound: the colour then says what is in a knob, and a row of keys wears the colour of what it plays. |
+| Q-23 | open | Where do these live, with no dedicated buttons and no large Shift: the sound for the next part, the key, the tempo, the output volume, start and stop, voicing, undo and takes, and moving between sections? | the open area, and with it the whole face; D-073, D-076 and D-078 wait on it | Found: Refused so far: four hold keys (D-072) and a Shift bar that relabels the chord types (D-075). The jobs, how often each comes up, and leads not yet shown to the owner are in research/2026-12-22-face/README.md. Proposed on 2026-12-22, and not yet shown to the owner: sound on an empty knob (D-082); key and tempo on two chord keys pressed together, both first set by the first loop (D-083); volume, stop and start on the wheel (D-084); voicing on the back row (D-079); takes under a held knob and no undo at all (D-081); sections by playing new chords (D-085). |
+| Q-24 | open | When the roots are down and you go looking for the top note, what do your hands do? | D-079: whether one hand can hold a root in front and look for the top note behind, or the hands share it some other way |  |
 
 ## Paperwork
 
@@ -507,12 +508,12 @@ Status: open. Proposals pending: D-057 (proposed), D-058 (proposed).
 | Decision log | started: [[decisions]] in this file |
 | Drawings | started: drawings/, rendered from this file |
 | Spec sheet | started: spec/SHEET.md and spec/sheet.pdf, rendered from this file by tools/sheet.py |
-| Research records | started: research/, with the audit of 2026-12-19 in research/2026-12-19-audit/ |
-| Parts list with costs | started: research/2026-12-19-audit/parts.md, rendered from parts.toml by tools/parts.py: 86 lines priced at 1,000 and at 10,000 instruments for three builds. Most prices are Claude's estimates and none is a quote |
-| Cad | not started: no model of the body or the key |
-| Electronics | not started: a processor (D-057), a battery (D-058) and the sockets (D-053) are proposed, with a power budget in Claude's sums; no schematic |
+| Research records | started: research/, with the audit of 2026-12-19 in research/2026-12-19-audit/ and the 3D model in research/2026-12-22-model/ |
+| Parts list with costs | started, twice: research/2026-12-19-audit/parts.md, three builds of revision 8; and research/2026-12-22-model/parts.md, the instrument as modelled, 79 lines at 1,000 and at 10,000. Both rendered by tools/parts.py. Most prices are Claude's estimates and none is a quote |
+| Cad | started: a 3D model of the whole instrument, 343 bodies, in research/2026-12-22-model/ as source files and STEP. It follows D-079 to D-092, all proposed. Switches, sockets, cells and speakers are drawn from family drawings or from memory |
+| Electronics | not started: a processor (D-057), a battery (D-058 or D-089) and the sockets (D-053) are proposed, with a power budget in Claude's sums; the boards' outlines are modelled (D-089); no schematic |
 | Firmware | not started on the instrument; Sonido, the engine it runs, is the owner's own and exists |
-| Test plans | not started; the hard problems say what needs testing first, and D-050 names the first test: three keys on a bench |
+| Test plans | not started. The hard problems say what needs testing first: three keys on a bench (D-086). Four strength estimates were run on the 3D model; drops, wear and heat were not |
 | Certification | not started: the radio and safety marks each market needs |
 | Plugin | not started: the free plugin comes before the hardware campaign (D-026) |
 
@@ -555,6 +556,8 @@ Status: open. Proposals pending: D-057 (proposed), D-058 (proposed).
 | R-31 | 2026-12-22 | A good idea can be finished on the instrument or elsewhere, such as in Ableton. | “When an idea's good, it's either or.” |
 | R-32 | 2026-12-22 | The face wastes no room. It is designed from the whole experience of using it with two hands, with the possibilities of a shift button explored, and the rings round the knobs take the best shape and form for pie timers. | “Notice how much free face real estate is wasted now with that control in the top-left of the bottom-right section... Did you forget to explore the possibility space of a shift button and also forget to holistically explore the overall experience-space of using this instrument with two human hands? Also consider the optimal shape and form of the rings around the knobs acting as pie timers...” |
 | R-33 | 2026-12-22 | Sound, key, tempo and volume do not each earn a dedicated button, and a shift button does not get a large part of the face. | “Sound, key, tempo, volume... Do those REALLY need to be dedicated buttons? A shift button taking up that much space is ...” |
+| R-34 | 2026-12-22 | A 3D model and a full product spec, once the parts, the design and the way it is played are worked out: the deepest flow state, high quality in the hand, the lowest cost to make, and an engine given room to do its work. | “Use 3d Builds to create the 3d model and full product spec after determining the parts list and design and UI/UX that enables the ultimate flow state in a user and feels super high quality to a user and also minimizes manufacturing cost and empowers the engine underneath” |
+| R-35 | 2026-12-16 | Writing starts from the roots; the top note comes next, chosen for the melody, the harmony and the ease of the hand. | “I usually start from the roots and then when it comes to voice leading and melody / progression, that's when I start thinking about the top note and rearranging the voicing/shape of the chord to 1-make for great melody, 2-make for interesting Harmony, and 3-make things easy on my hands” |
 
 ## Decision log
 
@@ -640,6 +643,20 @@ Status: open. Proposals pending: D-057 (proposed), D-058 (proposed).
 | D-076 | proposed | 2026-12-22 | The chord types in two rows of four | Maj, Min, Sus and Dim in the near row, 6, 7, M7 and 9 in the far one, so each of four fingers has a column. Two columns of four, as before, stack the keys front to back against the hand. As drawn with D-075, 12.1 x 16.1 mm each against 11 x 11, about 60% more area (Claude's sums). |
 | D-077 | proposed | 2026-12-22 | The rings are closed pies, one slice a bar | Each knob's ring is a closed circle, a smooth band rather than 15 dots over 270 degrees. It fills clockwise from 12 o'clock and is cut into one slice a bar, so a 4-bar loop shows four fat slices and a 16-bar loop sixteen thin ones, and loops of every length come back to 12 together. A muted loop is a hollow outline and an empty slot a thin circle, so neither rests on colour alone. Level shows only while the knob is touched. |
 | D-078 | proposed | 2026-12-22 | Undo is a turn back on the loop's own knob | No Undo key. Push a loop's knob in and turn it: it steps through that slot's takes, so undo is one step back, aimed at the loop it belongs to, with one hand. |
+| D-079 | proposed | 2026-12-22 | You play the outside of the chord; it plays the inside | With a kind of chord on (held, latched, or chords in the key), the front row gives the root and the back row picks the top note. The instrument fills the notes between, close under the top so that they hardly move from chord to chord, and lights them on the keys. One left hand does both (D-002), so the right hand is free. A back-row key on its own just plays its note. The top stays where it was left until another is played, and more notes held go into the chord too. When the back row wears another sound's colour it plays that sound, and the chord stays put. With no kind of chord on, both rows are bare keys (R-05). Voicing needs no control. |
+| D-080 | proposed | 2026-12-22 | The open area holds the wheel and the eight, and nothing else | Beside the front row, the wheel; to its right, the eight in two rows of four. The near row is Maj, Min, Sus, Dim; the far row M7, 7, 9, 6. The right thumb rests on the wheel and the fingers on the eight: the fingers say what kind of chord, the thumb morphs it. The eight sit 15.25 mm apart, each cap 14.25 x 24, so one finger on a seam presses two: Maj and M7 a major seventh, Min and 7 a minor seventh, Sus and 9 a sus with a ninth, Dim and 6 a diminished seventh. One finger where Min, Sus, 7 and 9 meet presses four, a minor eleventh. A dominant seventh takes two fingers, Maj and 7. No Capture bar, no Undo key, no roller, no hold keys, no Shift, no Master knob. What they did is in D-081 to D-085. |
+| D-081 | proposed | 2026-12-22 | The ring is the whole loop, and red on it means a click keeps what you just played | Round each knob, sixteen windows in four groups of four, like the bar lights on the crest (D-021), and one thin ring hugging the knob. The windows always hold the whole loop, clockwise from the top: what has gone is bright, what is to come is dim. So a 16-bar loop shows a bar a window and a 4-bar loop a beat a window, and all of them come back to the top together. Four states: empty, dark. The sound in your hands (D-082), the thin ring alone. A loop playing, its windows. A loop muted, the thin ring bright and the windows very dim, so neither state rests on colour alone. When there is a pass worth keeping, red shows on the ring. Red means a click keeps it; no red means a click mutes or brings back. Kept on an empty knob, the pass loops there and the knob is that loop's level. Kept on a loop that is sounding, it goes on top. Kept on a loop that is muted, it takes its place. So a bad pass needs no undo: mute it, play it again, click. The older takes are lit on the eight while the knob is held (D-073). |
+| D-082 | proposed | 2026-12-22 | One sound in your hands, found on an empty knob | There is always one sound in your hands. It sits on an empty knob, whose thin ring is lit in the colour of its kind: orange for drums, green for chords and so on. Turn any empty knob and sounds go by while the other hand plays. Hold an empty knob and the eight become kinds of sound, with the wheel running through the kind picked. Play, click that knob, and the part is kept there (D-081). Click an empty knob without playing and the sound starts its own part: the kit's beat, or a bass that follows the chords (D-047). A knob with a loop: turn for level, click to mute, push and turn for the filter, double-click and everything else drops out until the next. Hold it and the other seven shape its sound (D-017), the wheel changes its patch, and touching a key gives it the keys from there. |
+| D-083 | proposed | 2026-12-22 | The first loop sets the key and the tempo; one finger across two keys changes them | The first loop kept sets both. To change the key, lay one finger across Maj and Min, printed KEY on the front lip, and roll the wheel: it walks the circle of fifths a fifth a step, ticking (D-052), with the wheel's lights and the screen showing it (D-043), and the band moves on the next bar. A push of the wheel swaps major and minor. A tap on the two turns chords in the key on or off. With the band stopped, touching a note sets it: the front row major, the back row minor. To change the tempo, lay one finger across Sus and Dim, printed TEMPO: tap four times, or hold and roll. While they are held the other six keys are the feel: straight, swung and the click. With MIDI clock coming in, the instrument follows it. The two must go down together, and the wheel is theirs only after about a third of a second, so a slip changes nothing. |
+| D-084 | proposed | 2026-12-22 | Push the wheel: volume, stop and start | At rest the wheel morphs. Push it in and turn, and it is the output volume. Push it and let go without turning (under a third of a second and ten degrees, by D-049's rule) and the band lands together on the next downbeat and rings out. Push again before then and it plays on. Push when stopped and it starts from the top. Printed small round the wheel: PUSH + TURN VOLUME at the back, PUSH STOP at the front. |
+| D-085 | proposed | 2026-12-22 | A new section is new chords | Play the same chords and they layer. Play different ones and the whole band follows your hands (D-062). Click an empty knob to keep them, and there are two sets of chords. From then on, one click on either set takes the band there on the next bar and brings back whoever was playing with it. On the pedal (D-048), the first switch keeps the pass and the second goes to the next chords; it was Undo, which D-081 no longer needs. |
+| D-086 | proposed | 2026-12-22 | The key on its switch, with a wire that keeps it level | How D-051 is built, as modelled. Every key and each of the eight rides the same bought low-profile magnetic switch, 40 in all, in a steel plate 1.2 mm thick. A sensor on the underside of the board below reads each stem. Travel 3.5 mm in place of 4. Beside each white key's switch, a small greased black acetal rail holds a bent spring-steel wire, 1.5 mm thick. The cap hangs on the wire, so when one end goes down the other goes too. All 19 rails are alike and so are the 19 wires. Each rail's two legs snap through the plate and the board, so the rails also hold the board on: no screws. The sharps are short and need no wire. |
+| D-087 | proposed | 2026-12-22 | One extrusion, three trays, two ends, eight screws | How D-054's body is built, as modelled. One length of 6063-T5 aluminium, 252 mm, black anodised, is the floor, the front lip, the step, the hood and the back wall. Four screw channels run its whole length, so the end screws cut their own threads. Everything else slides in from the right-hand end as three trays: the front row with the wheel and the eight; the back row; the hood. Two ends of 5 mm sheet and eight screws close it. The metal floor cools the processor, so there is no fan. |
+| D-088 | proposed | 2026-12-22 | Quiet, black steel under the keys | The two plates that hold the switches are 301 stainless steel, half hard, 1.2 mm, with a thin black coat; laser-cut in a run of 1,000 and stamped at 10,000. Their long edges lie on wide shelves in the extrusion, wrapped in four alike strips of silicone, so no metal touches metal and no screw holds them. Three acetal posts stand under the eight, where a palm lands. A sheet of silicone 1 mm thick under the front board stops it ringing. Three silicone strips, 240 x 6 mm, are the feet. Everything that shows between the keys is black. |
+| D-089 | proposed | 2026-12-22 | One main board with every socket, and a flat battery in a steel tin | The main board, 220 x 36.4 mm, lies at the back of the floor with all the sockets on it and its processor underneath, against a pad on the metal. The battery is two flat cells end to end, 110.5 x 40 x 6.2 mm each, about 25 Wh, in a closed steel tin under the back row, with a safety board and a heat sensor at its left end. There is 1 mm to spare for the cells to swell as they age. It comes out at the left-hand end after four screws, by an orange ribbon. |
+| D-090 | proposed | 2026-12-22 | Two small speakers behind the ends | One 28 mm driver behind each end, playing through a spiral of small holes. The live microphone never goes to them, so they cannot howl: a voice comes out of the sockets and the headphones only, or loops back once it is recorded. |
+| D-091 | proposed | 2026-12-22 | Solid brass knobs in a hood made of flat sheets | Each knob is one piece of lead-free brass (C69300), 16 mm across, about 9 g, with 60 fine grooves. It turns for ever in stiff grease in a milky bearing whose rim is D-081's thin ring of light, and clicks 0.3 mm. A magnet on its foot and two sensors on the board read it, so nothing touches and nothing wears. The hood is a stack of flat sheets: a smoked acrylic face, 3 mm; a black mask with the ring's windows; one board with every light; the screen's glass under a window in that board (D-037). The metal's own slots hold the stack, with a soft strip under each lip, and a press on the face still meets solid metal. |
+| D-092 | proposed | 2026-12-22 | The look, as modelled | Black, with three things that are not. Touch (a), the ends: 5 mm fluorescent orange acrylic in a slow wave, whose cut edges glow with no light of their own. Touch (b), the gold: a sunburst behind the smoked face, stopping short of every light, and curling lines under the wheel, one set printed on the deck and one on the underside of the clear wheel curling the other way, so they shimmer as it turns. Touch (c), the sharps: pale, on dark naturals, and glowing whole. The naturals have their line of light. The words on the eight sit at each key's outer end, where a finger does not cover them. The wheel is 40 mm of clear acrylic, 4 smaller than D-052's, on a brass hub in an oil-filled bearing, with 24 lights shining up through it. Left out: (d), the red jewel, because red now means one thing, on the rings (D-081); and (e), the amplifier strip, because there is no name to put on it. (f), the coloured anodise: black for now. |
 
 ## Sources
 
@@ -696,3 +713,12 @@ Status: open. Proposals pending: D-057 (proposed), D-058 (proposed).
 | S-49 | Loopers and band boxes on sale in December 2026: Boss RC-505mkII (48 volts, 1 megohm instrument inputs, five faders); DigiTech Trio+ manual (worked by foot; bass and drums made from a guitar's chords, one chord a beat); Ableton Move manual and shop page (Capture catches notes, not sound; a microphone or guitar needs an outside preamp; 4 hours); Sound On Sound's review of the Akai MPC Live III; Synthstrom's Deluge (6 hours); Loopy Pro's App Store page (sound captured after the fact) Note: research/2026-12-19-audit/agents/market-loop-bands.md, which says what was read of each. | <https://www.boss.info/US/products/rc-505mk2/> |
 | S-50 | Chord instruments on sale in December 2026: Future Music's review of the Orchid (chords kept inside one octave, a bass that follows the chord's root, 20 fixed beats, no clock in, a small output socket); Roland's GO:KEYS 5 (a microphone input with harmony voices, parts that mute); Sound On Sound's review of the OP-XY (16 hours, a built-in microphone, US$2,299) Note: research/2026-12-19-audit/agents/market-chords.md, which says what was read of each. | <https://futuremusic.com/2026/08/telepathic-instruments-orchid-orc-1-review/> |
 | S-51 | A tapper under a dial: iFixit's teardown of Microsoft's Surface Dial; the DRV2605L tapper driver at US$2.30 Note: research/2026-12-19-audit/agents/key-feasibility.md and ui-parts.md. | <https://www.ifixit.com/Teardown/Microsoft+Surface+Dial+Teardown/74808> |
+| S-52 | 301 stainless steel, half hard, for the key plates: McMaster-Carr lists 110,000 psi (758 MPa) at which it starts to bend for good; Online Metals lists 120,000 psi and its stiffness Note: Seen in search results on 2026-12-22, not opened. | <https://www.mcmaster.com/products/stainless-steel/specifications-met~sae-ams5518> |
+| S-53 | A 28 mm speaker, 5.2 mm thick, 2 W, 8 ohm (Same Sky CMS-28528N-L152): about US$2.41 each at 1,000 from TME Note: Seen in search results on 2026-12-22, not opened. | <https://www.tme.com/ca/en/details/cms-28528n-l152/speakers/same-sky-r/> |
+| S-54 | The European Union's battery regulation, 2023/1542: from 18 February 2027 (Article 11) a portable battery must be one the user can take out and replace; and the Commission's guidance of 2026 on it Note: Seen in search results on 2026-12-22, not opened. Which tools and fasteners pass is in the guidance and was not read. | <https://eur-lex.europa.eu/eli/reg/2023/1542/2025-07-31/> |
+| S-55 | Fluorescent acrylic sheet: Perspex recommends it for indoor use only and lists its orange in 3 mm as standard; 3A Composites lists fluorescent sheet from 3 to 15 mm; Simply Plastics sells 3, 5 and 10 mm, within 10% and 0.4 mm of its thickness Note: The first two pages were read on 2026-12-22; the third was seen in search results. No fluorescent polycarbonate sheet, which would not shatter, was found in stock. | <https://www.perspex.co.uk/materials/perspex-cast-acrylic/fluorescent/> |
+| S-56 | Smoked acrylic sheet: extruded sheet keeps within 5% of its thickness (Perspex, Simply Plastics); listed dark and light smoke pass about 41% and 61% of the light, and some greys 3 to 15% Note: The thickness was read on 2026-12-22; how much light passes was seen in search results. | <https://www.perspex.co.uk/products/extruded-acrylic> |
+| S-57 | Lead-free brass C69300 (Concast: 0.02 to 0.09% lead, 8.3 grams a cubic centimetre, machinability 85); and the end of the European Union's allowance for lead in brass, 30 June 2027 (Directive 2025/2364, as LEMO tells its customers) Note: Concast's page was read on 2026-12-22; the other two were seen in search results. | <https://www.concast.com/c69300.php> |
+| S-58 | Flat lithium cells: they swell with age, one patent saying 8 to 10% of their thickness over 500 cycles may be typical; one cell's sheet allows charging from 0 to 45 degrees and use from -20 to 60 Note: Seen in search results on 2026-12-22, not opened. The cells in the model are not a maker's: get the maker's own sheet. | <https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11158897> |
+| S-59 | How acrylic burns: UL 94 HB, the class that burns slowly and does not put itself out (Acrylite, Plaskolite) Note: Seen in search results on 2026-12-22, not opened. | <https://www.acrylite.co/resources/knowledge-base/article/what-are-the-flammability-ratings-and-test-results-of-acrylite-r> |
+| S-60 | Makers' drawings behind the 3D model's sizes: Gateron's low-profile KS-33 switch (the low-profile magnetic one's own drawing was not found), its full-size magnetic KS-20 (a sensor under the board, centred under the stem) and its two-unit levelling wire (housings 6 mm wide); Neutrik's microphone and 6.35 mm sockets Note: Read on 2026-12-22. | <https://gateron.com/u_file/2311/10/file/GATERONKS-33LowProfile20RedSwitchBlackBottomHousing-KS-33H10B050NN-Y24.pdf> |

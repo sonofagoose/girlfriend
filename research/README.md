@@ -1,6 +1,6 @@
 # Research
 
-The reports the design rests on, as research agents handed them back, and the audit of 2026-12-19, which Claude wrote from seven of them. Only local file paths were removed. They are evidence, not design: what the instrument is lives in `spec/instrument.toml`, and its `[[sources]]` are the citations of record. Check a figure at its source before relying on it.
+The reports the design rests on, as research agents handed them back, the audit of 2026-12-19, which Claude wrote from seven of them, and the 3D model of 2026-12-22. Only local file paths were removed. They are evidence, not design: what the instrument is lives in `spec/instrument.toml`, and its `[[sources]]` are the citations of record. Check a figure at its source before relying on it.
 
 | File | What it covers | Where it went |
 |---|---|---|
@@ -16,6 +16,7 @@ The reports the design rests on, as research agents handed them back, and the au
 | `2026-12-18-key-widths-and-mechanisms-notes.md` | Every claim behind the report above, with its URL and exact quote | The report above |
 | `2026-12-19-audit/` | The audit the owner asked for on 2026-12-19, written by Claude from the reports beside it: `1-design.md`, `2-possibility-space.md`, `3-experience.md`, `4-only-this.md`, `5-cost.md`; the costed parts list `parts.md`, rendered from `parts.toml` by `tools/parts.py`; and in `agents/` seven research reports as handed back (the key's feasibility, the keybed and making it, lights and sensors, processor and power, body and finish, and two on what is on sale) | D-046 to D-059, HP-8, HP-9, Q-18 to Q-21, S-42 to S-51 |
 | `2026-12-22-face/` | The two layouts of the right-hand section the owner refused, the pictures, a real-size print, every job without a home, and leads | R-32, R-33, D-072, D-075 to D-078, Q-23 |
+| `2026-12-22-model/` | The answer proposed to Q-23, drawn whole: how it plays, the 3D model as source files and STEP, its parts list, four strength estimates, and what a safety check found. Written by Claude, with no agents | R-34, R-35, D-079 to D-092, Q-24, S-52 to S-60 |
 
 ## Reading the tags
 

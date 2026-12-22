@@ -1,0 +1,11 @@
+partdown 2
+part "Wheel magnet" {
+  // Two sensors under the board read this magnet: its turn tells them the wheel's angle, and its nearness tells them the press.
+  material "Neodymium magnet, nickel plated" (density: 0.0075 g/mm3)
+  color "#c9ccd1"
+  bought
+  designation "Disc magnet, 3 x 1.5 mm, magnetised across"
+  sketch plan on xy(-1.8) { outline = circle(d: 3) }
+  disc = extrude(plan, 1.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

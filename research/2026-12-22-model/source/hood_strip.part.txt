@@ -1,0 +1,15 @@
+partdown 2
+part "Hood strip" {
+  // Soft black foam between the smoked face and the metal lip over its edge. It holds the whole sandwich down on its ledge, so nothing in the hood can rattle.
+  // why: sheet and circuit boards are never quite the thickness they are sold as. The foam takes up the difference, and keeps dust and drips out.
+  // rough: drawn as thick as it is when squeezed. It is 1 mm thick before.
+  material "Polyurethane foam, soft" (density: 0.0003 g/mm3)
+  color "#24262b"
+  bought
+  designation "Soft polyurethane foam strip, self-adhesive, 252 x 1.6 mm, 1 mm thick"
+  param length: length = 251.6 in 200..320 "Length"
+  param squeezed: length = 0.5 in 0.2..0.8 "Thickness when squeezed"
+  sketch plan on xy { outline = rect(length, 1.6) }
+  strip = extrude(plan, squeezed)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

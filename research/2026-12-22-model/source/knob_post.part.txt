@@ -1,0 +1,24 @@
+partdown 2
+part "Knob bearing" {
+  // One milky part is the knob's bearing and its thin ring of light: four lights under its rim make the rim glow.
+  // Stiff grease between it and the brass shaft gives the knob its slow, dear feel.
+  material "Milky polycarbonate" (density: 0.0012 g/mm3)
+  color "#d9d7cf"
+  made by injection_mold
+  or made by turn, material "Milky acrylic rod" (density: 0.00119 g/mm3)
+
+  param bore_r: length = 3.65 in 3.6..3.7 "Bore, radius"
+  // The outline from the middle out: tube, foot, and the rim that comes up flush with the hood's face.
+  sketch half on xz {
+    outline = polygon([[bore_r, 3.2], [4.65, 3.2], [4.65, -1.3], [5.3, -1.3], [5.3, -4.2], [7.9, -4.2], [7.9, -1.2], [8.6, -1.2], [8.6, -4.2], [9.2, -4.2], [9.2, -5.4], [4.25, -5.4], [4.25, -1.2], [bore_r, -1.2]])
+  }
+  body = revolve(half, axis: y)
+  // Pockets underneath for the four lights and the two sensors.
+  sketch pockets_plan on xy(-4.6) {
+    lights = spin(turn(rect(1.5, 1.6, center: [8.25, 0]), 45 deg), count: 4)
+    sensors = rect(2.4, 2, center: [4.5, 0]) + rect(2, 2.4, center: [0, 4.5])
+    outline = lights + sensors
+  }
+  pockets = cut(pockets_plan, depth: 0.8)
+  frame seat = place(origin: [0, 0, -4.2], z: [0, 0, 1])
+}

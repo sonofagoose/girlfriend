@@ -1,0 +1,14 @@
+partdown 2
+part "Speaker" {
+  // A small full-range driver behind each cheek. They play the band, never the live microphone, so it can't howl.
+  // rough: size of a common 28 mm driver, from memory.
+  material "Steel and paper" (density: 0.003 g/mm3)
+  color "#565860"
+  bought
+  designation "Full-range speaker, 28 mm, 8 ohm, 2 W"
+  mass 13 g
+  // Its outline from the middle out. Zero is the inside of the cheek.
+  sketch half on xz { outline = polygon([[0, -8.4], [8, -8.4], [8, -4.6], [9.5, -3.4], [13.9, -2.6], [13.9, -0.9], [12.6, -0.9], [11.6, -1.4], [4, -3], [0, -2.4]]) }
+  driver = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

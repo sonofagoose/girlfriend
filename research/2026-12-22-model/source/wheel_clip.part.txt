@@ -1,0 +1,16 @@
+partdown 2
+part "Retaining clip" {
+  // Snaps into the shaft under the plate and keeps the wheel from being pulled out.
+  material "Spring steel" (density: 0.00785 g/mm3)
+  color "#c9ccd1"
+  bought
+  designation "E-clip for a 5 mm groove, 0.4 thick"
+  sketch plan on xy(-1.65) {
+    disc = circle(d: 9.5)
+    bore = circle(d: 5.05)
+    mouth = rect(3.4, 6, center: [0, -3])
+    outline = disc - bore - mouth
+  }
+  clip = extrude(plan, 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

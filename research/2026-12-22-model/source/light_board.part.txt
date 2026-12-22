@@ -1,0 +1,52 @@
+partdown 2
+part "Light board" {
+  // Carries every light of the hood, and the sensors that read the knobs. Nothing of a knob goes through it.
+  // rough: chips, lights and plugs are stand-ins of about the right size, in likely places.
+  material "FR4 circuit board, black" (density: 0.00185 g/mm3)
+  color "#33363d"
+  made by "circuit board" as "Four-layer circuit board, assembled"
+  or made by machine then solder
+
+  param length: length = 251.2 in 200..320 "Length"
+  param thick: length = 1.6 in 1..1.6 "Thickness"
+
+  let top = -5.4
+  let knobs = [[-113.45, 23.7], [-88.35, 23.7], [-63.25, 23.7], [-38.15, 23.7], [38.15, 23.7], [63.25, 23.7], [88.35, 23.7], [113.45, 23.7]]
+  let bars = row(from: [-114.375, 43.4], to: [114.375, 43.4], count: 16)
+  let beats = row(from: [-5.1, 0], to: [5.1, 0], count: 4)
+  sketch plan on xy(top - thick) {
+    edge = rect(length, 45.4, center: [0, 23.8])
+    screen_window = rect(49.4, 37, center: [0, 23.7])
+    outline = edge - screen_window
+  }
+  board = extrude(plan, thick)
+
+  // Sixteen colour lights round each knob, and four more under its rim.
+  sketch lights_plan on xy(top) {
+    ring = spin(turn(rect(1, 1, center: [11.15, 0]), 11.25 deg), count: 16)
+    rim = spin(turn(rect(1, 1, center: [8.25, 0]), 45 deg), count: 4)
+    crest = repeat(repeat(rect(1, 0.6), at: beats), at: bars)
+    outline = repeat(ring + rim, at: knobs) + crest
+  }
+  lights = extrude(lights_plan, 0.55)
+  color lights.sides + lights.end "#f4f1e6"
+
+  // Two magnetic sensors beside each knob's magnet read its turn and its push.
+  sketch sensors_plan on xy(top) {
+    pair = rect(1.6, 1.6, center: [4.3, 0]) + rect(1.6, 1.6, center: [0, 4.3])
+    outline = repeat(pair, at: knobs)
+  }
+  sensors = extrude(sensors_plan, 0.5)
+  color sensors.sides + sensors.end "#26282d"
+
+  // The lights' two drivers and the plug to the main board sit underneath.
+  sketch chips_plan on xy(top - thick) {
+    drivers = rect(7, 7, center: [-50, 14]) + rect(7, 7, center: [50, 14])
+    plug = rect(16, 4, center: [75, 8])
+    outline = drivers + plug
+  }
+  chips = extrude(chips_plan, 1, down: true)
+  color chips.sides + chips.end "#26282d"
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

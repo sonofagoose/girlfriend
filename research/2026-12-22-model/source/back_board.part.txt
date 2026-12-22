@@ -1,0 +1,54 @@
+partdown 2
+part "Back key board" {
+  // Reads and lights the back row.
+  // rough: the lights, sensors and plugs are stand-ins of about the right size.
+  material "FR4 circuit board, black" (density: 0.00185 g/mm3)
+  color "#33363d"
+  made by "circuit board" as "Four-layer circuit board, assembled"
+  or made by machine then solder
+
+  param length: length = 251.2 in 200..320 "Length"
+  param thick: length = 1.2 in 0.8..1.6 "Thickness"
+
+  let naturals = row(from: [-115.5, 69], to: [115.5, 69], count: 12)
+  let sharps = [[-107.04, 91.5], [-81.96, 91.5], [-45.06, 91.5], [-21, 91.5], [3.06, 91.5], [39.96, 91.5], [65.04, 91.5], [101.94, 91.5]]
+  let wires = [[-124.5, 69], [-103.5, 69], [-82.5, 69], [-61.5, 69], [-40.5, 69], [-19.5, 69], [2, 69], [22.5, 69], [43.5, 69], [64.5, 69], [85.5, 69], [106.5, 69]]
+  // The same places as seen from below, where y runs the other way.
+  let mirrored_naturals = row(from: [-115.5, -69], to: [115.5, -69], count: 12)
+  let mirrored_sharps = [[-107.04, -91.5], [-81.96, -91.5], [-45.06, -91.5], [-21, -91.5], [3.06, -91.5], [39.96, -91.5], [65.04, -91.5], [101.94, -91.5]]
+
+  sketch plan on xy {
+    edge = rect(length, 39.4, center: [0, 81.8], corner: 0.5)
+    front_legs = repeat(rect(1.7, 2.3, center: [0, -5]), at: wires)
+    back_legs = repeat(rect(1.7, 2.3, center: [0, 5.5]), at: wires)
+    outline = edge - front_legs - back_legs
+  }
+  board = extrude(plan, thick)
+
+  // One colour light under each key.
+  sketch lights_plan on board.top {
+    one = rect(1.6, 1.5, center: [0, -5.2])
+    outline = repeat(one, at: naturals) + repeat(one, at: sharps)
+  }
+  lights = extrude(lights_plan, 0.55)
+  color lights.sides + lights.end "#f4f1e6"
+
+  // One magnetic sensor under each switch.
+  sketch sensors_plan on board.bottom {
+    one = rect(1.6, 1.6)
+    outline = repeat(one, at: mirrored_naturals) + repeat(one, at: mirrored_sharps)
+  }
+  sensors = extrude(sensors_plan, 0.5)
+  color sensors.sides + sensors.end "#26282d"
+
+  // One flat cable comes in from the main board, and one goes on to the front board.
+  sketch plugs_plan on board.bottom {
+    from_main = rect(12, 4, center: [117.5, -98.5])
+    to_front = rect(12, 4, center: [117.5, -64.5])
+    outline = from_main + to_front
+  }
+  cable_plugs = extrude(plugs_plan, 1)
+  color cable_plugs.sides + cable_plugs.end "#e8e2cf"
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Heat pad" {
+  // Soft and sticky. Carries the processor's heat into the floor, so there is no fan and no slot for one.
+  material "Silicone heat pad" (density: 0.0028 g/mm3)
+  color "#8fa3b0"
+  bought
+  designation "Silicone heat pad, 16 x 15 x 0.5 mm"
+  sketch plan on xy { outline = rect(16, 15) }
+  pad = extrude(plan, 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

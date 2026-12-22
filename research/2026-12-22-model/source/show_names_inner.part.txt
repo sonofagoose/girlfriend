@@ -1,0 +1,13 @@
+partdown 2
+part "Screen, names of the other minor keys" {
+  // rough: one colour of the screen's picture, from the instrument's own screen drawing. It is no part to make.
+  material "LED light, screen picture" (density: 0.001 g/mm3)
+  color "#b8b8b8"
+  bought
+  designation ""
+  mass 0 g
+
+  sketch plan on xy(-6.94) { outline = import("screen_am11.svg", color: "#b8b8b8", at: [0, 23.7]) }
+  colour = extrude(plan, 0.05)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

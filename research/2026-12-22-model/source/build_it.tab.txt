@@ -1,0 +1,1440 @@
+{
+ "title": "Build it",
+ "about": "Three trays, two ends, eight screws",
+ "show": "build",
+ "format": "2.118",
+ "buy": [
+  {
+   "name": "Aluminium extrusion",
+   "note": "6063-T5, pushed through one die cut to the body's section, {body.length as length} a piece. Ask for the slots to be held to 0.1 mm."
+  },
+  {
+   "name": "301 stainless sheet, half hard",
+   "note": "{front_plate.thick:1} mm thick. The two plates are {front_plate.xsize as length} × {front_plate.ysize as length} and {back_plate.xsize as length} × {back_plate.ysize as length}."
+  },
+  {
+   "name": "Fluorescent orange acrylic",
+   "note": "Cast sheet, {cheek_right.thick:0} mm, two pieces of {cheek_right.ysize as length} × {cheek_right.zsize as length}. Ask first: one maker lists its orange only in 3 mm. It's sold for indoor use and may fade in strong sun."
+  },
+  {
+   "name": "Dark tinted acrylic",
+   "note": "Extruded sheet, 3 mm, {hood_face.length as length} × {hood_face.width as length}."
+  },
+  {
+   "name": "Lead-free brass bar, 16 mm",
+   "note": "Grade C69300, since fingers are on it for hours. About 150 mm for eight knobs, and a short end for the wheel's hub."
+  },
+  {
+   "name": "Spring steel wire, {wires.wire_d:1} mm",
+   "note": "About 65 mm a key, 19 of them."
+  },
+  {
+   "name": "Thin stainless sheet, 304",
+   "note": "For the battery's tin: {battery_tray.thick:1} mm for the tray, {battery_lid.thick:1} mm for its lid. About 260 × 60 mm of each."
+  },
+  {
+   "name": "Silicone sheet, {front_mat.thick:0} mm, 40 Shore A",
+   "note": "For the quiet mat, {front_mat.length as length} × 46 mm."
+  },
+  {
+   "name": "Polyimide film, 0.1 mm",
+   "note": "226 × 55 mm, sticky on one side. It's the tin's label, so print the battery's warnings on it."
+  },
+  {
+   "name": "Soft foam, 1.5 mm",
+   "note": "One strip, 220 × 10 mm, for the top of the battery's tin."
+  },
+  {
+   "name": "Flat cables",
+   "note": "Four: to each row of keys, the hood's lights and the screen. The board house gives their widths."
+  },
+  {
+   "name": "Speaker wire and battery plug",
+   "note": "Two short pairs with plugs for the main board."
+  },
+  {
+   "name": "Stiff damping grease",
+   "note": "For the eight knobs and the wheel. Its stiffness is the feel, so try two or three."
+  },
+  {
+   "name": "Thin plastic-safe grease",
+   "note": "For the wires and their rails."
+  },
+  {
+   "name": "Clear glue for acrylic and metal",
+   "note": "For the wheel and the magnets. Try it on a scrap: some glues crack or cloud acrylic."
+  },
+  {
+   "name": "Double-sided tape, 0.1 mm",
+   "note": "Behind the screen's edge and under the tapper. A strip under each cell."
+  }
+ ],
+ "tools": [
+  "T10 driver",
+  "Spanner for the sockets' ring nuts",
+  "Small arbor press, or a vice with soft jaws",
+  "Fine tweezers",
+  "Soft cloth and a flat bench",
+  "USB-C charger, for the first power-on"
+ ],
+ "before": [
+  {
+   "title": "Get every maker's own drawing",
+   "note": "The key switch, the sockets, the cells, the speakers and the tapper are drawn here from family drawings or from memory. Check each one's height first: the space under the keys is counted in tenths of a millimetre."
+  },
+  {
+   "title": "Build three keys on a bench",
+   "note": "Two white keys and a sharp, with printed caps and rails and a hand-bent wire. Press each white key at its ends and corners. If it rocks, clicks or rattles, settle that before you pay for a mould."
+  },
+  {
+   "title": "Try four switches under one finger",
+   "note": "Set four switches {tabs[1].x - tabs[0].x:2} mm apart, two and two, and press where they meet. Try 30, 35 and 45 g and pick by hand. This decides the feel of the eight."
+  },
+  {
+   "title": "Take the lights into the sun",
+   "note": "Hold samples of the dark sheet over the lit screen and a ring of lights at noon, and choose the darkest one you can still read. Do the same with a white key's line of light."
+  },
+  {
+   "title": "Run Sonido on the chip",
+   "note": "Its busiest moment on a cheap board with the same processor, and then waking from sleep with sound, screen and USB alive. If the first fails, use the next chip up before you lay out the board."
+  },
+  {
+   "title": "Measure the sheets you're sent",
+   "note": "The dark sheet for the face should be 2.8 to 3.2 mm. The soft strips along its edges take up the difference."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "body.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Push the bar through the die",
+     "note": "6063-T5, in the section drawn. Four thin slits let the die shape the screw holes."
+    },
+    {
+     "title": "Saw it to {body.length as length}",
+     "note": "Square to 0.1 mm, since the ends close against it.",
+     "by": "saw",
+     "with": "circular"
+    },
+    {
+     "title": "Mill two cable notches",
+     "note": "At the right-hand end, for the flat cables.",
+     "by": "mill",
+     "from": "+x",
+     "with": "machine"
+    },
+    {
+     "title": "Mill one at the left-hand end",
+     "note": "For the battery's lead. Take the burrs off all three.",
+     "by": "mill",
+     "from": "-x",
+     "with": "machine"
+    },
+    {
+     "title": "Mill the sockets' holes",
+     "note": "In the back wall.",
+     "by": "mill",
+     "from": "+y",
+     "with": "machine"
+    },
+    {
+     "title": "Drill three holes in the floor",
+     "note": "Sink them 0.9 mm, so the screws' heads hide under the rear foot.",
+     "by": "drill",
+     "from": "-z",
+     "with": "machine"
+    },
+    {
+     "title": "Anodise it black",
+     "note": "Mask nothing. Then burn the names in with a laser, through the black.",
+     "by": "coat",
+     "with": "dip"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "front_plate.part",
+    "back_plate.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut both plates",
+     "note": "301 stainless, half hard. Cut the square holes 0.04 mm over, for the coat.",
+     "by": "cut",
+     "with": "laser"
+    },
+    {
+     "title": "Take off the burrs",
+     "note": "Flat to 0.3 mm. A bent plate makes one key feel different from the next."
+    },
+    {
+     "title": "Coat them black",
+     "note": "A thin dip coat, about 0.02 mm a side.",
+     "by": "coat",
+     "with": "dip"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cheek.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the two ends",
+     "note": "A left and a right. Leave the laser's bright edge alone: it's what glows.",
+     "by": "cut",
+     "with": "laser"
+    },
+    {
+     "title": "Sink the screw heads",
+     "note": "Four in each, from the outside, {end_screws[0].xsize - 10:1} mm deep at most.",
+     "by": "drill",
+     "from": "+x",
+     "with": "machine"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "hood_face.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the face",
+     "note": "Eight round holes and four straight edges.",
+     "by": "cut",
+     "with": "laser"
+    },
+    {
+     "title": "Print the gold on its back",
+     "note": "Gold rays first, then nothing where a light or the screen shows through."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "knob.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn the knob in one piece",
+     "note": "Cap and shaft together, so nothing can work loose. Bore under the cap first.",
+     "by": "turn",
+     "from": "+z"
+    },
+    {
+     "title": "Cut 60 straight grooves",
+     "note": "All round the side.",
+     "by": "mill",
+     "from": "+z",
+     "with": "machine"
+    },
+    {
+     "title": "Lacquer it",
+     "note": "A clear coat keeps the brass bright.",
+     "by": "coat",
+     "with": "spray"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "wheel_hub.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Turn the wheel's hub",
+     "note": "From the same brass. The hole in the shaft's end takes the magnet.",
+     "by": "turn",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "leveller.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Bend 19 wires on one jig",
+     "note": "All alike. A wire that lies flat on glass is right.",
+     "by": "bend",
+     "with": "machine"
+    },
+    {
+     "title": "Black them",
+     "note": "A black oxide bath, then oil. Wipe them dry.",
+     "by": "coat",
+     "with": "dip"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "battery_tray.part",
+    "battery_lid.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Cut the tin's two halves",
+     "note": "The tray and the lid.",
+     "by": "cut",
+     "with": "laser"
+    },
+    {
+     "title": "Take off every burr",
+     "note": "They lie against the cells, so run a thumb of cloth along each edge: it mustn't catch."
+    },
+    {
+     "title": "Fold them",
+     "note": "Two long walls on the tray, two short ends on the lid.",
+     "by": "bend",
+     "with": "machine"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "black_key.part",
+    "tab_key.part",
+    "light_line.part",
+    "knob_post.part",
+    "power_key.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Mould the milky parts",
+     "note": "Milky polycarbonate. For the first instrument, print them in milky resin.",
+     "by": "mold",
+     "from": "+z",
+     "with": "inject"
+    },
+    {
+     "title": "Print the words on the eight",
+     "note": "One dark word at the outer end of each."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "white_key.part",
+    "light_mask.part",
+    "speaker_holder.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Mould the dark parts",
+     "note": "ABS. One mould holds all eight shapes of white key.",
+     "by": "mold",
+     "from": "+z",
+     "with": "inject"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "wire_rail.part",
+    "post.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Mould the black clips",
+     "note": "Black acetal, 19 rails and three posts from one mould. For the first instrument, print them in tough resin.",
+     "by": "mold",
+     "from": "+z",
+     "with": "inject"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "wheel_bush.part",
+    "knob_washer.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Mould the slippery parts",
+     "note": "Acetal, with oil in it for the wheel's bearing.",
+     "by": "mold",
+     "from": "+z",
+     "with": "inject"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "deck.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Mould the wheel's deck",
+     "note": "Smoked acrylic, then its gold curls and small words.",
+     "by": "mold",
+     "from": "+z",
+     "with": "inject"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "wheel.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Mould the wheel",
+     "note": "Clear acrylic, cooled slowly so it doesn't cloud.",
+     "by": "mold",
+     "from": "+z",
+     "with": "inject"
+    },
+    {
+     "title": "Print its underside, then coat it",
+     "note": "Gold curls the other way from the deck's, and a hard clear coat over all of it.",
+     "by": "coat",
+     "with": "spray"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "gasket.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Push out the silicone strip",
+     "note": "All four strips are the same."
+    },
+    {
+     "title": "Cut four, {gaskets.length as length} each"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "front_mat.part",
+    "battery_strip.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Punch the mat and the foam strip",
+     "note": "The mat's holes clear every sensor and snap leg.",
+     "by": "cut",
+     "with": "knife"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "battery_film.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Print and cut the tin's label",
+     "note": "It has the battery's warnings and its voltage on it."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "front_board.part",
+    "back_board.part",
+    "light_board.part",
+    "main_board.part"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Order the four boards, filled",
+     "note": "The board house fits every light, sensor, chip and socket. Black boards. The sensors under the keys must be the thin kind, 0.5 mm."
+    },
+    {
+     "title": "Test each board on its own",
+     "note": "Light every light and read every sensor with a magnet, before anything is built on it."
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Press 20 switches into the front plate",
+   "note": "They click in from the top. All of them sit the same way round, with the clear window towards you.",
+   "moves": [
+    {
+     "add": [
+      "front_switches",
+      "front_sharp_switches",
+      "tab_switches",
+      "stems[0]",
+      "stems[1]",
+      "stems[2]",
+      "stems[3]",
+      "stems[4]",
+      "stems[5]",
+      "stems[6]",
+      "stems[7]",
+      "stems[8]",
+      "stems[9]",
+      "stems[10]",
+      "stems[11]",
+      "stems[32]",
+      "stems[33]",
+      "stems[34]",
+      "stems[35]",
+      "stems[36]",
+      "stems[37]",
+      "stems[38]",
+      "stems[39]"
+     ],
+     "on": "front_plate",
+     "from": "+z",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Press in the wheel's bearing",
+   "note": "Its flange lies on top. Then drop the wave washer round it.",
+   "moves": [
+    {
+     "add": "bearing",
+     "on": "front_plate",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "wave_spring",
+     "on": "bearing",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the wheel's hub",
+   "note": "Glue the magnet into the shaft first. Wipe stiff grease in the bearing, push the hub through, and slide the clip on under the plate.",
+   "moves": [
+    {
+     "add": "wheel_magnet",
+     "on": "hub",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "hub",
+     "on": "bearing",
+     "from": "+z"
+    },
+    {
+     "add": "clip",
+     "on": "hub",
+     "from": "+y",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Tape the tapper down",
+   "note": "Beside the wheel, wires towards the back.",
+   "moves": [
+    {
+     "add": "tapper",
+     "on": "front_plate",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Put the front board on",
+   "note": "First stick the quiet mat to its underside. Then offer it up from below, until the switches rest on it.",
+   "moves": [
+    {
+     "add": "front_mat",
+     "on": "front_board",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "front_board",
+     "on": "front_switches[0]",
+     "from": "-z",
+     "up": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Snap in the three posts",
+   "note": "From below, through the board and the plate, between the two rows of the eight.",
+   "moves": [
+    {
+     "add": "posts",
+     "on": "front_plate",
+     "from": "-z",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Snap seven wires into their rails",
+   "note": "A touch of thin grease in each. The wire goes in from the open side.",
+   "moves": [
+    {
+     "add": [
+      "wires[0]",
+      "wires[1]",
+      "wires[2]",
+      "wires[3]",
+      "wires[4]",
+      "wires[5]",
+      "wires[6]"
+     ],
+     "on": "rails[0]",
+     "from": "-x",
+     "by": "snap",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Push the rails down",
+   "note": "One beside each white key's switch. Their legs go through the plate and the board and hold the two together.",
+   "moves": [
+    {
+     "add": [
+      "rails[0]",
+      "rails[1]",
+      "rails[2]",
+      "rails[3]",
+      "rails[4]",
+      "rails[5]",
+      "rails[6]"
+     ],
+     "on": "front_plate",
+     "from": "+z",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Snap the wheel's deck on",
+   "note": "Four legs, straight down.",
+   "moves": [
+    {
+     "add": [
+      "deck",
+      "deck_art",
+      "wheel_glow",
+      "wheel_dots"
+     ],
+     "on": "front_plate",
+     "from": "+z",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Press a line of light into each white key",
+   "note": "Flush with the top, and over the front edge.",
+   "moves": [
+    {
+     "add": "lines[0]",
+     "on": "c_keys[0]",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "lines[1]",
+     "on": "d_keys[0]",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "lines[2]",
+     "on": "e_keys[0]",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "lines[3]",
+     "on": "f_keys[0]",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "lines[4]",
+     "on": "g_keys[0]",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "lines[5]",
+     "on": "a_keys[0]",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "lines[6]",
+     "on": "b_keys[0]",
+     "from": "+z",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Fit the seven white keys",
+   "note": "Hold a cap just over its switch. Slip the wire's back end into the pocket and swing its front end over the hook. Then press straight down. Push each end of the key: both ends must sink together.",
+   "moves": [
+    {
+     "add": [
+      "c_keys[0]",
+      "d_keys[0]",
+      "e_keys[0]",
+      "f_keys[0]",
+      "g_keys[0]",
+      "a_keys[0]",
+      "b_keys[0]",
+      "key_glows[0]"
+     ],
+     "on": "front_switches[0]",
+     "from": "+z",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Press on the sharps and the eight",
+   "note": "The far row of the eight is the same cap, turned round.",
+   "moves": [
+    {
+     "add": [
+      "front_sharps"
+     ],
+     "on": "front_sharp_switches[0]",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "tabs",
+      "kind_glows",
+      "word_maj",
+      "word_minor",
+      "word_sus",
+      "word_dim",
+      "word_maj7",
+      "word_dom7",
+      "word_nine",
+      "word_six"
+     ],
+     "on": "tab_switches[0]",
+     "from": "+z",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Glue the wheel to its hub",
+   "note": "Three small drops. Hold it for a minute, and spin it: it should glide and stop.",
+   "moves": [
+    {
+     "add": "wheel_art",
+     "on": "wheel",
+     "from": "-z"
+    },
+    {
+     "add": "wheel",
+     "on": "hub",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Push the silicone strips on",
+   "note": "One along each long edge, with the longer leg underneath.",
+   "moves": [
+    {
+     "add": "gaskets[0]",
+     "on": "front_plate",
+     "from": "-y"
+    },
+    {
+     "add": "gaskets[1]",
+     "on": "front_plate",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Build the back tray the same way",
+   "note": "20 switches, no wheel.",
+   "moves": [
+    {
+     "add": [
+      "back_switches",
+      "back_sharp_switches",
+      "stems[12]",
+      "stems[13]",
+      "stems[14]",
+      "stems[15]",
+      "stems[16]",
+      "stems[17]",
+      "stems[18]",
+      "stems[19]",
+      "stems[20]",
+      "stems[21]",
+      "stems[22]",
+      "stems[23]",
+      "stems[24]",
+      "stems[25]",
+      "stems[26]",
+      "stems[27]",
+      "stems[28]",
+      "stems[29]",
+      "stems[30]",
+      "stems[31]"
+     ],
+     "on": "back_plate",
+     "from": "+z",
+     "by": "snap"
+    },
+    {
+     "add": "back_board",
+     "on": "back_switches[0]",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Snap in its twelve wires and rails",
+   "moves": [
+    {
+     "add": [
+      "wires[7]",
+      "wires[8]",
+      "wires[9]",
+      "wires[10]",
+      "wires[11]",
+      "wires[12]",
+      "wires[13]",
+      "wires[14]",
+      "wires[15]",
+      "wires[16]",
+      "wires[17]",
+      "wires[18]"
+     ],
+     "on": "rails[7]",
+     "from": "-x",
+     "by": "snap"
+    },
+    {
+     "add": [
+      "rails[7]",
+      "rails[8]",
+      "rails[9]",
+      "rails[10]",
+      "rails[11]",
+      "rails[12]",
+      "rails[13]",
+      "rails[14]",
+      "rails[15]",
+      "rails[16]",
+      "rails[17]",
+      "rails[18]"
+     ],
+     "on": "back_plate",
+     "from": "+z",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Fit its white keys and sharps",
+   "note": "Lines of light first, as before.",
+   "moves": [
+    {
+     "add": "lines[7]",
+     "on": "c_keys[1]",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "lines[8]",
+     "on": "d_keys[1]",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "lines[9]",
+     "on": "e_keys[1]",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "lines[10]",
+     "on": "f_keys[1]",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "lines[11]",
+     "on": "g_keys[1]",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "lines[12]",
+     "on": "a_keys[1]",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "lines[13]",
+     "on": "b_keys[1]",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "lines[14]",
+     "on": "c_keys[2]",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "lines[15]",
+     "on": "d_keys[2]",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "lines[16]",
+     "on": "e_keys[2]",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "lines[17]",
+     "on": "f_keys[2]",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "lines[18]",
+     "on": "g_end_keys",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "c_keys[1]",
+      "d_keys[1]",
+      "e_keys[1]",
+      "f_keys[1]",
+      "g_keys[1]",
+      "a_keys[1]",
+      "b_keys[1]",
+      "c_keys[2]",
+      "d_keys[2]",
+      "e_keys[2]",
+      "f_keys[2]",
+      "g_end_keys",
+      "key_glows[1]",
+      "key_glows_soft"
+     ],
+     "on": "back_switches[0]",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "back_sharps",
+     "on": "back_sharp_switches[0]",
+     "from": "+z",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Push its silicone strips on",
+   "moves": [
+    {
+     "add": "gaskets[2]",
+     "on": "back_plate",
+     "from": "-y"
+    },
+    {
+     "add": "gaskets[3]",
+     "on": "back_plate",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Build eight knobs",
+   "note": "Stiff grease in the milky bearing, and the knob goes through from the top. Snap the washer on underneath and glue the magnet to it. Turn each one: they should all feel the same.",
+   "moves": [
+    {
+     "add": "knobs",
+     "on": "knob_bearings[0]",
+     "from": [
+      0,
+      -0.3173,
+      0.9483
+     ]
+    },
+    {
+     "add": "knob_washers",
+     "on": "knobs[0]",
+     "from": [
+      0,
+      0.3173,
+      -0.9483
+     ],
+     "by": "snap"
+    },
+    {
+     "add": "knob_magnets",
+     "on": "knobs[0]",
+     "from": [
+      0,
+      0.3173,
+      -0.9483
+     ],
+     "glue": true
+    },
+    {
+     "add": "halo_chords",
+     "on": "knob_bearings[2]",
+     "from": [
+      0,
+      -0.3173,
+      0.9483
+     ]
+    },
+    {
+     "add": "halo_mic",
+     "on": "knob_bearings[5]",
+     "from": [
+      0,
+      -0.3173,
+      0.9483
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lay the face on its front",
+   "note": "On a soft cloth. The gold is printed on the side you now see. Lay the black mask on it.",
+   "moves": [
+    {
+     "add": "sunburst",
+     "on": "hood_face",
+     "from": [
+      0,
+      0.3173,
+      -0.9483
+     ],
+     "up": [
+      0,
+      0.3173,
+      -0.9483
+     ]
+    },
+    {
+     "add": "light_mask",
+     "on": "hood_face",
+     "from": [
+      0,
+      0.3173,
+      -0.9483
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Drop the knobs in from behind",
+   "note": "Each through its hole, until the bearing's foot lies in the mask.",
+   "moves": [
+    {
+     "add": "knob_bearings",
+     "on": "light_mask",
+     "from": [
+      0,
+      0.3173,
+      -0.9483
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fit the screen to the light board",
+   "note": "A click dome goes over each contact on the board's front. The screen is taped under the board, behind its window.",
+   "moves": [
+    {
+     "add": [
+      "beat_lights",
+      "beat_now",
+      "ring_drums_gone",
+      "ring_drums_left",
+      "ring_bass_gone",
+      "ring_bass_left",
+      "ring_lead_gone",
+      "ring_lead_left",
+      "ring_mic",
+      "ring_line_gone",
+      "ring_line_left"
+     ],
+     "on": "light_board",
+     "from": [
+      0,
+      -0.3173,
+      0.9483
+     ]
+    },
+    {
+     "add": "knob_domes",
+     "on": "light_board",
+     "from": [
+      0,
+      -0.3173,
+      0.9483
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "picture",
+      "screen"
+     ],
+     "on": "light_board",
+     "from": [
+      0,
+      0.3173,
+      -0.9483
+     ],
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Lay the light board on",
+   "note": "Lights down, over the mask. The metal slots will hold the sandwich, so nothing here is screwed or glued.",
+   "moves": [
+    {
+     "add": "light_board",
+     "on": "light_mask",
+     "from": [
+      0,
+      0.3173,
+      -0.9483
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Turn it over and add two soft strips",
+   "note": "Along the face's long edges. They sit under the metal lips and stop any rattle.",
+   "moves": [
+    {
+     "add": "hood_strips",
+     "on": "hood_face",
+     "from": [
+      0,
+      -0.3173,
+      0.9483
+     ],
+     "up": [
+      0,
+      -0.3173,
+      0.9483
+     ],
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Slide the main board into the body",
+   "note": "From the right-hand end, held forward. Peel the heat pad first. Once it's in, push it back until the sockets come through the wall.",
+   "moves": [
+    {
+     "add": [
+      "mic_socket",
+      "volts_switch",
+      "large_sockets",
+      "small_sockets",
+      "usb_socket",
+      "power_switch"
+     ],
+     "on": "main_board",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": "power_key",
+     "on": "power_switch",
+     "from": "+y"
+    },
+    {
+     "add": "heat_pad",
+     "on": "main_board",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": [
+      "lip_words",
+      "back_words"
+     ],
+     "on": "body",
+     "from": "+y"
+    },
+    {
+     "add": "main_board",
+     "on": "body",
+     "from": "+x",
+     "slide": [
+      0,
+      -6.4,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tighten the sockets from outside",
+   "note": "Four ring nuts and two screws for the microphone. They pull the board tight to the wall.",
+   "moves": [
+    {
+     "add": "socket_nuts",
+     "on": "large_sockets[0]",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "socket_screws",
+     "on": "mic_socket",
+     "from": "+y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Three screws up through the floor",
+   "note": "They press the processor onto its heat pad.",
+   "moves": [
+    {
+     "add": "board_screws",
+     "on": "main_board",
+     "from": "-z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Slide the front tray in",
+   "note": "From the right. Stop a hand's width out, plug in its flat cable, then push it home.",
+   "moves": [
+    {
+     "add": "front_plate",
+     "on": "body",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Slide the back tray in",
+   "note": "The same way, one slot higher.",
+   "moves": [
+    {
+     "add": "back_plate",
+     "on": "body",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Slide the hood in",
+   "note": "Plug in the lights and the screen on the way.",
+   "moves": [
+    {
+     "add": "hood_face",
+     "on": "body",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Clip a speaker in at each end",
+   "note": "After the hood, or they'd be in its way. Speaker and foam ring go into the holder, the holder clips onto the main board's end, and its plug goes in.",
+   "moves": [
+    {
+     "add": "speakers[0]",
+     "on": "speaker_holders[0]",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "speaker_seals[0]",
+     "on": "speakers[0]",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "speaker_holders[0]",
+     "on": "main_board",
+     "from": "+x",
+     "by": "snap"
+    },
+    {
+     "add": "speakers[1]",
+     "on": "speaker_holders[1]",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": "speaker_seals[1]",
+     "on": "speakers[1]",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": "speaker_holders[1]",
+     "on": "main_board",
+     "from": "-x",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Close the battery in its tin",
+   "note": "The pack maker does this. Cells in the tray, lid on, label wrapped round, foam on top. Never bend, press or pierce a cell, and never use one that is dented or puffed up.",
+   "moves": [
+    {
+     "add": "battery",
+     "on": "battery_tray",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "battery_lid",
+     "on": "battery_tray",
+     "from": "+z"
+    },
+    {
+     "add": "battery_film",
+     "on": "battery_lid",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "battery_strip",
+     "on": "battery_film",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Slide the battery in",
+   "note": "Under the back row, from the left. Lay the main board's lead in the notch, and join the plugs last.",
+   "moves": [
+    {
+     "add": "battery_tray",
+     "on": "body",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Wake it before you close it",
+   "note": "Charger in, press the power key. Every light, key, knob and socket, one at a time.",
+   "show": [
+    "main_board"
+   ]
+  },
+  {
+   "title": "Close both ends",
+   "note": "Eight screws. They cut their own thread, so go slowly, and stop when the head sits.",
+   "moves": [
+    {
+     "add": "cheek_right",
+     "on": "body",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "end_screws[0]",
+      "end_screws[1]",
+      "end_screws[2]",
+      "end_screws[3]"
+     ],
+     "on": "cheek_right",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "cheek_left",
+     "on": "body",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "end_screws[4]",
+      "end_screws[5]",
+      "end_screws[6]",
+      "end_screws[7]"
+     ],
+     "on": "cheek_left",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Stick the three feet on",
+   "note": "The rear one covers the three screws. The middle one goes in the shallow groove.",
+   "moves": [
+    {
+     "add": "feet",
+     "on": "body",
+     "from": "-z",
+     "up": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Stand it up and play",
+   "moves": [
+    {
+     "on": "body",
+     "up": "+z"
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "wires",
+  "knob_washers"
+ ]
+}

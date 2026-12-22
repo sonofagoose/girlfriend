@@ -1,0 +1,15 @@
+partdown 2
+part "Socket screw" {
+  // Two of these hold the microphone socket's flange to the back wall.
+  material "Steel, black zinc" (density: 0.00785 g/mm3)
+  color "#6b6e76"
+  bought
+  designation "M3 x 8 thread-forming screw, low head, T10"
+  sketch head_plan on xy { outline = circle(d: 5.4) }
+  head = extrude(head_plan, 1.8)
+  sketch shank_plan on xy(-6) { outline = circle(d: 2.55) }
+  shank = extrude(shank_plan, 6.5)
+  sketch drive_plan on xy(1.8) { outline = spin(circle(d: 0.9, center: [1, 0]), count: 6) + circle(d: 2) }
+  drive = cut(drive_plan, depth: 1.1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

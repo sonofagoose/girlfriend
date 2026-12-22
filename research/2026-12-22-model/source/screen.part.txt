@@ -1,0 +1,14 @@
+partdown 2
+part "Screen" {
+  // The 2.4-inch screen, glued under the light board and showing through a window in it. It is never touched.
+  // rough: the glass and its picture are to the panel maker's sizes; the ribbon is left out.
+  material "Display glass" (density: 0.0025 g/mm3)
+  color "#08080a"
+  bought
+  designation "2.4-inch IPS colour display, 320 x 240, no touch"
+  mass 14 g
+
+  sketch plan on xy(-9.4) { outline = rect(60.3, 42.7, center: [2.35, 23.7]) }
+  glass = extrude(plan, 2.4)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

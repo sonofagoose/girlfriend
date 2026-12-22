@@ -1,0 +1,36 @@
+partdown 2
+part "Battery" {
+  // Two flat cells end to end, bought as one tested pack, closed up in its steel tin. A stop on its circuit, a heat sensor and a plug come with it.
+  // rough: a stand-in for a catalogue pouch cell of about this size. The pack maker sets the last tenths.
+  material "Lithium pouch cell" (density: 0.0021 g/mm3)
+  color "#aeb4bd"
+  bought
+  designation "Flat lithium pack, 3.7 V, two cells of about 6 x 40 x 110 mm, with protection, heat sensor and test reports"
+  mass 121 g
+  param cell_t: length = 6.2 in 5..6.6 "Thickness of a cell"
+  sketch cells_plan on xy {
+    left = rect(110.5, 40, center: [-55.35, 82.9], corner: 1.5)
+    right = rect(110.5, 40, center: [55.55, 82.9], corner: 1.5)
+    outline = left + right
+  }
+  cells = extrude(cells_plan, cell_t)
+  // The protection strip sits at the left end, where the lead comes out.
+  sketch strip_plan on xy { outline = rect(5.6, 30, center: [-113.6, 82.9]) }
+  strip = extrude(strip_plan, 1.2)
+  color strip.sides + strip.end "#2f6f4f"
+  // The lead's plug waits just inside the left end.
+  sketch lead_plan on xy(1.2) { outline = rect(8, 4, center: [-118.4, 91]) }
+  lead = extrude(lead_plan, 1.4)
+  color lead.sides + lead.end + lead.start "#26282d"
+  sketch plug_plan on xy(0.4) { outline = rect(5.6, 10, center: [-122, 91], corner: 0.5) }
+  plug = extrude(plug_plan, 4.6)
+  color plug.sides + plug.end + plug.start "#e8e2cf"
+  // An orange ribbon lies on the tray's left tongue and stands up behind the end piece: pull it to slide the tin out.
+  // why: it also fills the last 0.3 mm, so steel never taps on the end piece.
+  sketch ribbon_flat_plan on xy(-0.1) { outline = rect(8.2, 10, center: [-121.6, 72]) }
+  ribbon_flat = extrude(ribbon_flat_plan, 0.3)
+  sketch ribbon_up_plan on xy(-0.4) { outline = rect(0.3, 10, center: [-125.85, 72]) }
+  ribbon_up = extrude(ribbon_up_plan, 5)
+  color ribbon_flat.sides + ribbon_flat.end + ribbon_up.sides + ribbon_up.end "#ff5a1f"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

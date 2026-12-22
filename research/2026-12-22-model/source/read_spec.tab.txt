@@ -1,0 +1,465 @@
+{
+ "title": "Read spec",
+ "about": "Sizes, feel, sound, sockets, power and what is still open",
+ "show": "model",
+ "format": "2.118",
+ "let": {
+  "wide": "(cheek_right.xmax - cheek_left.xmin)",
+  "deep": "cheek_right.ysize",
+  "high": "(cheek_right.zmax - feet.zmin)",
+  "share": "100 * wide * deep / (305 mm * 190 mm)",
+  "knob_one": "knobs.grams / 8",
+  "part_1": "body.grams + cheek_right.grams + cheek_left.grams + front_plate.grams + back_plate.grams + gaskets.grams + front_switches.grams + front_sharp_switches.grams + tab_switches.grams + back_switches.grams + back_sharp_switches.grams + stems.grams + c_keys.grams + d_keys.grams + e_keys.grams + f_keys.grams + g_keys.grams + a_keys.grams + b_keys.grams + g_end_keys.grams + front_sharps.grams + back_sharps.grams + tabs.grams + lines.grams + rails.grams + wires.grams",
+  "part_2": "front_board.grams + back_board.grams + posts.grams + front_mat.grams + deck.grams + bearing.grams + hub.grams + clip.grams + wheel_magnet.grams + wave_spring.grams + wheel.grams + tapper.grams + hood_face.grams + light_mask.grams + light_board.grams + screen.grams + knob_bearings.grams + knob_domes.grams + knob_washers.grams + knob_magnets.grams + knobs.grams + hood_strips.grams",
+  "part_3": "main_board.grams + heat_pad.grams + mic_socket.grams + volts_switch.grams + large_sockets.grams + socket_nuts.grams + small_sockets.grams + usb_socket.grams + power_switch.grams + power_key.grams + battery_tray.grams + battery.grams + battery_lid.grams + battery_film.grams + battery_strip.grams + speakers.grams + speaker_seals.grams + speaker_holders.grams + end_screws.grams + board_screws.grams + socket_screws.grams + feet.grams",
+  "whole": "part_1 + part_2 + part_3"
+ },
+ "headline": "{wide:0} × {deep:0} × {high:0}, {whole as mass}",
+ "note": "Drawn whole, every part to size. Click a line for the full story.",
+ "look": "home",
+ "rows": [
+  {
+   "name": "Size",
+   "value": "{wide:0} × {deep:0} × {high:0} mm",
+   "note": "With its feet. The Orchid is 305 × 190 × 50 mm, so this takes {share:0}% of its space on a table.",
+   "marks": [
+    {
+     "from": [
+      "cheek_left.xmin",
+      "cheek_left.ymin - 14 mm",
+      "feet.zmin"
+     ],
+     "to": [
+      "cheek_right.xmax",
+      "cheek_left.ymin - 14 mm",
+      "feet.zmin"
+     ],
+     "text": "{length:0} mm"
+    },
+    {
+     "from": [
+      "cheek_right.xmax + 14 mm",
+      "cheek_right.ymin",
+      "feet.zmin"
+     ],
+     "to": [
+      "cheek_right.xmax + 14 mm",
+      "cheek_right.ymax",
+      "feet.zmin"
+     ],
+     "text": "{length:1} mm"
+    },
+    {
+     "from": [
+      "cheek_right.xmax + 14 mm",
+      "cheek_right.ymax",
+      "feet.zmin"
+     ],
+     "to": [
+      "cheek_right.xmax + 14 mm",
+      "cheek_right.ymax",
+      "cheek_right.zmax"
+     ],
+     "text": "{length:1} mm"
+    }
+   ]
+  },
+  {
+   "name": "Weight",
+   "value": "{whole as mass}",
+   "note": "Without the cables inside, which aren't drawn."
+  },
+  {
+   "name": "Keys",
+   "value": "32, in two alike rows",
+   "parts": [
+    "c_keys",
+    "d_keys",
+    "e_keys",
+    "f_keys",
+    "g_keys",
+    "a_keys",
+    "b_keys",
+    "g_end_keys",
+    "front_sharps",
+    "back_sharps"
+   ],
+   "note": "White keys are 50 mm long and 21 mm apart (a piano's are 23.6 mm apart). Sharps stand 6.5 mm above them. Front row C3 to B3. Back row C4 to G5, 8 mm higher."
+  },
+  {
+   "name": "Key feel",
+   "value": "3.5 mm, straight down",
+   "parts": [
+    "b_keys[0]",
+    "rails[6]",
+    "wires[6]",
+    "stems[6]",
+    "front_switches[6]"
+   ],
+   "note": "Each key rides a magnetic switch, 30 to 45 g at the top, the weight to be picked by hand. A sensor reads its height 8,000 times a second: speed, release and pressure, and a drum hit can fire at the very top. A steel wire keeps a white key level wherever you press it.",
+   "look": "right",
+   "section": {
+    "axis": "x",
+    "mm": 10.5
+   },
+   "zoom": true
+  },
+  {
+   "name": "The eight",
+   "value": "15.25 mm apart",
+   "parts": [
+    "tabs",
+    "word_maj",
+    "word_minor",
+    "word_sus",
+    "word_dim",
+    "word_maj7",
+    "word_dom7",
+    "word_nine",
+    "word_six"
+   ],
+   "note": "The same switches as the keys, set close so one finger presses two on a seam, and four where they meet.",
+   "zoom": true
+  },
+  {
+   "name": "Wheel",
+   "value": "{wheel.wheel_d:0} mm, turns for ever",
+   "parts": [
+    "wheel",
+    "wheel_art",
+    "hub",
+    "bearing"
+   ],
+   "note": "Clear acrylic on a brass hub in an oil-filled bearing. It sinks 0.6 mm when you push, and a small tapper ticks under your hand. 24 lights shine up through it.",
+   "zoom": true
+  },
+  {
+   "name": "Knobs",
+   "value": "8, solid brass, {knob.knob_d:0} mm",
+   "parts": [
+    "knobs"
+   ],
+   "note": "Turned from one piece of lead-free brass, {knob_one:0} g each, in stiff grease. They turn for ever and click 0.3 mm. Magnets read them, so there's no contact to wear out.",
+   "zoom": true,
+   "look": [
+    0,
+    -0.6,
+    1
+   ]
+  },
+  {
+   "name": "Lights",
+   "value": "288, no flicker",
+   "parts": [
+    "ring_drums_gone",
+    "ring_drums_left",
+    "ring_bass_gone",
+    "ring_bass_left",
+    "halo_chords",
+    "ring_lead_gone",
+    "ring_lead_left",
+    "ring_mic",
+    "halo_mic",
+    "ring_line_gone",
+    "ring_line_left",
+    "beat_lights",
+    "beat_now",
+    "wheel_glow",
+    "key_glows",
+    "key_glows_soft",
+    "kind_glows"
+   ],
+   "note": "192 in the rings, the wheel and the eight, 32 in the keys and 64 along the crest. Dimmed 29,000 times a second, so a phone's video should show no bands.",
+   "look": [
+    0,
+    -0.35,
+    1
+   ]
+  },
+  {
+   "name": "Screen",
+   "value": "2.4 in, 320 × 240",
+   "parts": [
+    "screen",
+    "picture"
+   ],
+   "note": "Listed at 1,000 nits, meant to be read outdoors through the smoked face. It only shows, so it has no touch layer.",
+   "zoom": true,
+   "look": [
+    0,
+    -0.35,
+    1
+   ]
+  },
+  {
+   "name": "Engine",
+   "value": "Sonido, on four cores",
+   "parts": [
+    "main_board"
+   ],
+   "note": "A Rockchip RK3566 at 1.8 GHz, 1 GB of memory, 8 GB of storage. Patches come from Sonido's web editor over USB. It sleeps and never switches off, so last night's loop should be there about a second after you press the key. First to prove: Sonido's busiest moment on this chip.",
+   "hide": [
+    "hood_face",
+    "light_mask",
+    "light_board",
+    "screen",
+    "picture",
+    "beat_lights",
+    "beat_now",
+    "sunburst",
+    "knob_bearings",
+    "knob_domes",
+    "knob_washers",
+    "knob_magnets",
+    "knobs",
+    "hood_strips",
+    "ring_drums_gone",
+    "ring_drums_left",
+    "ring_bass_gone",
+    "ring_bass_left",
+    "halo_chords",
+    "ring_lead_gone",
+    "ring_lead_left",
+    "ring_mic",
+    "halo_mic",
+    "ring_line_gone",
+    "ring_line_left"
+   ],
+   "zoom": true
+  },
+  {
+   "name": "Reflexes",
+   "value": "a second processor",
+   "note": "A small RP2350 reads every key, knob and the wheel and drives the lights, so your hands never wait for the sound."
+  },
+  {
+   "name": "Microphone",
+   "value": "XLR or 6.35, 48 V",
+   "parts": [
+    "mic_socket",
+    "volts_switch"
+   ],
+   "note": "A quiet preamp, and 48 volts for a studio microphone on its own small switch. The socket's flange is screwed to the metal wall.",
+   "look": "back",
+   "zoom": true
+  },
+  {
+   "name": "Guitar or line",
+   "value": "6.35 mm",
+   "parts": [
+    "large_sockets[0]"
+   ],
+   "note": "Plug straight in. The instrument hears which it is and sets the level.",
+   "look": "back",
+   "zoom": true
+  },
+  {
+   "name": "Out",
+   "value": "left and right, 6.35 mm",
+   "parts": [
+    "large_sockets[2]",
+    "large_sockets[3]"
+   ],
+   "note": "Left alone gives mono.",
+   "look": "back",
+   "zoom": true
+  },
+  {
+   "name": "Phones",
+   "value": "3.5 mm, with the click",
+   "parts": [
+    "small_sockets[0]"
+   ],
+   "note": "The click is in your ears and nobody else's.",
+   "look": "back",
+   "zoom": true
+  },
+  {
+   "name": "Pedal",
+   "value": "6.35 mm, two switches",
+   "parts": [
+    "large_sockets[1]"
+   ],
+   "note": "Keep what I just played, and go to the next chords.",
+   "look": "back",
+   "zoom": true
+  },
+  {
+   "name": "MIDI",
+   "value": "in and out, 3.5 mm",
+   "parts": [
+    "small_sockets[1]",
+    "small_sockets[2]"
+   ],
+   "note": "It follows another machine's clock, or leads.",
+   "look": "back",
+   "zoom": true
+  },
+  {
+   "name": "USB-C",
+   "value": "charge, sound, MIDI",
+   "parts": [
+    "usb_socket"
+   ],
+   "note": "Charging, sound and MIDI to a computer, and patches from Sonido's editor. No radio.",
+   "look": "back",
+   "zoom": true
+  },
+  {
+   "name": "Speakers",
+   "value": "two, behind the ends",
+   "parts": [
+    "speakers",
+    "cheek_right",
+    "cheek_left"
+   ],
+   "note": "28 mm each, for the hammock. Chords and tunes come through; deep bass needs headphones or a real speaker. The live microphone never plays through them, so they can't howl.",
+   "look": "right",
+   "zoom": true
+  },
+  {
+   "name": "Battery",
+   "value": "25 Wh, about 6.5 hours",
+   "parts": [
+    "battery",
+    "battery_tray",
+    "battery_lid",
+    "battery_film"
+   ],
+   "note": "Two flat cells in a closed steel tin, with room to swell as they age. Four screws take the left end off, and an orange ribbon pulls the tin out, so anyone can change it. About 4 hours with everything flat out. The hours are sums, not a test.",
+   "hide": [
+    "back_plate",
+    "gaskets[2]",
+    "gaskets[3]",
+    "back_switches",
+    "back_sharp_switches",
+    "stems[12]",
+    "stems[13]",
+    "stems[14]",
+    "stems[15]",
+    "stems[16]",
+    "stems[17]",
+    "stems[18]",
+    "stems[19]",
+    "stems[20]",
+    "stems[21]",
+    "stems[22]",
+    "stems[23]",
+    "stems[24]",
+    "stems[25]",
+    "stems[26]",
+    "stems[27]",
+    "stems[28]",
+    "stems[29]",
+    "stems[30]",
+    "stems[31]",
+    "c_keys[1]",
+    "d_keys[1]",
+    "e_keys[1]",
+    "f_keys[1]",
+    "g_keys[1]",
+    "a_keys[1]",
+    "b_keys[1]",
+    "c_keys[2]",
+    "d_keys[2]",
+    "e_keys[2]",
+    "f_keys[2]",
+    "g_end_keys",
+    "back_sharps",
+    "lines[7]",
+    "lines[8]",
+    "lines[9]",
+    "lines[10]",
+    "lines[11]",
+    "lines[12]",
+    "lines[13]",
+    "lines[14]",
+    "lines[15]",
+    "lines[16]",
+    "lines[17]",
+    "lines[18]",
+    "rails[7]",
+    "rails[8]",
+    "rails[9]",
+    "rails[10]",
+    "rails[11]",
+    "rails[12]",
+    "rails[13]",
+    "rails[14]",
+    "rails[15]",
+    "rails[16]",
+    "rails[17]",
+    "rails[18]",
+    "wires[7]",
+    "wires[8]",
+    "wires[9]",
+    "wires[10]",
+    "wires[11]",
+    "wires[12]",
+    "wires[13]",
+    "wires[14]",
+    "wires[15]",
+    "wires[16]",
+    "wires[17]",
+    "wires[18]",
+    "back_board",
+    "key_glows[1]",
+    "key_glows_soft",
+    "battery_strip"
+   ],
+   "zoom": true
+  },
+  {
+   "name": "Body",
+   "value": "one length of aluminium",
+   "parts": [
+    "body"
+   ],
+   "note": "One extruded piece is the floor, the front lip, the step, the hood and the back wall, black anodised. The floor is the heatsink, so there's no fan."
+  },
+  {
+   "name": "Ends",
+   "value": "glowing orange acrylic",
+   "parts": [
+    "cheek_right",
+    "cheek_left"
+   ],
+   "note": "{cheek.thick:0} mm fluorescent sheet, whose cut edges glow with no light of their own. It may fade in strong sun, and it's the likeliest part to crack in a drop. Four screws change it. Walnut fits too."
+  },
+  {
+   "name": "Face",
+   "value": "smoked, gold behind",
+   "parts": [
+    "hood_face",
+    "sunburst"
+   ],
+   "note": "One flat dark sheet over every light and the screen. Switched off, it's a plain black slab with gold rays behind the glass.",
+   "look": [
+    0,
+    -0.35,
+    1
+   ],
+   "zoom": true
+  },
+  {
+   "name": "Tests",
+   "value": "four, in their own tabs",
+   "note": "A hard hit on the keys, a palm on the eight, a yanked microphone cable and a lean on the hood, each asked to hold twice the load. Drops and years of drumming aren't tested."
+  },
+  {
+   "name": "Not settled",
+   "value": "look and layout",
+   "note": "The body of metal and glass has its yes. The rest here is a proposal: the top-note chords, this layout, the orange, the gold, the pale sharps, the speakers."
+  },
+  {
+   "name": "Prove first",
+   "value": "key, feel, daylight",
+   "note": "Three things that paper can't promise: a 50 mm key that neither rattles nor rocks, a feel a pianist likes, and key lights you can read in the sun."
+  },
+  {
+   "name": "Check first",
+   "value": "each maker's sizes",
+   "note": "The key switch, the sockets, the cells, the speakers and the tapper are drawn from family drawings or from memory. Get each maker's own drawing first."
+  }
+ ]
+}

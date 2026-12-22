@@ -1,0 +1,16 @@
+partdown 2
+part "Wheel lights, the rest" {
+  // The rest of the ring waits, dim.
+  // rough: this is only light, drawn as thin dots over the windows in the deck. It is no part to make.
+  material "LED light" (density: 0.001 g/mm3)
+  color "#3c4a41"
+  bought
+  designation ""
+  mass 0 g
+
+  param first: count = 11 in 1..24 "First light"
+  param last: count = 24 in 1..24 "Last light"
+  sketch plan on xy(5) { outline = move(turn(spin(circle(d: 2.3, center: [0, 15.8]), count: last - first + 1, step: -15 deg), -15 deg * (first - 1)), by: [-0.25, 0]) }
+  dots = extrude(plan, 0.05)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

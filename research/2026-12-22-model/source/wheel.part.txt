@@ -1,0 +1,23 @@
+partdown 2
+part "Morph wheel" {
+  // Clear, flat and heavy to turn. The light ring and the gold pattern show through it.
+  material "Clear acrylic" (density: 0.00119 g/mm3)
+  color "#cfd6dc"
+  made by injection_mold then coat
+  or made by turn then grind, material "Cast acrylic, clear" (density: 0.00119 g/mm3)
+
+  param wheel_d: length = 40 in 36..46 "Diameter"
+  param thick: length = 2.3 in 2..4 "Thickness"
+
+  sketch plan on xy {
+    disc = circle(d: wheel_d)
+    grip = spin(circle(d: 1, center: [wheel_d / 2 + 0.2, 0]), count: 72)
+    outline = disc - grip
+  }
+  disc = extrude(plan, thick)
+  soft_rim = chamfer(edges(near: [0, 0, thick]) + edges(disc.top), 0.4)
+  // A shallow dish, so a thumb feels where the middle is.
+  sketch dish_half on xz { outline = polygon([[0, thick - 0.6], [6, thick - 0.6], [14.5, thick], [14.5, thick + 1], [0, thick + 1]]) }
+  dish = cut(dish_half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

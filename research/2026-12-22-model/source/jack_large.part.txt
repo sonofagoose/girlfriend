@@ -1,0 +1,18 @@
+partdown 2
+part "Large socket" {
+  // A 6.35 mm socket with a metal nose and a nut, for a guitar, a pedal and the two outputs.
+  // rough: outside sizes are from a maker's outline (Neutrik NMJ and NRJ kinds). The height of its axis is from memory.
+  material "Glass-filled nylon, black" (density: 0.0014 g/mm3)
+  color "#45474e"
+  bought
+  designation "6.35 mm stereo socket, horizontal, metal nose with nut"
+  mass 9 g
+  let axis_z = 8
+  sketch case_plan on xz(0.1) { outline = rect(15.6, 14.4, center: [0, 7.2], corner: 0.8) }
+  case = extrude(case_plan, 23.5)
+  sketch nose_plan on xz(1) { outline = circle(d: 11, center: [0, axis_z]) }
+  nose = extrude(nose_plan, 6, down: true)
+  sketch bore_plan on xz(10) { outline = circle(d: 6.6, center: [0, axis_z]) }
+  bore = cut(bore_plan, depth: 20)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

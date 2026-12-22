@@ -1,0 +1,21 @@
+partdown 2
+part "Snap post" {
+  // Three of these stand between the two rows of the eight. Each holds the plate and the board together, and carries a hard press to the floor.
+  material "Acetal, black" (density: 0.00141 g/mm3)
+  color "#26282d"
+  made by injection_mold
+  or made by print(process: "SLA"), material "Tough resin" (density: 0.0012 g/mm3)
+
+  param clear: length = 0.15 in 0.05..0.3 "Gap to the floor at rest"
+
+  // Measured from the plate's top face. It pushes up from below, through the board, and snaps above the plate.
+  sketch half on xz {
+    outline = polygon([[0, -4.9 + clear], [2.8, -4.9 + clear], [3, -4.7 + clear], [3, -3.7], [1.5, -3.7], [1.5, -1.2], [0.95, -1.2], [0.95, 0], [1.25, 0.1], [1.25, 0.35], [0.7, 1.1], [0, 1.1]])
+  }
+  body = revolve(half, axis: y)
+  // The slit lets the head squeeze through its hole.
+  sketch slit_plan on xy(1.1) { outline = rect(0.5, 4) }
+  slit = cut(slit_plan, depth: 3)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

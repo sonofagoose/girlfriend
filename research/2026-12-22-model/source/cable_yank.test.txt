@@ -1,0 +1,66 @@
+{
+ "title": "Cable yank",
+ "format": "2.118",
+ "target": 2,
+ "maxDeflection_mm": 1,
+ "body": "body",
+ "dependsOn": [
+  "mic_socket",
+  "cheek_left"
+ ],
+ "partMaterial": "6063-T5 aluminium, black anodized",
+ "partMade": {
+  "formedBy": "extrude as aluminium extrusion",
+  "mark": 3637985209,
+  "figuresMark": 2416182782,
+  "yieldWhenRun": 145,
+  "others": "dqfpc102166136261:0r4b0,1gat4,1ge94,1s7b2,1ugzm,293nk,2hyzw,339ub,3brms,4ntvk,4ohb6,5otxe,5yqms,636dw,65s3c,69jjf,6xnbm,7dldw,7nbv7,7uqs8 le61o rhc3c 0.0452 73300 128.5 0 76.8 21.8,8598a,8q7hv,8t3c3,8wj7j,am6vv,bj9cv,bjyqp,bv1g8,cie9w,cofth,colj1,d2w6c,db0ag,db5ne,dm4tu,dmc4f,dnmgx,dvxh3,dyh6u,ejc6x,fh292,flj6g,fq91e,gqy46,gzgfi,hbp45,hlfjt,hsx48,htwvo,i7of3,ib76z,imea0,imybw,j3pqj,jsv6a,k23vy,k3nza,l9gkd,lgq6f q1m8b t5wwl 0.014 19300 0 -93 142.5 17.1,ls0oa,mjulj,mqyj3,mstgr,mue3a,mxbuu,ncy0b,nhg18,nk6fn,o9skr,ojlhd,oq1fw,pqqrd,pr4uz,qhine,qmeqa,r0ufn,rrmd8,sqc9m,stak5,syq3g,t6jl3,t9z11,tp2r7,usoxm,uybte,w0ww9,wkb8u,xdjtl,xpt9p,ydw5d,ylrt5,z2id8,z36xo,zfokp,zzr3n",
+  "touchedWhenRun": [0,0,1,1]
+ },
+ "partBox": [
+  [-126,0,0],
+  [126,154,44.32]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Rear foot",
+   "faces": [
+    "shell flat [0,0,-1] from [-126,61.4,0] to [126,154,0] 0t7z-jyz5-100-oq9p-3aj0-@zt1b"
+   ],
+   "between": {
+    "y": [125,131]
+   }
+  },
+  {
+   "name": "Cheek screw",
+   "faces": [
+    "shell hole [1,0,0] from [-126,150.06,30.73] to [126,152.68,33.47] 0t7z-j8fi-268-7t13-eskz-@ne68"
+   ],
+   "between": {
+    "x": [-126,-117]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Flange, pulled out",
+   "faces": [
+    "shell flat [0,-1,0] from [-126,151.4,1.6] to [126,151.4,29.8] 0t7z-sosu-86-2iwl-65wm-@x77c"
+   ],
+   "spot": [-107,151.4,16.91],
+   "newtons": [0,225,0],
+   "supports": false
+  },
+  {
+   "name": "Flange, pushed in",
+   "faces": [
+    "shell flat [0,-1,0] from [-126,151.4,1.6] to [126,151.4,29.8] 0t7z-sosu-86-2iwl-65wm-@x77c"
+   ],
+   "spot": [-79,151.4,16.91],
+   "newtons": [0,-95,0],
+   "supports": false
+  }
+ ]
+}

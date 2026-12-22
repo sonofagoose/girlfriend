@@ -1,0 +1,24 @@
+partdown 2
+part "Hood face" {
+  // why: one flat sheet is the whole face. The lights and the screen shine up through it, so when they are off it is a plain dark slab.
+  // Drawn in the hood's own axes: x along the instrument, y up the slope, z out of the face. The rest of the hood is too.
+  // why: extruded sheet keeps to 5 percent of its thickness, where cast sheet can miss by 15. The slot needs an even sheet.
+  material "Extruded acrylic, clear, dark tint" (density: 0.00119 g/mm3, modulus: 3000 MPa, yield: 40 MPa, ultimate: 65 MPa)
+  color "#3a3c42"
+  made by laser then coat
+  or made by cnc_router then coat
+
+  param length: length = 251.6 in 200..320 "Length"
+  param width: length = 45.4 in 40..50 "Width"
+  param thick: length = 2.95 in 2..4 "Thickness"
+  param knob_hole: length = 17.4 in 16.5..18.2 "Knob holes"
+
+  let knobs = [[-113.45, 23.7], [-88.35, 23.7], [-63.25, 23.7], [-38.15, 23.7], [38.15, 23.7], [63.25, 23.7], [88.35, 23.7], [113.45, 23.7]]
+  sketch plan on xy(-1.2 - thick) {
+    edge = rect(length, width, center: [0, 23.8])
+    holes = repeat(circle(d: knob_hole), at: knobs)
+    outline = edge - holes
+  }
+  sheet = extrude(plan, thick)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

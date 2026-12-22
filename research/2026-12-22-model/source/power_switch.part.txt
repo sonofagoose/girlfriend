@@ -1,0 +1,15 @@
+partdown 2
+part "Power switch" {
+  // The small push switch behind the power key.
+  // rough: size of a common 6 mm side-push switch, from memory.
+  material "Glass-filled nylon, black" (density: 0.0014 g/mm3)
+  color "#45474e"
+  bought
+  designation "Push switch, 6 x 6 mm, side push"
+  mass 0.4 g
+  sketch case_plan on xz(2.6) { outline = rect(6, 6.6, center: [0, 3.3]) }
+  case = extrude(case_plan, 3.5)
+  sketch button_plan on xz(3) { outline = circle(d: 3.4, center: [0, 4.2]) }
+  button = extrude(button_plan, 1.45, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

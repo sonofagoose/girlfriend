@@ -1,0 +1,202 @@
+{
+ "title": "See controls",
+ "about": "What every knob, key and wheel does",
+ "show": "model",
+ "format": "2.118",
+ "headline": "Two hands, no menus",
+ "note": "You play the outside of the chord. It plays the inside. Click a line to see how.",
+ "look": [
+  0,
+  -0.62,
+  1
+ ],
+ "rows": [
+  {
+   "name": "Front row",
+   "value": "the root",
+   "parts": [
+    "c_keys[0]",
+    "d_keys[0]",
+    "e_keys[0]",
+    "f_keys[0]",
+    "g_keys[0]",
+    "a_keys[0]",
+    "b_keys[0]",
+    "front_sharps"
+   ],
+   "note": "With a kind of chord lit, this row gives the chord its root. With none lit, both rows are a plain keyboard.",
+   "label": "Root"
+  },
+  {
+   "name": "Back row",
+   "value": "the top note",
+   "parts": [
+    "c_keys[1]",
+    "c_keys[2]",
+    "d_keys[1]",
+    "d_keys[2]",
+    "e_keys[1]",
+    "e_keys[2]",
+    "f_keys[1]",
+    "f_keys[2]",
+    "g_keys[1]",
+    "g_end_keys",
+    "a_keys[1]",
+    "b_keys[1]",
+    "back_sharps"
+   ],
+   "note": "Pick the note you want on top. The instrument fills the notes between, close under it so they hardly move, and lights them. Played alone, a back key is just its note.",
+   "label": "Top note"
+  },
+  {
+   "name": "The eight",
+   "value": "the kind of chord",
+   "parts": [
+    "tabs"
+   ],
+   "note": "Near row: Maj, Min, Sus, Dim. Far row: M7, 7, 9, 6. One finger on a seam presses two. Maj and 7 is a dominant, Min and 7 a minor seventh, and the corner of Min, Sus, 7 and 9 a minor eleventh.",
+   "label": "Kind of chord",
+   "zoom": true
+  },
+  {
+   "name": "Wheel",
+   "value": "morph, volume, stop",
+   "parts": [
+    "wheel"
+   ],
+   "note": "Roll it to morph the sound in your hands. Push and roll for volume. Push and let go to stop on the next downbeat. Push again to start from the top.",
+   "label": "Morph, volume, stop",
+   "zoom": true
+  },
+  {
+   "name": "Knobs",
+   "value": "eight tracks",
+   "parts": [
+    "knobs"
+   ],
+   "note": "Dark knob: turn to try sounds, hold it and the eight choose drums, bass, keys and so on. Knob with a loop: turn for level, click to mute, push and turn for the filter, double-click to hear it alone. Hold one and the other seven shape its sound.",
+   "label": "Eight tracks"
+  },
+  {
+   "name": "Rings",
+   "value": "where each loop is",
+   "parts": [
+    "ring_drums_gone",
+    "ring_drums_left",
+    "ring_bass_gone",
+    "ring_bass_left",
+    "ring_lead_gone",
+    "ring_lead_left",
+    "ring_mic",
+    "ring_line_gone",
+    "ring_line_left"
+   ],
+   "note": "A ring is the whole loop, clockwise from the top. Bars gone are bright, bars to come are dim. A thin ring hugging the knob marks the sound in your hands. A muted track keeps its thin ring and its windows go very dim.",
+   "zoom": true,
+   "look": [
+    0,
+    -0.35,
+    1
+   ]
+  },
+  {
+   "name": "Screen",
+   "value": "key, chord, notes",
+   "parts": [
+    "screen",
+    "picture"
+   ],
+   "note": "The circle of fifths, squared off, with your key lit in colour. In the middle: the chord's name, its place in the key, and its notes on two staffs. It only shows. You never touch it.",
+   "label": "Key, chord, notes",
+   "zoom": true,
+   "look": [
+    0,
+    -0.35,
+    1
+   ]
+  },
+  {
+   "name": "Crest lights",
+   "value": "bar and beat",
+   "parts": [
+    "beat_lights",
+    "beat_now"
+   ],
+   "note": "Sixteen groups of four: a group is a bar and a light is a beat, so 16 bars fit on one line.",
+   "label": "Bar and beat",
+   "zoom": true,
+   "look": [
+    0,
+    -0.35,
+    1
+   ]
+  },
+  {
+   "name": "Keep a loop",
+   "value": "click the red knob",
+   "parts": [
+    "knobs[2]",
+    "halo_chords"
+   ],
+   "note": "Play first. A red ring means a click keeps the pass you just played, and it loops there. Click up to a beat late and it still has all of it. If that knob was sounding, the new pass goes on top. If it was muted, it replaces it, so a bad pass needs no undo.",
+   "zoom": true,
+   "look": [
+    0,
+    -0.35,
+    1
+   ]
+  },
+  {
+   "name": "Key",
+   "value": "Maj + Min, roll",
+   "parts": [
+    "tabs[0]",
+    "tabs[1]",
+    "wheel"
+   ],
+   "note": "The first loop you keep sets the key. To change it, hold Maj and Min with one finger and roll the wheel round the circle of fifths. The band moves on the next bar. Push the wheel to flip major and minor.",
+   "zoom": true
+  },
+  {
+   "name": "Tempo",
+   "value": "Sus + Dim, tap or roll",
+   "parts": [
+    "tabs[2]",
+    "tabs[3]",
+    "wheel"
+   ],
+   "note": "The first loop sets the tempo too. To change it, press Sus and Dim with one finger: tap four times, or hold and roll. While they're held, the other six pick straight, swung and the click.",
+   "zoom": true
+  },
+  {
+   "name": "New section",
+   "value": "play new chords",
+   "parts": [
+    "knobs[3]",
+    "tabs"
+   ],
+   "note": "Play the same chords and they layer. Play different ones and the whole band follows your hands. Click a dark knob to keep them. After that, one click on either set moves the band there and brings back who was playing with it."
+  },
+  {
+   "name": "Voice, guitar",
+   "value": "plug in and loop",
+   "parts": [
+    "mic_socket",
+    "large_sockets[0]"
+   ],
+   "note": "Plugging in turns a dark knob its colour. Turn it for level, click it to loop the phrase, hold it and roll the wheel for its effects.",
+   "look": "back",
+   "zoom": true
+  },
+  {
+   "name": "Pedal",
+   "value": "keep, then next",
+   "parts": [
+    "large_sockets[1]"
+   ],
+   "note": "A common two-switch pedal. The first switch keeps what you just played. The second goes to the next chords. Your hands stay on the guitar.",
+   "look": "back",
+   "zoom": true
+  }
+ ]
+}

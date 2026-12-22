@@ -1,0 +1,18 @@
+partdown 2
+part "Small socket" {
+  // A 3.5 mm socket: headphones, MIDI in and MIDI out.
+  // rough: outside sizes are from a maker's outline. The height is from memory.
+  material "Glass-filled nylon, black" (density: 0.0014 g/mm3)
+  color "#45474e"
+  bought
+  designation "3.5 mm stereo socket, horizontal"
+  mass 1.2 g
+  let axis_z = 3
+  sketch case_plan on xz(0.1) { outline = rect(8.2, 5.8, center: [0, 2.9], corner: 0.4) }
+  case = extrude(case_plan, 12)
+  sketch nose_plan on xz(1) { outline = circle(d: 5.9, center: [0, axis_z]) }
+  nose = extrude(nose_plan, 3.6, down: true)
+  sketch bore_plan on xz(8) { outline = circle(d: 3.6, center: [0, axis_z]) }
+  bore = cut(bore_plan, depth: 14)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

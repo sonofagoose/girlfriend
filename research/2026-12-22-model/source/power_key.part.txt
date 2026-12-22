@@ -1,0 +1,16 @@
+partdown 2
+part "Power key" {
+  // A short press wakes it or puts it to sleep. The milky cap glows to show charging.
+  material "Milky polycarbonate" (density: 0.0012 g/mm3)
+  color "#efe6d2"
+  made by injection_mold
+  or made by print(process: "SLA"), material "Milky resin" (density: 0.0012 g/mm3)
+  param cap_d: length = 8 in 6..10 "Diameter"
+  sketch cap_plan on xz(1.5) { outline = circle(d: cap_d, center: [0, 4.2]) }
+  cap = extrude(cap_plan, 6, down: true)
+  soft_front = fillet(edges(cap.end, cap.sides), 0.6)
+  // A flange inside keeps it from falling out.
+  sketch flange_plan on xz(0.5) { outline = circle(d: cap_d + 1.6, center: [0, 4.2]) }
+  flange = extrude(flange_plan, 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

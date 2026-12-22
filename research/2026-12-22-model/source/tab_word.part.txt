@@ -1,0 +1,18 @@
+partdown 2
+part "Word on a chord key" {
+  // Printed at the outer end of each key, so one finger across the seam between two keys hides neither word.
+  material "Black ink" (density: 0.001 g/mm3)
+  color "#2a2b30"
+  made by "pad print" as "Pad printing"
+  mass 0 g
+
+  param word: count = 0 in 0..7 "Which word"
+  param far: count = 0 in 0..1 "Far row"
+  let place_y = -9.4 + 14.8 * far
+  sketch plan on xy(8.17) {
+    all_words = text("Maj", height: 3.4, font: bold, at: [0, 0], align: center) + text("Min", height: 3.4, font: bold, at: [40, 0], align: center) + text("Sus", height: 3.4, font: bold, at: [80, 0], align: center) + text("Dim", height: 3.4, font: bold, at: [120, 0], align: center) + text("M7", height: 3.8, font: bold, at: [160, 0], align: center) + text("7", height: 3.8, font: bold, at: [200, 0], align: center) + text("9", height: 3.8, font: bold, at: [240, 0], align: center) + text("6", height: 3.8, font: bold, at: [280, 0], align: center)
+    outline = move(all_words & rect(20, 12, center: [40 * word, 1.5]), by: [-40 * word, place_y])
+  }
+  ink = extrude(plan, 0.04)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

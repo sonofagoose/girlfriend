@@ -1,0 +1,17 @@
+partdown 2
+part "Wheel hub" {
+  // Carries the clear wheel. A magnet in the end of its shaft tells the board its angle and its press.
+  material "C69300 lead-free brass" (density: 0.0083 g/mm3)
+  color "#d9b25f"
+  made by turn
+  or made by injection_mold, material "Acetal" (density: 0.00141 g/mm3)
+
+  param shaft_d: length = 6 in 5..8 "Shaft"
+  sketch half on xz { outline = polygon([[0, -1.8], [shaft_d / 2, -1.8], [shaft_d / 2, -1.7], [2.5, -1.7], [2.5, -1.2], [shaft_d / 2, -1.2], [shaft_d / 2, 3.9], [7.5, 3.9], [7.5, 5.8], [0, 5.8]]) }
+  hub = revolve(half, axis: y)
+  // A blind hole in the end of the shaft takes the magnet.
+  sketch magnet_plan on xy(-0.3) { outline = circle(d: 3.05) }
+  magnet_hole = cut(magnet_plan, depth: 2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame top = place(origin: [0, 0, 5.8], z: [0, 0, 1])
+}

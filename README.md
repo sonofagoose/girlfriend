@@ -13,12 +13,12 @@ New here? Read [`HANDOFF.md`](HANDOFF.md) first, then the [spec sheet](spec/SHEE
 | `spec/instrument.toml` | The canonical design. The single source of truth: requirements in the owner's words, every dimension and control, the decision log, open questions, hard problems and sources. |
 | `spec/SHEET.md`, `spec/sheet.pdf` | The spec sheet: the whole design on a few pages, every line marked as the owner's, proposed or open. Rendered from the spec (with `spec/sheet.html`, the PDF's source). Never edited by hand. |
 | `drawings/` | Drawings rendered from the spec. Never edited by hand. |
-| `research/` | The research reports and reviews the design rests on, as the agents handed them back. Evidence, not design. |
+| `research/` | The research reports and reviews the design rests on, and the 3D model of the design as now proposed (`research/2026-12-22-model/`). Evidence, not design. |
 | `tools/check.py` | Checks the spec: recomputes the derived values, checks that the screen's picture and its window clear the knobs' lights and that its glass is mounted where it can be, and fails on a bad status, a duplicate id or a reference to something that doesn't exist. It notes when a pass rests on something only proposed. |
 | `tools/spec.js` | Loads the spec for the drawing scripts. |
 | `tools/sheet.py`, `tools/sheet-pdf.js` | Render the spec sheet from the spec, and print it to PDF. `check.py` fails if the sheet no longer matches the spec. |
 | `tools/colours.py` | Measures the colours: the tracks' against the chords' and against each other, under normal sight and simulated colour blindness, and the screen's contrast. `check.py` runs it, and it fails if the numbers a decision states differ from what it measures. |
-| `tools/parts.py` | Renders the costed parts list, `research/2026-12-19-audit/parts.md`, from `parts.toml` beside it, and works out its sums. With `--check` it fails if the list is stale. |
+| `tools/parts.py` | Renders the two costed parts lists, the audit's three builds (`research/2026-12-19-audit/parts.md`) and the instrument as modelled (`research/2026-12-22-model/parts.md`), each from the `parts.toml` beside it, and works out their sums. With `--check` it fails if either is stale. |
 
 ## How a change gets made
 
@@ -37,7 +37,7 @@ The statuses are `owner` (the owner decided or asked for it, quoted in the decis
 python3 tools/sheet.py             # spec/SHEET.md and spec/sheet.html, from the spec
 node tools/sheet-pdf.js            # spec/sheet.pdf, from spec/sheet.html
 python3 tools/check.py             # fails on a stale sheet, a wrong derived value or a dangling reference
-python3 tools/parts.py             # the costed parts list, from research/2026-12-19-audit/parts.toml
+python3 tools/parts.py             # both costed parts lists, each from the parts.toml beside it
 DSF=2 node drawings/face.js        # the face, the side and one key cut through
 DSF=2 node drawings/hood.js        # the hood at rest, holding a track, holding Master
 DSF=2 node drawings/bars.js        # the bar-light options (decision D-021, decided)
@@ -61,5 +61,6 @@ You need Python 3.11 or newer and Node with Playwright and its Chromium.
 | Engineering change orders | `[[decisions]]` |
 | Drawings with a revision mark | `drawings/`, each marked with the spec revision it came from |
 | Research and review records | `research/` |
-| Bill of materials | `research/2026-12-19-audit/parts.md`, started: every part priced at 1,000 and at 10,000, mostly by estimate |
-| CAD, electronics, firmware, test plans, certification | not started; `[deliverables]` in the spec keeps the state of each |
+| Bill of materials | `research/2026-12-22-model/parts.md`, the instrument as modelled, and `research/2026-12-19-audit/parts.md`, three earlier builds: every part priced at 1,000 and at 10,000, mostly by estimate |
+| CAD | started: `research/2026-12-22-model/`, the whole instrument as proposed, as source files and STEP. Not production drawings |
+| Electronics, firmware, test plans, certification | not started; `[deliverables]` in the spec keeps the state of each |

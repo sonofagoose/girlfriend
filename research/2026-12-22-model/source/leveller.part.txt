@@ -1,0 +1,18 @@
+partdown 2
+part "Leveller wire" {
+  // One bent wire makes a 49 mm key sink level wherever it is pressed: when one end goes down, it turns and takes the other end with it.
+  material "Spring steel wire, black oxide" (density: 0.00785 g/mm3)
+  color "#2e3036"
+  made by bend then coat
+
+  param wire_d: length = 1.5 in 1.2..1.8 "Wire"
+  param front_leg: length = 9.3 in 8.5..10 "Front leg"
+  param back_leg: length = 8.73 in 8..9.5 "Back leg"
+
+  // The straight bar turns in the rail; both legs reach the same height under the key.
+  // why: the back leg is a little longer than the front contact, so both ends agree at the top and at the bottom.
+  wire = tube(along: [[front_leg, -8.7, 0], [0, -8.7, 0], [0, 9, 0], [back_leg, 9, 0], [back_leg, 34, 0]], d: wire_d, bend: 2)
+
+  // The bar's axis, which points away from the player.
+  frame axis_line = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

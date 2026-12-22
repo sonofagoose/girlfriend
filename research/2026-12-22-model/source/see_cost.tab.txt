@@ -1,0 +1,234 @@
+{
+ "title": "See cost",
+ "about": "Where the money goes, at 1,000 to 10,000 made",
+ "show": "model",
+ "format": "2.118",
+ "let": {
+  "many": "max(1000, min(10000, run))",
+  "step": "log10(many / 1000)",
+  "keys": "29.84 * (0.5824) ^ step",
+  "lights": "8.94 * (0.7472) ^ step",
+  "knobs_": "11.20 * (0.6143) ^ step",
+  "wheel_": "5.70 * (0.5404) ^ step",
+  "screen_": "9.11 * (0.7519) ^ step",
+  "brain": "70.34 * (0.7501) ^ step",
+  "speak": "2.84 * (0.5845) ^ step",
+  "socks": "11.70 * (0.8274) ^ step",
+  "boards": "13.45 * (0.6892) ^ step",
+  "shell_": "14.10 * (0.7121) ^ step",
+  "make": "17.50 * (0.5714) ^ step",
+  "sea": "3 * (0.1667) ^ step",
+  "parts_": "keys + lights + knobs_ + wheel_ + screen_ + brain + speak + socks + boards + shell_",
+  "factory": "parts_ * 1.03 + make - sea",
+  "duty": "factory * 0.254",
+  "landed": "factory + duty + sea",
+  "once_low": "87800 / many",
+  "once_high": "199000 / many",
+  "price": "landed * 2.5"
+ },
+ "headline": "${parts_:0} of parts each",
+ "note": "Estimates in US dollars, not quotes. Between 1,000 and 10,000 it's a smooth guess.",
+ "look": "home",
+ "faint": [
+  "hood_face"
+ ],
+ "rows": [
+  {
+   "name": "Made in one run",
+   "slider": "run",
+   "range": [
+    1000,
+    10000
+   ],
+   "start": 1000,
+   "step": 100,
+   "value": "{many:0}"
+  },
+  {
+   "name": "Brain, sound, battery",
+   "value": "${brain:2}",
+   "parts": [
+    "main_board",
+    "battery",
+    "battery_tray",
+    "battery_lid",
+    "battery_film"
+   ],
+   "note": "The processor, memory and storage are 23 dollars of it and the battery 15. Memory has about doubled in price since late 2025.",
+   "bar": "brain / brain",
+   "color": "red"
+  },
+  {
+   "name": "Keys and the eight",
+   "value": "${keys:2}",
+   "parts": [
+    "c_keys",
+    "d_keys",
+    "e_keys",
+    "f_keys",
+    "g_keys",
+    "a_keys",
+    "b_keys",
+    "g_end_keys",
+    "front_sharps",
+    "back_sharps",
+    "tabs",
+    "lines",
+    "front_switches",
+    "front_sharp_switches",
+    "tab_switches",
+    "back_switches",
+    "back_sharp_switches",
+    "rails",
+    "wires",
+    "front_plate",
+    "back_plate"
+   ],
+   "note": "40 magnetic switches are half of it. The hard part of the instrument becomes a bought one, made by the million.",
+   "bar": "keys / brain",
+   "color": "green"
+  },
+  {
+   "name": "Body",
+   "value": "${shell_:2}",
+   "parts": [
+    "body",
+    "cheek_right",
+    "cheek_left",
+    "hood_face"
+   ],
+   "note": "One extrusion. Its hood needs no machining, since the face is one flat sheet that slides in.",
+   "bar": "shell_ / brain",
+   "color": "blue"
+  },
+  {
+   "name": "Three other boards",
+   "value": "${boards:2}",
+   "parts": [
+    "front_board",
+    "back_board",
+    "light_board"
+   ],
+   "note": "Two under the keys and one under the lights.",
+   "bar": "boards / brain"
+  },
+  {
+   "name": "Sockets",
+   "value": "${socks:2}",
+   "parts": [
+    "mic_socket",
+    "large_sockets",
+    "small_sockets",
+    "usb_socket"
+   ],
+   "note": "Metal noses with nuts, so a yanked cable pulls on the body and not on the board.",
+   "bar": "socks / brain",
+   "color": "purple"
+  },
+  {
+   "name": "Knobs",
+   "value": "${knobs_:2}",
+   "parts": [
+    "knobs",
+    "knob_bearings"
+   ],
+   "note": "Brass, turned in one piece. This is where the hand decides if it feels dear, so the money stays here.",
+   "bar": "knobs_ / brain",
+   "color": "yellow"
+  },
+  {
+   "name": "Screen",
+   "value": "${screen_:2}",
+   "parts": [
+    "screen",
+    "picture"
+   ],
+   "note": "A stock panel. The smoked face is its glass.",
+   "bar": "screen_ / brain"
+  },
+  {
+   "name": "Lights",
+   "value": "${lights:2}",
+   "parts": [
+    "ring_drums_gone",
+    "ring_drums_left",
+    "ring_bass_gone",
+    "ring_bass_left",
+    "halo_chords",
+    "ring_lead_gone",
+    "ring_lead_left",
+    "ring_mic",
+    "halo_mic",
+    "ring_line_gone",
+    "ring_line_left",
+    "beat_lights",
+    "light_mask"
+   ],
+   "note": "Plain lights on three driver chips, in place of lights with a chip in each.",
+   "bar": "lights / brain"
+  },
+  {
+   "name": "Wheel",
+   "value": "${wheel_:2}",
+   "parts": [
+    "wheel",
+    "hub",
+    "deck"
+   ],
+   "note": "A plain bearing and a tapper in place of a motor.",
+   "bar": "wheel_ / brain"
+  },
+  {
+   "name": "Speakers",
+   "value": "${speak:2}",
+   "parts": [
+    "speakers",
+    "speaker_holders"
+   ],
+   "note": "Two small speakers, their holders and an amplifier.",
+   "bar": "speak / brain"
+  },
+  {
+   "name": "Building, box, freight",
+   "value": "${make:2}",
+   "note": "About 70 minutes of hands at 1,000. Three trays, two ends and eight screws may need less."
+  },
+  {
+   "name": "United States duty",
+   "value": "${duty:2}",
+   "note": "25.4% of the factory price for a musical keyboard made in China, as read in December 2026. It changes often. Into Europe it was about 10%."
+  },
+  {
+   "name": "Each one, landed",
+   "value": "${landed:2}",
+   "note": "Parts, 3% lost in building, work, box, freight and duty."
+  },
+  {
+   "name": "Paid once, each",
+   "value": "${once_low:0} to ${once_high:0}",
+   "note": "Moulds, one die, test jigs, the board's layout and the safety tests: about 87,800 to 199,000 dollars in all, shared over the run."
+  },
+  {
+   "name": "Usual direct price",
+   "value": "${price:0}",
+   "note": "2.5 times the landed cost, a maker's rule of thumb and not a finding. The Orchid sells for 649 dollars."
+  }
+ ],
+ "charts": [
+  {
+   "name": "Cost of each, by how many are made",
+   "x": "run",
+   "label": "Made",
+   "lines": [
+    {
+     "name": "Landed",
+     "y": "landed"
+    },
+    {
+     "name": "Parts",
+     "y": "parts_"
+    }
+   ]
+  }
+ ]
+}

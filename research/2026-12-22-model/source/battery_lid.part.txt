@@ -1,0 +1,26 @@
+partdown 2
+part "Battery lid" {
+  // The top half of the tin: a flat sheet with both ends folded down. The film's label wraps round and holds it shut.
+  material "304 stainless steel" (density: 0.008 g/mm3)
+  color "#b9bcc2"
+  made by laser then bend
+  or made by stamp then bend
+
+  param length: length = 228 in 200..230 "Length of the tin"
+  param width: length = 41.9 in 40..42.2 "Width of the tin"
+  param drop: length = 7.2 in 5..7.3 "How far the ends fold down"
+  param thick: length = 0.3 in 0.2..0.5 "Thickness of the sheet"
+  let middle = 82.9
+  sketch top_plan on xy { outline = rect(length + 2 * thick, width, center: [-3, middle]) }
+  top = extrude(top_plan, thick)
+  sketch ends_plan on xy {
+    left = rect(thick, width - 1, center: [-3 - length / 2 - thick / 2, middle])
+    right = rect(thick, width - 1, center: [-3 + length / 2 + thick / 2, middle])
+    outline = left + right
+  }
+  ends = extrude(ends_plan, drop, down: true)
+  // The lead comes out through this gap.
+  sketch gap_plan on yz(-100) { outline = rect(7, 4, center: [91, -5.5]) }
+  gap = cut(gap_plan, depth: 30)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,31 @@
+partdown 2
+part "Quiet mat" {
+  // A soft sheet under the front board. It fills the space above the floor, so hard presses land dead and quiet.
+  material "Silicone rubber, 40 Shore A" (density: 0.00115 g/mm3)
+  color "#5b4a8a"
+  made by "die cut" as "Die-cut silicone sheet"
+  or made by laser
+
+  param length: length = 250 in 200..320 "Length"
+  // why: 1 mm is a listed sheet size. It hangs 0.2 mm clear of the floor, so the keys float on their silicone strips until somebody hits hard.
+  param thick: length = 1 in 0.8..1.2 "Thickness"
+
+  let naturals = row(from: [-115.5, 19], to: [10.5, 19], count: 7)
+  let sharps = [[-107.04, 41.5], [-81.96, 41.5], [-45.06, 41.5], [-21, 41.5], [3.06, 41.5]]
+  let eight = [[72.125, 16.5], [87.375, 16.5], [102.625, 16.5], [117.875, 16.5], [72.125, 41.5], [87.375, 41.5], [102.625, 41.5], [117.875, 41.5]]
+  let wires = [[-124.5, 19], [-103.5, 19], [-82.5, 19], [-61.5, 19], [-40.5, 19], [-19.5, 19], [2, 19]]
+
+  // Each hole clears something that stands down from the board: a sensor, a snap leg, a post or the cable's plug.
+  sketch plan on xy {
+    edge = rect(length, 46, center: [0, 30.1], corner: 1)
+    sensor_holes = repeat(circle(d: 3.4), at: naturals) + repeat(circle(d: 3.4), at: sharps) + repeat(circle(d: 3.4), at: eight) + repeat(circle(d: 3.4), at: [[47, 29], [42.5, 24.5]])
+    rail_holes = repeat(rect(3, 3, center: [0, -5], corner: 0.8), at: wires) + repeat(rect(3, 3, center: [0, 5.5], corner: 0.8), at: wires)
+    deck_holes = repeat(rect(3.8, 3, corner: 0.8), at: [[24.2, 8], [61.3, 8], [24.2, 50], [61.3, 50]])
+    post_holes = repeat(circle(d: 6.8), at: [[79.75, 29], [95, 29], [110.25, 29]])
+    cable_gap = rect(16, 8, center: [117, 50.5])
+    outline = edge - sensor_holes - rail_holes - deck_holes - post_holes - cable_gap
+  }
+  sheet = extrude(plan, thick, down: true)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,137 @@
+{
+ "title": "Hit the eight",
+ "format": "2.118",
+ "target": 2,
+ "maxDeflection_mm": 0.4,
+ "body": "front_plate",
+ "dependsOn": [
+  "body",
+  "posts[0]"
+ ],
+ "partMaterial": "301 stainless steel, half hard",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "figuresMark": 214784382,
+  "yieldWhenRun": 758,
+  "others": "dqfpc102166136261:0r4b0,1gat4,1ge94,1s7b2,1ugzm,293nk,2hyzw,339ub,3brms,4ntvk,4ohb6,5otxe,5yqms,636dw,65s3c,69jjf,6xnbm,7dldw,7nbv7,7uqs8,8598a,8q7hv,8t3c3,8wj7j,am6vv,bj9cv,bjyqp,bv1g8,cie9w,cofth,colj1,d2w6c,db0ag,db5ne,dm4tu,dmc4f,dnmgx,dvxh3,dyh6u,ejc6x,fh292 8yfhv ir2cb 0.000216 631 10.2 95 29 -0.6,flj6g,fq91e,gqy46,gzgfi,hbp45,hlfjt,hsx48,htwvo,i7of3,ib76z,imea0,imybw,j3pqj,jsv6a,k23vy,k3nza,l9gkd,lgq6f,mjulj,mqyj3,mstgr,mue3a,mxbuu,ncy0b,nhg18,nk6fn,o9skr,ojlhd,oq1fw,pqqrd,pr4uz,qhine,qmeqa,qnuvs ohwdh ga9fg 0.349 1720000 0 0 77 16.8,r0ufn,rrmd8,sqc9m,stak5,syq3g,t6jl3,t9z11,tp2r7,usoxm,uybte,w0ww9,wkb8u,xdjtl,xpt9p,ydw5d,ylrt5,z2id8,z36xo,zfokp,zzr3n",
+  "touchedWhenRun": [1,1,1,1,1,1,1,1,1,1,1]
+ },
+ "partBox": [
+  [-125.8,2.6,0],
+  [125.8,57.6,1.2]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Front shelf",
+   "faces": [
+    "sheet flat [0,0,-1] from [-125.8,2.6,0] to [125.8,57.6,0] 0t7z-lpm3-70-@7wq2"
+   ],
+   "rests": true,
+   "between": {
+    "y": [2.6,6.2]
+   }
+  },
+  {
+   "name": "Back shelf",
+   "faces": [
+    "sheet flat [0,0,-1] from [-125.8,2.6,0] to [125.8,57.6,0] 0t7z-lpm3-70-@7wq2"
+   ],
+   "rests": true,
+   "between": {
+    "y": [54,57.6]
+   }
+  },
+  {
+   "name": "Post 1",
+   "faces": [
+    "sheet flat [0,0,-1] from [-125.8,2.6,0] to [125.8,57.6,0] 0t7z-lpm3-70-@7wq2"
+   ],
+   "rests": true,
+   "between": {
+    "x": [78.25,81.25],
+    "y": [27.5,30.5]
+   }
+  },
+  {
+   "name": "Post 2",
+   "faces": [
+    "sheet flat [0,0,-1] from [-125.8,2.6,0] to [125.8,57.6,0] 0t7z-lpm3-70-@7wq2"
+   ],
+   "rests": true,
+   "between": {
+    "x": [93.5,96.5],
+    "y": [27.5,30.5]
+   }
+  },
+  {
+   "name": "Post 3",
+   "faces": [
+    "sheet flat [0,0,-1] from [-125.8,2.6,0] to [125.8,57.6,0] 0t7z-lpm3-70-@7wq2"
+   ],
+   "rests": true,
+   "between": {
+    "x": [108.75,111.75],
+    "y": [27.5,30.5]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Near key, left",
+   "faces": [
+    "sheet flat [0,0,1] from [-125.8,2.6,1.2] to [125.8,57.6,1.2] 0t7z-lpm3-70-@an5r"
+   ],
+   "spot": [87.38,7,1.2],
+   "newtons": [0,0,-25],
+   "supports": false
+  },
+  {
+   "name": "Seam, left",
+   "faces": [
+    "sheet flat [0,0,1] from [-125.8,2.6,1.2] to [125.8,57.6,1.2] 0t7z-lpm3-70-@an5r"
+   ],
+   "spot": [87.38,29,1.2],
+   "newtons": [0,0,-50],
+   "supports": false
+  },
+  {
+   "name": "Far key, left",
+   "faces": [
+    "sheet flat [0,0,1] from [-125.8,2.6,1.2] to [125.8,57.6,1.2] 0t7z-lpm3-70-@an5r"
+   ],
+   "spot": [87.38,51.5,1.2],
+   "newtons": [0,0,-25],
+   "supports": false
+  },
+  {
+   "name": "Near key, right",
+   "faces": [
+    "sheet flat [0,0,1] from [-125.8,2.6,1.2] to [125.8,57.6,1.2] 0t7z-lpm3-70-@an5r"
+   ],
+   "spot": [102.63,7,1.2],
+   "newtons": [0,0,-25],
+   "supports": false
+  },
+  {
+   "name": "Seam, right",
+   "faces": [
+    "sheet flat [0,0,1] from [-125.8,2.6,1.2] to [125.8,57.6,1.2] 0t7z-lpm3-70-@an5r"
+   ],
+   "spot": [102.63,29,1.2],
+   "newtons": [0,0,-50],
+   "supports": false
+  },
+  {
+   "name": "Far key, right",
+   "faces": [
+    "sheet flat [0,0,1] from [-125.8,2.6,1.2] to [125.8,57.6,1.2] 0t7z-lpm3-70-@an5r"
+   ],
+   "spot": [102.63,51.5,1.2],
+   "newtons": [0,0,-25],
+   "supports": false
+  }
+ ]
+}

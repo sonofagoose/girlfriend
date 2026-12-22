@@ -1,0 +1,60 @@
+partdown 2
+part "Main board" {
+  // The processor, the sound and every socket, on one board. It slides in from an end, then back until the sockets meet the wall.
+  // rough: chips and plugs are stand-ins of about the right size, in likely places. A board house lays out the real one.
+  // why: the front 3 mm carries nothing tall, so the board can slip under the screw boss as it slides in.
+  material "FR4 circuit board, black" (density: 0.00185 g/mm3)
+  color "#33363d"
+  made by "circuit board" as "Six-layer circuit board, assembled"
+  or made by machine then solder
+
+  param length: length = 220 in 200..226 "Length"
+  param depth: length = 36.4 in 30..38 "Depth"
+  param thick: length = 1.2 in 1..1.6 "Thickness"
+
+  sketch plan on xy {
+    outline = rect(length, depth, center: [0, 113 + depth / 2], corner: 1)
+  }
+  board = extrude(plan, thick)
+
+  // Memory, storage, the power chip, the sound converters and the quiet microphone stage.
+  sketch chips_plan on board.top {
+    memory = rect(15, 10, center: [22, 125])
+    storage = rect(11.5, 11, center: [-15, 122])
+    power = rect(7, 7, center: [68, 125])
+    coils = rect(4, 4, center: [58, 124]) + rect(4, 4, center: [78, 124])
+    sound_out = rect(5, 5, center: [-30, 121]) + rect(3, 3, center: [4, 122])
+    sound_in = rect(5, 5, center: [-58, 121]) + rect(4, 5, center: [-70, 121])
+    preamp = rect(3, 1.6, center: [-84, 122]) + rect(3, 1.6, center: [-90, 122]) + rect(5, 4, center: [-98, 122])
+    outline = memory + storage + power + coils + sound_out + sound_in + preamp
+  }
+  chips = extrude(chips_plan, 1.1)
+  color chips.sides + chips.end "#26282d"
+
+  // Plugs for the flat cables to the keys, the lights and the screen, and for the battery and the speakers.
+  sketch plugs_plan on board.top {
+    keys = rect(12, 4, center: [100, 120])
+    lights = rect(12, 4, center: [84, 120])
+    display = rect(20, 4, center: [44, 120])
+    battery = rect(6, 5, center: [-104, 121])
+    speakers = rect(4, 5, center: [103, 138]) + rect(5, 4, center: [-92, 118.2])
+    outline = keys + lights + display + battery + speakers
+  }
+  plugs = extrude(plugs_plan, 1.4)
+  color plugs.sides + plugs.end "#e8e2cf"
+
+  // The processor hangs underneath, so its heat goes straight through a soft pad into the metal floor.
+  sketch processor_plan on xy { outline = rect(15.5, 14.4, center: [0, 126]) }
+  processor = extrude(processor_plan, 1.25, down: true)
+  color processor.sides + processor.end "#26282d"
+
+  // Three soldered nuts stand on the floor and take a screw each from below.
+  sketch nuts_plan on xy {
+    nut = circle(d: 5) - circle(d: 2.05)
+    outline = repeat(nut, at: [[-76, 128], [14.4, 128], [100, 128]])
+  }
+  nuts = extrude(nuts_plan, 1.75, down: true)
+  color nuts.sides + nuts.end "#d9b25f"
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

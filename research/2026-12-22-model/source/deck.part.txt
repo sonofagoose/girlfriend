@@ -1,0 +1,35 @@
+partdown 2
+part "Wheel deck" {
+  // A smoked cover round the wheel. Four legs snap through the plate and the board, so it needs no screws.
+  material "Smoked acrylic" (density: 0.00119 g/mm3)
+  color "#4a4c52"
+  made by injection_mold
+  or made by print(process: "SLA"), material "Clear resin" (density: 0.0012 g/mm3)
+
+  param width: length = 42.5 in 40..50 "Width"
+  param depth: length = 49 in 45..52 "Depth"
+  param thick: length = 1.5 in 1..2.5 "Thickness"
+  param rise: length = 3.5 in 3..5 "Height of its underside above the plate"
+
+  sketch plan on xy(rise) {
+    edge = rect(width, depth, corner: 2.5)
+    hub_hole = circle(d: 17, center: [-0.25, 0])
+    outline = edge - hub_hole
+  }
+  lid = extrude(plan, thick)
+  soft_edge = fillet(edges(lid.top, lid.side(edge)), 0.6)
+  // A low wall under the edge hides the works from the front.
+  sketch wall_plan on xy(2.2) {
+    outside = rect(width, depth, corner: 2.5)
+    inside = rect(width - 2, depth - 2, corner: 1.5)
+    outline = outside - inside
+  }
+  wall = extrude(wall_plan, rise - 2.2)
+  sketch legs_plan on xy(-3.9) { outline = repeat(rect(2, 2), at: [[-18.55, -21], [18.55, -21], [-18.55, 21], [18.55, 21]]) }
+  legs = extrude(legs_plan, rise + 3.9)
+  sketch barbs_plan on xy(-4.4) { outline = repeat(rect(2.7, 2), at: [[-18.55, -21], [18.55, -21], [-18.55, 21], [18.55, 21]]) }
+  barbs = extrude(barbs_plan, 0.6, draft: 12 deg)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame face = place(origin: [-0.25, 0, rise + thick], z: [0, 0, 1])
+}

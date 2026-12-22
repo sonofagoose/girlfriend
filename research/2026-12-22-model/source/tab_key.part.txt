@@ -1,0 +1,33 @@
+partdown 2
+part "Chord key" {
+  // One of the eight under the right hand's fingers. Pale like the sharps, so it glows whole.
+  material "Milky polycarbonate" (density: 0.0012 g/mm3)
+  color "#efe6d2"
+  made by injection_mold
+  or made by print(process: "SLA"), material "Milky resin" (density: 0.0012 g/mm3)
+
+  param width: length = 14.25 in 13..16 "Width"
+  param length: length = 24 in 20..28 "Length"
+
+  let under = 6.9
+  sketch face_plan on xy(under) { outline = rect(width, length, corner: 1.2) }
+  face = extrude(face_plan, 1.2)
+  // Front and back walls only: the switches stand too close for walls at the sides.
+  // why: the back wall is narrower, to clear the posts in the seam. The far row is the same cap turned round.
+  sketch walls_plan on xy(3.8) {
+    front = rect(width - 1.6, 1.2, center: [0, 0.6 - length / 2])
+    back = rect(width - 4.65, 1.2, center: [0, length / 2 - 0.6])
+  }
+  walls = extrude(walls_plan, 3.3)
+  soft_top = fillet(edges(face.top, face.sides), 0.6)
+  sketch post_plan on xy(3.9) {
+    post = circle(d: 5.5)
+    cross = rect(4.1, 1.34) + rect(1.16, 4.1)
+    outline = post - cross
+  }
+  post = extrude(post_plan, 3.2)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // For the far row, turned round.
+  frame seat_far = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

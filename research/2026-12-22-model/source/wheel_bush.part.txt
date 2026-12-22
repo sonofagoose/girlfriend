@@ -1,0 +1,13 @@
+partdown 2
+part "Wheel bearing" {
+  // A plain greased bush pressed into the plate. The grease gives the wheel its slow, heavy glide.
+  material "Oil-filled acetal" (density: 0.0014 g/mm3)
+  color "#d8d4c8"
+  made by injection_mold
+  or made by turn, material "Bronze" (density: 0.0087 g/mm3)
+
+  param bore_d: length = 6.05 in 6..6.2 "Bore"
+  sketch half on xz { outline = polygon([[bore_d / 2, -1.2], [3.97, -1.2], [3.97, 0], [6, 0], [6, 0.8], [4.5, 0.8], [4.5, 2.9], [bore_d / 2, 2.9]]) }
+  bush = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

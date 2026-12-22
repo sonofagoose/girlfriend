@@ -1,0 +1,33 @@
+partdown 2
+part "Microphone socket" {
+  // Takes a microphone's locking plug or a 6.35 mm one. Its flange is screwed to the back wall, so a heavy cable pulls on metal.
+  // rough: outside sizes are from the maker's drawing (REAN RCJ6FA-H). The inside is only suggested.
+  material "Glass-filled nylon, black" (density: 0.0014 g/mm3)
+  color "#45474e"
+  bought
+  designation "Combined XLR and 6.35 mm socket, horizontal, REAN RCJ6FA-H or like"
+  mass 14 g
+  let axis_z = 12.5
+  sketch flange_plan on xz {
+    disc = circle(d: 24.6, center: [0, axis_z])
+    ears = circle(d: 5.5, center: [9.9, axis_z + 9.9]) + circle(d: 5.5, center: [-9.9, axis_z - 9.9])
+    webs = polygon([[4, axis_z + 10.6], [9.9, axis_z + 12.6], [12.6, axis_z + 9.9], [10.6, axis_z + 4]]) + polygon([[-4, axis_z - 10.6], [-9.9, axis_z - 12.4], [-12.6, axis_z - 9.9], [-10.6, axis_z - 4]])
+    base = rect(20, 6, center: [0, 3])
+    screws = circle(d: 2.6, center: [9.9, axis_z + 9.9]) + circle(d: 2.6, center: [-9.9, axis_z - 9.9])
+    outline = disc + ears + webs + base - screws
+  }
+  flange = extrude(flange_plan, 2)
+  sketch case_plan on xz(1) { outline = circle(d: 21.4, center: [0, axis_z]) + rect(17, 9, center: [0, 4.5]) }
+  case = extrude(case_plan, 23)
+  sketch nose_plan on xz(1) { outline = circle(d: 21.6, center: [0, axis_z]) }
+  nose = extrude(nose_plan, 7.2, down: true)
+  // The ring that an XLR plug slides over, the middle hole for a 6.35 mm plug, and the three pins' holes.
+  sketch mouth_plan on xz(0) {
+    ring = circle(d: 18.6, center: [0, axis_z]) - circle(d: 15.4, center: [0, axis_z])
+    jack = circle(d: 6.8, center: [0, axis_z])
+    pins = circle(d: 2.4, center: [-5.5, axis_z]) + circle(d: 2.4, center: [5.5, axis_z]) + circle(d: 2.4, center: [0, axis_z - 5.5])
+    outline = ring + jack + pins
+  }
+  mouth = cut(mouth_plan, depth: 9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

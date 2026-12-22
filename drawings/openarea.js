@@ -70,7 +70,7 @@ function openArea(SPEC, X, Y, k, variant, T, wheelCol, opts = {}) {
   marks.wheel = [wx, wy];
   return { svg: s, glow, marks, bounds: { x0: pk.x - 1, x1: wx + wr + 1, y0: pk.y, y1: pk.y + 50 } };
 
-  // D-072, proposed: one grid of 11 mm keys on the chord keys' 12 mm pitch, Undo alone at the left.
+  // D-072, refused by the owner on 2026-12-22 and drawn until Q-23 is answered: one grid of 11 mm keys on the chord keys' 12 mm pitch, Undo alone at the left.
   function grammar() {
     const D72 = SPEC.decisions.find((d) => d.id === 'D-072'), kk = D72.key_size;
     const cp = OA.chord_types.key_pitch, names = OA.chord_types.keys, half = names.length / 2;

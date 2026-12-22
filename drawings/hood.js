@@ -1,5 +1,5 @@
 // Renders drawings/hood-states.png from spec/instrument.toml: the hood's eight slots at rest (D-060), while a slot
-// is held (Chords, as the example) and while Song is held (D-072, proposed). To scale (mm). Edit the spec, not this drawing.
+// is held (Chords, as the example) and while Song is held (D-072, refused; kept as a record). To scale (mm). Edit the spec, not this drawing.
 // Usage: DSF=2 node drawings/hood.js
 const fs = require('fs');
 const path = require('path');
@@ -112,13 +112,13 @@ const CFG = [
   },
   {
     title: 'Holding slot 3, the chords: its sound',
-    note: [`The other knobs shape the sound${HT.same_names_for_every_sound ? ', with the same names for every sound' : ''} (D-017, proposed). As ${D72.id} proposes, the eight keys are this slot's takes and the wheel changes its patch. Let go: ${HT.let_go}.`],
+    note: [`The other knobs shape the sound${HT.same_names_for_every_sound ? ', with the same names for every sound' : ''} (D-017, proposed), and the wheel changes its patch. What the eight keys do meanwhile is open (Q-23). Let go: ${HT.let_go}.`],
     scene: { ...SCENE_FACE, dim: HOLD_DIM, middle: { kind: 'text', big: 'Glass Keys', small: ['Slot 3'], accent: TR.chords.col } },
     knobs: heldSlot(3, HT.other_knobs, '#bfe9c8', [0.45, 0.6, 0.2, 0.7, 0.35, 0.5, 0.25]),
   },
   {
-    title: `Holding Song (${D72.id}, proposed)`,
-    note: [`The eight keys are moments, such as a verse or a chorus, and the wheel is the tempo. No knob is Master now (D-060). Not worked out: where the master volume lives, starting and stopping beside tapping a tempo in, and what the knobs do while Song is held.`],
+    title: `Holding Song (${D72.id}, refused by the owner on 2026-12-22)`,
+    note: [`Kept as a record: tempo, volume, start and stop and moving between sections have no home (Q-23), and no knob is Master now (D-060).`],
     scene: { ...SCENE_FACE, dim: HOLD_DIM, middle: { kind: 'text', big: '96 BPM', big_size: decision(SPEC, 'D-033').layout.fonts.held_number, small: ['Tempo'] } },
     knobs: SLOTS.map(slotKnob),
   },

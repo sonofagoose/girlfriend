@@ -166,7 +166,7 @@ function topView(ox, oy, st) {
   // the screen (D-030, D-032), at true size
   s += picture(X(cxC), Y(hy), SCENE_FACE);
 
-  // ---- the open area: the owner's grammar (D-071) as D-072 proposes it ----
+  // ---- the open area: the owner's grammar (D-071) as D-072 proposed it; refused, and drawn until Q-23 is answered ----
   const oa = openArea(SPEC, X, Y, 1, 'grammar', T, TR.mic.col);
   s += oa.svg; glow += oa.glow;
 
@@ -310,10 +310,10 @@ function vdim(x, y1, y2, label, side = 1) {
     ['2', `Screen (the owner's, ${CO.decisions.join(', ')}): ${CO.screen}. ${cap(CO.picture)}. In the middle: ${CO.middle}.`],
     ['', `${decision(SPEC, 'D-033').status === 'owner' ? 'Drawn as the owner decided' : 'Drawn as proposed'} (D-033): the division and its lines, the key's chords in the app's colours, the chord sounding in white, names only in the cells, the chord's name over the staves and its numeral between them.`],
     ['3', BI.status === 'owner' ? `The ${SPEC.tracks.loop_length_bars} bars (${BI.decision}, the owner's choice): ${barOpt.what.charAt(0).toLowerCase() + barOpt.what.slice(1)}` : `The ${SPEC.tracks.loop_length_bars} bars, still ${BI.status} (${BI.decision}); shown: option ${BI.current}, ${barOpt.what.charAt(0).toLowerCase() + barOpt.what.slice(1)}`],
-    ['', `Every control works one way (${D71.id}, the owner's): hold a thing, pick with the eight keys, turn the wheel. Keys 4, 6 and 7 below are ${D72.id}, proposed.`],
+    ['', `Every control works one way (${D71.id}, the owner's): hold a thing, pick with the eight keys, turn the wheel. Keys 4 and 6 below are ${D72.id}, which the owner refused (R-32, R-33): this part of the face waits to be designed (Q-23).`],
     ['4', `Undo, in the Capture bar's place: a part is kept by clicking an empty knob after playing it (D-064, proposed).`],
     ['5', `The eight keys. At rest: chord types, the Orchid's eight (tap: ${OA.chord_types.tap}; hold: ${OA.chord_types.hold}). Under a hold: which one of eight; a lit key brings back what it holds, a dark one keeps what was just done (D-073, proposed).`],
-    ['6', `Hold keys, ${D72.hold_keys.join(', ')}: favourite patches, modes, kept chord shapes or moments on the eight; the wheel flips patches, walks the circle of fifths, rolls inversions or sets the tempo. Hold a slot's knob: its takes on the eight, its patch on the wheel.`],
+    ['6', `Refused (D-072): hold keys, ${D72.hold_keys.join(', ')}, giving favourite patches, modes, kept chord shapes or moments on the eight; the wheel flips patches, walks the circle of fifths, rolls inversions or sets the tempo. Hold a slot's knob: its takes on the eight, its patch on the wheel.`],
     ['7', `Wheel. At rest: ${OA.morph_wheel.turn}; press down: ${OA.morph_wheel.press_down}. Under a hold it changes what is held.`],
   ];
   const LEG = [];

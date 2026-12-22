@@ -4,6 +4,8 @@ The reports the design rests on, as research agents handed them back, and the au
 
 | File | What it covers | Where it went |
 |---|---|---|
+| `2026-12-16-harmony.md` | Voicing methods, moves between chords, and modern theory, from about seventy-five pages; written before this repository, added on 2026-12-22 | Context; no decision cites it |
+| `2026-12-16-makers-manuals.md` | What the manuals of the Orchid, HiChord, Chordcat, Omnichord, M8 and Push 3 say their controls do; added on 2026-12-22 | Context; no decision cites it |
 | `2026-12-17-key-length.md` | Key lengths on pianos, organs, harpsichords, accordions, mini keyboards and the Orchid, and what players say about short keys | D-005, D-006, the `[keys]` dimensions |
 | `2026-12-17-key-mechanisms-and-stacked-rows.md` | How stacked manuals nest; synth keybeds, pivot against visible key; short keys on long levers; double-keyboard pianos and terraced layouts | D-001, D-004, D-009 |
 | `2026-12-17-keys-and-controls/` | Six reports run together, and a seventh agent's check of them: straight-down mechanisms, weighted feel in short travel, sensing, key lights, grooveboxes and menu diving, ring-lit encoders and other controls | D-004, D-010 to D-013, D-015 to D-022, D-025 |
@@ -13,6 +15,7 @@ The reports the design rests on, as research agents handed them back, and the au
 | `2026-12-18-key-widths-and-mechanisms.md` | Key widths against standards and finger sizes, pivots against level keys, felt mass, hinges, prices, reviews | D-007, D-008, D-010, D-044, HP-6, S-32 to S-41 |
 | `2026-12-18-key-widths-and-mechanisms-notes.md` | Every claim behind the report above, with its URL and exact quote | The report above |
 | `2026-12-19-audit/` | The audit the owner asked for on 2026-12-19, written by Claude from the reports beside it: `1-design.md`, `2-possibility-space.md`, `3-experience.md`, `4-only-this.md`, `5-cost.md`; the costed parts list `parts.md`, rendered from `parts.toml` by `tools/parts.py`; and in `agents/` seven research reports as handed back (the key's feasibility, the keybed and making it, lights and sensors, processor and power, body and finish, and two on what is on sale) | D-046 to D-059, HP-8, HP-9, Q-18 to Q-21, S-42 to S-51 |
+| `2026-12-22-face/` | The two layouts of the right-hand section the owner refused, the pictures, a real-size print, every job without a home, and leads | R-32, R-33, D-072, D-075 to D-078, Q-23 |
 
 ## Reading the tags
 

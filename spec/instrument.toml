@@ -22,7 +22,7 @@
 #   ("cord" is chord, "base" is bass).
 
 schema = "instrument-spec/1"
-revision = 13
+revision = 14
 updated = "2026-12-22"
 name = "untitled"
 summary = """A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person \
@@ -259,6 +259,23 @@ text = "A good idea can be finished on the instrument or elsewhere, such as in A
 quote = "When an idea's good, it's either or."
 asked = "Whether a song is finished on the instrument or taken into Ableton."
 
+[[requirements]]
+id = "R-32"
+date = "2026-12-22"
+status = "owner"
+text = "The face wastes no room. It is designed from the whole experience of using it with two hands, with the possibilities of a shift button explored, and the rings round the knobs take the best shape and form for pie timers."
+quote = "Notice how much free face real estate is wasted now with that control in the top-left of the bottom-right section... Did you forget to explore the possibility space of a shift button and also forget to holistically explore the overall experience-space of using this instrument with two human hands? Also consider the optimal shape and form of the rings around the knobs acting as pie timers..."
+asked = "What feels missing or wrong on the face of revision 13."
+
+[[requirements]]
+id = "R-33"
+date = "2026-12-22"
+status = "owner"
+text = "Sound, key, tempo and volume do not each earn a dedicated button, and a shift button does not get a large part of the face."
+quote = "Sound, key, tempo, volume... Do those REALLY need to be dedicated buttons? A shift button taking up that much space is ..."
+note = "The quote stops before its last word, a strong no, because this page is public."
+asked = "What the owner's hands reach for that the face with the Shift bar (D-075) lacks."
+
 # --------------------------------------------------------------------------------------
 # The design. Each table names the decision(s) it rests on.
 # --------------------------------------------------------------------------------------
@@ -436,7 +453,7 @@ let_go = "back to the mix; the last track held keeps the morph wheel"
 [hood.knobs.hold_master]
 status = "proposed"
 decision = "D-019"
-pending = ["D-072"]               # proposed: with knob 8 a track (D-060), the Song key takes over Master
+pending = ["Q-23"]                # with knob 8 a track (D-060), Master has no home; the owner refused D-072 and D-075
 other_knobs = ["Tempo", "Swing", "Bars", "Mic in", "Line in", "Click", "Lights"]
 let_go = "back to the mix"
 
@@ -475,13 +492,13 @@ daylight = "open (Q-08): standard IPS panels of this size give about 350 nits; b
 status = "proposed"
 decision = "D-023"
 grammar = "every control the same way: hold a thing, pick with the eight keys, turn the wheel (D-071)"
-pending = ["D-072", "D-073", "D-074"]   # proposed: four hold keys; a dark key keeps, a lit one brings back; finishing on it or in Ableton
+pending = ["Q-23", "D-073", "D-074", "D-076"]   # where sound, key, tempo, volume and the rest live; proposed: a dark key keeps, a lit one brings back; finishing on it or in Ableton; chord types in two rows of four
 where = "front right, beside the front row, under the back row's right end"
 width = 105
 depth = 50
 
 [open_area.capture]
-pending = ["D-046", "D-064", "D-072"]   # proposed: what Capture takes; or no Capture bar, a click on an empty slot keeps the last pass, and Undo in its place
+pending = ["D-046", "D-064"]   # proposed: what Capture takes; or no Capture bar, and a click on an empty slot keeps the last pass
 what = "a long bar under either thumb"
 does = "loops what both rows just played into their tracks, starting on the bar"
 size = [12.5, 33.5]
@@ -808,6 +825,13 @@ asked = "2026-12-22"
 question = "With no fixed parts (D-060), what colour does a slot and its keys wear: one colour per slot, or a colour for the kind of sound it holds?"
 decides = "D-013, D-041 and the track list; and the redrawing of every drawing that shows the tracks"
 
+[[open_questions]]
+id = "Q-23"
+asked = "2026-12-22"
+question = "Where do these live, with no dedicated buttons and no large Shift: the sound for the next part, the key, the tempo, the output volume, start and stop, voicing, undo and takes, and moving between sections?"
+decides = "the open area, and with it the whole face; D-073, D-076 and D-078 wait on it"
+found = "Refused so far: four hold keys (D-072) and a Shift bar that relabels the chord types (D-075). The jobs, how often each comes up, and leads not yet shown to the owner are in research/2026-12-22-face/README.md."
+
 # --------------------------------------------------------------------------------------
 # Decision log. Newest decisions may supersede older ones; nothing is deleted.
 # --------------------------------------------------------------------------------------
@@ -978,7 +1002,7 @@ date = "2026-12-17"
 status = "proposed"
 title = "Knob 8 is Master"
 amended_by = ["D-060", "D-072"]
-amendment_note = "knob 8 is now a track (D-060); D-072 proposes that the Song key takes over Master's jobs."
+amendment_note = "knob 8 is now a track (D-060). D-072 gave Master's jobs to a Song key, and the owner refused it: they have no home (Q-23)."
 what = "Turn for volume; click to start or stop on the bar; tap four times to set the tempo. Hold it and the other knobs become Tempo, Swing, Bars, Mic in, Line in, Click and Lights."
 owner_quote = "master volume can be handled by, I don't know, like the big morph knob under a certain shift setting, or maybe like one of the top like 8 hood knobs becomes global settings under a certain mode"
 why = "Not on the morph wheel: one slip while morphing could blast the room, and with a live microphone the volume should always be one move away."
@@ -1046,7 +1070,7 @@ date = "2026-12-17"
 status = "proposed"
 title = "The open area"
 amended_by = ["D-064", "D-072"]
-amendment_note = "D-064 proposes dropping the Capture bar; D-072 proposes Undo in its place and a column of four hold keys in the roller's."
+amendment_note = "D-064 proposes dropping the Capture bar. The owner refused what D-072 and D-075 put round the chord types and the wheel, so the rest of the open area is undesigned (Q-23)."
 what = "A capture bar under either thumb, undo above it, the Orchid's eight chord types (tap to set, hold to use while held), a clicky voicing roller, and a 44 mm morph wheel that also senses pressing down."
 owner_quote = "the easily accessed cord voicing and type of cord setting similar but better than Oregon has that it should fit when that little like empty area where we have on the design so far is being set by the right hand"
 supersedes = "a touch strip for voicing (working draft)"
@@ -1293,7 +1317,7 @@ date = "2026-12-17"
 status = "proposed"
 title = "Hold what you change; the wheel changes it"
 amended_by = ["D-071", "D-072"]
-amendment_note = "its rule is now the owner's grammar for every control (D-071); D-072 proposes four hold keys, Sound, Key, Voicing and Song, in the roller's place."
+amendment_note = "its rule is now the owner's grammar for every control (D-071). The owner refused D-072's four hold keys, so key and voicing need a home (Q-23)."
 idea_from = "owner"
 owner_quote = "Also, like, why have to touch the screen in the first place? Like, shouldn't there just be, like, since we have the big rotary encoder at the bottom right of the device, like, we got to think about the different things that could do, you know, like, maybe that thing, maybe we don't even need, like, a slider for chord voicings, but, like, you know, maybe, like, there's a shift button or, like, a chord voicing button that while you're holding the button, then the big rotary encoder is doing that. Or, like, you know, maybe there's, like, global key button or a global tempo button. And while you know, like, while you're doing that, then the rotary encoder is what's controlling that thing, and, like, the screen changes to show that."
 what = "The screen only shows; nothing presses or holds it. Two keys, Key above Voicing, take the voicing roller's place just left of the morph wheel, under the right thumb. Whatever is held, the wheel changes it in steps and the screen's middle shows it; let go and the wheel morphs again."
@@ -1615,7 +1639,7 @@ date = "2026-12-19"
 status = "proposed"
 title = "Click an empty track to fill it"
 amended_by = ["D-064", "D-072"]
-amendment_note = "D-064 folds this into one rule with D-046 for free slots; under D-072 the eight keys held with Drums or Bass would be that slot's takes, not beats."
+amendment_note = "D-064 folds this into one rule with D-046 for free slots. What the eight keys do while a slot is held is open again (Q-23)."
 found = "Three things the owner asked for have no control at revision 8: a ready-made beat (R-13), an automatic bass (R-12), and a loop of the voice or of the line input (R-09, R-10 and the performance behind them); open_area.capture takes the keys only. A track's click mutes it on the next bar (D-016), which means nothing while the track is empty. Walked through the design, four steps of the owner's own performance cannot be done (research/2026-12-19-audit/3-experience.md)."
 what = "A click on an empty track's knob fills it, on the next bar. Drums: its beat starts, the owner's own from the laptop editor or the default (R-13). Bass: an automatic bass starts and follows the chords in the Chords loop, whether Chords is heard or muted (R-12). Mic and Line: the phrase just sung or played loops, taken by D-046's rule from sound the instrument always remembers. Chords, Lead and Pad: as Capture, for that track alone. Once a track holds something its click mutes and unmutes it as before; on Mic and Line the click mutes the loop, and the live voice or guitar is turned down with the knob. Hold a track and press Undo to empty it. As a first answer to which beat: while Drums is held the eight chord keys choose among eight beats, and while Bass is held among eight ways for the bass to move. Playing a beat or a bass line in on the keys stays as it is (D-017) and replaces what the click started."
 human = "Chords looping, one trip to the hood: click Drums, click Bass, and there is a band. Sing a line, click Mic, and it is in the loop. The keys never had to be handed over, so the hands go back to what they were playing."
@@ -1975,7 +1999,7 @@ elegance = "The open area's three kinds of control each do one job: what is held
 [[decisions]]
 id = "D-072"
 date = "2026-12-22"
-status = "proposed"
+status = "rejected"
 title = "Four hold keys: Sound, Key, Voicing, Song"
 what = "A column of four keys beside the wheel, in the voicing roller's place: Sound, Key, Voicing and Song, from back to front. Under Sound the eight are favourite patches and the wheel flips through the rest (R-27). Under Key the eight are modes and the wheel walks the circle of fifths (D-034). Under Voicing the eight are chord shapes the player has kept and the wheel rolls inversions. Under Song the eight are moments, such as a verse or a chorus, and the wheel is tempo. Holding a slot's knob, the eight are its takes and the wheel changes its patch. Song takes over Master's jobs, so no knob or bar is Master. Undo takes the Capture bar's place (D-064)."
 hold_keys = ["Sound", "Key", "Voicing", "Song"]
@@ -1990,6 +2014,8 @@ alternatives = [
   "D-065 and D-069: Master on the thumb bar and a Sound key beside Key and Voicing, fitted one at a time, which the owner asked not to do (R-30).",
   "Master kept as a ninth knob: the hood has no room (Q-21).",
 ]
+rejected_on = "2026-12-22"
+reason = "The owner, on seeing it drawn at revision 13: it wastes the room round Undo, it was not designed from two hands, and it skipped a shift button (R-32); then: sound, key, tempo and volume do not each need a button (R-33). D-065 and D-069, which it replaced, are not back: they were fitted one at a time (R-30). What its jobs need is Q-23."
 
 [[decisions]]
 id = "D-073"
@@ -2009,6 +2035,52 @@ title = "Finish a song on it or in Ableton"
 what = "A song can end on either (R-31). On the instrument: playing the moments through is the song, and every track of that run is kept, so one part can be played again over it without redoing the rest. In Ableton: the session opens laid out, the eight slots as tracks, takes as clips and moments as scenes, and a clip changed there can come back into a knob."
 production_power = "Arrangement, for songwriting and production as much as performance (R-29)."
 cost = "Software."
+
+[[decisions]]
+id = "D-075"
+date = "2026-12-22"
+status = "rejected"
+title = "A Shift bar under the right thumb"
+what = "A bar of 52 x 11 mm along the front edge, under the chord types and beside the wheel, held by the right thumb as a space bar is. The keys always play and Shift never touches them, so the left hand goes on. While it is held, the near row of chord types becomes Sound, Key, Tempo and Volume, for the wheel to turn, and the far row becomes four snapshots of which loops play. Four taps on it count in the tempo; pressing the wheel under it starts and stops."
+rejected_on = "2026-12-22"
+owner_quote = "Sound, key, tempo, volume... Do those REALLY need to be dedicated buttons?"
+reason = "The four do not each earn a button, even as a second job, and Shift takes too much of the face (R-33). The owner refused its size, not the idea of a shift. The drawing is in research/2026-12-22-face/."
+alternatives = [
+  "Four hold keys (D-072): refused.",
+  "A small Shift key in a corner of the open area: it cramps the thumb or needs the other hand.",
+  "The whole front lip as a pressed edge: no room taken, but a lap or a palm would press it.",
+  "Pressing the wheel as Shift: the press already does a job while playing (D-023).",
+]
+
+[[decisions]]
+id = "D-076"
+date = "2026-12-22"
+status = "proposed"
+title = "The chord types in two rows of four"
+what = "Maj, Min, Sus and Dim in the near row, 6, 7, M7 and 9 in the far one, so each of four fingers has a column. Two columns of four, as before, stack the keys front to back against the hand. As drawn with D-075, 12.1 x 16.1 mm each against 11 x 11, about 60% more area (Claude's sums)."
+human = "The hand lies across the keys as it does on a keyboard."
+cost = "Nothing: the same eight keys."
+note = "Shown to the owner with D-075; they have said nothing about it either way. Its size depends on what Q-23 leaves."
+
+[[decisions]]
+id = "D-077"
+date = "2026-12-22"
+status = "proposed"
+title = "The rings are closed pies, one slice a bar"
+what = "Each knob's ring is a closed circle, a smooth band rather than 15 dots over 270 degrees. It fills clockwise from 12 o'clock and is cut into one slice a bar, so a 4-bar loop shows four fat slices and a 16-bar loop sixteen thin ones, and loops of every length come back to 12 together. A muted loop is a hollow outline and an empty slot a thin circle, so neither rests on colour alone. Level shows only while the knob is touched."
+human = "How long each loop is, and how soon it comes round, at a glance. The last bar sits at the top, where a hand on the knob does not cover it."
+cost = "A light guide, and more lights than D-015's 15 a ring or a softer edge to the fill: not priced."
+note = "Shown to the owner; they have said nothing about it either way. Drawn as a band from 9.3 to 12.0 mm from the knob's centre, and neighbours at 25.1 mm clear each other by about 1 mm. At 12.0 mm the window in the light board clears knobs 4 and 5 by about 0.7 mm, where D-037 keeps 1, so the band has to come in a little (Claude's sums)."
+
+[[decisions]]
+id = "D-078"
+date = "2026-12-22"
+status = "proposed"
+title = "Undo is a turn back on the loop's own knob"
+what = "No Undo key. Push a loop's knob in and turn it: it steps through that slot's takes, so undo is one step back, aimed at the loop it belongs to, with one hand."
+cost = "Nothing: one key fewer."
+conflict = "D-016 gives push-and-turn to the slot's filter. One of the two has to move."
+note = "Shown to the owner; they have said nothing about it either way."
 
 # --------------------------------------------------------------------------------------
 # Sources. Web pages were read through a summarising page reader; check a figure at its

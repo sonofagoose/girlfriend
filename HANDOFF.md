@@ -1,61 +1,93 @@
 # Hand-off
 
-For a session that has seen none of the work so far. Written on 2026-12-19 at revision 10 of the spec, after the audit of that day, and brought up to date on 2026-12-22 at revision 13. Wherever this page and the spec differ, the spec is right.
+For a session that has seen none of the work so far. Rewritten on 2026-12-22 at revision 14 of the spec, when the owner moved the work to a new session. Wherever this page and the spec differ, the spec is right.
+
+## Start here
+
+The owner wants the ultimate version of this instrument, and the face is the open problem. They have refused two layouts of its right-hand section and want it designed again, as a whole, by a session that thinks harder about it.
+
+**The question (Q-23).** The sound for the next part, the key, the tempo, the output volume, start and stop, voicing, undo and takes, and moving between sections have no home. None of them gets a dedicated button by default, and no shift key gets a large part of the face. The owner's words, on 2026-12-22:
+
+> Sound, key, tempo, volume... Do those REALLY need to be dedicated buttons? A shift button taking up that much space is ... (R-33)
+
+> Did you forget to explore the possibility space of a shift button and also forget to holistically explore the overall experience-space of using this instrument with two human hands? Also consider the optimal shape and form of the rings around the knobs acting as pie timers... (R-32)
+
+**What went wrong.** Both layouts began with a list of functions and gave each one a control, then swapped parts in and out of the old layout. The owner asked for the reverse: begin with two hands and a whole session, from finding a sound to walking off with a guitar, and make every function prove it needs a control. `research/2026-12-22-face/README.md` has the two layouts, every job and how often it comes up, what each hand is doing, and leads nobody has argued yet. The strongest lead: an empty knob has no level to turn, so turning it could flip through sounds and clicking it could catch the part there, one hand and no Sound button.
+
+**What stands, and can be built on:** two rows of keys, the hood, the screen, eight knobs that are eight free tracks, a loop whose chords change while it plays, and one rule for every control: hold a thing, pick with the eight, turn the wheel.
+
+## How the owner works
+
+- **Talk before writing.** Propose a direction in a few short paragraphs, let the owner react, argue it once and well, then take their verdict. No full design until they say a direction makes their stomach flip. No idea has had those words yet; the best so far were "I totally agree with you" (D-062) and "Sounds good to me" (D-071).
+- **Say two things up front** about any direction: where the production power is (sampling, arrangement, sound), and how many hard problems it has. If the power is only accompaniment, it is the wrong direction. Count hardware only (R-28). The count today is three.
+- **The whole, not the part** (R-30). Show the whole face and both hands for every change.
+- **Ambition first.** Never shrink or steer the design because something is slow or hard to build. Keep figures honest and marked as estimates.
+- **Ask what their hands do,** one real question at a time. Not either-or questions: three in a row came back as "either". Never ask for a favourite chord, sound or progression to design from; they refused that, rightly.
+- **A picture helps.** They wanted to see the face before judging it. They said "Not yet" to a version to play in the browser.
+- **Read the manual** before leaning on another product's controls, and say which ones were not read (`research/2026-12-16-makers-manuals.md`).
+- Take harmony methods from established players and teachers (`research/2026-12-16-harmony.md`). The instrument teaches as it is played (R-04).
 
 ## The instrument
 
-A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid (305 × 190 × 50 mm), on which one person builds a looping band live, layer by layer, plays over it, and can walk away to play guitar while it loops. Smaller and more elegant than the Orchid is the owner's hard constraint (R-02). As proposed, seven tracks share one clock: Drums, Bass, Chords, Lead and Pad, which the keys play, drums included (R-17), and a microphone and a line input (D-024; Pad is Claude's guess, Q-12). It runs Sonido, the owner's own Rust audio engine. It teaches harmony as it is played: the screen's border is the circle of fifths shaped to a rectangle, lit with the key's chords, and its middle writes each chord on a double staff. As proposed, the body is 266 × 154 mm, 71% of the Orchid's footprint, 14 mm tall at the front edge and 44 at the hood. It has no name yet.
+A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid (305 × 190 × 50 mm), on which one person builds a looping band live, layer by layer, plays over it, and can walk away to play guitar while it loops. Smaller and more elegant than the Orchid is a hard constraint (R-02). It is as much for production and songwriting as for performance (R-29). It runs Sonido, the owner's own Rust audio engine, and patches come from Sonido's web editor (D-068).
+
+Eight knobs on the hood are eight tracks that hold anything, in any order, each loop its own length, all on one clock (D-060), and any of them can be the sound engine or a sampler (D-061). The screen's border is the circle of fifths shaped to a rectangle, lit with the key's chords, and its middle writes each chord on a double staff. As proposed, the body is 266 × 154 mm, 71% of the Orchid's footprint, 14 mm tall at the front edge and 44 at the hood. It has no name yet.
 
 The plan is the owner's (D-026): a free plugin with the same interface first, then a hardware campaign.
 
+**A performance, as the owner described it on 2026-12-16.** Walk on, play around until a chord progression turns up, and loop it. The chords stop and a drum beat comes in on time, played in or ready made. A bass line, played or following the chords. Then sing into a microphone through the effects, one hand on the microphone and the other on the morph. Bring the chords back, or play them by hand. Leave it looping and play a melody, or let go of it altogether and play a guitar solo, perhaps looping the guitar too. `research/2026-12-19-audit/3-experience.md` walks an earlier design through this.
+
 ## Read in this order
 
-1. This page.
-2. `spec/SHEET.md`, or `spec/sheet.pdf` to print: the whole design, every line marked as the owner's, proposed or open.
-3. `spec/instrument.toml`: the source of truth. Requirements in the owner's words; the design; every decision with its reasons, cost, elegance and alternatives; open questions; hard problems; sources.
-4. `drawings/*.png`: the face, side and a key cut through; the hood's states; the screen and its options; the bar-light options; chords on the staff; the colour audit.
+1. This page, then `research/2026-12-22-face/README.md` and its two pictures.
+2. `spec/SHEET.md`, or `spec/sheet.pdf` to print: the whole design, every line marked as the owner's, proposed, open or refused.
+3. `spec/instrument.toml`: the source of truth. Read the requirements closely: they are in the owner's own words.
+4. `drawings/*.png`. The face and the hood's states still show the refused hold keys (D-072), marked as refused. The other drawings still show seven named tracks and Master on knob 8.
 5. `research/2026-12-19-audit/`: the audit, in five parts, and the costed parts list (`parts.md`). Then `research/README.md` and the reports it lists, wherever a decision's evidence matters.
 6. `git log`: one commit per revision, each saying what changed and why.
 7. `CLAUDE.md`: the rules for working here.
 
 ## What is settled
 
-Of the spec's 59 decisions the owner has made 14; 44 are proposed and 1 is superseded. The sheet's decision log marks each one. The owner's 14:
+Of the spec's 78 decisions the owner has made 19; 53 are proposed, 4 superseded and 2 rejected. The owner's 19:
 
 - two stacked rows of keys (D-001), played by one left hand across both rows with the right hand free (D-002), and identical, 50 mm long, in both rows (D-005, D-006);
 - a hood like the Orchid's (D-003), with no volume wheel on the side (D-018) and the bar lights on its crest, 64 in groups of four (D-021);
 - loops of 16 bars by default (D-014);
 - a 2.4-inch rectangular screen (D-030) whose one view has the circle of fifths as its border (D-032), in two rings, majors outside (D-031), equally thick (D-038);
-- a free plugin first (D-026), and a canonical spec with no drift (D-027).
+- a free plugin first (D-026), and a canonical spec with no drift (D-027);
+- a body of metal and smoked glass (D-054; its six touches still wait);
+- eight tracks that hold anything (D-060), any of them the sound engine or a sampler (D-061);
+- patches made in Sonido's web editor and loaded onto it (D-068);
+- one rule for every control: hold a thing, pick with the eight, turn the wheel (D-071; the grammar only).
 
-The owner's requirements, R-01 to R-22, are theirs too. The newest two, from 2026-12-19: cut production cost as far as it will go while the instrument still feels and looks high-quality and classy (R-21), and give it a character that is classy and a little groovy, a little rock-n-roll and a little psychedelic (R-22). The audit of 2026-12-19 checked the design against both; D-054 and D-055 are what it proposes.
+The requirements, R-01 to R-33, are the owner's too.
 
 ## What is not
 
 Everything else is Claude's proposal, waiting on the owner, or open. The proposals with the most riding on them:
 
-- the key: straight down on a parallelogram (D-004: straight-down travel was the owner's direction, the parallelogram is Claude's, and the owner has since said that straight down need not be a hard constraint, quoted in D-044), 4 mm of travel and lower, narrower black keys (D-007), 21 mm white pitch (D-008), the back row 8 mm higher (D-009), feel from a spring, a click and a soft floor (D-010), weight from a spinning disc under each key (D-044), and a latch that frees the disc wherever the keys play Drums (D-045);
-- coil sensing at 8,000 readings a second per key, with a drum mode (D-011);
-- the key lights: a line of light on black keys, in the colour of the track the key plays (D-012, D-013);
-- the knobs: eight endless ones with light rings (D-015), whose meaning changes only while one is held (D-016, D-017, D-019), with no faders, no touchscreen and no menus on the device (D-020, D-025);
-- the open area: capture bar, undo, eight chord-type keys, voicing roller and morph wheel (D-023), with a motor in the wheel (D-035);
-- the screen's layout, holds and staff (D-028, D-029, D-033, D-034, D-036, D-037, D-040), rich chords up to the thirteenth (D-039), the track colours (D-024, D-041), corners (D-042) and the wheel's ring (D-043);
-- the audit's 14 proposals of 2026-12-19 (D-046 to D-059), listed under "The audit" below. Three of them would replace earlier proposals if the owner takes them: D-050 (D-044 and D-045), D-051 (D-004, D-010, D-011, D-044 and D-045) and D-052 (D-035).
+- **The key.** The owner wants the most comfortable compact key that is cheap to make and good to play, near familiar mini keys (R-26). Proposed: a mini-key face over the magnetic switches gaming keyboards use (D-051), about 25 dollars of key parts at 1,000 instruments against 51 for the parallelogram (Claude's estimates). It would replace D-004, D-010, D-011, D-044 and D-045. White pitch 21 mm (D-008), low narrow black keys (D-007), the back row 8 mm higher (D-009).
+- **The loop whose chords change** (D-062). The owner agreed to the direction; how it works is Claude's and nobody has heard it. Each part remembers its place in the chord, so 16 bars built once can become a verse and a chorus.
+- **Keeping a part:** play until it sits (R-23), then click any empty knob, and the last pass loops there (D-064, by D-046's rule). A muted loop keeps its place (D-067).
+- **The knobs at rest** (D-016): turn for level, click to mute, push and turn for the filter. D-078 would give push-and-turn to undo and takes, so one of the two has to move.
+- **The rings as pies:** closed, one slice a bar, all meeting at 12 (D-077).
+- **The chord types** in two rows of four (D-076), and a dark key keeping what a lit one brings back (D-073).
+- **The wheel:** 44 mm, ticks, no motor (D-052). At rest it morphs, and pressing gives more.
+- **The room** (D-063), a loop cut across the keys (D-066), one patch for the whole sound (D-070), finishing on it or in Ableton (D-074).
+- **The key lights** (D-012, D-013), the screen's layout and holds (D-028, D-029, D-033, D-034, D-036, D-037, D-040), rich chords (D-039), the colours (D-041).
+- **The electronics:** an RK3566 that sleeps and never switches off (D-057), two cells in the hood (D-058), the back panel (D-053).
 
-Of the spec's 21 questions, 2 are answered (Q-04, Q-14) and 19 are open:
+Of the spec's 23 questions, 4 are answered and 19 are open. Besides Q-23, the ones that change the design most: what colour a free track wears (Q-22), how often a melody runs past one octave (Q-05, asked twice), whether it plays aloud or into headphones (Q-01), and whether the hood holds everything (Q-21).
 
-- the electronics: the processor that runs Sonido (Q-07), battery and power (Q-06) and connectors (Q-09), each now with a proposal (D-057, D-058, D-053); the screen's technology (Q-08), built-in speakers (Q-01), and whether the hood holds everything asked of it (Q-21);
-- how the owner plays, asked and not yet answered: whether a fingertip slips off a narrow black key (Q-02), how a sound is chosen mid-set (Q-03), how often a melody runs past one octave (Q-05), how voicings are changed (Q-15), whether a minor key's fifth is major (Q-16), and Q-17, asked on 2026-12-18: does a beat get the keys to itself, or share them with another part? It decides D-045's mechanism, and costs nothing if D-050 or D-051 is taken;
-- the rest: what the laptop editor edits (Q-10), time signatures other than 4/4 (Q-11), whether Pad is the right seventh track (Q-12), the name (Q-13), which of the audit's further directions is worth more than a paragraph (Q-18), what survives sleep and a flat battery (Q-19), and what a looped voice does when the tempo changes (Q-20).
+**Three hard problems, all hardware:** the key's motion (HP-1), its feel (HP-2), and lights readable under the hands in daylight (HP-3). HP-4 to HP-7 count only if an option that causes them is taken. HP-8 to HP-12 are software: judged by ear and hand, not counted (R-28).
 
-The spec counts 9 hard problems: 5 certain (the key's motion, the key's feel, lights readable under the hands in daylight, and the two the audit found missing: capture that takes what you meant, and a bass that follows the chords and still grooves) and 4 that apply only if an option is taken (built-in speakers, a motor in the wheel, the spinning weights, the latches).
-
-Started on 2026-12-19: a parts list with costs (`research/2026-12-19-audit/parts.md`). Not started at all: CAD, the electronics, firmware on the instrument, test plans, certification and the plugin (`[deliverables]` in the spec).
+Not started at all: CAD, the electronics, firmware on the instrument, test plans, certification and the plugin (`[deliverables]` in the spec).
 
 ## What lives outside this repository
 
-- **The owner's original brief.** Before this repository, the owner and Claude worked in another channel from 2026-12-11 to 2026-12-16. A long hand-off document covers that time: who the owner is as a musician and how they write and perform, their rules for working, every proposal made then and what became of it, the possibility space of stacked keyboards, and research on harmony, the market, makers' manuals and keys. It holds personal details, so it is never committed here. Ask the owner to attach it. The requirements in the spec quote it in the owner's words.
-- **The owner's other repositories,** Sonido among them. The spec says what the instrument needs from Sonido; Sonido's code is not here.
+- **The owner's original brief.** A long document covering 2026-12-11 to 2026-12-16: who the owner is as a musician and how they write and perform, every proposal made then and what became of it, the possibility space of stacked keyboards, and research on harmony, the market, makers' manuals and keys. It holds personal details, so it is never committed here. Ask the owner to attach it. The requirements in the spec quote it in the owner's words.
+- **The owner's other repositories,** Sonido among them. The spec says what the instrument needs from Sonido; Sonido's code is not here. As read on 2026-12-22: it has a looper, stretch, grain and pitch effects but no sampler instrument, and its patch format describes effect rigs, not synths.
 - **Screenshots of the owner's circle-of-fifths phone app** (S-20), which the screen's colours and staff come from. Described in the spec, not kept.
 
 ## The audit of 2026-12-19
@@ -72,13 +104,10 @@ What it found, in short:
 
 The 14 proposals: what Capture takes (D-046); a click on an empty track fills it (D-047); a footswitch socket (D-048); a hold is never a click (D-049); weight from a magnet's drag in place of the discs and latches (D-050); the key from keyboard switches (D-051); a wheel that ticks (D-052); the back panel (D-053); a body of metal and glass, and its character (D-054); cheaper parts the player never meets (D-055); the screen names the knobs under a hold (D-056); a processor that sleeps and never switches off (D-057); two cells in the hood (D-058); what the keys play when it wakes (D-059).
 
-What the next session should know:
+## Working notes
 
-- **The owner's answer since:** asked whether they loop a part in one pass or go round until it sits, they said "Round until it sits" (R-23). D-046 was rewritten round it at revision 10; it is still proposed.
-- **Since, at revision 11 (2026-12-22):** the owner made the eight knobs eight free slots, each loop its own length, timed like Ableton's pie timers (R-24, D-060); any slot can be the sound engine or a sampler (R-25, D-061); the metal-and-glass body is theirs (D-054; its six touches still wait); and they asked for the most comfortable compact key that is cheap to make (R-26). They agreed to a direction: a loop whose chords change while it plays (D-062, its working still proposed). Proposed with it: the room (D-063), play then click an empty knob (D-064), Master on the thumb bar (D-065), a loop across the keys (D-066), a muted loop keeps its place (D-067). Eight certain hard problems now (HP-10 to HP-12 added). The drawings still show seven named tracks and Master on knob 8; they need redrawing for D-060 (Q-22).
-- **At revision 12 (2026-12-22):** the owner does not count software work as a hard problem (R-28), so the count is three, all hardware; HP-8 to HP-12 stay listed, not counted. Patches and rigs are made in Sonido's web editor and loaded onto the instrument, and a sound is found either way (R-27, D-068). Proposed: a Sound key beside Key and Voicing (D-069) and one patch for the whole sound (D-070).
-- **At revision 13 (2026-12-22):** the owner's: as powerful for production and songwriting as for performance (R-29); everything designed as a whole (R-30); a song finished on it or elsewhere (R-31); and one rule for every control, hold a thing, pick with the eight keys, turn the wheel (D-071, the grammar only). Proposed: four hold keys, Sound, Key, Voicing and Song, with Undo in the Capture bar's place (D-072, replacing D-065 and D-069); a dark key keeps and a lit one brings back (D-073); finishing on it or in Ableton (D-074). D-072 lists what is not worked out (volume, start and stop beside tap tempo, takes needing both hands, dark keys in daylight). `drawings/face.png` and `drawings/hood-states.png` are redrawn with eight slots, pie rings and the proposed right hand, marked as proposed; the other drawings are not.
-- **Three tests would settle more than any further paper**: three keys on a bench (D-050) and a tray of real key switches (D-051); Sonido's worst case timed on a cheap RK3566 board (D-057); and Capture and the track clicks tried in the plugin (D-046, D-047, D-026).
+- **Three tests would settle more than any further paper**: a tray of real magnetic key switches (D-051); Sonido's worst case timed on a cheap RK3566 board (D-057); and keeping a part by clicking a knob, tried in the plugin (D-046, D-064, D-026). For the face, a print at real size costs a sheet of paper (`research/2026-12-22-face/real-size-print.pdf`).
 - **The parts list is data.** Change `research/2026-12-19-audit/parts.toml` and run `python3 tools/parts.py`; it works out every sum. `python3 tools/parts.py --check` fails if `parts.md` is stale.
-- **Rendering without a browser.** The session of 2026-12-19 had no Chromium. It printed `spec/sheet.pdf` with WeasyPrint and made the drawings' PNGs with librsvg, at the same sizes; the pictures match the earlier ones to the eye. The drawings' own check that every label fits its room runs in the browser and did not run; only the revision number changed in them. Render again with Playwright when it is there.
+- **Rendering without a browser.** The sessions from 2026-12-19 to 2026-12-22 had no Chromium. They printed `spec/sheet.pdf` with WeasyPrint and made the drawings' PNGs with librsvg, at the same sizes, through stand-in scripts kept outside this repository. The drawings' own check that every label fits its room runs in the browser and did not run. Revision 13 redrew `face.png` and `hood-states.png` this way, so their labels were checked only by eye; in the other drawings only the revision number changed. Render again with Playwright when it is there.
+- **The eight slots in the drawings** come from `drawings/slots.js`: what each slot holds, its loop length, and the pie each ring shows at a given bar. The spec's `[tracks]` list still names seven fixed tracks; its `redraw` row says so.
 - **What the audit could not do**: get a single quote; read a price for the processor; find a page on Negative's Rotation Station; time Sonido on any chip; feel a key.

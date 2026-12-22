@@ -22,8 +22,8 @@
 #   ("cord" is chord, "base" is bass).
 
 schema = "instrument-spec/1"
-revision = 10
-updated = "2026-12-19"
+revision = 11
+updated = "2026-12-22"
 name = "untitled"
 summary = """A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person \
 builds a looping band live, layer by layer, plays over it, and can walk away to play guitar while it loops. \
@@ -31,9 +31,9 @@ It runs Sonido, the owner's Rust audio engine, and teaches harmony as it is play
 
 [power_and_problems]
 # Answered up front for every direction, by the owner's rule.
-production_power = "Sound and arrangement, played live: Sonido's engines and effects on seven tracks, built up and muted on the bar. Sampling is the looped mic and line inputs."
-hard_problem_count = 5
-hard_problem_count_note = "Three in the hardware (HP-1 to HP-3) and two in how it behaves (HP-8, HP-9), which the audit of 2026-12-19 found missing. Six if the instrument has built-in speakers (see HP-4 and Q-01); one more if the wheel gets a motor (HP-5, D-035); one more if the keys get spinning weights (HP-6, D-044); one more if each key gets a latch that frees its weight (HP-7, D-045). D-051, if taken, puts one new problem in place of HP-1."
+production_power = "Arrangement and sampling, played live: eight tracks that hold anything, each looping at its own length on one clock (D-060), any of them the sound engine or a sampler (D-061), and, as the direction the owner agreed to, a loop whose chords can change while it plays (D-062). Sound is Sonido's engines and effects."
+hard_problem_count = 8
+hard_problem_count_note = "Three in the hardware (HP-1 to HP-3), two in how it behaves (HP-8, HP-9), one in the sampler the owner asked for (HP-10, D-061), and two that come with the agreed direction of a loop whose chords change (HP-11, HP-12, D-062). Nine if the instrument has built-in speakers (see HP-4 and Q-01); one more if the wheel gets a motor (HP-5, D-035); one more if the keys get spinning weights (HP-6, D-044); one more if each key gets a latch that frees its weight (HP-7, D-045). D-051, if taken, puts one new problem in place of HP-1."
 
 # --------------------------------------------------------------------------------------
 # Requirements: the owner's own words. Newer words win over older ones.
@@ -202,6 +202,27 @@ text = "When looping a part, the owner plays it round until it sits, rather than
 quote = "Round until it sits"
 asked = "When you loop a part: one pass, or round until it sits?"
 
+[[requirements]]
+id = "R-24"
+date = "2026-12-22"
+status = "owner"
+text = "The eight hood knobs are eight tracks that can hold whatever the player wants, filled in any order, each loop its own length, all looping in sync, with timers like Ableton's pie timers."
+quote = "the 8 hood knobs should be 8 tracks that can be whatever the user wants them to be .. like idk maybe I decide that this session starts with a chord progression so I find a good sonido patch for the chord/harmony sound and then play 16 bars of that (or maybe just 4 bars that could then be easily copied/scaled out to 16 bars) into an arbitrary track slot like idk... Track/knob 3 and then BOOM I decide I want drums next so do the same thing and put that into track/knob 1 and so on and so forth, maybe record guitar over 8 bars into knob/track 4 and while that keeps looping at 8 bars in sync with 16 bars of chords/Harmony and 4 bars of drum track.. you feel me? I think Ableton session view does a good job at this with it's \"pie timers\" all staying synced up."
+
+[[requirements]]
+id = "R-25"
+date = "2026-12-22"
+status = "owner"
+text = "Any track can play from the sound engine or be a sampler; a whole session can be sampling, looping and effects."
+quote = "yeah I should be able to have a track either play from the sound engine or be a sampler... Maybe one day I wake up and want to have a session that's all just sampling/looping/creative effecting..."
+
+[[requirements]]
+id = "R-26"
+date = "2026-12-22"
+status = "owner"
+text = "The most comfortable compact key with a good feel that is cheap to make and high quality for the player. The owner half agrees with a view that familiar mini keys are the safe choice."
+quote = "I want the most comfortably compact and good-play-feel key design possible that maximizes our monetary and build efficiency (cheap for manufacturing and high quality for the user)"
+
 # --------------------------------------------------------------------------------------
 # The design. Each table names the decision(s) it rests on.
 # --------------------------------------------------------------------------------------
@@ -209,7 +230,7 @@ asked = "When you loop a part: one pass, or round until it sits?"
 [body]
 status = "proposed"
 decisions = ["D-005", "D-006", "D-008", "D-018", "D-030"]
-pending = ["D-054"]               # proposed: an extruded aluminium body, the board as the face under smoked acrylic
+material = "one aluminium extrusion, anodised, closed by two end cheeks; the circuit board is the face, under 4 mm of smoked cast acrylic (D-054)"
 width = 266          # derived: 2 x cheek + 12 naturals x pitch
 depth = 154          # derived: front lip + 2 x key length + hood + back wall (150 until revision 3)
 height_at_hood = 44
@@ -309,6 +330,9 @@ why_not_on_keys_by_default = "about one man in twelve cannot tell twelve colours
 [tracks]
 status = "proposed"
 decision = "D-024"
+slots = "eight, one under each hood knob, none of them a fixed part: whatever is played or sampled goes into any slot, in any order, each loop its own length, all on one clock (D-060)"
+engine_or_sampler = "any slot plays from the sound engine or is a sampler (D-061)"
+redraw = "the list below and the drawings still show D-024's seven named tracks and Master on knob 8; they wait to be redrawn for D-060 (Q-22)"
 list = [
   { id = "drums",  name = "Drums",  colour = "#ff8c42" },
   { id = "bass",   name = "Bass",   colour = "#ffd23f" },
@@ -321,7 +345,7 @@ list = [
 master = { name = "Master", colour = "#ffffff" }
 capturing_colour = "#ff3b30"
 muted_colour = "#8a8a94"
-pending = ["D-041"]               # proposed: Bass aqua and Line chartreuse
+pending = ["D-041", "D-062", "D-063", "D-064", "D-066", "D-067"]   # proposed: colours; chords that change under the loop; the room; play then click a slot; a loop across the keys; a muted loop keeps its place
 loop_length_bars = 16            # default (D-014, owner); changeable under Master (Bars)
 
 [hood]
@@ -353,6 +377,7 @@ compass_between = ["lead", "pad"]
 [hood.knobs.at_rest]
 status = "proposed"
 decision = "D-016"
+pie = "each knob's ring times its own loop as it goes round, as Ableton's pie timers do (D-060)"
 pending = ["D-047", "D-049"]      # proposed: a click on an empty track fills it; tempo taps never stop the music
 track_turn = "level"
 track_click = "mute or unmute on the next bar"
@@ -374,6 +399,7 @@ let_go = "back to the mix; the last track held keeps the morph wheel"
 [hood.knobs.hold_master]
 status = "proposed"
 decision = "D-019"
+pending = ["D-065"]               # proposed: with knob 8 a track (D-060), Master moves to the long thumb bar
 other_knobs = ["Tempo", "Swing", "Bars", "Mic in", "Line in", "Click", "Lights"]
 let_go = "back to the mix"
 
@@ -416,7 +442,7 @@ width = 105
 depth = 50
 
 [open_area.capture]
-pending = ["D-046"]               # proposed: what Capture takes, and how the bar lights show it first
+pending = ["D-046", "D-064", "D-065"]   # proposed: what Capture takes; or no Capture bar, a click on an empty slot keeps the last pass, and the bar becomes Master
 what = "a long bar under either thumb"
 does = "loops what both rows just played into their tracks, starting on the bar"
 size = [12.5, 33.5]
@@ -577,6 +603,24 @@ title = "A bass that follows the chords and still grooves"
 raised = "2026-12-19, by the audit; it was in the count of 2026-12-16 and had dropped out of this file"
 problem = "Following the chord's root is solved: the Orchid's bass does it, and arranger keyboards have for decades (S-50). A bass line with feel that follows chords played freely, bar by bar, with no library of styles, is not (R-12, D-047)."
 
+[[hard_problems]]
+id = "HP-10"
+title = "A sampler that plays recorded sound well"
+raised = "2026-12-22, from the owner's R-25"
+problem = "Cutting a recorded loop of voice or guitar into pieces and playing them up and down the keys so they sound like an instrument, on the processor's budget beside every other track. Sonido has a looper, time-stretch, pitch-shift and grain effects but no sampler instrument (its code read on 2026-12-22, commit 544dc9e)."
+
+[[hard_problems]]
+id = "HP-11"
+title = "A melody that bends to new chords and still sounds like yours"
+raised = "2026-12-22, with the direction of D-062"
+problem = "When the chords under a loop change, a looped melody or bass line has to move to fit them. Moved by rule, it can stop sounding like what was played. Moving sequenced tracks to a held chord exists (the OP-XY, S-50); keeping a played line's character is not solved."
+
+[[hard_problems]]
+id = "HP-12"
+title = "A recorded loop whose chords clash with the new ones"
+raised = "2026-12-22, with the direction of D-062"
+problem = "A loop of guitar or voice carries the chords it was played over. Change the chords under it and it clashes. Notes can be moved; recorded sound can only be shifted, filtered or faded, and each of those changes how it sounds."
+
 # --------------------------------------------------------------------------------------
 # Open questions.
 # --------------------------------------------------------------------------------------
@@ -598,6 +642,7 @@ found = "No study read measures fingertips slipping off narrow black keys or an 
 id = "Q-03"
 asked = "2026-12-17"
 question = "When you change a sound mid-set, do you know which one you want, or scroll until something grabs you?"
+asked_again = "2026-12-22, as: when you go looking for a patch, do you know the sound you want, or flip through until one grabs you?"
 decides = "the wheel scrolls through sounds, or the knobs hold favourites"
 
 [[open_questions]]
@@ -651,6 +696,7 @@ decides = "the bar indicator and the clock"
 id = "Q-12"
 question = "The seventh track: is Pad right?"
 decides = "tracks"
+answer = "No fixed parts: the eight knobs are free slots (R-24, D-060, 2026-12-22)"
 
 [[open_questions]]
 id = "Q-13"
@@ -688,6 +734,7 @@ id = "Q-18"
 asked = "2026-12-19"
 question = "Which of the audit's further directions is worth more than a paragraph: a row that plays the looped voice or guitar as its own instrument, voices on the microphone that follow the chords, two takes a track with Undo flipping between them, or the wheel strumming a held chord?"
 decides = "where more production power comes from: sampling, sound or arrangement (research/2026-12-19-audit/2-possibility-space.md)"
+found = "2026-12-22: sampling is the owner's (R-25, D-061), and the row that plays the looped voice is proposed as D-066. The owner agreed to a direction beyond this list, a loop whose chords change while it plays (D-062)."
 
 [[open_questions]]
 id = "Q-19"
@@ -708,6 +755,12 @@ asked = "2026-12-19"
 question = "Does the hood hold everything asked of it: the sockets (D-053), two cells (D-058), the screen, eight knobs and the main board?"
 decides = "the hood's depth and height (D-003, D-030), and so the body's; a drawing of the hood in section"
 found = "No drawing shows the hood in section. By Claude's sums the sockets take about 140 mm of the back, two cells side by side 43 x 70 mm, and a full-size microphone socket is about 26 mm across and, as recalled, about 35 mm deep, under a face that slopes down. It may all fit only one way round."
+
+[[open_questions]]
+id = "Q-22"
+asked = "2026-12-22"
+question = "With no fixed parts (D-060), what colour does a slot and its keys wear: one colour per slot, or a colour for the kind of sound it holds?"
+decides = "D-013, D-041 and the track list; and the redrawing of every drawing that shows the tracks"
 
 # --------------------------------------------------------------------------------------
 # Decision log. Newest decisions may supersede older ones; nothing is deleted.
@@ -852,6 +905,8 @@ id = "D-016"
 date = "2026-12-17"
 status = "proposed"
 title = "At rest: seven tracks and Master"
+amended_by = ["D-060"]
+amendment_note = "each knob is now a free slot, and its ring also times its loop as a pie (D-060)."
 what = "Track knob: turn for level, click to mute on the next bar, push and turn for filter. Rings show level and state, not bar position."
 why = "The MC-707's menu diving is in sound editing, loop length, looper setup and saving, not mixing (S-03, S-04). A ring can only say one thing at a time; the Boss RC-505 needs a setting to choose what its rings show (S-06)."
 
@@ -876,6 +931,8 @@ id = "D-019"
 date = "2026-12-17"
 status = "proposed"
 title = "Knob 8 is Master"
+amended_by = ["D-060", "D-065"]
+amendment_note = "knob 8 is now a track (D-060); D-065 proposes moving Master to the thumb bar."
 what = "Turn for volume; click to start or stop on the bar; tap four times to set the tempo. Hold it and the other knobs become Tempo, Swing, Bars, Mic in, Line in, Click and Lights."
 owner_quote = "master volume can be handled by, I don't know, like the big morph knob under a certain shift setting, or maybe like one of the top like 8 hood knobs becomes global settings under a certain mode"
 why = "Not on the morph wheel: one slip while morphing could blast the room, and with a live microphone the volume should always be one move away."
@@ -942,6 +999,8 @@ id = "D-023"
 date = "2026-12-17"
 status = "proposed"
 title = "The open area"
+amended_by = ["D-064", "D-065"]
+amendment_note = "D-064 proposes dropping the Capture bar, and D-065 giving the bar to Master."
 what = "A capture bar under either thumb, undo above it, the Orchid's eight chord types (tap to set, hold to use while held), a clicky voicing roller, and a 44 mm morph wheel that also senses pressing down."
 owner_quote = "the easily accessed cord voicing and type of cord setting similar but better than Oregon has that it should fit when that little like empty area where we have on the design so far is being set by the right hand"
 supersedes = "a touch strip for voicing (working draft)"
@@ -949,8 +1008,9 @@ supersedes = "a touch strip for voicing (working draft)"
 [[decisions]]
 id = "D-024"
 date = "2026-12-17"
-status = "proposed"
+status = "superseded"
 title = "Seven tracks and their colours"
+superseded_by = ["D-060"]
 what = "Drums, Bass, Chords, Lead, Pad, Mic, Line; Master white; red while capturing; grey when muted."
 note = "Six come from the owner's performance description (R-09, R-10, R-12, R-13); Pad is Claude's guess (Q-12)."
 
@@ -1484,6 +1544,8 @@ id = "D-046"
 date = "2026-12-19"
 status = "proposed"
 title = "What Capture takes"
+amended_by = ["D-064"]
+amendment_note = "D-064 proposes that a click on an empty slot keeps the last pass, by this rule."
 found = "open_area.capture says only that Capture 'loops what both rows just played into their tracks, starting on the bar'. How many bars, from where, and what becomes of a phrase five bars long are not written down. No hardware read makes capture after the fact the only way to record: Ableton's Move and Push catch notes just played, never sound, and keep a record button (S-49). They also have to guess the tempo, which this instrument need not: its clock is already running."
 what = "The clock runs from the first tempo taps on, and the bar lights show it (D-021). The owner plays a part round until it sits (R-23), so Capture keeps the last pass, not the first. A phrase starts with the first note played after two silent bars, or after the last capture. While it goes round, the instrument finds its length: the shortest of 1, 2, 4, 8 or 16 bars at which what is played comes round again, or, if nothing repeats yet, the longest whole run the phrase fills, never longer than the loop (D-014). The bar lights glow dim red over the last full pass of that length, and the red moves forward each time round, so whenever the part sits, a press takes the pass just played. Holding Capture and turning the wheel steps back a pass at a time, for when the one before was the one, and forward again; the red bars follow (D-034's rule). The capture goes into every track the keys played in that pass. Undo takes it back (D-023). The length rule is a first rule, to be tried in the plugin (D-026)."
 human = "Go round until it sits, then press: the pass just played is the loop. Nothing is armed beforehand and nothing is counted in. If the pass before was better, hold Capture and turn back one. The red bars are the instrument saying what it heard as the phrase."
@@ -1504,6 +1566,8 @@ id = "D-047"
 date = "2026-12-19"
 status = "proposed"
 title = "Click an empty track to fill it"
+amended_by = ["D-064"]
+amendment_note = "D-064 folds this into one rule with D-046 for free slots."
 found = "Three things the owner asked for have no control at revision 8: a ready-made beat (R-13), an automatic bass (R-12), and a loop of the voice or of the line input (R-09, R-10 and the performance behind them); open_area.capture takes the keys only. A track's click mutes it on the next bar (D-016), which means nothing while the track is empty. Walked through the design, four steps of the owner's own performance cannot be done (research/2026-12-19-audit/3-experience.md)."
 what = "A click on an empty track's knob fills it, on the next bar. Drums: its beat starts, the owner's own from the laptop editor or the default (R-13). Bass: an automatic bass starts and follows the chords in the Chords loop, whether Chords is heard or muted (R-12). Mic and Line: the phrase just sung or played loops, taken by D-046's rule from sound the instrument always remembers. Chords, Lead and Pad: as Capture, for that track alone. Once a track holds something its click mutes and unmutes it as before; on Mic and Line the click mutes the loop, and the live voice or guitar is turned down with the knob. Hold a track and press Undo to empty it. As a first answer to which beat: while Drums is held the eight chord keys choose among eight beats, and while Bass is held among eight ways for the bass to move. Playing a beat or a bass line in on the keys stays as it is (D-017) and replaces what the click started."
 human = "Chords looping, one trip to the hood: click Drums, click Bass, and there is a band. Sing a line, click Mic, and it is in the loop. The keys never had to be handed over, so the hands go back to what they were playing."
@@ -1574,6 +1638,8 @@ id = "D-051"
 date = "2026-12-19"
 status = "proposed"
 title = "The key from keyboard switches"
+amended_by = ["D-060"]
+amendment_note = "the owner's R-26 asks for the most comfortable compact key that is cheap to make; they half agree with staying close to familiar mini keys. This key's face is already near mini size (an octave 147 mm)."
 would_replace = ["D-004", "D-010", "D-011", "D-044", "D-045"]
 found = "Every keyboard that reads its keys 8,000 times a second today does it with a magnet in the key and a sensor on the board (S-42). The switches are made by the million: one low-profile kind has 3.5 mm of travel, a 30 g spring, a firing point that can be set anywhere in the travel and moved while playing, and a rating of 100 million presses; a whole keyboard built on it is 12.8 mm tall at its front edge. D-004's level key needs 90,000 to 175,000 dollars of tools (Claude's estimate) and holds three unproven things: its motion (HP-1), its feel (HP-2) and a coil read at this speed (D-011). The first key idea of 2026-12-16 was turned down for its typing-shaped keys, not for its magnets."
 what = "Keep the caps exactly as they are: piano-shaped, 21 mm pitch, 50 mm long, black keys 8.5 mm wide, lines of light (D-006, D-007, D-008, D-012). Under each cap put a low-profile magnetic key switch in a steel plate, read by a sensor on the board. Each white cap gets a greased wire stabiliser along its length, so it sinks level wherever it is pressed; the short black caps need none. The spring's weight is chosen on a bench from what switch makers sell, 30 to 60 g. A soft pad under each stem gives D-010's floor, read as pressure by the same sensor."
@@ -1593,6 +1659,7 @@ id = "D-052"
 date = "2026-12-19"
 status = "proposed"
 title = "The wheel ticks"
+owner_said = "Asked about the wheel on 2026-12-21, the owner left its feel to Claude: \"whatever feels good and works for the user and the use case.\" Ticks stay Claude's call, proposed, until the wheel is felt."
 would_replace = ["D-035"]
 found = "D-035's motor, sensor and wheel stand 17 to 21 mm tall in a body 14 mm tall (HP-5). Nothing sold gives motor-made clicks in 14 mm: the nearest are a research motor with its coils in the circuit board, and a brake 24 mm tall (2026-12-19 key research). The motor is also the least sure price in the parts list."
 what = "Under the wheel, a small tapper of the kind in phones and in Microsoft's Surface Dial (S-51) gives one tick a step: a firm tick a fifth under Key; a lighter one under Voicing, doubled at root position; one a beat a minute under Master; one a sound under a track. Morphing stays smooth and silent. The wheel's press is read by a sprung gap and a magnetic sensor. If a flat motor that fits is found later, D-035 can come back and nothing else changes."
@@ -1626,8 +1693,10 @@ alternatives = [
 [[decisions]]
 id = "D-054"
 date = "2026-12-19"
-status = "proposed"
+status = "owner"
 title = "A body of metal and glass, and its character"
+owner_quote = "sounds like it would look cool as hell"
+owner_yes = "2026-12-22: the owner's yes covers the body: the extruded aluminium, the board as the face under smoked acrylic, the end cheeks. The six touches, (a) to (f), each still wait for their own yes."
 found = "The spec gives the body's sizes and no material. R-16 asks for the best of the Orchid and of the Rotation Station made new, R-21 for high quality at the lowest cost, R-22 for a little groovy, a little rock-n-roll and a little psychedelic; nothing had been checked against R-22. One reviewer calls the Orchid's build cheap and plasticky for its price (S-41); a bare circuit board alone is reviewed as toy-like (S-48), and it is a thick clear cover over it that changes that (Claude's reading). The body's cross-section is the same from end to end."
 what = "The body is one aluminium extrusion: floor, front lip, the step under the back row, the hood's back and its sloped face, cut to 266 mm, machined for the screen, knobs, bar lights and sockets, and anodised black. The face over the keys' board and the open area is 4 mm smoked cast acrylic, laser-cut, its legends printed on its back; the circuit board under it is the picture, black, with its gold drawn as art. Two end cheeks of 7 mm cast acrylic close the ends. Then six touches, each to be taken or left on its own: (a) the cheeks in one fluorescent colour, whose cut edges glow with no light of their own; (b) gold op-art in the board, rings round the wheel and a sunburst behind the knobs, kept off the keys' coils; (c) pale sharps on dark naturals, as the Vox Continental reversed its keys; (d) a red jewel lens closing the line of bar lights, lit while capturing; (e) a strip of amplifier covering set into the hood's back, with the name in gold foil; (f) the tray anodised in one deep colour in place of black."
 human = "Cold metal under the palms, a sharp front edge, glass over a lit board. From across a room: a black slab with a line of light, two glowing ends and a red jewel."
@@ -1723,6 +1792,96 @@ alternatives = [
   "The back row's top eight keys on Lead from the start: a tune has its own sound, in very few keys.",
   "Always wake blank: nothing to remember, and last night's idea is gone.",
 ]
+
+[[decisions]]
+id = "D-060"
+date = "2026-12-22"
+status = "owner"
+title = "Eight tracks that hold anything"
+owner_quote = "the 8 hood knobs should be 8 tracks that can be whatever the user wants them to be"
+what = "The eight hood knobs are eight track slots with no fixed parts (R-24). A part goes into any slot, in any order: chords into knob 3, then drums into knob 1, then eight bars of guitar into knob 4. Each loop keeps its own length, 4, 8 or 16 bars, and all go round on one clock, a short loop several times under a long one. Each knob's ring times its loop as it goes round, as Ableton's pie timers do."
+human = "Find a sound, play, put it in any free knob. Nothing has to be told which track it is first."
+production_power = "Arrangement: a set built in any order, from loops of different lengths that stay together."
+cost = "Nothing in parts. The rings already have 15 lights each (D-015)."
+elegance = "Eight knobs, all alike."
+note = "Replaces D-024's seven named tracks. Where Master goes (D-065), what a slot's colour is (Q-22) and how a part gets into a slot (D-064) are still proposals or questions. The drawings still show the seven named tracks."
+
+[[decisions]]
+id = "D-061"
+date = "2026-12-22"
+status = "owner"
+title = "Any track is the sound engine or a sampler"
+owner_quote = "yeah I should be able to have a track either play from the sound engine or be a sampler... Maybe one day I wake up and want to have a session that's all just sampling/looping/creative effecting..."
+what = "Any slot can play from Sonido's engines or be a sampler, and a whole session can be sampling, looping and effects (R-25)."
+production_power = "Sampling."
+cost = "Software. Sonido has no sampler instrument yet (HP-10)."
+hard_problem = "HP-10"
+
+[[decisions]]
+id = "D-062"
+date = "2026-12-22"
+status = "proposed"
+title = "A loop whose chords change while it plays"
+owner_quote = "I totally agree with you."
+note = "The owner agreed with this direction on 2026-12-22. How it works is Claude's proposal, not yet heard by anyone."
+what = "The instrument always knows the key, the chord and the bar, so each looped part remembers its place in the chord, not its exact notes. Build 16 bars once, then play a new progression, and the bass and the melody go with it: a verse and a chorus with no song mode. The wheel moves between two chords: hold the next chord and turn, and the notes change one at a time, so it can stop partway (C to E passes E minor), and the staff writes each step. Sonido's theory crate already works out smallest moves between chords. The circle shows where the chords went, and the keys that stay lit are the notes the two chords share."
+human = "Change where the song goes without stopping it or recording it again."
+production_power = "Arrangement."
+cost = "Software."
+hard_problem = "HP-11"
+alternatives = [
+  "Loops keep their notes, as in every looper: simpler, and a new progression means playing every part again.",
+  "Scenes saved beforehand: the arranger the owner ruled out on 2026-12-16.",
+]
+
+[[decisions]]
+id = "D-063"
+date = "2026-12-22"
+status = "proposed"
+title = "The room"
+what = "An effect that makes drums, voice and guitar ring in whatever chord is sounding, from one knob. It replaces Pad's guessed job. With free slots (D-060) it would be something a slot can hold rather than a fixed knob. Sonido's Harmonic Habitat is close, but it guesses the pitch from its input and would have to be told the chord."
+production_power = "Sound."
+cost = "Software."
+
+[[decisions]]
+id = "D-064"
+date = "2026-12-22"
+status = "proposed"
+title = "Play first, then click an empty knob"
+what = "Play until it sits, then click any empty knob: the last pass loops there, by D-046's rule. No Capture bar. If nothing has been played, a click on an empty knob starts a part from the sound in hand: a drum sound brings its beat, a bass sound follows the chords (D-047)."
+human = "One move for every part, and the keys never have to be handed to a track first."
+cost = "Nothing: one control fewer."
+elegance = "The knob a part lives in is the knob that made it."
+hard_problem = "HP-8"
+alternatives = ["D-046 and D-047 as they stand, with a Capture bar for the keys."]
+
+[[decisions]]
+id = "D-065"
+date = "2026-12-22"
+status = "proposed"
+title = "Master on the long thumb bar"
+what = "With knob 8 a track (D-060), tempo, start and volume move to the long bar under the thumb that was Capture (D-023)."
+worry = "A thumb resting on the bar mid-set must never stop the band or jump the volume. How the bar does each job is not worked out."
+cost = "Nothing: the bar is there."
+alternatives = ["Master stays a ninth knob, which the hood has no room for (Q-21).", "Master under a hold of any knob."]
+
+[[decisions]]
+id = "D-066"
+date = "2026-12-22"
+status = "proposed"
+title = "A loop across the keys"
+what = "Hold the knob of a sound loop and touch a key: the loop is cut up across the keys from there. This is the audit's row that plays your voice (Q-18), and how a slot becomes a sampler to play (D-061)."
+production_power = "Sampling."
+cost = "Software."
+hard_problem = "HP-10"
+
+[[decisions]]
+id = "D-067"
+date = "2026-12-22"
+status = "proposed"
+title = "A muted loop keeps its place"
+what = "A muted loop keeps going round silently, so when it comes back it is where it would have been. Not yet put to the owner."
+cost = "Nothing."
 
 # --------------------------------------------------------------------------------------
 # Sources. Web pages were read through a summarising page reader; check a figure at its

@@ -4,6 +4,8 @@ The owner asked for it in these words (R-37):
 
 > Explain to me the possibility space of the UX between jamming with this thing alone or with others, it being the ultimate songwriter's tool, it being the ultimate music teacher, it being the ultimate standalone hardware production tool, it being the coolest and most fun little magical music organ synth / grooveboxv / sampler / writing / performance tool ever! Be ambitious.
 
+**The owner's reply, the same day (R-38):** no microphone of its own, no part that carries on by itself, no surprises and no AI. So these lines below are out: "Stop, and it carries on", "It answers back", "Touch conducts the band", "It follows people" by ear, "Guitar first", the microphone built in, and rule 2 as written: the instrument may read what is played, and never guess what was meant. What followed is in `2026-12-24-sessions-and-metres/`.
+
 This is a map, not a design. Claude wrote it from the spec, the audit of 2026-12-19 and the owner's words, with no new reading and no agents. Nothing in it has been tried, and nothing in it is decided. Where an idea is already a proposal, its number is given. Ideas marked **new** are in no decision yet.
 
 ## The spine: eight seats

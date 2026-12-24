@@ -11,6 +11,8 @@ So: the little finger on the front row, which the owner calls the bass; the othe
 - **D-080** had the right hand rest on the wheel and the eight "for a whole song". The owner's right hand plays, as D-002, the owner's own decision, said from the start. The wheel and the eight still lie under that hand, within 40 mm of its keys (Claude's sums).
 - **D-079** had the instrument fill the inside of the chord. The owner may play the third and fifth themselves, so filling is one case and not the rule.
 
+**The owner's later reply (R-38, the same day):** a part that carries on when the hands stop is refused, and so is anything that guesses. The border that moves with the left hand is such a guess; a border set by touch (D-017) is what remains. See `../2026-12-24-sessions-and-metres/`.
+
 ## The direction proposed in reply
 
 Not a decision. Nothing here is in the design sections, and the owner had not reacted when this was written.

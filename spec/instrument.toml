@@ -22,7 +22,7 @@
 #   ("cord" is chord, "base" is bass).
 
 schema = "instrument-spec/1"
-revision = 17
+revision = 18
 updated = "2026-12-24"
 name = "untitled"
 summary = """A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person \
@@ -310,6 +310,14 @@ text = "The experience is to be explored across five roles: jamming alone or wit
 quote = "Explain to me the possibility space of the UX between jamming with this thing alone or with others, it being the ultimate songwriter's tool, it being the ultimate music teacher, it being the ultimate standalone hardware production tool, it being the coolest and most fun little magical music organ synth / grooveboxv / sampler / writing / performance tool ever! Be ambitious."
 note = "Newer than R-06, which said it was not to be the whole production thing: the standalone production tool is now asked for by name. What still stands of R-06 is no arranger where a part is made and then saved. Jamming with others is named here for the first time. The map written in answer is research/2026-12-24-ux-possibility-space.md."
 
+[[requirements]]
+id = "R-38"
+date = "2026-12-24"
+status = "owner"
+text = "No microphone of its own. A part never carries on by itself when the hands stop. No surprises and no AI. Look at how Ableton's Session View does it, and ask whether the rings as pie timers and the 64-light strip are the best way, and what happens outside 4/4. Research other hardware against this spec, so the design leads in playing, songwriting, teaching theory, production and performance, is fun, and stays very profitable."
+quote = "No need for it's own mic. The whole \"stop playing a part and it carries on\" is bullshit. No surprises, no AI, look at how Ableton handles session view - remember how pie timers are built in to the knob rings? Remember the 64 beat light strip across the top? Is that all really the best way to manage this? B what if somebody wanted a different time signature then 4/4? Explore the possibility space and research other hardware in this realm and how it compares to our specs and let's truly ensure we are pioneering the playability and songwriting and music-theory teaching and production and performance of all hardware like this in the truly ultimate and fun design... And let's remain extremely profitable."
+note = "Said in answer to the map of 2026-12-24 (R-37). The research and the options are in research/2026-12-24-sessions-and-metres/, and D-093 and D-094 are proposed from them."
+
 # --------------------------------------------------------------------------------------
 # The design. Each table names the decision(s) it rests on.
 # --------------------------------------------------------------------------------------
@@ -434,7 +442,7 @@ list = [
 master = { name = "Master", colour = "#ffffff" }
 capturing_colour = "#ff3b30"
 muted_colour = "#8a8a94"
-pending = ["D-041", "D-062", "D-063", "D-064", "D-066", "D-067", "D-081", "D-082", "D-085"]   # proposed: colours; chords that change under the loop; the room; play then click a slot; a loop across the keys; a muted loop keeps its place; keeping and the rings; the sound in your hands; sections
+pending = ["D-041", "D-062", "D-063", "D-064", "D-066", "D-067", "D-081", "D-082", "D-085", "D-093"]   # proposed: colours; chords that change under the loop; the room; play then click a slot; a loop across the keys; a muted loop keeps its place; keeping and the rings; the sound in your hands; sections; Session View on the knobs and the eight
 loop_length_bars = 16            # default (D-014, owner); changeable under Master (Bars)
 
 [hood]
@@ -496,6 +504,7 @@ let_go = "back to the mix"
 status = "owner"
 decision = "D-021"
 current = "B"                    # the owner's choice (2026-12-17)
+pending = ["D-094"]              # proposed: 80 lights in an even row, so that the strip forms any metre
 lights = 64
 grouping = "16 groups of four, one per bar"
 bar_mark = "a small gap between bars"
@@ -527,7 +536,7 @@ daylight = "open (Q-08): standard IPS panels of this size give about 350 nits; b
 status = "proposed"
 decision = "D-023"
 grammar = "every control the same way: hold a thing, pick with the eight keys, turn the wheel (D-071)"
-pending = ["Q-23", "D-073", "D-074", "D-076", "D-079", "D-080", "D-083", "D-084"]   # where sound, key, tempo, volume and the rest live; proposed: a dark key keeps, a lit one brings back; finishing on it or in Ableton; chord types in two rows of four; the top note on the back row; the wheel and the eight alone
+pending = ["Q-23", "D-073", "D-074", "D-076", "D-079", "D-080", "D-083", "D-084", "D-093"]   # where sound, key, tempo, volume and the rest live; proposed: a dark key keeps, a lit one brings back; finishing on it or in Ableton; chord types in two rows of four; the top note on the back row; the wheel and the eight alone; clips and sections on the eight
 where = "front right, beside the front row, under the back row's right end"
 width = 105
 depth = 50
@@ -628,7 +637,7 @@ engineering_spec = "started: the design sections of this file; most of it propos
 decision_log = "started: [[decisions]] in this file"
 drawings = "started: drawings/, rendered from this file"
 spec_sheet = "started: spec/SHEET.md and spec/sheet.pdf, rendered from this file by tools/sheet.py"
-research_records = "started: research/, with the audit of 2026-12-19 in research/2026-12-19-audit/ and the 3D model in research/2026-12-22-model/, and the owner's hands and the direction proposed in answer in research/2026-12-24-hands/, with a map of the experience across five roles in research/2026-12-24-ux-possibility-space.md"
+research_records = "started: research/, with the audit of 2026-12-19 in research/2026-12-19-audit/ and the 3D model in research/2026-12-22-model/, and the owner's hands and the direction proposed in answer in research/2026-12-24-hands/, with a map of the experience across five roles in research/2026-12-24-ux-possibility-space.md, and the reading of other hardware on sessions and metres in research/2026-12-24-sessions-and-metres/"
 parts_list_with_costs = "started, twice: research/2026-12-19-audit/parts.md, three builds of revision 8; and research/2026-12-22-model/parts.md, the instrument as modelled, 79 lines at 1,000 and at 10,000. Both rendered by tools/parts.py. Most prices are Claude's estimates and none is a quote"
 cad = "started: a 3D model of the whole instrument, 343 bodies, in research/2026-12-22-model/ as source files and STEP. It follows D-079 to D-092, all proposed. Switches, sockets, cells and speakers are drawn from family drawings or from memory"
 electronics = "not started: a processor (D-057), a battery (D-058 or D-089) and the sockets (D-053) are proposed, with a power budget in Claude's sums; the boards' outlines are modelled (D-089); no schematic"
@@ -790,6 +799,7 @@ found = "2026-12-22: synth, sound and effect patches and rigs are made in Sonido
 id = "Q-11"
 question = "Time signatures other than 4/4 (R-13)."
 decides = "the bar indicator and the clock"
+found = "2026-12-24: of the hardware read, none shows bars and beats at a glance in any metre; each sets a number under a button or in a menu, and the loop stations fix it before recording (research/2026-12-24-sessions-and-metres/). D-094 proposes a strip of 80 even lights that forms the metre."
 
 [[open_questions]]
 id = "Q-12"
@@ -882,6 +892,8 @@ id = "Q-25"
 asked = "2026-12-24"
 question = "When that three-part thing finally sits, what do your hands do in the next ten seconds?"
 decides = "how a part passes from the hands to the instrument while both hands are on the keys: a click (D-081), a thumb on the wheel, the pedal, or letting go; and what the freed hands need next"
+answer = "Not by letting go: \"The whole \"stop playing a part and it carries on\" is bullshit.\" (R-38, 2026-12-24)"
+found = "A part passes to the instrument only by an act of the hand. D-093 proposes which: one click, at any time in the round after the good one."
 
 [[open_questions]]
 id = "Q-26"
@@ -1673,6 +1685,7 @@ id = "D-046"
 date = "2026-12-19"
 status = "proposed"
 title = "What Capture takes"
+owner_reply = "2026-12-24 (R-38): no surprises and no AI. Finding a phrase's length by listening is a guess, and is out. D-093 keeps a pass at a length the hand chose."
 amended_by = ["D-064"]
 amendment_note = "D-064 proposes that a click on an empty slot keeps the last pass, by this rule."
 found = "open_area.capture says only that Capture 'loops what both rows just played into their tracks, starting on the bar'. How many bars, from where, and what becomes of a phrase five bars long are not written down. No hardware read makes capture after the fact the only way to record: Ableton's Move and Push catch notes just played, never sound, and keep a record button (S-49). They also have to guess the tempo, which this instrument need not: its clock is already running."
@@ -2189,6 +2202,7 @@ id = "D-081"
 date = "2026-12-22"
 status = "proposed"
 title = "The ring is the whole loop, and red on it means a click keeps what you just played"
+owner_reply = "2026-12-24 (R-38): the owner asks whether the rings and the strip are the best way to manage loops. The click stays; D-093 says exactly which bars it keeps, and D-094 shows them in red on the strip."
 would_replace = ["D-077", "D-078"]
 amends = ["D-015", "D-016", "D-046", "D-064", "D-067"]
 what = "Round each knob, sixteen windows in four groups of four, like the bar lights on the crest (D-021), and one thin ring hugging the knob. The windows always hold the whole loop, clockwise from the top: what has gone is bright, what is to come is dim. So a 16-bar loop shows a bar a window and a 4-bar loop a beat a window, and all of them come back to the top together. Four states: empty, dark. The sound in your hands (D-082), the thin ring alone. A loop playing, its windows. A loop muted, the thin ring bright and the windows very dim, so neither state rests on colour alone. When there is a pass worth keeping, red shows on the ring. Red means a click keeps it; no red means a click mutes or brings back. Kept on an empty knob, the pass loops there and the knob is that loop's level. Kept on a loop that is sounding, it goes on top. Kept on a loop that is muted, it takes its place. So a bad pass needs no undo: mute it, play it again, click. The older takes are lit on the eight while the knob is held (D-073)."
@@ -2227,6 +2241,7 @@ id = "D-083"
 date = "2026-12-22"
 status = "proposed"
 title = "The first loop sets the key and the tempo; one finger across two keys changes them"
+owner_reply = "2026-12-24 (R-38): no surprises and no AI, so the first loop does not set the key or the tempo by ear. The two holds stand as proposed, and D-094 adds the metre to the tempo's."
 would_replace = ["D-019"]
 amends = ["D-034", "D-043", "D-052"]
 found = "Both are set once or twice a song. Neither earns a button (R-33), and neither may be lost: a dial, taps or MIDI clock is the owner's (R-08)."
@@ -2399,6 +2414,37 @@ alternatives = [
   "Walnut ends: warmer, tougher in a drop, and no glow.",
   "Dark sharps with a line of light (D-012): quieter, and harder to find in the dark.",
 ]
+
+[[decisions]]
+id = "D-093"
+date = "2026-12-24"
+status = "proposed"
+title = "Session View, folded onto eight knobs and eight keys"
+would_replace = ["D-085"]
+amends = ["D-046", "D-064", "D-073", "D-081", "D-083", "D-084"]
+found = "The owner refused a part that carries on by itself, and any surprise or guess (R-38), and pointed at Ableton's Session View. Its manuals were read (S-61, S-62, S-63): a pie for each track, clips that start on the bar, scenes that move every track at once, and a new scene made by copying what is playing. Its Capture guesses the phrase and the tempo, but its Fixed Length keeps the last bars with no guess. D-085 spent a knob on every section."
+what = "A knob is a track and its ring is that track's pie (D-060, D-081). Nothing happens unless a hand asks, and what is asked lands on the next bar line, with the ring blinking until it does. Clips: hold a knob and the eight are its eight clips, read like a page, far row first. A lit key holds a loop and the bright one is playing. Press a lit key and it takes over on the next bar. Press a dark key and the next loop kept on that knob goes there. Sections: push the wheel in and hold, and the eight are eight sections, as Ableton's scenes are. Press a lit one and every track goes there on the next bar. Press a dark one and everything playing is copied there, with its mutes, and the band is in it with no change to the ear; then one part is played again, which is how a verse becomes a chorus. While either is held, the screen's middle shows the same two rows of four: a clip's length in bars, or the tracks a section holds. Keeping: an empty knob is turned to choose the sound (D-082), pushed and turned to choose the length, 1, 2, 4, 8 or 16 bars, and clicked to keep. A click keeps the last whole phrase of that length, counted from the top of the clock, and the strip shows those bars in red before the click (D-094). So the click may come at any time in the round after the good one, and the loop joins in step. On a clip that is sounding the pass goes on top; on a muted one it takes its place (D-081). The tempo is tapped, rolled or clocked (R-08) and the key is set by hand (D-083)."
+human = "Play it round until it sits (R-23), then click, any time in the next round. Sections are built the way Push builds them: copy what is playing to a dark key, then change one part."
+production_power = "Arrangement: 64 clips in eight sections, built and launched live, with no arranger to fill in (R-06)."
+cost = "Nothing in parts. The red on the strip is in D-094."
+elegance = "The owner's one rule does all of it: hold a thing, pick with the eight (D-071). The rings are Ableton's row of pies, and the eight are its rows of clips."
+note = "What it drops, by R-38: D-046's finding of a length by listening, D-083's first loop setting the key and the tempo, and a border that follows the hands. Not settled: whether a track with no clip in a section stops, as in Ableton, or plays on; how a loop is doubled (R-24); whether a section carries its own tempo and metre, as Ableton's can; one step of undo for a clip. The length starts at the owner's 16 bars (D-014) and stays where it was last put. Chord kinds cannot be chosen while a knob or the wheel is held. Nothing here has been tried."
+alternatives = ["D-085: each set of chords takes a knob, so eight knobs fill.", "Arm, then record, as every looper does (S-49): the take must be chosen before it is played, which is not how the owner plays (R-23).", "Ableton's Capture (S-61): it keeps after playing, but guesses which bars were meant.", "A grid of pads, as Push and the MPC have: a second surface and a larger instrument."]
+
+[[decisions]]
+id = "D-094"
+date = "2026-12-24"
+status = "proposed"
+title = "A strip that forms the metre"
+changes_owner_decision = "D-021 is the owner's: 64 lights in 16 fixed groups of four. This keeps that look in 4/4 and changes what lies under the face: 80 lights in an even row. It needs the owner's own yes."
+amends = ["D-021", "D-083"]
+found = "A bar that is not four beats long does not fit a group of four (Q-11, R-13). Of the hardware read, none shows bars and beats at a glance in any metre: Push sets a number under a held button, Move in a menu, the MPC in a field, and the RC-505mkII fixes it before recording (S-62, S-63, S-64, S-65)."
+what = "80 lights in one even row along the crest, 3 mm apart, where 64 stood in fixed groups. One light is a beat, and a light left dark is the bar line, so the groups are made by light and not by the mask. In 4/4 that is 16 groups of four, as the owner chose. In 3/4 it is 16 groups of three. In 5/4, six lights a bar, it shows 8 bars at a time. Metres counted in eighths light the first of each beat brighter: 6/8 is two threes, and 7/8 is two, two and three. Each light can also show red, for the bars a click will keep (D-093). The metre is chosen where the tempo is: one finger across Sus and Dim (D-083), then push the wheel in and roll. The strip re-forms as it turns, and the screen names the metre. The rings do not change with the metre: a ring is the whole loop, in four quarters. A loop keeps its length in beats if the metre changes under it, as Move's does (S-63)."
+human = "Bar and beat at a glance in any metre. The metre is something seen: threes look like threes."
+cost = "16 more white lights and 80 red ones, about 40 cents an instrument at 1,000 (Claude's estimate). The three drivers have the room: 832 of their 900 lights (Claude's sums, S-43). The holes in the mask change."
+elegance = "Under the smoked face an unlit light is not seen, so in 4/4 it looks as it does now."
+note = "Whether brightness alone marks the beats of 6/8 and 7/8 in daylight rests on HP-3. Whether each section has its own metre is open (D-093). Drawn in research/2026-12-24-sessions-and-metres/session-and-metres.png."
+alternatives = ["Keep 64 in fixed fours and light three of each four in 3/4: five and seven cannot be shown.", "96 lights in an even row, so that 5/4 shows 16 bars: 2.5 mm apart, and 32 more lights than this.", "16 lights, one a bar, with the beat as a pulse: the owner turned that down as option C of D-021.", "The metre on the screen only: nothing to read at a glance."]
 
 # --------------------------------------------------------------------------------------
 # Sources. Web pages were read through a summarising page reader; check a figure at its
@@ -2754,3 +2800,52 @@ what = "Makers' drawings behind the 3D model's sizes: Gateron's low-profile KS-3
 url = "https://gateron.com/u_file/2311/10/file/GATERONKS-33LowProfile20RedSwitchBlackBottomHousing-KS-33H10B050NN-Y24.pdf"
 also = ["https://gateron.com/u_file/2312/26/file/GATERONMagneticOrangeSwitch-KS-20TO10B050NW-Y64.pdf", "https://gateron.com/u_file/2311/22/file/GATERONLowProfilePlateMountedStabilizer2U-KS-57B210T.pdf", "https://www.neutrik.com/en/product/ncj6fa-h.pdf", "https://www.neutrik.com/en/product/nmj6hcd2.pdf", "https://www.farnell.com/cad/3625194.pdf"]
 note = "Read on 2026-12-22."
+
+[[sources]]
+id = "S-61"
+what = "Ableton Live 12 manual: a pie chart for each track with the loop's length in beats; clips that start on a global quantisation; Session Record; Capture MIDI, which finds the phrase and the tempo itself; Capture and Insert Scene; a tempo and a time signature for each scene"
+url = "https://www.ableton.com/en/live-manual/12/session-view/"
+also = ["https://www.ableton.com/en/live-manual/12/launching-clips/", "https://www.ableton.com/en/live-manual/12/recording-new-clips/"]
+note = "Read on 2026-12-24."
+
+[[sources]]
+id = "S-62"
+what = "Ableton Push 3 manual: Scene and Clip Workflow (New, Duplicate); Fixed Length with Phrase Sync, which also loops the last bars of a recording; Double Loop; Capture; the time signature under the held Metronome button; a waiting clip pulses"
+url = "https://www.ableton.com/en/push/manual/"
+note = "Read on 2026-12-24."
+
+[[sources]]
+id = "S-63"
+what = "Ableton Move manual and release notes: a loop of up to 16 bars shown a line a bar; Double Loop; Capture assumes the first note starts the clip and offers three tempo guesses; a time signature for the whole Set, in a menu, since version 2.1, with clips keeping their length in beats"
+url = "https://www.ableton.com/en/move/manual/"
+also = ["https://www.ableton.com/en/release-notes/move-1/", "https://www.ableton.com/en/move/all-new-features/"]
+note = "The manual was read on 2026-12-24; the release notes were seen in search results."
+
+[[sources]]
+id = "S-64"
+what = "Loop stations: the Singular Sound Aeros manual (tracks drawn as clocks and waveforms with a line for each beat and bar; six song parts; locked tracks; a tempo and a time signature needed for its quantised mode); Roland's support article on the Boss RC-505mkII (the beat is set for each memory before recording and cannot be changed afterward)"
+url = "https://singularsound.com/wp-content/uploads/2021/04/Aeros-Loop-Studio-Manual-Firmware-3.4.2-Printer-Friendly.pdf"
+also = ["https://support.roland.com/hc/en-us/articles/4410018953755-RC-505mkII-How-do-I-set-the-time-signature-for-recording"]
+note = "The Aeros manual was read on 2026-12-24. Roland's article was seen in search results; the page itself gave nothing to a plain reader."
+
+[[sources]]
+id = "S-65"
+what = "Time signatures on grooveboxes: Akai MPC 3.9 release notes (for each sequence and each clip); the Deluge (none of its own, by clip length); Novation Circuit Tracks (by pattern length); Elektron (by a track's length and scale); Teenage Engineering EP-133 (a section in its guide)"
+url = "https://cdn.inmusicbrands.com/Software/15JM26PSBC/MPC%203.9%20Release%20Notes.pdf"
+also = ["https://forums.synthstrom.com/discussion/comment/22850", "https://userguides.novationmusic.com/hc/en-gb/articles/25494476280850-Circuit-Tracks-hardware-overview", "https://manualshive.com/en/manual/elektron/syntakt/2386793?page=40", "https://teenage.engineering/guides/ep-133"]
+note = "The MPC notes were read on 2026-12-24. The rest were seen in search results; the EP-133 guide gave only its headings."
+
+[[sources]]
+id = "S-66"
+what = "Prices on 2026-12-24: the Orchid 649 dollars, sold out (its maker's page); Ableton Move 549, marked down from 648; Novation Circuit Tracks 399.99; Elektron Digitakt II 1,099; PopuPiano 279.99 on offer"
+url = "https://us.telepathicinstruments.com/products/orchid-orc-1"
+also = ["https://www.ableton.com/en/shop/move", "https://musiciansfriend.com/production-groove?N=25101", "https://www.musiciansfriend.com/elektron/new", "https://www.macworld.com/article/3283163/learning-piano-try-this-smart-midi-keyboard-that-shows-you-exactly-where-you-put-your-fingers-on-sale-for-280.html"]
+note = "The Orchid's page was read. The others were seen in search results, with no date on them."
+
+[[sources]]
+id = "S-67"
+what = "What music shops keep: about 30 to 40% of the price, by a shop-software maker and an old trade answer"
+url = "https://musicshop360.com/blog/gross-margin-by-product"
+also = ["https://jt30.com/usenet-articles/qanda/what-dealers-pay.html"]
+note = "Seen in search results on 2026-12-24, not opened. Anecdotal: no maker's accounts were found."
+

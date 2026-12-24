@@ -22,7 +22,7 @@
 #   ("cord" is chord, "base" is bass).
 
 schema = "instrument-spec/1"
-revision = 16
+revision = 17
 updated = "2026-12-24"
 name = "untitled"
 summary = """A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person \
@@ -301,6 +301,14 @@ text = "With the root under the little finger on the front row, the owner may pl
 quote = "Dude... I might put a root on the bass via pinky and then on the upper keyboard maybe play the 3rd and 5th of the chord and then maybe solo or melody with my right hand on the right side of the upper keyboard.. Like.. embrace the true possibility space of what this hardware could enable with all it's potential... Be ambitious."
 asked = "When the roots are down and you go looking for the top note, what do your hands do?"
 note = "The answer to Q-24, given after the owner saw D-079 to D-092. The owner calls the front row the bass and the back row the upper keyboard."
+
+[[requirements]]
+id = "R-37"
+date = "2026-12-24"
+status = "owner"
+text = "The experience is to be explored across five roles: jamming alone or with others; the ultimate songwriter's tool; the ultimate music teacher; the ultimate standalone hardware production tool; and the coolest, most fun little magical organ synth, groovebox, sampler, writing and performance tool."
+quote = "Explain to me the possibility space of the UX between jamming with this thing alone or with others, it being the ultimate songwriter's tool, it being the ultimate music teacher, it being the ultimate standalone hardware production tool, it being the coolest and most fun little magical music organ synth / grooveboxv / sampler / writing / performance tool ever! Be ambitious."
+note = "Newer than R-06, which said it was not to be the whole production thing: the standalone production tool is now asked for by name. What still stands of R-06 is no arranger where a part is made and then saved. Jamming with others is named here for the first time. The map written in answer is research/2026-12-24-ux-possibility-space.md."
 
 # --------------------------------------------------------------------------------------
 # The design. Each table names the decision(s) it rests on.
@@ -620,7 +628,7 @@ engineering_spec = "started: the design sections of this file; most of it propos
 decision_log = "started: [[decisions]] in this file"
 drawings = "started: drawings/, rendered from this file"
 spec_sheet = "started: spec/SHEET.md and spec/sheet.pdf, rendered from this file by tools/sheet.py"
-research_records = "started: research/, with the audit of 2026-12-19 in research/2026-12-19-audit/ and the 3D model in research/2026-12-22-model/, and the owner's hands and the direction proposed in answer in research/2026-12-24-hands/"
+research_records = "started: research/, with the audit of 2026-12-19 in research/2026-12-19-audit/ and the 3D model in research/2026-12-22-model/, and the owner's hands and the direction proposed in answer in research/2026-12-24-hands/, with a map of the experience across five roles in research/2026-12-24-ux-possibility-space.md"
 parts_list_with_costs = "started, twice: research/2026-12-19-audit/parts.md, three builds of revision 8; and research/2026-12-22-model/parts.md, the instrument as modelled, 79 lines at 1,000 and at 10,000. Both rendered by tools/parts.py. Most prices are Claude's estimates and none is a quote"
 cad = "started: a 3D model of the whole instrument, 343 bodies, in research/2026-12-22-model/ as source files and STEP. It follows D-079 to D-092, all proposed. Switches, sockets, cells and speakers are drawn from family drawings or from memory"
 electronics = "not started: a processor (D-057), a battery (D-058 or D-089) and the sockets (D-053) are proposed, with a power budget in Claude's sums; the boards' outlines are modelled (D-089); no schematic"
@@ -874,6 +882,12 @@ id = "Q-25"
 asked = "2026-12-24"
 question = "When that three-part thing finally sits, what do your hands do in the next ten seconds?"
 decides = "how a part passes from the hands to the instrument while both hands are on the keys: a click (D-081), a thumb on the wheel, the pedal, or letting go; and what the freed hands need next"
+
+[[open_questions]]
+id = "Q-26"
+asked = "2026-12-24"
+question = "When you jam with other people, who is there and what are they playing?"
+decides = "how far the instrument reaches: sockets for friends, a second instrument, a microphone built in, a radio (research/2026-12-24-ux-possibility-space.md)"
 
 # --------------------------------------------------------------------------------------
 # Decision log. Newest decisions may supersede older ones; nothing is deleted.

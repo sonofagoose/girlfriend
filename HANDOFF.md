@@ -1,14 +1,20 @@
 # Hand-off
 
-For a session that has seen none of the work so far. Rewritten on 2026-12-22 at revision 14 of the spec, when the owner moved the work to a new session, and brought up to date the same day at revision 15. Wherever this page and the spec differ, the spec is right.
+For a session that has seen none of the work so far. Rewritten on 2026-12-22 at revision 14 of the spec, when the owner moved the work to a new session, and brought up to date at revision 15 that day and at revision 16 on 2026-12-24. Wherever this page and the spec differ, the spec is right.
 
 ## Start here
 
-The owner wants the ultimate version of this instrument. They refused two layouts of its face and asked for it to be designed again, as a whole (Q-23). On 2026-12-22 they then asked for the 3D model and the full product spec, once the parts, the design and the way it is played were worked out (R-34). That work is done and **waiting for the owner's reaction**: D-079 to D-092, all proposed, drawn whole and priced in `research/2026-12-22-model/`. Read that page and its picture, `how-it-plays.png`, before anything else.
+The owner wants the ultimate version of this instrument. They refused two layouts of its face and asked for it to be designed again, as a whole (Q-23). On 2026-12-22 they then asked for the 3D model and the full product spec, once the parts, the design and the way it is played were worked out (R-34). That work is done: D-079 to D-092, all proposed, drawn whole and priced in `research/2026-12-22-model/`.
 
-**The answer proposed.** You play the outside of the chord; it plays the inside. One left hand gives the root on the front row and the top note on the back row, and the instrument fills in the notes between (D-079). The right hand has one home: thumb on the wheel, fingers on the eight (D-080). Red on a knob's ring means a click keeps what was just played (D-081). The sound is found on an empty knob (D-082). The first loop sets the key and the tempo, and one finger across two chord keys changes them (D-083). Push the wheel for volume, stop and start (D-084). A new section is new chords (D-085). D-086 to D-092 are the hardware.
+**Where it stands (2026-12-24).** The owner saw it and answered with their hands, and a push (R-36):
 
-**If they like it,** move what they approve into the design sections as `owner`, redraw, and take the next hard thing: three keys on a bench (HP-1), or the keeping of a loop tried in the plugin. **If they don't,** the lesson below still holds, and their words come first. Ask Q-24 either way: when the roots are down and they go looking for the top note, what do their hands do?
+> Dude... I might put a root on the bass via pinky and then on the upper keyboard maybe play the 3rd and 5th of the chord and then maybe solo or melody with my right hand on the right side of the upper keyboard.. Like.. embrace the true possibility space of what this hardware could enable with all it's potential... Be ambitious.
+
+So D-079 and D-080 describe one way of playing, and the owner has several, with all ten fingers on keys. A wider direction went back the same day and **waits for their reaction**: play it like a piano, and it hears a band. It is in `research/2026-12-24-hands/README.md`, with a picture. It is not written as decisions: the owner wants a direction talked through first. The question on the table is Q-25: when that three-part thing finally sits, what do their hands do in the next ten seconds?
+
+**What was proposed on 2026-12-22.** You play the outside of the chord; it plays the inside. One left hand gives the root on the front row and the top note on the back row, and the instrument fills in the notes between (D-079). The right hand has one home: thumb on the wheel, fingers on the eight (D-080). Red on a knob's ring means a click keeps what was just played (D-081). The sound is found on an empty knob (D-082). The first loop sets the key and the tempo, and one finger across two chord keys changes them (D-083). Push the wheel for volume, stop and start (D-084). A new section is new chords (D-085). D-086 to D-092 are the hardware.
+
+**If the direction lands,** write it as proposed decisions, say what becomes of D-079 to D-085, and redo the model's playing pages. The hardware of D-086 to D-092 changes only if the back row grows. **If it doesn't,** their words come first, and the lesson below still holds.
 
 **What went wrong before.** Both refused layouts began with a list of functions and gave each one a control. The owner asked for the reverse, in these words:
 
@@ -25,6 +31,7 @@ Begin with two hands and a whole session, from finding a sound to walking off wi
 - **Talk before writing.** Propose a direction in a few short paragraphs, let the owner react, argue it once and well, then take their verdict. No full design until they say a direction makes their stomach flip. No idea has had those words yet; the best so far were "I totally agree with you" (D-062) and "Sounds good to me" (D-071).
 - **Say two things up front** about any direction: where the production power is (sampling, arrangement, sound), and how many hard problems it has. If the power is only accompaniment, it is the wrong direction. Count hardware only (R-28). The count today is three.
 - **The whole, not the part** (R-30). Show the whole face and both hands for every change.
+- **Design for a player.** All ten fingers on the keys is the owner's normal state (D-002, R-36). A design that parks a hand on the controls is too small.
 - **Ambition first.** Never shrink or steer the design because something is slow or hard to build. Keep figures honest and marked as estimates.
 - **Ask what their hands do,** one real question at a time. Not either-or questions: three in a row came back as "either". Never ask for a favourite chord, sound or progression to design from; they refused that, rightly.
 - **A picture helps.** They wanted to see the face before judging it. They said "Not yet" to a version to play in the browser.
@@ -43,7 +50,7 @@ The plan is the owner's (D-026): a free plugin with the same interface first, th
 
 ## Read in this order
 
-1. This page, then `research/2026-12-22-model/README.md` and `how-it-plays.png` beside it, then `research/2026-12-22-face/README.md`.
+1. This page, then `research/2026-12-24-hands/README.md`, then `research/2026-12-22-model/README.md` and `how-it-plays.png` beside it, then `research/2026-12-22-face/README.md`.
 2. `spec/SHEET.md`, or `spec/sheet.pdf` to print: the whole design, every line marked as the owner's, proposed, open or refused.
 3. `spec/instrument.toml`: the source of truth. Read the requirements closely: they are in the owner's own words.
 4. `drawings/*.png`. The face and the hood's states still show the refused hold keys (D-072), marked as refused. The other drawings still show seven named tracks and Master on knob 8.
@@ -65,7 +72,7 @@ Of the spec's 92 decisions the owner has made 19; 67 are proposed, 4 superseded 
 - patches made in Sonido's web editor and loaded onto it (D-068);
 - one rule for every control: hold a thing, pick with the eight, turn the wheel (D-071; the grammar only).
 
-The requirements, R-01 to R-35, are the owner's too.
+The requirements, R-01 to R-36, are the owner's too.
 
 ## What is not
 
@@ -82,7 +89,7 @@ Everything else is Claude's proposal, waiting on the owner, or open. The newest,
 - **The key lights** (D-012, D-013), the screen's layout and holds (D-028, D-029, D-033, D-034, D-036, D-037, D-040), rich chords (D-039), the colours (D-041).
 - **The electronics:** an RK3566 that sleeps and never switches off (D-057), two cells in the hood (D-058) or a flat battery under the back row (D-089), the back panel (D-053).
 
-Of the spec's 24 questions, 4 are answered and 20 are open. The ones that change the design most: what the hands do when they look for the top note (Q-24), how often a melody runs past one octave (Q-05, asked twice), and whether it plays aloud or into headphones (Q-01). Q-21, Q-22 and Q-23 have proposed answers.
+Of the spec's 25 questions, 5 are answered and 20 are open. The ones that change the design most: what the hands do once a three-part take sits (Q-25), how often a melody runs past one octave (Q-05, asked twice), and whether it plays aloud or into headphones (Q-01). Q-21, Q-22 and Q-23 have proposed answers.
 
 **Three hard problems, all hardware:** the key's motion (HP-1), its feel (HP-2), and lights readable under the hands in daylight (HP-3). HP-4 to HP-7 count only if an option that causes them is taken. HP-8 to HP-12 are software: judged by ear and hand, not counted (R-28).
 
@@ -113,7 +120,7 @@ The 14 proposals: what Capture takes (D-046); a click on an empty track fills it
 
 - **Three tests would settle more than any further paper**: a tray of real magnetic key switches (D-051); Sonido's worst case timed on a cheap RK3566 board (D-057); and keeping a part by clicking a knob, tried in the plugin (D-046, D-064, D-026). For the face, a print at real size costs a sheet of paper (`research/2026-12-22-face/real-size-print.pdf`).
 - **The parts lists are data.** Change `parts.toml` in `research/2026-12-22-model/` (the instrument as modelled) or `research/2026-12-19-audit/` (the audit's three builds) and run `python3 tools/parts.py`; it works out every sum. `python3 tools/parts.py --check` fails if either `parts.md` is stale.
-- **Rendering.** Revision 15 was rendered with Playwright and its Chromium, and every label fitted its room. The sessions from 2026-12-19 up to revision 14 had no browser, so their pictures were checked only by eye.
+- **Rendering.** Revisions 15 and 16 were rendered with Playwright and its Chromium, and every label fitted its room. The sessions from 2026-12-19 up to revision 14 had no browser, so their pictures were checked only by eye.
 - **No subagents.** On 2026-12-22 the owner asked for no more of them on this work. It holds until they ask for them again, whatever `CLAUDE.md` says about research.
 - **The eight slots in the drawings** come from `drawings/slots.js`: what each slot holds, its loop length, and the pie each ring shows at a given bar. The spec's `[tracks]` list still names seven fixed tracks; its `redraw` row says so.
 - **What the audit could not do**: get a single quote; read a price for the processor; find a page on Negative's Rotation Station; time Sonido on any chip; feel a key.

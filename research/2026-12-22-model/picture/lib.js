@@ -25,10 +25,10 @@ const BASE_CSS = `${dv.CSS}
   h3 { font: 700 38px/1.1 'Inter Display', Inter, sans-serif; letter-spacing: -0.4px; margin: 0; } p { margin: 0; color: #cfc9bd; } svg { display: block; }`;
 async function shoot(name, body, css = '') {
   const html = `<!doctype html><html><head><meta charset="utf-8"><style>${BASE_CSS}${css}</style></head><body><svg width="0" height="0" style="position:absolute"><defs>${dv.DEFS}</defs></svg>${body}</body></html>`;
-  const out = path.join(__dirname, '..', name);
+  const out = path.isAbsolute(name) ? name : path.join(__dirname, '..', name);
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1000, height: 1400 }, deviceScaleFactor: Number(process.env.DSF || 1) });
   await p.setContent(html); await p.waitForTimeout(300);
   const over = await dv.checkFit(p); if (over.length) console.log('OVERFLOW', over);
-  await p.screenshot({ path: `${out}.png`, fullPage: true }); console.log(name, await p.evaluate(() => document.body.scrollHeight)); await b.close();
+  await p.screenshot({ path: `${out}.png`, fullPage: true }); console.log(path.basename(name), await p.evaluate(() => document.body.scrollHeight)); await b.close();
 }
 module.exports = { tag, pill, turn, light, shoot, IN_G };

@@ -1,6 +1,6 @@
 # The instrument: specification
 
-Revision 24, 2026-12-25. It has no name yet (Q-13). Rendered from `spec/instrument.toml`; do not edit this page. One file holds the design, its parts and its prices. Every page and picture is made from it, and a check fails when anything disagrees with it.
+Revision 25, 2026-12-25. It has no name yet (Q-13). Rendered from `spec/instrument.toml`; do not edit this page. One file holds the design, its parts and its prices. Every page and picture is made from it, and a check fails when anything disagrees with it.
 
 A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person builds a looping band live, plays over it, and can walk away to play guitar while it runs. It runs Sonido, the owner's own audio engine in Rust, and shows the harmony as it is played.
 
@@ -32,7 +32,7 @@ A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on w
 | Key to sound | 3.4 ms (Claude's sums) |
 | Battery | 25 Wh, about 5.6 hours of playing, 2.6 flat out (Claude's sums) |
 | Cost, landed in the United States | $275 each from a run of 1,000; $218 from 10,000 (Claude's sums) |
-| Price | $799, sold direct, on its own page (proposed, D-101) |
+| Price | $799, sold direct, on its own page. Proposed: D-101 |
 
 ![The face from above, to scale](../drawings/face.png)
 
@@ -42,7 +42,7 @@ How it plays and looks, where the owner has not decided yet. The drawings and th
 
 |  | What | Why | What it costs to make | Also weighed |
 |---|---|---|---|---|
-| D-033 | The screen's picture: two equal rings round the border, and the rest for the chord's name and the staff | The middle is as large as the two rings allow, and the names stay readable from 40 cm. | nothing: it is software |  |
+| D-033 | The screen's picture: two equal rings round the border, and the rest for the chord's name and the staff | The middle is as large as the two rings allow, and the names stay readable from 40 cm. Every chord turns the cell of its root white, a suspended or a diminished one too. | nothing: it is software |  |
 | D-036 | Each note stands on the staff of its own pitch | A low note played by the right hand is still a low note. Middle C is on the top staff. | nothing: it is software | Each hand on its own staff: the instrument cannot see hands, and one hand holds both rows (R-36). |
 | D-039 | Each of the eight adds the same interval every time, and keys pressed together stack | Each key adds the same interval on every note, in a key or out of one, so the hand learns one thing. | nothing: it is software | A label for every chord: a menu. |
 | D-041 | One colour for each kind of sound; white is now, red is what a click will keep | One meaning for each colour across the face. Bass's yellow is close to the screen's yellow for the fifth chord (2.6 in CIEDE2000, where under 5 reads as one at a glance). T-4 tries aqua for bass beside it. | nothing: the lights are there |  |
@@ -79,7 +79,7 @@ How it plays and looks, where the owner has not decided yet. The drawings and th
 
 ## The body
 
-*Decided: D-003, D-054, D-087*
+*The owner's: D-003, D-054. Decided: D-087*
 
 |  |  |
 |---|---|
@@ -135,12 +135,13 @@ x is measured from the middle, y from the front of the metal.
 | Back row: sharps | -107.04, -81.96, -45.06, -21, 3.06, 39.96, 65.04, 101.94 | switches 91.5 |
 | Wheel, 40 mm across | 42.5 | 29 |
 | Its deck, 42.5 × 49 mm, printed PUSH + TURN VOLUME and PUSH STOP | 42.5 | 29 |
-| The eight, near row: Maj, Min, Sus, Dim | 72.125, 87.375, 102.625, 117.875 | 16.5 |
+| The eight, each 14.25 × 24 mm, near row: Maj, Min, Sus, Dim | 72.125, 87.375, 102.625, 117.875 | 16.5 |
 | The eight, far row: M7, 7, 9, 6 | 72.125, 87.375, 102.625, 117.875 | 41.5 |
-| Each of the eight, 14.25 × 24 mm; marked on the front lip: KEY under Maj and Min, TEMPO under Sus and Dim |  |  |
 | Knobs 1 to 8, 16 mm across | -113.45, -88.35, -63.25, -38.15, 38.15, 63.25, 88.35, 113.45 | 23.7 up the hood |
 | Screen's window, 49.4 × 37 mm | 0 | 23.7 up the hood |
 | Strip, 80 lights in one even row | -119.475 to 119.475 | 43.4 up the hood |
+
+Marked on the front lip: KEY under Maj and Min, TEMPO under Sus and Dim.
 
 ### Heights, above the metal's underside, keys up
 
@@ -152,17 +153,15 @@ x is measured from the middle, y from the front of the metal.
 | Back sharps | 31.4 |
 | Hood's front edge | 29.2 |
 
-Two rows alike: 12 keys in front, C3 to B3, and 20 behind, C4 to G5.
-
 ## The keys
 
-*Decided: D-001, D-005, D-006, D-007, D-008, D-009, D-086, D-088*
+*The owner's: D-001, D-005, D-006. Decided: D-007, D-008, D-009, D-086, D-088*
 
 |  |  |
 |---|---|
-| Key length, front to back | 50 mm |
+| Key length, front to back, with its gap | 50 mm |
 | White keys, centre to centre | 21 mm |
-| White key's front | 20.3 mm wide |
+| White key's top, without the gaps | 20.3 × 49 mm |
 | Sharp | 8.5 × 24.5 mm |
 | Sharps stand above the white keys by | 6.5 mm |
 | The back row stands higher by | 8 mm |
@@ -177,7 +176,7 @@ Two rows alike: 12 keys in front, C3 to B3, and 20 behind, C4 to G5.
 
 ## The eight
 
-*Proposed: D-080, D-039*
+*The owner's: D-080. Proposed: D-039*
 
 |  |  |
 |---|---|
@@ -202,14 +201,14 @@ Two rows alike: 12 keys in front, C3 to B3, and 20 behind, C4 to G5.
 
 ## The knobs
 
-*Decided: D-060, D-091*
+*The owner's: D-060. Decided: D-091*
 
 |  |  |
 |---|---|
 | What it is | lead-free brass, one piece, finely grooved, with stiff grease in a milky bearing; turns for ever and clicks 0.3 mm |
 | How it is read | a ring magnet on the knob's foot and two sensors under the light board; nothing touches, so nothing wears |
 | Its ring | sixteen windows in four groups of four, and one thin ring hugging the knob |
-| The ring, from the knob's centre | 10, 12.3 mm |
+| The ring's inner and outer edge, from the knob's centre | 10, 12.3 mm |
 | Lights in each | 20 |
 
 ## The wheel
@@ -273,6 +272,7 @@ Two rows alike: 12 keys in front, C3 to B3, and 20 behind, C4 to G5.
 | At rest | the chord's name over a double staff with the key signature, its Roman numeral between the staves, and the notes sounding now, each on the staff of its pitch |
 | While something is held | that thing instead: a track's eight clips, the eight sections, the key, the tempo or the metre; a knob's name and value while it turns |
 | Naming a chord | a chord is named once no new note has come for about 60 ms (Claude's estimate); fewer than three notes are named as notes |
+| In the rings | the chord sounding turns one cell white: its root's, on the inner ring if its third is minor and on the outer ring if not. So a suspended or a diminished chord has a cell too |
 
 ### The picture's sizes
 
@@ -283,10 +283,10 @@ Two rows alike: 12 keys in front, C3 to B3, and 20 behind, C4 to G5.
 | Keys on each side | 3 |
 | Clockwise from the top left | F; C; G; D; A; E; B; F♯; D♭; A♭; E♭; B♭ |
 | Outer and inner ring, top and bottom | 3.05, 3.05 mm |
-| At the sides, thicker by | 1.8 |
+| Both rings at the sides, against top and bottom | 1.8 times as thick |
 | Line between two keys | 0.35 mm |
 | Room round a name | 0.25 mm |
-| The m of a minor, against its letter | 0.7 |
+| The m of a minor, against its letter | 0.7 times as tall |
 | Between two lines of the staff | 1.53 mm |
 
 |  |  |
@@ -309,7 +309,6 @@ Two rows alike: 12 keys in front, C3 to B3, and 20 behind, C4 to G5.
 | The chord IV of the key | `#fc7e84` |
 | The chord V of the key | `#fcd25a` |
 | The chord vi of the key | `#fcbaa2` |
-| The chord vii° of the key | `#fcd2c6` |
 
 ## Drawings
 
@@ -348,7 +347,7 @@ Cut through in two places. The colours only tell the pieces apart, and the numbe
 
 ## How it plays
 
-*Proposed: D-002, D-018, D-071, D-047, D-048, D-066, D-079, D-081, D-082, D-083, D-084, D-102*
+*The owner's: D-002, D-018, D-071. Proposed: D-047, D-048, D-066, D-079, D-081, D-082, D-083, D-084, D-102*
 
 |  |  |
 |---|---|
@@ -359,11 +358,11 @@ Cut through in two places. The colours only tell the pieces apart, and the numbe
 
 | Do this | It gives |  |
 |---|---|---|
-| Front row, with a kind of chord on | the root | Proposed, D-079 |
-| Back row, same hand | the top note; the instrument fills the notes between, close under the top so they hardly move, and lights them | Proposed, D-079 |
-| Play the third, the fifth or a tune yourself | exactly what you play; every note held on the chord's keys goes into the chord | Proposed, D-079 |
-| Hold a knob and touch a key | that sound takes the row from that key up, so a bass, chords and a solo each have keys of their own | Proposed, D-102 |
-| No kind of chord on | both rows are a plain keyboard (R-05, owner) | The owner's, D-001 |
+| Front row, with a kind of chord on | the root | Proposed: D-079 |
+| Back row, same hand | the top note; the instrument fills the notes between, close under the top so they hardly move, and lights them | Proposed: D-079 |
+| Play the third, the fifth or a tune yourself | exactly what you play; every note held on the chord's keys goes into the chord | Proposed: D-079 |
+| Hold a knob and touch a key | that sound takes the row from that key up, so a bass, chords and a solo each have keys of their own | Proposed: D-102 |
+| No kind of chord on | both rows are a plain keyboard (R-05, owner) | The owner's: D-001 |
 
 ![Both hands on the face, and what each thing does](../drawings/how-it-plays.png)
 
@@ -371,12 +370,12 @@ Cut through in two places. The colours only tell the pieces apart, and the numbe
 
 |  | Turn | Push in and turn | Click | Hold |  |
 |---|---|---|---|---|---|
-| **An empty knob** | try the sounds of that kind | the length to keep | keep the last full round of that length; with nothing played, start the sound's own part: a kit's beat, or a bass that follows the chords (D-047) | its eight clips on the eight; the wheel rolls through the kinds of sound; a key touched is where this sound starts (D-102) | Proposed, D-082 |
-| **A knob with a loop** | level | filter | mute, or bring back; keep, if a pass is waiting (red) | its eight clips on the eight; the other seven knobs shape its sound: Tone, Shape, Attack, Release, Space, Echo, Drive; the wheel changes its patch; a key touched is where this sound starts, and a recorded sound is cut up across the keys from there. Double click: hear it alone, until the next | Proposed, D-081, D-066 |
-| **The wheel** | morph the sound in your hands | output volume | stop on the next downbeat; push again before it to play on; push when stopped to start from the top | the eight sections on the eight | Proposed, D-084 |
-| **Maj and Min together, one finger (KEY)** | roll the wheel: the key walks the circle of fifths, a tick a step | push the wheel: major or minor | chords in the key, on or off | the screen shows the circle with the new key | Proposed, D-083 |
-| **Sus and Dim together, one finger (TEMPO)** | roll the wheel: beats a minute | push the wheel and roll: the metre (D-094, owner) | tap four times: the tempo | the other six are the feel: straight, swung, and the click | Proposed, D-083 |
-| **The pedal** |  |  | first switch: keep what was just played. Second switch: the next section |  | Proposed, D-048 |
+| **An empty knob** | try the sounds of that kind | the length to keep | keep the last full round of that length; with nothing played, start the sound's own part: a kit's beat, or a bass that follows the chords (D-047) | its eight clips on the eight; the wheel rolls through the kinds of sound; a key touched is where this sound starts (D-102) | Proposed: D-082 |
+| **A knob with a loop** | level | filter | mute, or bring back; keep, if a pass is waiting (red) | its eight clips on the eight; the other seven knobs shape its sound: Tone, Shape, Attack, Release, Space, Echo, Drive; the wheel changes its patch; a key touched is where this sound starts, and a recorded sound is cut up across the keys from there. Double click: hear it alone, until the next | Proposed: D-081, D-066 |
+| **The wheel** | morph the sound in your hands | output volume | stop on the next downbeat; push again before it to play on; push when stopped to start from the top | the eight sections on the eight | Proposed: D-084 |
+| **Maj and Min together, one finger (KEY)** | roll the wheel: the key walks the circle of fifths, a tick a step | push the wheel: major or minor | chords in the key, on or off | the screen shows the circle with the new key | Proposed: D-083 |
+| **Sus and Dim together, one finger (TEMPO)** | roll the wheel: beats a minute | push the wheel and roll: the metre (D-094, owner) | tap four times: the tempo | the other six are the feel: straight, swung, and the click | Proposed: D-083 |
+| **The pedal** |  |  | first switch: keep what was just played. Second switch: the next section |  | Proposed: D-048 |
 
 ## Tracks, clips and sections
 
@@ -1028,18 +1027,18 @@ What each one says is under the heading it names. Here is who decided it, why, a
 | D-007 | Sharps 8.5 mm wide, 6.5 mm above the naturals | Narrow and low, so a finger fits between two and a slide over them is easy. | A piano's 9.5 mm: at 21 mm a key the gaps get too tight. | The keys |
 | D-008 | White keys 21 mm apart | Between the two reduced sizes adult pianists already play. It is what lets two rows and the wheel fit in 262 mm. | 23.5 mm, a piano's: 290 mm wide, near the Orchid. 18 mm: cramps a big hand. | The keys |
 | D-009 | The back row stands 8 mm higher | The least that clears the front row's sharps, so one hand spans both rows. | Organ manuals, 60 mm apart: two hands' work. | The keys |
-| D-052 | A wheel with ticks and no motor | A motor would cost about 15 dollars and its own hard problem, to do what a tapper does for 65 cents. | A small motor inside the wheel. A clicking encoder: it could never be smooth for morphing. | The wheel |
+| D-052 | A wheel with ticks and no motor | A motor and its drive would cost about 10 dollars (Claude's estimate) and bring a hard problem of their own, to do what a tapper and its driver do for 1.42 dollars. | A small motor inside the wheel. A clicking encoder: it could never be smooth for morphing. | The wheel |
 | D-053 | What is on the back | A singer, a guitar, a room's speakers, headphones and another machine's clock, each with a full-size socket where a stage needs one. | 3.5 mm outputs, as the Orchid has: they fail on stage. Two microphone sockets: no room, and one person sings. A microphone socket with a latch: it stands taller than its hole, and every socket goes through the wall in one push. | Sound in and out. The back, from the left as seen from the front |
 | D-055 | Plain parts where the player never meets them | Lights with no chip in them, magnets in place of worn contacts, two transistors in place of a preamp chip. Each is as good to the hand and ear, and cheaper. | Lights with a chip in each: dearer, and they draw power while dark. | Reading the hands. Lights. Sound in and out |
 | D-057 | A processor that sleeps and never switches off | Everything is where it was, in two seconds. A bought computer module costs more, stands taller and cannot sleep. | Raspberry Pi's Compute Module 5: from 67.50 dollars, no sleep. RK3576: faster, dearer; the answer if T-1 fails. DDR3L memory in two chips: no cheaper today. | The electronics |
-| D-086 | Every key on a bought magnetic switch, with a wire that keeps it level | One bought switch under all 40 gives travel, spring, speed and pressure, and has been pressed 100 million times by its maker. The wire lets a finger press anywhere along the key. | A key on its own steel arms: about twice the cost in key parts, and an unproven hinge. A key that pivots, as a mini keyboard's does: heavy near the back. Leaf springs, as under Hammond's organ keys: level, and one more mechanism to make and prove. | The keys |
-| D-087 | One extrusion, three trays, two ends, eight screws | One die makes the whole shape, and its tools cost less than one mould. | Moulded plastic: 12,000 to 50,000 dollars of tools and the Orchid's weak point. Milled from solid: 70 to 150 dollars each. | The body |
+| D-086 | Every key on a bought magnetic switch, with a wire that keeps it level | One bought switch under all 40 gives travel, spring, speed and pressure, and its maker rates it for 100 million presses (S-42). The wire lets a finger press anywhere along the key. | A key on its own steel arms: about twice the cost in key parts, and an unproven hinge. A key that pivots, as a mini keyboard's does: heavy near the back. Leaf springs, as under Hammond's organ keys: level, and one more mechanism to make and prove. | The keys |
+| D-087 | One extrusion, three trays, two ends, eight screws | One die makes the whole shape, and its tools cost less than one mould. | Moulded plastic: 12,000 to 50,000 dollars of tools (Claude's estimate), and the Orchid's weak point. Milled from solid: 70 to 150 dollars each (Claude's estimate). | The body |
 | D-088 | Quiet, black steel under the keys | Silicone along every edge and a mat under the front row: no metal touches metal, and a palm on the eight goes into the floor. | Mild steel: cheaper, and it dents. Posts under the eight: not needed once the switches' own feet stand on the mat. | The keys |
 | D-089 | One main board with every socket, and a flat battery in a steel tin | The sockets take the back wall, so the battery lies flat under the back row. Anyone can take it out with a screwdriver. | Two round cells in the hood: 32 Wh, and no room beside the sockets. | Power |
 | D-090 | Two small speakers behind the ends | A hammock needs no cable. They cost about 2 dollars and take no room from anything else. | No speakers: headphones only in the hammock. | Sound in and out |
-| D-091 | Solid brass knobs in a hood made of flat sheets | The knob is what the hand judges. Magnets read it, so nothing wears. Flat sheets need no mould for the face. | Aluminium knobs: a little cheaper, half the weight. Encoders with contacts: worn out at 30,000 turns. | The knobs |
-| D-096 | The chips, each one bought, priced and with a second source where one exists | Chosen from chips on sale today, by what the instrument needs: the counts, the speeds and the pins are in [electronics]. | Light drivers from Lumissil: twice the price for fewer lights each. A separate charger chip: the power chip already has one. An angle chip under the wheel: the two plain sensors that read its press read its angle too. The smaller RP2354A: 30 pins where 34 are needed. | The screen's panel. The electronics |
-| D-097 | Keys at rest let their sensors rest | All 58 sensors at full speed draw 1.15 W, about a quarter of what playing takes. Resting the still ones costs five small transistors. | Sensors that draw a third as much: about 5 dollars more an instrument. A bigger battery: no room for one. | Reading the hands. Power |
+| D-091 | Solid brass knobs in a hood made of flat sheets | The knob is what the hand judges. Magnets read it, so nothing wears. Flat sheets need no mould for the face. | Aluminium knobs: a little cheaper, a third of the weight. Encoders with contacts: worn out at 30,000 turns. | The knobs |
+| D-096 | The chips, each one bought, priced and with a second source where one exists | Chosen from chips on sale today, by what the instrument needs: the counts, the speeds and the pins are under The electronics. | Light drivers from Lumissil: twice the price for fewer lights each. A separate charger chip: the power chip already has one. An angle chip under the wheel: the two plain sensors that read its press read its angle too. The smaller RP2354A: 30 pins where 34 are needed. | The screen's panel. The electronics |
+| D-097 | Keys at rest let their sensors rest | All 58 sensors at full speed draw 1.15 W, about a quarter of what playing takes. Resting the still ones costs five small transistors. | Sensors that draw a third as much: about 5 dollars more an instrument (Claude's estimate). A bigger battery: no room for one. | Reading the hands. Power |
 | D-098 | What each processor does, and how nothing is lost | Hands are read by a chip that does nothing else. Clips are saved as they are played, so there is no save button to forget. | One processor for everything: a late screen could make a late note. | Firmware |
 | D-099 | The safety rules | A lithium battery, 48 volts and acrylic ends each need one. |  | Safety and rules |
 | D-100 | One parts list, inside the spec | A second list went stale within a week. | A spreadsheet beside the spec: one more place to disagree. | The top of this page. What it costs |
@@ -1121,7 +1120,7 @@ In their own words, exactly as dictated. Newer words win over older ones.
 | R-39 | 2026-12-25 | "Idk do a web search to see what artists say about that..." | How a loop grows into a song is to be taken from what artists say, not from the owner's own habit in Session View. The reading is research/2026-12-25-artists-from-loop-to-song.md. |
 | R-40 | 2026-12-25 | "Yeah that sits right, go with it" | Sections are made by copying and muting, and a track plays on unless it is changed. |
 | R-41 | 2026-12-25 | "Yeah go with both" | The session layout on the knobs and the eight, and the strip of 80 lights, are the owner's. |
-| R-42 | 2026-12-25 | "Bro if I ever see this (wrong placement of controls) ever again I'm going to be so disappointed. Consolidate the source of truth for the design/s of this product throughout the repo and make sure this never happens again... Make sure that you've properly specced everything in a professional manner and that the parts and chips and processors are decided upon and that the whole thing is priced and all that. Let's ensure we've no contradictions or redundancies anywhere" | The refused face is never shown again. One source of truth for the design, with checks that keep it so. A professional spec in which every part, chip and processor is decided and the whole is priced, with no contradictions and no repeats. Claude reads it as a yes to the face in [face], which the owner had just been asked about, and as an order to decide the parts and the engineering. Both readings are told to the owner, who can overturn them. |
+| R-42 | 2026-12-25 | "Bro if I ever see this (wrong placement of controls) ever again I'm going to be so disappointed. Consolidate the source of truth for the design/s of this product throughout the repo and make sure this never happens again... Make sure that you've properly specced everything in a professional manner and that the parts and chips and processors are decided upon and that the whole thing is priced and all that. Let's ensure we've no contradictions or redundancies anywhere" | The refused face is never shown again. One source of truth for the design, with checks that keep it so. A professional spec in which every part, chip and processor is decided and the whole is priced, with no contradictions and no repeats. Claude reads it as a yes to the face (D-080), which the owner had just been asked about, and as an order to decide the parts and the engineering. Both readings are told to the owner, who can overturn them. |
 
 ## Sources
 
@@ -1153,7 +1152,7 @@ In their own words, exactly as dictated. Newer words win over older ones.
 | S-48 | Bodies and finishes: what an aluminium extrusion costs (Gabrian); JLCPCB's price for gold over more than 30 percent of a board; Sound On Sound on Teenage Engineering's Pocket Operators, 'a bare skeleton circuit board' of 'toy-like construction'; Reverb's history of the Vox Continental (reversed keys, orange lid, chrome legs) | https://www.gabrian.com/cost-of-custom-aluminum-extrusions/ ; https://jlcpcb.com/help/article/in-what-cases-will-there-be-charged-extra ; https://www.soundonsound.com/reviews/teenage-engineering-pocket-operators ; https://reverb.com/news/a-history-of-the-vox-continental-combo-organ | research/2026-12-19-electronics-and-making/body-and-finish.md. No page on Negative's Rotation Station was found. |
 | S-49 | Loopers and band boxes on sale in December 2026: Boss RC-505mkII (48 volts, 1 megohm instrument inputs, five faders); DigiTech Trio+ manual (worked by foot; bass and drums made from a guitar's chords, one chord a beat); Ableton Move manual and shop page (Capture catches notes, not sound; a microphone or guitar needs an outside preamp; 4 hours); Sound On Sound's review of the Akai MPC Live III; Synthstrom's Deluge (6 hours); Loopy Pro's App Store page (sound captured after the fact) | https://www.boss.info/US/products/rc-505mk2/ ; https://www.juno.co.uk/downloads/manual/599334-01U.pdf/ ; https://www.ableton.com/en/move/manual/ ; https://ableton.com/shop/move/ ; https://www.soundonsound.com/reviews/akai-mpc-live-iii ; https://synthstrom.com/product/deluge/ ; https://apps.apple.com/app/id1492670451 | research/2026-12-19-electronics-and-making/market-loop-bands.md, which says what was read of each. |
 | S-50 | Chord instruments on sale in December 2026: Future Music's review of the Orchid (chords kept inside one octave, a bass that follows the chord's root, 20 fixed beats, no clock in, a small output socket); Roland's GO:KEYS 5 (a microphone input with harmony voices, parts that mute); Sound On Sound's review of the OP-XY (16 hours, a built-in microphone, US$2,299) | https://futuremusic.com/2026/08/telepathic-instruments-orchid-orc-1-review/ ; https://www.roland.com/us/products/gokeys_5/ ; https://www.soundonsound.com/reviews/teenage-engineering-op-xy?amp | research/2026-12-19-electronics-and-making/market-chords.md, which says what was read of each. |
-| S-51 | A tapper under a dial: iFixit's teardown of Microsoft's Surface Dial; the DRV2605L tapper driver at US$2.30 | https://www.ifixit.com/Teardown/Microsoft+Surface+Dial+Teardown/74808 ; https://www.lcsc.com/product-detail/C425927.html | research/2026-12-19-electronics-and-making/key-feasibility.md and ui-parts.md. |
+| S-51 | A tapper under a dial: iFixit's teardown of Microsoft's Surface Dial; the DRV2605L tapper driver | https://www.ifixit.com/Teardown/Microsoft+Surface+Dial+Teardown/74808 ; https://www.lcsc.com/product-detail/C425927.html | research/2026-12-19-electronics-and-making/key-feasibility.md and ui-parts.md. |
 | S-52 | 301 stainless steel, half hard, for the key plates: McMaster-Carr lists 110,000 psi (758 MPa) at which it starts to bend for good; Online Metals lists 120,000 psi and its stiffness | https://www.mcmaster.com/products/stainless-steel/specifications-met~sae-ams5518 ; https://www.onlinemetals.com/en/product-guide/alloy/301 | Seen in search results on 2026-12-22, not opened. |
 | S-53 | A 28 mm speaker, 5.2 mm thick, 2 W, 8 ohm (Same Sky CMS-28528N-L152): about US$2.41 each at 1,000 from TME | https://www.tme.com/ca/en/details/cms-28528n-l152/speakers/same-sky-r/ | Seen in search results on 2026-12-22, not opened. |
 | S-54 | The European Union's battery regulation, 2023/1542: from 18 February 2027 (Article 11) a portable battery must be one the user can take out and replace; and the Commission's guidance of 2026 on it | https://eur-lex.europa.eu/eli/reg/2023/1542/2025-07-31/ ; https://eur-lex.europa.eu/eli/C/2026/5531/oj/eng | Seen in search results on 2026-12-22, not opened. Which tools and fasteners pass is in the guidance and was not read. |
@@ -1176,6 +1175,6 @@ In their own words, exactly as dictated. Newer words win over older ones.
 | S-72 | Improvisers on stage: Rachel K Collier in Melodics (eight empty channels, a whole track from scratch, big breakdowns); Beardyman in DJ TechTools (Ableton is built for build-ups and drops, but not from nothing; loops of several lengths that stay in time); Marc Rebillet in Revue; Caribou in Tape Op (what happens if we mute this) | https://melodics.com/blog/rachel-k-colliers-secret-sauce-to-her-live-performances ; https://djtechtools.com/2012/12/12/the-beardytron-5000-mkii-building-beardymans-ultimate-live-production-system ; https://revuewm.com/music/accidental-genius-marc-rebillet-on-life-loops-improv ; https://tapeop.com/interviews/105/caribou ; https://shure.com/en-us/insights/signal-path-podcast-rachel-k-collier | The first three were read on 2026-12-25. Caribou's line and Rachel K Collier's on scenes (Shure) were seen in search results. |
 | S-73 | Gateron's own drawing of the low-profile magnetic switch KS-33CF10B030NW-D272: 30 gf rising to 50 gf, 3.5 mm of travel, its foot, its holes and where the sensor goes | https://www.gateron.com/u_file/2603/10/file/GATERONLowProfileMagneticJadeSwitch-KS-33CF10B030NW-D272.pdf | Read on 2026-12-25. |
 | S-74 | Memory prices: TrendForce's table for 2 December 2026 has an 8-gigabit DDR4 chip at 27.50 dollars on average; its outlook, as reported, is that working memory stays tight all through 2027 and flash falls 20 to 25% by the end of it | https://www.trendforce.com/price/dram/dram_spot ; https://iconnect007.com/article/152454/nand-flash-prices-to-fall-in-2027-on-chinese-csp-order-cuts/152451/smt | Seen in search results on 2026-12-25. |
-| S-75 | LCSC's public product pages: the price at each quantity and the stock of every part whose price is marked "read" in [[parts]] | https://www.lcsc.com | Read on 2026-12-25. Each part's page is the shop number at https://www.lcsc.com/product-detail/ with .html after it. |
+| S-75 | LCSC's public product pages: the price at each quantity and the stock of every part whose price is marked "read" under Parts | https://www.lcsc.com | Read on 2026-12-25. Each part's page is the shop number at https://www.lcsc.com/product-detail/ with .html after it. |
 | S-76 | Rockchip's datasheets: the RK3566 (four cores, a 32-bit memory bus) and the RK817 (charger to 3.5 A, 3 A from USB, battery gauge, a heat-sensor input, a headphone converter, a boost that stops while it charges) | https://www.armdesigner.com/download/Rockchip_RK817_Datasheet_V2.1-20230320.pdf ; https://datasheet.lcsc.com/datasheet/pdf/63eae3a7d119f0bbfac1102cbba7d07d.pdf?productCode=C2943786 | Read on 2026-12-25. |
 | S-77 | Makers' datasheets behind the sensing, the lights and the sound: MT9102 magnetic sensor (6 mA, 1.6 mV a gauss at 3.3 V), RP2354B (48 pins, 8 analogue inputs, 500,000 readings a second), AW20216S light driver (216 lights, 62.5 kHz), TLV320AIC3204 converter | https://datasheet.lcsc.com/datasheet/pdf/3a897f9f66d876d56c2ebb9a52ad15b9.pdf?productCode=C5447698 ; https://datasheet.lcsc.com/datasheet/pdf/c13e6657e7f2e877b2e431a557e4b6e4.pdf?productCode=C39843328 ; https://datasheet.lcsc.com/datasheet/pdf/11f84be1637b505b32bfbf6bd1059627.pdf?productCode=C7385556 ; https://datasheet.lcsc.com/datasheet/pdf/18ad87cb85754408a8db8ef0b15e6a42.pdf?productCode=C24109 | Read on 2026-12-25. |

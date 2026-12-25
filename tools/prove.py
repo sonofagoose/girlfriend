@@ -36,6 +36,7 @@ SPEC = {
     "six knobs in words": lambda s: s["face"].update(rule=s["face"]["rule"].replace("eight knobs", "six knobs")),
     "a decision that does not exist": lambda s: s["screen"].update(only_shows="as D-999 says"),
     "a proposal passed off as the owner's": lambda s: s["play"].update(rule=f"As {next(d['id'] for d in s['decisions'] if d['status'] == 'proposed')}, owner, says"),
+    "one of the owner's decisions listed among the proposals": lambda s: s["play"].update(rule="{}: {}, {}".format("Proposed", *(next(d["id"] for d in s["decisions"] if d["status"] == st) for st in ("proposed", "owner")))),
     "a proposal with no cost": lambda s: next(d for d in s["decisions"] if d["status"] == "proposed").pop("costs"),
     "a source nobody needs": lambda s: s["sources"].append({"id": "S-99", "what": "x", "url": "y"}),
     "width": lambda s: s["body"].update(width=265),

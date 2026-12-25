@@ -70,16 +70,18 @@ def record(s):
             out.append(f"{d['id']} is cited by no section: the design does not carry it out")
     # every D-, R-, S-, T-, Q- number mentioned anywhere has to exist, here and in the pages people read
     texts = list(strings(s)) + [(str(p.relative_to(ROOT)), p.read_text(encoding="utf-8")) for p in live()]
-    cited = set()
-    for where, t in texts:
+    page, cited = "spec/SPEC.md", set()           # the page made from the spec is read too: a tool can write something false about a true spec
+    for where, t in texts + [(page, (ROOT / page).read_text(encoding="utf-8"))]:
         for i in re.findall(r"\b(?:D-\d{3}|R-\d{2}|S-\d{2}|T-\d\b|Q-\d{2}|HP-\d)", t):
             if i not in ids:
                 out.append(f"{where} points to {i}, which does not exist")
-            if not (where.endswith(".id") or where.startswith("sources")):
+            if not (where.endswith(".id") or where.startswith("sources") or where == page):
                 cited.add(i)
         for i, said in re.findall(r"(D-\d{3}), (owner|decided|proposed)\b", t):
             if i in D and D[i]["status"] != said:
                 out.append(f"{where} calls {i} {said}; it is {D[i]['status']}")
+        for said, those in re.findall(rf"({'|'.join(render.STATUS.values())})[:,] (D-\d{{3}}(?:, D-\d{{3}})*)", t):
+            out += [f"{where} puts {i} under \"{said}\"; it is {D[i]['status']}" for i in those.split(", ") if i in D and render.STATUS[D[i]["status"]] != said]
     out += [f"{x['id']} is a source nothing rests on" for x in s["sources"] if x["id"] not in cited]
     out += [f"{x['id']} has neither a page nor a note" for x in s["sources"] if not (x.get("url") or x.get("note"))]
     out += [f"[[turned_down]] '{x['what']}' lacks {k}" for x in s["turned_down"] for k in ("what", "by", "date", "why", "instead", "never") if k not in x]
@@ -228,7 +230,7 @@ def said(s):
         (f"decisions[{D['D-008']}].why", r"fit in (\d+) mm", [s["body"]["width"]]),
         (f"decisions[{D['D-009']}].title", r"(\d+) mm higher", [k["step_between_rows"]]),
         (f"decisions[{D['D-014']}].title", r"(\d+) bars", [t["default_bars"]]),
-        (f"decisions[{D['D-052']}].why", r"for (\d+) cents", [round(100 * line("Tapper, "))]),
+        (f"decisions[{D['D-052']}].why", r"for ([\d.]+) dollars", [round(line("Tapper, ", "Tapper's driver"), 2)]),
         (f"decisions[{D['D-086']}].why", r"under all (\d+)", [n["switches"]]),
         (f"decisions[{D['D-090']}].why", r"cost about (\d+) dollars", [round(line("Speaker amplifier", "Speaker, ", "Speaker's holder", "Leads to the two speakers"))]),
         (f"decisions[{D['D-094']}].title", r"(\d+) even lights", [n["strip"]]),

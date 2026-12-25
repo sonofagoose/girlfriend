@@ -10,7 +10,7 @@
 # "(Claude's sums)" marks arithmetic, "(Claude's estimate)" an unpriced or unmeasured guess. Sizes in millimetres, weights in grams.
 
 schema = 3
-revision = 24
+revision = 25
 updated = "2026-12-25"
 name = ""                         # the owner has not named it yet (Q-13)
 summary = "A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person builds a looping band live, plays over it, and can walk away to play guitar while it runs. It runs Sonido, the owner's own audio engine in Rust, and shows the harmony as it is played."
@@ -200,6 +200,7 @@ decisions = ["D-033", "D-036"]
 at_rest = "the chord's name over a double staff with the key signature, its Roman numeral between the staves, and the notes sounding now, each on the staff of its pitch"
 while_something_is_held = "that thing instead: a track's eight clips, the eight sections, the key, the tempo or the metre; a knob's name and value while it turns"
 naming = "a chord is named once no new note has come for about 60 ms (Claude's estimate); fewer than three notes are named as notes"
+in_the_rings = "the chord sounding turns one cell white: its root's, on the inner ring if its third is minor and on the outer ring if not. So a suspended or a diminished chord has a cell too"
 
 [screen.layout]                   # the picture's sizes, read by drawings/lib/picture.js
 decisions = ["D-033"]
@@ -238,7 +239,6 @@ iii = "#fceaa8"
 IV = "#fc7e84"
 V = "#fcd25a"
 vi = "#fcbaa2"
-"vii°" = "#fcd2c6"
 
 [colours]
 decisions = ["D-041", "D-081"]
@@ -2504,7 +2504,7 @@ date = "2026-12-25"
 quote = "Bro if I ever see this (wrong placement of controls) ever again I'm going to be so disappointed. Consolidate the source of truth for the design/s of this product throughout the repo and make sure this never happens again... Make sure that you've properly specced everything in a professional manner and that the parts and chips and processors are decided upon and that the whole thing is priced and all that. Let's ensure we've no contradictions or redundancies anywhere"
 text = "The refused face is never shown again. One source of truth for the design, with checks that keep it so. A professional spec in which every part, chip and processor is decided and the whole is priced, with no contradictions and no repeats."
 asked = "Do you want the face made yours as well: nothing in the open area but the wheel and the eight chord keys, in two rows of four?"
-note = "Claude reads it as a yes to the face in [face], which the owner had just been asked about, and as an order to decide the parts and the engineering. Both readings are told to the owner, who can overturn them."
+note = "Claude reads it as a yes to the face (D-080), which the owner had just been asked about, and as an order to decide the parts and the engineering. Both readings are told to the owner, who can overturn them."
 
 # ======================================================================================
 # The decisions that stand. What each one says is in the section it names; here is who decided it, why, and what else was weighed.
@@ -2710,7 +2710,7 @@ id = "D-052"
 date = "2026-12-25"
 status = "decided"
 title = "A wheel with ticks and no motor"
-why = "A motor would cost about 15 dollars and its own hard problem, to do what a tapper does for 65 cents."
+why = "A motor and its drive would cost about 10 dollars (Claude's estimate) and bring a hard problem of their own, to do what a tapper and its driver do for 1.42 dollars."
 considered = ["A small motor inside the wheel.", "A clicking encoder: it could never be smooth for morphing."]
 sources = ["S-29", "S-51"]
 
@@ -2746,7 +2746,7 @@ id = "D-086"
 date = "2026-12-25"
 status = "decided"
 title = "Every key on a bought magnetic switch, with a wire that keeps it level"
-why = "One bought switch under all 40 gives travel, spring, speed and pressure, and has been pressed 100 million times by its maker. The wire lets a finger press anywhere along the key."
+why = "One bought switch under all 40 gives travel, spring, speed and pressure, and its maker rates it for 100 million presses (S-42). The wire lets a finger press anywhere along the key."
 considered = ["A key on its own steel arms: about twice the cost in key parts, and an unproven hinge.", "A key that pivots, as a mini keyboard's does: heavy near the back.", "Leaf springs, as under Hammond's organ keys: level, and one more mechanism to make and prove."]
 sources = ["S-01", "S-42", "S-73"]
 
@@ -2756,7 +2756,7 @@ date = "2026-12-25"
 status = "decided"
 title = "One extrusion, three trays, two ends, eight screws"
 why = "One die makes the whole shape, and its tools cost less than one mould."
-considered = ["Moulded plastic: 12,000 to 50,000 dollars of tools and the Orchid's weak point.", "Milled from solid: 70 to 150 dollars each."]
+considered = ["Moulded plastic: 12,000 to 50,000 dollars of tools (Claude's estimate), and the Orchid's weak point.", "Milled from solid: 70 to 150 dollars each (Claude's estimate)."]
 sources = ["S-48"]
 
 [[decisions]]
@@ -2792,7 +2792,7 @@ date = "2026-12-25"
 status = "decided"
 title = "Solid brass knobs in a hood made of flat sheets"
 why = "The knob is what the hand judges. Magnets read it, so nothing wears. Flat sheets need no mould for the face."
-considered = ["Aluminium knobs: a little cheaper, half the weight.", "Encoders with contacts: worn out at 30,000 turns."]
+considered = ["Aluminium knobs: a little cheaper, a third of the weight.", "Encoders with contacts: worn out at 30,000 turns."]
 sources = ["S-08", "S-57"]
 
 [[decisions]]
@@ -2800,7 +2800,7 @@ id = "D-096"
 date = "2026-12-25"
 status = "decided"
 title = "The chips, each one bought, priced and with a second source where one exists"
-why = "Chosen from chips on sale today, by what the instrument needs: the counts, the speeds and the pins are in [electronics]."
+why = "Chosen from chips on sale today, by what the instrument needs: the counts, the speeds and the pins are under [electronics]."
 considered = ["Light drivers from Lumissil: twice the price for fewer lights each.", "A separate charger chip: the power chip already has one.", "An angle chip under the wheel: the two plain sensors that read its press read its angle too.", "The smaller RP2354A: 30 pins where 34 are needed."]
 sources = ["S-75", "S-76", "S-77"]
 
@@ -2810,7 +2810,7 @@ date = "2026-12-25"
 status = "decided"
 title = "Keys at rest let their sensors rest"
 why = "All 58 sensors at full speed draw 1.15 W, about a quarter of what playing takes. Resting the still ones costs five small transistors."
-considered = ["Sensors that draw a third as much: about 5 dollars more an instrument.", "A bigger battery: no room for one."]
+considered = ["Sensors that draw a third as much: about 5 dollars more an instrument (Claude's estimate).", "A bigger battery: no room for one."]
 sources = ["S-77"]
 
 [[decisions]]
@@ -2852,7 +2852,7 @@ id = "D-033"
 date = "2026-12-17"
 status = "proposed"
 title = "The screen's picture: two equal rings round the border, and the rest for the chord's name and the staff"
-why = "The middle is as large as the two rings allow, and the names stay readable from 40 cm."
+why = "The middle is as large as the two rings allow, and the names stay readable from 40 cm. Every chord turns the cell of its root white, a suspended or a diminished one too."
 costs = "nothing: it is software"
 sources = ["S-20", "S-25"]
 
@@ -3347,7 +3347,7 @@ note = "research/2026-12-19-electronics-and-making/market-chords.md, which says 
 
 [[sources]]
 id = "S-51"
-what = "A tapper under a dial: iFixit's teardown of Microsoft's Surface Dial; the DRV2605L tapper driver at US$2.30"
+what = "A tapper under a dial: iFixit's teardown of Microsoft's Surface Dial; the DRV2605L tapper driver"
 url = "https://www.ifixit.com/Teardown/Microsoft+Surface+Dial+Teardown/74808"
 also = ["https://www.lcsc.com/product-detail/C425927.html"]
 note = "research/2026-12-19-electronics-and-making/key-feasibility.md and ui-parts.md."
@@ -3506,7 +3506,7 @@ note = "Seen in search results on 2026-12-25."
 
 [[sources]]
 id = "S-75"
-what = "LCSC's public product pages: the price at each quantity and the stock of every part whose price is marked \"read\" in [[parts]]"
+what = "LCSC's public product pages: the price at each quantity and the stock of every part whose price is marked \"read\" under [[parts]]"
 url = "https://www.lcsc.com"
 note = "Read on 2026-12-25. Each part's page is the shop number at https://www.lcsc.com/product-detail/ with .html after it."
 

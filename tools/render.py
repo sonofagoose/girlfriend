@@ -44,8 +44,23 @@ TIMES = re.compile(r"(?<=\d) x (?=\d)")
 class Doc:
     """A page as a list of blocks, written out as Markdown and as HTML."""
 
-    def __init__(self):
-        self.blocks, self.titles = [], {}
+    def __init__(self, status):
+        self.blocks, self.titles, self.status = [], {}, status
+
+    def who(self, ids):
+        """Who decided what, each decision under its own status: one proposal in a section never makes the rest look like proposals."""
+        said = {word: [i for i in ids if self.status[i] == st] for st, word in STATUS.items()}
+        return ". ".join(f"{word}: {', '.join(those)}" for word, those in said.items() if those)
+
+    def name_sections(self, s):
+        """Where the spec names one of its sections as [section], the page gives its heading. Done last, when every heading is written."""
+        def heading(m):
+            t = s
+            for k in m[1].split("."):
+                t = t[k]
+            return self.titles[id(t)]
+        named = lambda x: re.sub(r"\[\[?([a-z_.]+)\]?\]", heading, x) if isinstance(x, str) else x
+        self.blocks = [(b[0], b[1], [[named(c) for c in r] for r in b[2]], *b[3:]) if b[0] == "t" else tuple(named(x) for x in b) for b in self.blocks]
 
     def h(self, level, text):
         self.blocks.append(("h", level, TIMES.sub(" × ", text)))
@@ -112,7 +127,7 @@ def section(d, sec, title, known, level=2, tables=(), note=True):
     d.h(level, title)
     d.titles[id(sec)] = title
     if "status" in sec:
-        d.p(f"{STATUS[sec['status']]}: {', '.join(sec['decisions'])}", "status")
+        d.p(d.who(sec["decisions"]), "status")
     rows, seen = [], {"status", "decisions", *tables}
     for key, label, *unit in known:
         seen.add(key)
@@ -126,7 +141,7 @@ def section(d, sec, title, known, level=2, tables=(), note=True):
 
 
 def build(s):
-    d, c, pw, fw = Doc(), I.costs(s), I.power(s), I.firmware(s)
+    d, c, pw, fw = Doc({x["id"]: x["status"] for x in s["decisions"]}), I.costs(s), I.power(s), I.firmware(s)
     b, f, k, sc, t = s["body"], s["face"], s["keys"], s["screen"], s["tracks"]
     el, orchid = s["electronics"], next(r for r in s["rivals"] if r["name"] == "Orchid")
     n = I.counts(s)
@@ -168,7 +183,7 @@ def build(s):
         ("Key to sound", f"{fw['latency_ms']:.1f} ms (Claude's sums)"),
         ("Battery", f"{s['power']['watt_hours']} Wh, about {pw['normal_hours']:.1f} hours of playing, {pw['flat_out_hours']:.1f} flat out (Claude's sums)"),
         ("Cost, landed in the United States", f"{usd(c['landed'][0], False)} each from a run of 1,000; {usd(c['landed'][1], False)} from 10,000 (Claude's sums)"),
-        ("Price", f"{usd(c['price'], False)}, sold {s['cost']['price']['sold']} ({STATUS[s['cost']['price']['status']].lower()}, {', '.join(s['cost']['price']['decisions'])})"),
+        ("Price", f"{usd(c['price'], False)}, sold {s['cost']['price']['sold']}. {d.who(s['cost']['price']['decisions'])}"),
     ], "facts")
     d.img("../drawings/face.png", "The face from above, to scale", tall=205)
 
@@ -199,32 +214,31 @@ def build(s):
         (f"Front row, {fr['notes']}: white keys", row(fr["naturals_x"]), f"caps {row(fr['cap_y'])}; switches {fr['switch_y']}"), ("Front row: sharps", row(fr["sharps_x"]), f"switches {num(fr['switch_y'] + f['sharps_switch_further_back'])}"),
         (f"Back row, {br['notes']}: white keys", row(br["naturals_x"]), f"caps {row(br['cap_y'])}; switches {br['switch_y']}"), ("Back row: sharps", row(br["sharps_x"]), f"switches {num(br['switch_y'] + f['sharps_switch_further_back'])}"),
         (f"Wheel, {w['diameter']} mm across", num(w["centre"][0]), num(w["centre"][1])), (f"Its deck, {show(w['deck'], 'mm')}, printed {' and '.join(w['printed'])}", num(w["centre"][0]), num(w["centre"][1])),
-        (f"The eight, near row: {', '.join(e8['near_row'])}", row(e8["columns_x"]), num(e8["rows_y"][0])), (f"The eight, far row: {', '.join(e8['far_row'])}", row(e8["columns_x"]), num(e8["rows_y"][1])),
-        (f"Each of the eight, {show(e8['cap'], 'mm')}; marked on the front lip: {', '.join(e8['printed_on_the_lip'])}", "", ""),
+        (f"The eight, each {show(e8['cap'], 'mm')}, near row: {', '.join(e8['near_row'])}", row(e8["columns_x"]), num(e8["rows_y"][0])), (f"The eight, far row: {', '.join(e8['far_row'])}", row(e8["columns_x"]), num(e8["rows_y"][1])),
         (f"Knobs 1 to 8, {kn['diameter']} mm across", row(kn["x"]), f"{num(kn['up_the_slope'])} up the hood"), (f"Screen's window, {show(scr['window'], 'mm')}", num(scr["centre_x"]), f"{num(scr['up_the_slope'])} up the hood"),
         (f"Strip, {st['lights']} lights in one even row", f"{num(st['first_x'])} to {num(st['last_x'])}", f"{num(st['up_the_slope'])} up the hood")], "small wrap", (42, 38, 20))
+    d.p(f"Marked on the front lip: {', '.join(e8['printed_on_the_lip'])}.")
     d.h(3, "Heights, above the metal's underside, keys up")
     d.table(["", "mm"], [(x.replace("_", " ").capitalize(), num(v)) for x, v in f["heights"].items()] + [("Hood's front edge", num(b["hood_front_edge"][1]))], "facts")
 
-    d.p(f"Two rows alike: {n['front']} keys in front, {fr['notes']}, and {n['back']} behind, {br['notes']}.")
     section(d, k, "The keys", [
-        ("row_pitch", "Key length, front to back", "mm"), ("white_pitch", "White keys, centre to centre", "mm"), ("white_front_width", "White key's front", "mm wide"),
+        ("row_pitch", "Key length, front to back, with its gap", "mm"), ("white_pitch", "White keys, centre to centre", "mm"), ("white_cap", "White key's top, without the gaps", "mm"),
         ("sharp", "Sharp", "mm"), ("sharp_above_naturals", "Sharps stand above the white keys by", "mm"), ("step_between_rows", "The back row stands higher by", "mm"), ("front_naturals_top", "Top of a white key in front, above the metal's underside", "mm"), ("travel", "Travel", "mm"), ("force", "Force"),
-        ("switch", "Switch"), ("levelling", "What keeps a key level"), ("plate", "Plate"), ("under_the_front_row", "Under the front row"), ("reading", "How it is read")])
+        ("switch", "Switch"), ("levelling", "What keeps a key level"), ("plate", "Plate"), ("under_the_front_row", "Under the front row"), ("reading", "How it is read")], tables=("white_front_width",))
     section(d, s["eight"], "The eight", [("what", "What they do"), ("acts_on", "Acts on"), ("one_finger", "One finger")], tables=("seams",))
     d.table(["", ""], [("Near row", ", ".join(e8["near_row"])), ("Far row", ", ".join(e8["far_row"]))], "facts")
     d.table(["Pressed together", "Gives"], [(x["keys"], x["gives"]) for x in s["eight"]["seams"]])
-    section(d, s["knobs"], "The knobs", [("turned", "What it is"), ("read_by", "How it is read"), ("ring", "Its ring"), ("ring_from_centre", "The ring, from the knob's centre", "each mm"), ("lights_each", "Lights in each")])
+    section(d, s["knobs"], "The knobs", [("turned", "What it is"), ("read_by", "How it is read"), ("ring", "Its ring"), ("ring_from_centre", "The ring's inner and outer edge, from the knob's centre", "each mm"), ("lights_each", "Lights in each")])
     section(d, s["wheel"], "The wheel", [("what", "What it is"), ("read_by", "How it is read"), ("ticks", "Ticks"), ("lights", "Lights")])
     section(d, s["strip"], "The strip", [("what", "What it shows"), ("now", "Now"), ("if_the_metre_changes", "If the metre changes")], tables=("metres",))
     d.table(["Metre", "The strip shows"], [(x["metre"], x["shows"]) for x in s["strip"]["metres"]])
     section(d, sc, "The screen", [("picture", "The picture"), ("only_shows", "Only shows")])
     d.img("../drawings/screen.png", "The screen at rest and while things are held")
     section(d, sc["panel"], "The screen's panel", [("make", "Panel"), ("picture_size", "Picture", "mm"), ("pixel", "Pixel", "mm"), ("glass", "Glass", "mm"), ("place", "Where")], level=3)
-    section(d, sc["middle"], "The middle of the screen", [("at_rest", "At rest"), ("while_something_is_held", "While something is held"), ("naming", "Naming a chord")], level=3)
+    section(d, sc["middle"], "The middle of the screen", [("at_rest", "At rest"), ("while_something_is_held", "While something is held"), ("naming", "Naming a chord"), ("in_the_rings", "In the rings")], level=3)
     lay = sc["layout"]
-    section(d, lay, "The picture's sizes", [("cells_per_side", "Keys on each side"), ("order", "Clockwise from the top left"), ("band_top", "Outer and inner ring, top and bottom", "each mm"), ("side_ratio", "At the sides, thicker by"), ("line", "Line between two keys", "mm"),
-                                            ("pad", "Room round a name", "mm"), ("minor_m", "The m of a minor, against its letter"), ("staff_space", "Between two lines of the staff", "mm")], level=3)
+    section(d, lay, "The picture's sizes", [("cells_per_side", "Keys on each side"), ("order", "Clockwise from the top left"), ("band_top", "Outer and inner ring, top and bottom", "each mm"), ("side_ratio", "Both rings at the sides, against top and bottom", "times as thick"), ("line", "Line between two keys", "mm"),
+                                            ("pad", "Room round a name", "mm"), ("minor_m", "The m of a minor, against its letter", "times as tall"), ("staff_space", "Between two lines of the staff", "mm")], level=3)
     d.table(["", ""], [("Lettering", "; ".join(f"{x.replace('_', ' ')} {num(v)}" for x, v in lay["fonts"].items()) + " mm")], "facts")
     d.table(["Colour on the screen", ""], [(x.replace("_", " ").capitalize(), f"`{v}`") for x, v in lay["colours"].items()] + [(f"The chord {x} of the key", f"`{v}`") for x, v in lay["function_colours"].items()])
     d.h(2, "Drawings")
@@ -242,10 +256,10 @@ def build(s):
     section(d, pl, "How it plays", [("rule", "The rule"), ("click_or_hold", "Click or hold")])
     d.titles[id(pl["chords"])], d.titles[id(pl["controls"])] = "Chords and notes", "The controls"
     d.h(3, "Chords and notes")
-    d.table(["Do this", "It gives", ""], [(x["do"], x["gives"], f"{STATUS[x['status']]}, {', '.join(x['decisions'])}") for x in pl["chords"]], widths=(29, 54, 17))
+    d.table(["Do this", "It gives", ""], [(x["do"], x["gives"], d.who(x["decisions"])) for x in pl["chords"]], widths=(29, 54, 17))
     d.img("../drawings/how-it-plays.png", "Both hands on the face, and what each thing does")
     d.h(3, "The controls")
-    d.table(["", "Turn", "Push in and turn", "Click", "Hold", ""], [(f"**{x['control']}**", x["turn"], x["push_and_turn"], x["click"], x["hold"] + (f". Double click: {x['double_click']}" if x.get("double_click") else ""), f"{STATUS[x['status']]}, {', '.join(x['decisions'])}") for x in pl["controls"]], "small wrap", (14, 15, 13, 21, 27, 10))
+    d.table(["", "Turn", "Push in and turn", "Click", "Hold", ""], [(f"**{x['control']}**", x["turn"], x["push_and_turn"], x["click"], x["hold"] + (f". Double click: {x['double_click']}" if x.get("double_click") else ""), d.who(x["decisions"])) for x in pl["controls"]], "small wrap", (14, 15, 13, 21, 27, 10))
     section(d, t, "Tracks, clips and sections", [("count", "Tracks"), ("what", "What a track is"), ("lengths", "A loop's length", "bars"), ("default_bars", "It starts from", "bars")])
     d.img("../drawings/sections-and-metres.png", "Clips under a knob, sections under the wheel, and the strip in five metres")
     section(d, t["clips"], "Clips", [("each_track", "Each track"), ("reach", "How to reach them"), ("lit", "A lit key"), ("dark", "A dark key"), ("bright_again", "The bright key again"), ("on_the_screen", "On the screen")], level=3)
@@ -313,7 +327,7 @@ def build(s):
     co = s["cost"]
     d.h(2, "What it costs")
     d.titles[id(co)] = "What it costs"
-    d.p(f"{STATUS[co['status']]}: {', '.join(co['decisions'])}. Prices read on {co['read_on']}.", "status")
+    d.p(f"{d.who(co['decisions'])}. Prices read on {co['read_on']}.", "status")
     d.table(["One instrument, dollars (Claude's sums)", "Run of 1,000", "Run of 10,000"], [(g, num(v[0], 2), num(v[1], 2)) for g, v in c["groups"].items() if g not in I.MAKING] + [
         ("**Parts**", f"**{num(c['parts'][0], 2)}**", f"**{num(c['parts'][1], 2)}**"), (f"Lost in building and testing, {co['scrap_share']:.0%}", num(c["scrap"][0], 2), num(c["scrap"][1], 2)),
         ("Building, testing, box", num(c["making"][0], 2), num(c["making"][1], 2)), (f"Duty into the United States, {co['duty_share']:.1%}", num(c["duty"][0], 2), num(c["duty"][1], 2)), ("Sea freight", num(c["freight"][0], 2), num(c["freight"][1], 2)),
@@ -326,7 +340,7 @@ def build(s):
     d.h(3, "Price, and what is kept")
     pr = co["price"]
     d.titles[id(pr)] = "Price, and what is kept"
-    d.p(f"{STATUS[pr['status']]}: {', '.join(pr['decisions'])}", "status")
+    d.p(d.who(pr["decisions"]), "status")
     kept = [[x / c["price"] for x in r] for r in c["kept"]]
     d.table(["", "Run of 1,000", "Run of 10,000"], [
         (f"Sold at {usd(pr['dollars'], False)}, {pr['sold']}", usd(pr["dollars"], False), usd(pr["dollars"], False)), ("Landed", usd(c["landed"][0], False), usd(c["landed"][1], False)),
@@ -369,6 +383,8 @@ def build(s):
            "power", "firmware", "safety", "compliance", "hard_problems", "tests", "strength", "model", "campaign", "rivals", "cost", "parts", "paid_once", "requirements", "decisions", "turned_down", "questions", "sources"}
     if set(s) - top:
         raise SystemExit(f"tools/render.py does not know these sections of the spec: {set(s) - top}")
+    d.titles[id(s["parts"])] = "Parts"
+    d.name_sections(s)
     return d
 
 

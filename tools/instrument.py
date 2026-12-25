@@ -44,7 +44,7 @@ def citing(s):
 
 def load(path=SPEC):
     """The spec, with what follows from it worked out, so none of it is typed twice: a section's status, which is that of the least
-    settled decision it rests on; the places each decision reaches ("where"); the heights of both rows; the sensors and lights in a block
+    settled decision it rests on; the places each decision reaches ("where"); the heights of both rows; the top of a white key, without its gaps; the sensors and lights in a block
     of the chip map; and the size of a board or a cable in the parts list."""
     s = tomllib.loads(Path(path).read_text(encoding="utf-8"))
     by = {d["id"]: d for d in s["decisions"]}
@@ -62,6 +62,8 @@ def load(path=SPEC):
     k, el, n = s["keys"], s["electronics"], counts(s)
     front, up, step = k["front_naturals_top"], k["sharp_above_naturals"], k["step_between_rows"]
     s["face"]["heights"] = {"front_naturals": front, "front_sharps": round(front + up, 3), "back_naturals": round(front + step, 3), "back_sharps": round(front + step + up, 3)}
+    near, far = s["face"]["front_row"]["cap_y"]
+    k["white_cap"] = [k["white_front_width"], round(far - near, 3)]
     for b in el["blocks"]:
         b.setdefault("chip", f"{n['sensors'].get(b['board'])} sensors, {n['lights'].get(b['board'])} lights")
     size = {b["name"]: f"{b['layers']} layers, {b['size'][0]:g} x {b['size'][1]:g} mm" + (" and an ear" if b.get("ear") else "") for b in el["boards"]}

@@ -13,15 +13,15 @@ assembly "Two-row looping instrument" {
   use front_plate = part("front_plate.part")
   use back_plate = part("back_plate.part")
   use gaskets = part("gasket.part", copies: 4)
-  frame front_plate_at = place(origin: [0, 0, 5.3], z: [0, 0, 1])
-  frame back_plate_at = place(origin: [0, 0, 13.3], z: [0, 0, 1])
+  frame front_plate_at = place(origin: [0, 0, 7.6], z: [0, 0, 1])
+  frame back_plate_at = place(origin: [0, 0, 15.6], z: [0, 0, 1])
   joint front_plate_in = fixed(front_plate_at, front_plate.home, same_way: true)
   joint back_plate_in = fixed(back_plate_at, back_plate.home, same_way: true)
   // Each strip wraps one long edge. Those on the back edges are turned round.
-  frame gasket_1 = place(origin: [0, 2.6, 5.9], z: [0, 0, 1])
-  frame gasket_2 = place(origin: [0, 57.6, 5.9], z: [0, 0, 1], x: [-1, 0, 0])
-  frame gasket_3 = place(origin: [0, 58, 13.9], z: [0, 0, 1])
-  frame gasket_4 = place(origin: [0, 105.6, 13.9], z: [0, 0, 1], x: [-1, 0, 0])
+  frame gasket_1 = place(origin: [0, 2.6, 8.2], z: [0, 0, 1])
+  frame gasket_2 = place(origin: [0, 57.6, 8.2], z: [0, 0, 1], x: [-1, 0, 0])
+  frame gasket_3 = place(origin: [0, 58, 16.2], z: [0, 0, 1])
+  frame gasket_4 = place(origin: [0, 105.6, 16.2], z: [0, 0, 1], x: [-1, 0, 0])
   joint gasket_1_on = fixed(gasket_1, gaskets[0].mouth, same_way: true)
   joint gasket_2_on = fixed(gasket_2, gaskets[1].mouth, same_way: true)
   joint gasket_3_on = fixed(gasket_3, gaskets[2].mouth, same_way: true)
@@ -230,15 +230,14 @@ assembly "Two-row looping instrument" {
   // ---- The key boards, clipped to the plates by the wire rails ----
   use front_board = part("front_board.part")
   use back_board = part("back_board.part")
-  frame front_board_at = place(origin: [0, 0, 2.8], z: [0, 0, 1])
-  frame back_board_at = place(origin: [0, 0, 10.8], z: [0, 0, 1])
+  frame front_board_at = place(origin: [0, 0, 5.1], z: [0, 0, 1])
+  frame back_board_at = place(origin: [0, 0, 13.1], z: [0, 0, 1])
   joint front_board_on = fixed(front_board_at, front_board.home, same_way: true)
   joint back_board_on = fixed(back_board_at, back_board.home, same_way: true)
-  use posts = part("post.part", copies: 3)
-  joint posts_in = fixed(front_plate.post, posts.seat, same_way: true)
-  // The soft sheet hangs under the front board.
+  // The soft sheet lies on the floor, and every switch of the front row stands its foot on it.
+  frame mat_at = place(origin: [0, 0, 1.6], z: [0, 0, 1])
   use front_mat = part("front_mat.part")
-  joint front_mat_on = fixed(front_board_at, front_mat.home, same_way: true)
+  joint front_mat_on = fixed(mat_at, front_mat.home, same_way: true)
 
   // ---- The wheel ----
   use deck = part("deck.part")
@@ -255,7 +254,7 @@ assembly "Two-row looping instrument" {
   joint clip_on = fixed(hub.seat, clip.seat, same_way: true)
   use wheel_magnet = part("wheel_magnet.part")
   joint wheel_magnet_on = fixed(hub.seat, wheel_magnet.seat, same_way: true)
-  frame spring_at = place(origin: [42.5, 29, 9.4], z: [0, 0, 1])
+  frame spring_at = place(origin: [42.5, 29, 11.7], z: [0, 0, 1])
   joint spring_on = fixed(spring_at, wave_spring.seat, same_way: true)
   joint wheel_on = fixed(hub.top, wheel.seat, same_way: true)
   joint tapper_on = fixed(front_plate.tapper_seat, tapper.seat, same_way: true)
@@ -414,6 +413,21 @@ assembly "Two-row looping instrument" {
   joint lid_on = fixed(lid_at, battery_lid.home, same_way: true)
   joint film_on = fixed(film_at, battery_film.home, same_way: true)
   joint soft_on = fixed(soft_at, battery_strip.home, same_way: true)
+  // The lead lies deep in its notch, and this clip closes the notch behind it.
+  use lead_clip = part("lead_clip.part")
+  frame lead_clip_at = place(origin: [0, 0, 0], z: [0, 0, 1])
+  joint lead_clip_in = fixed(lead_clip_at, lead_clip.home, same_way: true)
+
+  // ---- Four flat cables, all of one kind, join the boards at the right-hand end ----
+  frame cables_at = place(origin: [0, 0, 0], z: [0, 0, 1])
+  use cable_front = part("cable_front.part")
+  joint cable_front_on = fixed(cables_at, cable_front.home, same_way: true)
+  use cable_main = part("cable_main.part")
+  joint cable_main_on = fixed(cables_at, cable_main.home, same_way: true)
+  use cable_lights = part("cable_lights.part")
+  joint cable_lights_on = fixed(cables_at, cable_lights.home, same_way: true)
+  use cable_screen = part("cable_screen.part")
+  joint cable_screen_on = fixed(cables_at, cable_screen.home, same_way: true)
 
   // ---- A speaker behind each cheek ----
   use speakers = part("speaker.part", copies: 2)

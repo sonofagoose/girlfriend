@@ -1,11 +1,11 @@
 partdown 2
 part "Tapper" {
   // Ticks under the hand at each step of the wheel, so steps can be felt without a motor.
-  // rough: size from memory of an 8 mm linear tapper.
+  // Its size is in its number (Leader LD0832AA-0099F).
   material "304 stainless"
   color "#c9ccd1"
   bought
-  designation "Linear vibration motor, 8 mm x 3.2 mm"
+  designation "Linear vibration motor, 8 mm x 3.2 mm, Leader LD0832AA-0099F"
   mass 0.9 g
   sketch plan on xy { outline = circle(d: 8) }
   can = extrude(plan, 3.2)

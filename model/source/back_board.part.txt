@@ -1,6 +1,6 @@
 partdown 2
 part "Back key board" {
-  // Reads and lights the back row.
+  // Reads and lights the back row, and carries the second processor, which reads every key, knob and the wheel and drives every light.
   // rough: the lights, sensors and plugs are stand-ins of about the right size.
   material "FR4 circuit board, black" (density: 0.00185 g/mm3)
   color "#33363d"
@@ -21,7 +21,9 @@ part "Back key board" {
     edge = rect(length, 39.4, center: [0, 81.8], corner: 0.5)
     front_legs = repeat(rect(1.7, 2.3, center: [0, -5]), at: wires)
     back_legs = repeat(rect(1.7, 2.3, center: [0, 5.5]), at: wires)
-    outline = edge - front_legs - back_legs
+    // Every switch goes through the board: its foot, 5.2 mm, and a pin each side, 1.7 mm (the maker's own layout).
+    one_switch = circle(d: 5.2) + circle(d: 1.7, center: [-5.075, 0]) + circle(d: 1.7, center: [5.075, 0])
+    outline = edge - front_legs - back_legs - repeat(one_switch, at: naturals) - repeat(one_switch, at: sharps)
   }
   board = extrude(plan, thick)
 
@@ -33,21 +35,25 @@ part "Back key board" {
   lights = extrude(lights_plan, 0.55)
   color lights.sides + lights.end "#f4f1e6"
 
-  // One magnetic sensor under each switch.
+  // One magnetic sensor (MT9102ET) under each switch, two sixteen-way switches (CD74HC4067), a light driver (AW20216S) and the second processor (RP2354B).
   sketch sensors_plan on board.bottom {
-    one = rect(1.6, 1.6)
-    outline = repeat(one, at: mirrored_naturals) + repeat(one, at: mirrored_sharps)
+    // why: the maker puts the sensor 4 mm from the middle of the stem, away from the light, because the magnet sits there.
+    one = rect(3, 1.4, center: [0, -4.05])
+    pickers = rect(8.2, 5.3, center: [22, -92.5]) + rect(8.2, 5.3, center: [-63.5, -92.5]) + rect(5, 5, center: [53, -92.5])
+    processor = rect(10, 10, center: [84, -94.2])
+    outline = repeat(one, at: mirrored_naturals) + repeat(one, at: mirrored_sharps) + pickers + processor
   }
-  sensors = extrude(sensors_plan, 0.5)
+  sensors = extrude(sensors_plan, 1.1)
   color sensors.sides + sensors.end "#26282d"
 
-  // One flat cable comes in from the main board, and one goes on to the front board.
+  // Three flat cables meet here: to the front row's board, to the main board and to the light board.
   sketch plugs_plan on board.bottom {
-    from_main = rect(12, 4, center: [117.5, -98.5])
-    to_front = rect(12, 4, center: [117.5, -64.5])
-    outline = from_main + to_front
+    to_front = rect(14.4, 5.2, center: [117.55, -79.6])
+    to_main = rect(14.4, 5.2, center: [117.55, -87.4])
+    to_lights = rect(14.4, 5.2, center: [117.55, -97.7])
+    outline = to_front + to_main + to_lights
   }
-  cable_plugs = extrude(plugs_plan, 1)
+  cable_plugs = extrude(plugs_plan, 2)
   color cable_plugs.sides + cable_plugs.end "#e8e2cf"
 
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])

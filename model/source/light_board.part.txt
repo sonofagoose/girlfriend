@@ -32,21 +32,30 @@ part "Light board" {
   lights = extrude(lights_plan, 0.55)
   color lights.sides + lights.end "#f4f1e6"
 
-  // Two magnetic sensors beside each knob's magnet read its turn and its push.
-  sketch sensors_plan on xy(top) {
-    pair = rect(1.6, 1.6, center: [4.3, 0]) + rect(1.6, 1.6, center: [0, 4.3])
+  // Two magnetic sensors (MT9102ET) under each knob read its turn, and its push from how strong the magnet looks.
+  // why: they hang under the board, since a sensor of the common size is too tall to stand beside the knob's bearing.
+  sketch sensors_plan on xy(top - thick) {
+    pair = rect(1.4, 3, center: [4.6, 0]) + rect(3, 1.4, center: [0, 4.6])
     outline = repeat(pair, at: knobs)
   }
-  sensors = extrude(sensors_plan, 0.5)
+  sensors = extrude(sensors_plan, 1.1, down: true)
   color sensors.sides + sensors.end "#26282d"
 
-  // The lights' two drivers and the plug to the main board sit underneath.
+  // Underneath: three light drivers (AW20216S), the switch that picks a knob's sensor (CD74HC4067), the screen's own plug and two for flat cables.
   sketch chips_plan on xy(top - thick) {
-    drivers = rect(7, 7, center: [-50, 14]) + rect(7, 7, center: [50, 14])
-    plug = rect(16, 4, center: [75, 8])
-    outline = drivers + plug
+    drivers = rect(5, 5, center: [-60, 12]) + rect(5, 5, center: [60, 12]) + rect(5, 5, center: [78, 12])
+    picker = rect(8.2, 5.3, center: [-88, 12])
+    outline = drivers + picker
   }
-  chips = extrude(chips_plan, 1, down: true)
+  sketch plugs_plan on xy(top - thick) {
+    to_keys = rect(14.4, 5.2, center: [117.55, 12.6])
+    to_main = rect(14.4, 5.2, center: [99.6, 12.6])
+    from_screen = rect(5.2, 16.4, center: [50, 23.7])
+    outline = to_keys + to_main + from_screen
+  }
+  cable_plugs = extrude(plugs_plan, 2, down: true)
+  color cable_plugs.sides + cable_plugs.end "#e8e2cf"
+  chips = extrude(chips_plan, 1.6, down: true)
   color chips.sides + chips.end "#26282d"
 
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])

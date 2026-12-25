@@ -1,14 +1,8 @@
-// Loads spec/instrument.toml for the drawing scripts.
-// Python's built-in tomllib reads the TOML, so the scripts need no TOML package.
+// Loads the spec for the drawings, through tools/instrument.py, so they and the pages read the same thing.
 const { execFileSync } = require('child_process');
 const path = require('path');
 
-const SPEC = path.join(__dirname, '..', 'spec', 'instrument.toml');
-
-function loadSpec(file = SPEC) {
-  const py = 'import sys, json, tomllib; print(json.dumps(tomllib.load(open(sys.argv[1], "rb"))))';
-  return JSON.parse(execFileSync('python3', ['-c', py, file]).toString());
-}
+const loadSpec = (...file) => JSON.parse(execFileSync('python3', [path.join(__dirname, 'instrument.py'), ...file], { maxBuffer: 1 << 26 }).toString());
 
 const decision = (spec, id) => spec.decisions.find((d) => d.id === id);
 
@@ -24,4 +18,4 @@ function wrap(text, width) {
 
 const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 
-module.exports = { loadSpec, decision, wrap, cap, SPEC };
+module.exports = { loadSpec, decision, wrap, cap };

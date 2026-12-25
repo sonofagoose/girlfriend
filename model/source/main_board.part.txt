@@ -9,15 +9,20 @@ part "Main board" {
   or made by machine then solder
 
   param length: length = 220 in 200..226 "Length"
-  param depth: length = 36.4 in 30..38 "Depth"
+  param depth: length = 38 in 30..38.2 "Depth"
   param thick: length = 1.2 in 1..1.6 "Thickness"
 
   sketch plan on xy {
-    outline = rect(length, depth, center: [0, 113 + depth / 2], corner: 1)
+    // why: the back edge stops 0.4 from the wall, so the small sockets' first pins and the USB socket stand on board.
+    // why: the ear at the right-hand end lets its flat cable run straight. It stops short of the speaker.
+    ear = rect(16.4, 8.3, center: [length / 2 + 7.2, 119.65], corner: 0.5)
+    // Two notches in the back edge clear the microphone socket's flange and the power key's.
+    notches = rect(26, 1.9, center: [-93, 113 + depth - 0.75]) + rect(11, 1.9, center: [90, 113 + depth - 0.75])
+    outline = rect(length, depth, center: [0, 113 + depth / 2], corner: 1) + ear - notches
   }
   board = extrude(plan, thick)
 
-  // Memory, storage, the power chip, the sound converters and the quiet microphone stage.
+  // Memory (LPDDR4, 1 GB), storage (eMMC, 8 GB), the power chip (RK817-5), the sound converter (TLV320AIC3204) and the quiet microphone stage.
   sketch chips_plan on board.top {
     memory = rect(15, 10, center: [22, 125])
     storage = rect(11.5, 11, center: [-15, 122])
@@ -31,19 +36,18 @@ part "Main board" {
   chips = extrude(chips_plan, 1.1)
   color chips.sides + chips.end "#26282d"
 
-  // Plugs for the flat cables to the keys, the lights and the screen, and for the battery and the speakers.
+  // Plugs for the flat cables to the key boards and the screen, and for the battery and the speakers.
   sketch plugs_plan on board.top {
-    keys = rect(12, 4, center: [100, 120])
-    lights = rect(12, 4, center: [84, 120])
-    display = rect(20, 4, center: [44, 120])
+    keys = rect(14.4, 5.2, center: [117.55, 120.1])
+    display = rect(14.4, 5.2, center: [99.6, 120.1])
     battery = rect(6, 5, center: [-104, 121])
     speakers = rect(4, 5, center: [103, 138]) + rect(5, 4, center: [-92, 118.2])
-    outline = keys + lights + display + battery + speakers
+    outline = keys + display + battery + speakers
   }
-  plugs = extrude(plugs_plan, 1.4)
+  plugs = extrude(plugs_plan, 2)
   color plugs.sides + plugs.end "#e8e2cf"
 
-  // The processor hangs underneath, so its heat goes straight through a soft pad into the metal floor.
+  // The processor (RK3566) hangs underneath, so its heat goes straight through a soft pad into the metal floor.
   sketch processor_plan on xy { outline = rect(15.5, 14.4, center: [0, 126]) }
   processor = extrude(processor_plan, 1.25, down: true)
   color processor.sides + processor.end "#26282d"

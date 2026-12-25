@@ -29,9 +29,7 @@ part "Front plate" {
     // Light from the board reaches the wheel through these.
     glow_holes = move(spin(circle(d: 3, center: [15.8, 0]), count: 24), by: wheel)
     deck_legs = repeat(rect(2.1, 2.1), at: [[24.2, 8], [61.3, 8], [24.2, 50], [61.3, 50]])
-    // why: only 1.25 mm of steel is left between the eight's holes, so three posts stand under the seam between their two rows.
-    posts = repeat(circle(d: 2.1), at: [[79.75, 29], [95, 29], [110.25, 29]])
-    outline = edge - windows - front_legs - back_legs - bush - glow_holes - deck_legs - posts
+    outline = edge - windows - front_legs - back_legs - bush - glow_holes - deck_legs
   }
   sheet = extrude(plan, thick)
 
@@ -42,6 +40,5 @@ part "Front plate" {
   frame rail = place(sheet.top, at: wires)
   frame wheel_seat = place(sheet.top, at: wheel)
   frame deck_seat = place(sheet.top, at: [42.75, 29])
-  frame post = place(sheet.top, at: [[79.75, 29], [95, 29], [110.25, 29]])
   frame tapper_seat = place(sheet.top, at: [57.6, 45.6])
 }

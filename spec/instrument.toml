@@ -3,22 +3,24 @@
 # Everything else that shows or prices the design is rendered from this file (spec/SPEC.md, spec/spec.pdf, spec/parts.csv,
 # drawings/) or checked against it (model/). tools/check.py fails if any of them disagrees. Never edit a rendered file.
 #
-# Every part of the design carries a status:
-#   owner     decided by the owner, in their own words (the decision says which)
-#   decided   parts, chips, processors and engineering, decided by Claude on the owner's order (R-42); the owner can overturn any of it
-#   proposed  how it plays or looks; Claude's proposal, waiting for the owner's yes
+# Who decided what is written once, on the decision itself in [[decisions]]: owner, decided or proposed ([record.statuses] says what each
+# means). A section only names the decisions it rests on, and is as settled as the least settled of them. tools/instrument.py works that out.
 # There is one value for each thing. A design that was refused or replaced is in [[turned_down]], one line each, and nowhere else.
 #
 # "(Claude's sums)" marks arithmetic, "(Claude's estimate)" an unpriced or unmeasured guess. Sizes in millimetres, weights in grams.
 
-schema = 2
+schema = 3
 revision = 23
 updated = "2026-12-25"
 name = ""                         # the owner has not named it yet (Q-13)
 summary = "A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person builds a looping band live, plays over it, and can walk away to play guitar while it runs. It runs Sonido, the owner's own audio engine in Rust, and shows the harmony as it is played."
 production_power = "Arrangement, sampling and sound: eight tracks that hold anything, 64 clips in eight sections built and launched live, any track the sound engine or a sampler, and loops that move with new chords."
 
-[statuses]
+[record]
+decisions = ["D-027", "D-100"]
+rule = "One file holds the design, its parts and its prices. Every page and picture is made from it, and a check fails when anything disagrees with it."
+
+[record.statuses]
 owner = "decided by the owner, in their own words"
 decided = "decided by Claude on the owner's order (R-42); the owner can overturn it"
 proposed = "Claude's proposal for how it plays or looks; waits for the owner's yes"
@@ -28,8 +30,7 @@ proposed = "Claude's proposal for how it plays or looks; waits for the owner's y
 # ======================================================================================
 
 [body]
-status = "decided"
-decisions = ["D-054", "D-087"]
+decisions = ["D-003", "D-054", "D-087"]
 width = 262                       # over the two ends
 depth = 156.5
 height = 47.8                     # from the table to the top of the ends, feet included
@@ -38,15 +39,24 @@ weight = 1266                     # g, from the 3D model
 metal_width = 252
 metal_depth = 154
 end_thickness = 5
+ends_reach = [1.5, 1.0]           # in front of the metal, and behind it
 floor = 1.6
 back_wall = 2.6
-front_lip_height = 12.5
+front_lip_height = 12.5           # above the metal's underside
 hood_slope_degrees = 18.5
 hood_front_edge = [104.2, 29.2]   # from the front of the metal, and up from its underside
 feet = 2.5
-material = "one extrusion of 6063-T5 aluminium, black anodised: floor, front lip, key step, hood and back wall in one piece (D-054, owner)"
-closing = "the two key trays, the hood and the main board are joined on a cradle and tested while open; the metal is pushed over all four; the battery goes in from the left; two ends and eight M3 x 12 screws close it"
+material = "one extrusion of aluminium: floor, front lip, key step, hood and back wall in one piece (D-054, owner)"
+closing = "the two key trays, the hood and the main board are joined on a cradle and tested while open; the metal is pushed over all four; the battery goes in from the left; two ends and eight screws close it"
 heat = "the processor presses a soft pad on the metal floor; no fan"
+
+[look]
+decisions = ["D-092"]
+metal = "black, anodised, with its words marked by laser"
+ends = "fluorescent orange acrylic, whose edges gather the light and glow"
+hood = "smoked, so a light shows only when it is lit; gold rays printed behind it spread from the screen"
+keys = "dark naturals with a 2 mm line of light, on the top and down the front; pale sharps that glow whole; the eight pale, and glowing whole"
+wheel = "clear, with curling gold lines printed under it, in a smoked deck with the same lines"
 
 # ======================================================================================
 # The face: where everything is. x from the middle, y from the front of the metal, as in the 3D model.
@@ -54,15 +64,16 @@ heat = "the processor presses a soft pad on the metal floor; no fan"
 # ======================================================================================
 
 [face]
-status = "owner"
 decisions = ["D-080", "D-001", "D-003", "D-030", "D-060"]
+sharps_switch_further_back = 22.5   # each sharp's switch, behind the white keys' in its row
+exact_places = "what goes where is the owner's; the exact millimetres are Claude's, worked out on the 3D model"
 rule = "Beside the front row, the wheel, and to its right the eight in two rows of four. Nothing else is in that area. The hood holds eight knobs, the screen between knobs 4 and 5, and the strip of lights on its crest."
 
 [face.front_row]
 notes = "C3 to B3"
 naturals_x = [-115.5, -94.5, -73.5, -52.5, -31.5, -10.5, 10.5]
 sharps_x = [-107.04, -81.96, -45.06, -21, 3.06]
-switch_y = 19                     # the naturals' switches; the sharps' are 22.5 further back
+switch_y = 19                     # the white keys' switches
 cap_y = [4.5, 53.5]
 
 [face.back_row]
@@ -97,47 +108,35 @@ up_the_slope = 23.7
 window = [49.4, 37]
 
 [face.strip]
-lights = 80
+lights = 80                       # 16 bars of (4 beats + 1 left dark)
 first_x = -119.475
 last_x = 119.475
 up_the_slope = 43.4
-
-[face.heights]                    # above the metal's underside, keys up; add 2.5 for the table
-front_naturals = 16.9
-front_sharps = 23.4
-back_naturals = 24.9
-back_sharps = 31.4
-hood_front_edge = 29.2
 
 # ======================================================================================
 # The keys and the eight
 # ======================================================================================
 
 [keys]
-status = "decided"
 decisions = ["D-001", "D-005", "D-006", "D-007", "D-008", "D-009", "D-086", "D-088"]
-count = 32
-rows = "two alike: 12 keys in front, C3 to B3; 20 behind, C4 to G5 (D-001, D-005, owner)"
 row_pitch = 50                    # the owner's 50 mm key (D-006): a 49 mm cap and a 1 mm gap
 white_pitch = 21
 white_front_width = 20.3
 sharp = [8.5, 24.5]
 sharp_above_naturals = 6.5
+front_naturals_top = 16.9         # above the metal's underside, keys up; the other three heights follow from it
 step_between_rows = 8
 travel = 3.5
 force = "30 gf at the top rising to 50 gf at the bottom, the switch maker's own figures (S-73)"
-switch = "Gateron KS-33CF10B030NW-D272, one under every key and each of the eight, 40 in all"
-levelling = "beside each white key's switch a greased acetal rail holds a bent 1.5 mm steel wire that ties the cap's two ends together, so it sinks level"
-plate = "301 stainless steel, half hard, 1.2 mm, black, floating in silicone along both long edges"
-under_the_front_row = "a plain 1 mm silicone sheet on the floor; every switch's foot stands on it, so a palm goes straight into the floor"
-reading = "a magnetic sensor under every switch, read 8,000 times a second: speed, release and pressure. A drum sound can fire at the very top of the travel"
-colour = "dark naturals with a 2 mm line of light, on the top and down the front; pale sharps that glow whole; the eight pale, and glowing whole"
+switch = "Gateron's low-profile magnetic switch, one under every key and each of the eight"
+levelling = "beside each white key's switch a greased rail holds a bent steel wire that ties the cap's two ends together, so it sinks level"
+plate = "black stainless steel, floating in silicone along both long edges"
+under_the_front_row = "a plain silicone sheet on the floor; every switch's foot stands on it, so a palm goes straight into the floor"
+reading = "a magnetic sensor under every switch: speed, release and pressure. A drum sound can fire at the very top of the travel"
 
 [eight]
-status = "proposed"
-decisions = ["D-039", "D-080"]
-what = "Near row, the kind of chord: Maj, Min, Sus, Dim. Far row, what is added: M7, 7, 9, 6. Tap to keep a kind on, hold to use it only while held."
-pitch = 15.25
+decisions = ["D-080", "D-039"]
+what = "The near row is the kind of chord, the far row what is added. Tap to keep a kind on, hold to use it only while held."
 acts_on = "the chord keys and chords in the key act on whichever sound a key plays, except drums"
 one_finger = "the caps sit so close that one finger on a seam presses two, and one where four meet presses four"
 seams = [
@@ -155,58 +154,53 @@ seams = [
 # ======================================================================================
 
 [knobs]
-status = "decided"
-decisions = ["D-091", "D-060"]
-count = 8
-turned = "lead-free brass (C69300), one piece, 60 fine grooves, about 9 g, stiff grease in a milky bearing; turns for ever and clicks 0.3 mm"
+decisions = ["D-060", "D-091"]
+turned = "lead-free brass, one piece, finely grooved, with stiff grease in a milky bearing; turns for ever and clicks 0.3 mm"
 read_by = "a ring magnet on the knob's foot and two sensors under the light board; nothing touches, so nothing wears"
-ring = "sixteen windows in four groups of four, 10 to 12.3 mm from the centre, and one thin ring hugging the knob"
+ring = "sixteen windows in four groups of four, and one thin ring hugging the knob"
+ring_from_centre = [10, 12.3]
 lights_each = 20                  # 16 in the ring, 4 under the rim
 
 [wheel]
-status = "decided"
-decisions = ["D-092", "D-052"]
-what = "40 mm of clear acrylic on a brass hub in an oil-filled bearing, with 24 lights under it; turns for ever and presses 0.6 mm"
+decisions = ["D-052"]
+what = "clear acrylic on a brass hub in an oil-filled bearing, its lights under it; turns for ever and presses 0.6 mm"
 read_by = "a magnet on its shaft and two sensors under the board: the angle from their ratio, the press from their strength"
 ticks = "a small tapper under it gives one tick a step while it changes something in steps; morphing is smooth and silent"
 lights = 24
 
 [strip]
-status = "owner"
-decisions = ["D-021", "D-094"]
-lights = 80                       # 16 bars of (4 beats + 1 left dark)
-what = "One even row along the hood's crest. A light is a beat, and a light left dark is the bar line, so the row forms any metre. In 4/4 it is 16 groups of four."
+decisions = ["D-094"]
+what = "One even row along the hood's crest. A light is a beat, and a light left dark is the bar line, so the row forms any metre."
 now = "the beat now is brightest, with a short fading trail"
-red = "the bars a click will keep glow red first (D-093)"
-metres = [
-  { metre = "4/4", shows = "16 bars" },
-  { metre = "3/4", shows = "16 bars of three" },
-  { metre = "5/4", shows = "8 bars at a time" },
-  { metre = "6/8", shows = "8 bars at a time, two threes, the first of each brighter" },
-  { metre = "7/8", shows = "8 bars at a time, two, two and three, the first of each brighter" },
+metres = [                        # bar: one number a light, 2 for a brighter one
+  { metre = "4/4", bars = 16, bar = [1, 1, 1, 1], shows = "16 bars, in groups of four" },
+  { metre = "3/4", bars = 16, bar = [1, 1, 1], shows = "16 bars of three" },
+  { metre = "5/4", bars = 8, bar = [1, 1, 1, 1, 1], shows = "8 bars at a time" },
+  { metre = "6/8", bars = 8, bar = [2, 1, 1, 2, 1, 1], shows = "8 bars at a time: two threes, the first of each brighter" },
+  { metre = "7/8", bars = 8, bar = [2, 1, 2, 1, 2, 1, 1], shows = "8 bars at a time: two, two and three, the first of each brighter" },
 ]
 if_the_metre_changes = "a loop keeps its length in beats"
 
 [screen]
-status = "owner"
 decisions = ["D-030", "D-031", "D-032", "D-038"]
-panel = "Orient AFY240320B0-2.4: 2.4 inches, 320 x 240 pixels, seen from every side, 1,000 nits"
-picture_size = [48.96, 36.72]
-pixel = 0.153
-glass = [60.3, 42.7]
-place = "under a window in the light board, behind the smoked face, between knobs 4 and 5"
 picture = "One view, never two. The circle of fifths, squared off, fills the border in two rings of equal thickness: the twelve major keys outside, their relative minors inside. The key's six chords are lit in colour, and the chord sounding is white."
 only_shows = "nobody touches it, and nothing needs it in full sun"
 
+[screen.panel]
+decisions = ["D-096"]
+make = "2.4 inches, 320 x 240 pixels, seen from every side, 1,000 nits"
+picture_size = [48.96, 36.72]
+pixel = 0.153
+glass = [60.3, 42.7]
+place = "under a window in the light board, behind the smoked face"
+
 [screen.middle]
-status = "proposed"
 decisions = ["D-033", "D-036"]
 at_rest = "the chord's name over a double staff with the key signature, its Roman numeral between the staves, and the notes sounding now, each on the staff of its pitch"
 while_something_is_held = "that thing instead: a track's eight clips, the eight sections, the key, the tempo or the metre; a knob's name and value while it turns"
 naming = "a chord is named once no new note has come for about 60 ms (Claude's estimate); fewer than three notes are named as notes"
 
 [screen.layout]                   # the picture's sizes, read by drawings/lib/picture.js
-status = "proposed"
 decisions = ["D-033"]
 cells_per_side = 3
 order = ["F", "C", "G", "D", "A", "E", "B", "F♯", "D♭", "A♭", "E♭", "B♭"]
@@ -246,8 +240,7 @@ vi = "#fcbaa2"
 "vii°" = "#fcd2c6"
 
 [colours]
-status = "proposed"
-decisions = ["D-041"]
+decisions = ["D-041", "D-081"]
 rule = "A light in a key, a ring or the wheel wears the colour of the kind of sound it belongs to. White is now: a key pressed, the chord sounding, the beat. Red is what a click will keep, and nothing else. Dark is empty, or outside the key."
 drums = "#ff8c42"
 bass = "#ffd23f"
@@ -259,6 +252,7 @@ line = "#e9d8a6"
 keep = "#ff3b30"
 now = "#ffffff"
 in_the_key = "a dim line in the sound's colour; the notes of the chord playing now are bright; a key pressed is white"
+the_wheel = "how far the sound in your hands is morphed, in that sound's colour; while the wheel changes anything else, how far along that is, in white"
 a_ring_playing = "the whole loop, clockwise from the top: what has gone is bright, what is to come is dim"
 a_ring_muted = "the thin ring bright, the windows very dim, so the state never rests on colour alone"
 a_ring_waiting = "it blinks until the bar line"
@@ -270,49 +264,42 @@ never_colour_alone = "each track also has its fixed knob, each chord its cell an
 # ======================================================================================
 
 [play]
-status = "proposed"
-decisions = ["D-002", "D-047", "D-048", "D-071", "D-079", "D-081", "D-082", "D-083", "D-084", "D-093", "D-095", "D-102"]
+decisions = ["D-002", "D-018", "D-071", "D-047", "D-048", "D-066", "D-079", "D-081", "D-082", "D-083", "D-084", "D-102"]
 rule = "Hold a thing, pick with the eight, turn the wheel (D-071, owner). Nothing guesses, nothing plays by itself, and what is asked lands on the next bar line (R-38, owner)."
-click_or_hold = "a press shorter than a third of a second and turned less than ten degrees is a click; anything longer is a hold and never a click (Claude's starting values)"
+click_or_hold = "a press is a click when it is shorter than a third of a second, turns less than ten degrees and nothing else is touched during it. Any other press is a hold, and never a click, so a hold can never mute or stop (Claude's starting values)"
 
 [[play.chords]]
 do = "Front row, with a kind of chord on"
 gives = "the root"
-status = "proposed"
-decision = "D-079"
+decisions = ["D-079"]
 
 [[play.chords]]
 do = "Back row, same hand"
 gives = "the top note; the instrument fills the notes between, close under the top so they hardly move, and lights them"
-status = "proposed"
-decision = "D-079"
+decisions = ["D-079"]
 
 [[play.chords]]
 do = "Play the third, the fifth or a tune yourself"
 gives = "exactly what you play; every note held on the chord's keys goes into the chord"
-status = "proposed"
-decision = "D-079"
+decisions = ["D-079"]
 
 [[play.chords]]
 do = "Hold a knob and touch a key"
 gives = "that sound takes the row from that key up, so a bass, chords and a solo each have keys of their own"
-status = "proposed"
-decision = "D-102"
+decisions = ["D-102"]
 
 [[play.chords]]
 do = "No kind of chord on"
 gives = "both rows are a plain keyboard (R-05, owner)"
-status = "owner"
-decision = "D-001"
+decisions = ["D-001"]
 
 [[play.controls]]
 control = "An empty knob"
 turn = "try the sounds of that kind"
-push_and_turn = "the length to keep: 1, 2, 4, 8 or 16 bars, from 16"
+push_and_turn = "the length to keep"
 click = "keep the last full round of that length; with nothing played, start the sound's own part: a kit's beat, or a bass that follows the chords (D-047)"
 hold = "its eight clips on the eight; the wheel rolls through the kinds of sound; a key touched is where this sound starts (D-102)"
-status = "proposed"
-decision = "D-082"
+decisions = ["D-082"]
 
 [[play.controls]]
 control = "A knob with a loop"
@@ -321,8 +308,7 @@ push_and_turn = "filter"
 click = "mute, or bring back; keep, if a pass is waiting (red)"
 hold = "its eight clips on the eight; the other seven knobs shape its sound: Tone, Shape, Attack, Release, Space, Echo, Drive; the wheel changes its patch; a key touched is where this sound starts, and a recorded sound is cut up across the keys from there"
 double_click = "hear it alone, until the next"
-status = "proposed"
-decision = "D-081"
+decisions = ["D-081", "D-066"]
 
 [[play.controls]]
 control = "The wheel"
@@ -330,8 +316,7 @@ turn = "morph the sound in your hands"
 push_and_turn = "output volume"
 click = "stop on the next downbeat; push again before it to play on; push when stopped to start from the top"
 hold = "the eight sections on the eight"
-status = "proposed"
-decision = "D-084"
+decisions = ["D-084"]
 
 [[play.controls]]
 control = "Maj and Min together, one finger (KEY)"
@@ -339,8 +324,7 @@ turn = "roll the wheel: the key walks the circle of fifths, a tick a step"
 push_and_turn = "push the wheel: major or minor"
 click = "chords in the key, on or off"
 hold = "the screen shows the circle with the new key"
-status = "proposed"
-decision = "D-083"
+decisions = ["D-083"]
 
 [[play.controls]]
 control = "Sus and Dim together, one finger (TEMPO)"
@@ -348,8 +332,7 @@ turn = "roll the wheel: beats a minute"
 push_and_turn = "push the wheel and roll: the metre (D-094, owner)"
 click = "tap four times: the tempo"
 hold = "the other six are the feel: straight, swung, and the click"
-status = "proposed"
-decision = "D-083"
+decisions = ["D-083"]
 
 [[play.controls]]
 control = "The pedal"
@@ -357,19 +340,17 @@ turn = ""
 push_and_turn = ""
 click = "first switch: keep what was just played. Second switch: the next section"
 hold = ""
-status = "proposed"
-decision = "D-048"
+decisions = ["D-048"]
 
 [tracks]
-status = "owner"
-decisions = ["D-060", "D-061", "D-014", "D-093", "D-095"]
+decisions = ["D-060", "D-061", "D-014"]
 count = 8
 what = "One under each knob. A track holds anything: the sound engine, a sampler, a voice or a guitar. Each loop keeps its own length, and all of them go round on one clock."
+lengths = [1, 2, 4, 8, 16]        # bars
 default_bars = 16
 
 [tracks.clips]
-status = "owner"
-decision = "D-093"
+decisions = ["D-093"]
 each_track = 8
 reach = "hold the knob: the eight are its clips, read like a page, far row first"
 lit = "it holds a loop; the bright one is playing. Press it and it takes over on the next bar"
@@ -378,12 +359,10 @@ bright_again = "the last layer comes off; press once more and it is back"
 on_the_screen = "the same two rows of four, with each loop's length in bars"
 
 [tracks.clips_length]
-status = "proposed"
-decision = "D-093"
-length_of_a_new_clip = "with the knob and a dark key held, roll the wheel: 1, 2, 4, 8 or 16 bars. So the length can be set on a knob that already holds loops"
+decisions = ["D-082"]
+length_of_a_new_clip = "with the knob and a dark key held, roll the wheel. So the length can be set on a knob that already holds loops"
 
 [tracks.sections]
-status = "owner"
 decisions = ["D-093", "D-095"]
 count = 8
 reach = "push the wheel in and hold: the eight are eight sections"
@@ -394,14 +373,8 @@ on_a_change = "a track with nothing of its own in the new section plays on"
 remembers = "its mutes"
 on_the_screen = "the same two rows of four, with the tracks each section holds"
 
-[tracks.sections_push]
-status = "decided"
-decision = "D-084"
-never_a_stop = "a push during which the wheel turned, any of the eight was pressed, or a third of a second went by is never a stop"
-
 [tracks.keeping]
-status = "owner"
-decision = "D-093"
+decisions = ["D-093"]
 click = "keeps the last whole phrase of the length chosen, counted from the top of the clock. It may come at any time in the round after the good one"
 shown_first = "those bars glow red on the strip before the click"
 on_a_sounding_clip = "the pass goes on top"
@@ -410,10 +383,8 @@ timing = "it lands on the next bar line, and the ring blinks until it does"
 no_guessing = "the length is the one chosen; the tempo is tapped, rolled or clocked; the key is set by hand"
 
 [tracks.more]
-status = "proposed"
-decisions = ["D-062", "D-066", "D-067", "D-074", "D-059"]
+decisions = ["D-062", "D-067", "D-074", "D-059"]
 new_chords = "a loop remembers its place in the chord, so new chords in the left hand move the bass and the melody with them (the owner agreed to the direction)"
-sampler = "a recorded sound is cut up across the keys from the key that was touched while its knob was held"
 a_muted_loop = "keeps going round silently, so it comes back where it would have been"
 finish = "playing the sections through is the song, kept as a stereo take and its parts; or the session opens in Ableton with tracks, clips and scenes"
 kept = "every clip, section, sound and setting is written to storage as it is made, and is there after sleep, a flat battery and the next day"
@@ -422,26 +393,30 @@ on_waking = "as it slept; the first time, a chord sound in your hands, in C, wit
 in_a_minor_key = "the chord on the fifth is minor, as in the owner's own app"
 
 [sound]
-status = "owner"
 decisions = ["D-068"]
 engine = "Sonido: synth engines, 36 effects, rigs that morph between two settings, and a theory crate that knows keys, chords and the smallest moves between them"
-patches = "synth, sound and effect patches and rigs are made in Sonido's web editor and loaded over USB (D-068, owner)"
-one_patch = "one patch holds the whole sound: the synth or sample, its effects, its morph and, for drums, a beat"
-seven_names = ["Tone", "Shape", "Attack", "Release", "Space", "Echo", "Drive"]
-gain = "for a microphone or a guitar, Drive is the input's gain, set by hand"
+patches = "synth, sound and effect patches and rigs are made in Sonido's web editor and loaded over USB"
 no_menus = "anything that would need a menu, a name or a word lives in the editor on a laptop"
+
+[sound.more]
+decisions = ["D-063", "D-070"]
+one_patch = "one patch holds the whole sound: the synth or sample, its effects, its morph and, for drums, a beat"
+the_room = "an effect a knob holds like any other sound: whatever is sent to it rings in the chord being played"
+gain = "for a microphone or a guitar, Drive is the input's gain, set by hand"
 
 # ======================================================================================
 # The electronics
 # ======================================================================================
 
 [electronics]
-status = "decided"
-decisions = ["D-057", "D-096"]
+decisions = ["D-057", "D-096", "D-103"]
 what = "Two processors on four boards. The main one runs Sonido, the loops and the screen. The second one reads every key, the knobs and the wheel, and drives every light, so nothing under the hands ever waits for the main one."
-made_from = "chips that can be bought today, each with its shop number and price in [[parts]]"
+made_from = "chips their makers sell today. Each one's shop number, its price and the stock on the day it was read are under Parts. A run of 1,000 is ordered ahead; no shop's shelf holds all of it"
+cable = "flat, 0.5 mm apart, straight, at the right-hand end"
+cable_ways = 20
 
 [electronics.main]
+decisions = ["D-057", "D-096"]
 chip = "Rockchip RK3566, four Cortex-A55 cores at up to 1.8 GHz"
 memory = "1 GB LPDDR4, one chip, 32 bits wide"
 storage = "8 GB eMMC"
@@ -451,6 +426,7 @@ gate = "T-1 proves it on a bought board before any board is laid out"
 if_the_gate_fails = "the next chip up, Rockchip's RK3576, on the same plan; never a bought module"
 
 [electronics.second]
+decisions = ["D-057", "D-096", "D-103"]
 chip = "Raspberry Pi RP2354B, two Cortex-M33 cores at 150 MHz, 2 MB of flash inside"
 runs = "Rust, with nothing under it: keys, knobs, wheel, tapper, power key, every light"
 lights_after_the_power_key = "the keys light within a twentieth of a second, while the main processor wakes"
@@ -467,27 +443,27 @@ pins = [
 pins_there = 48
 
 [electronics.sensing]
-under_keys_and_eight = 40
-under_knobs = 16
-under_wheel = 2
+decisions = ["D-055", "D-097"]
+a_key = 1                         # sensors under each key and each of the eight
+a_knob = 2
+the_wheel = 2
 sensor = "MT9102ET, a plain magnetic sensor, 1.6 mV a gauss at 3.3 V"
-switches = 5                      # CD74HC4067, sixteen ways each: front board 2, back board 2, light board 1
-fast_channels = 42                # keys, the eight and the wheel, read on every pass
-slow_channels_a_pass = 2          # knob sensors, two a pass
+switches = { "Front key board" = 2, "Back key board" = 2, "Light board" = 1 }   # CD74HC4067, sixteen ways each
+slow_channels_a_pass = 2          # knob sensors; the keys, the eight and the wheel are read on every pass
 microseconds_a_reading = 2        # the chip's 500,000 readings a second
 passes_a_second = 8000
 groups = ["front keys", "the eight and the wheel", "back keys, left", "back keys, right", "knobs"]
-resting = "each sensor draws 6 mA, 348 mA for all 58. So a group whose keys are still is powered for 80 microseconds, a thousand times a second, and goes to full speed within a millisecond of the first movement (Claude's sums)"
+milliamps_a_sensor = 6
+resting = "a group whose keys are still is powered for 80 microseconds, a thousand times a second, and goes to full speed within a millisecond of the first movement (Claude's sums)"
 levels = "each switch's own top and bottom are measured in the factory and again as it is played, so no key drifts"
 
 [electronics.lights]
-small_colour = 192                # 128 ring windows, 32 rims, 24 wheel, 8 the eight
-key_colour = 32
-white = 80
-red = 80
-drivers = 6                       # AW20216S: light board 3, front board 2, back board 1
-places_a_driver = 216
-dimming = "62,500 dimming cycles a second and about 5,200 refreshes, so a phone's camera sees no flicker (Claude's sums from the driver's datasheet)"
+decisions = ["D-055", "D-096"]
+kinds = "small colour lights in the rings, the rims, under the wheel and in the eight; brighter colour lights under the keys; a white and a red side by side at each place on the strip"
+drivers = { "Light board" = 3, "Front key board" = 2, "Back key board" = 1 }   # AW20216S
+places_a_driver = 216             # one for each colour of a light
+dimming = "62,500 dimming cycles a second and at least 4,600 refreshes, so a phone's camera sees no flicker (Claude's sums from the driver's datasheet, S-77)"
+why_two_in_front = "a driver lights its rows in turn, so the fewer lights it holds, the brighter each can be. The front keys have one to themselves; the wheel and the eight share the other"
 daylight = "a sensor behind the smoked face sets the brightness for sun, stage or a dark room"
 
 [[electronics.boards]]
@@ -503,23 +479,22 @@ name = "Light board"
 size = [251.2, 45.4]
 layers = 4
 place = "in the hood, behind the black mask and the smoked face"
-carries = "160 strip lights, 160 ring and rim lights, 3 light drivers, 16 knob sensors, the room light sensor, and the plug for the screen, which sits under a window in it"
+carries = "the strip's lights, the rings' and the rims', their drivers, the knobs' sensors, the room light sensor, the plug for the screen"
 
 [[electronics.boards]]
 name = "Front key board"
 size = [251.2, 46.8]
 layers = 4
 place = "under the front row, the wheel and the eight"
-carries = "22 sensors, 44 lights, 2 light drivers, the tapper and its driver"
+carries = "the sensors and lights of the front row, the wheel and the eight, their drivers, the tapper and its driver"
 
 [[electronics.boards]]
 name = "Back key board"
 size = [251.2, 39.4]
 layers = 4
 place = "under the back row"
-carries = "the second processor, 20 sensors, 20 lights, 1 light driver"
+carries = "the second processor, the back row's sensors and lights, their driver"
 
-# One kind of cable everywhere: 20 ways, 0.5 mm apart, straight, at the right-hand end.
 [[electronics.cables]]
 name = "Front key board to back key board"
 length = 36
@@ -555,7 +530,7 @@ carries = [
   { what = "clock, data, select, data or command, reset, start of a picture", ways = 6 },
 ]
 
-# The system diagram (drawings/system.png) is drawn from these.
+# The map of chips and boards (drawings/system.png) is drawn from these. A block with no chip holds its board's sensors and lights, counted by tools/. sort: hands (what is played, and what is lit), sound, data or power.
 [[electronics.blocks]]
 id = "main"
 name = "Main processor"
@@ -615,23 +590,20 @@ does = "reads the hands, drives the lights"
 [[electronics.blocks]]
 id = "back_keys"
 name = "Back row"
-chip = "20 sensors, 20 lights"
 board = "Back key board"
-does = "20 keys"
+does = "a pair under every key"
 
 [[electronics.blocks]]
 id = "front_keys"
 name = "Front row, wheel, the eight"
-chip = "22 sensors, 44 lights, tapper"
 board = "Front key board"
-does = "12 keys, 8 keys, 1 wheel"
+does = "under the keys and the wheel, and the tapper"
 
 [[electronics.blocks]]
 id = "hood"
 name = "Knobs, rings, strip"
-chip = "16 sensors, 320 lights"
 board = "Light board"
-does = "8 knobs"
+does = "under the knobs and along the crest"
 
 [[electronics.blocks]]
 id = "screen"
@@ -643,85 +615,105 @@ does = "the circle and the staff"
 [[electronics.blocks]]
 id = "battery"
 name = "Battery"
-chip = "25 Wh lithium, in a steel tin"
+chip = "two flat lithium cells"
 board = "Under the back row"
-does = "about 5.6 hours of playing"
+does = "in a steel tin, and comes out"
 
 [[electronics.links]]
 from = "second"
 to = "main"
+sort = "hands"
 kind = "SPI"
 carries = "keys, knobs, wheel; what to light"
 
 [[electronics.links]]
 from = "main"
 to = "screen"
+sort = "hands"
 kind = "SPI"
 carries = "the picture"
 
 [[electronics.links]]
 from = "main"
 to = "converter"
+sort = "sound"
 kind = "I2S"
 carries = "sound in and out"
 
 [[electronics.links]]
 from = "converter"
 to = "sockets"
+sort = "sound"
 kind = "analogue"
 carries = "microphone, guitar, left, right, speakers"
 
 [[electronics.links]]
 from = "main"
 to = "power"
+sort = "sound"
 kind = "I2S, I2C"
 carries = "headphone mix, battery state"
 
 [[electronics.links]]
+from = "power"
+to = "sockets"
+sort = "sound"
+kind = "analogue"
+carries = "headphones"
+
+[[electronics.links]]
 from = "main"
 to = "memory"
+sort = "data"
 kind = "LPDDR4, 32 bits"
 carries = "everything running"
 
 [[electronics.links]]
 from = "main"
 to = "storage"
+sort = "data"
 kind = "eMMC, 8 bits"
 carries = "everything kept"
 
 [[electronics.links]]
 from = "main"
 to = "ports"
+sort = "data"
 kind = "USB 2, serial"
 carries = "patches, sessions, sound, MIDI"
 
 [[electronics.links]]
 from = "ports"
 to = "power"
+sort = "power"
 kind = "5 V, 3 A"
 carries = "charging"
 
 [[electronics.links]]
 from = "battery"
 to = "power"
+sort = "power"
 kind = "3.7 V"
 carries = "power"
 
 [[electronics.links]]
 from = "back_keys"
 to = "second"
+sort = "hands"
 kind = "analogue, SPI"
 carries = "key heights in, lights out"
 
 [[electronics.links]]
 from = "front_keys"
 to = "second"
+sort = "hands"
 kind = "analogue, SPI, I2C"
 carries = "key heights in, lights and ticks out"
 
 [[electronics.links]]
 from = "hood"
 to = "second"
+sort = "hands"
 kind = "analogue, SPI, I2C"
 carries = "knob angles in, lights out"
 
@@ -730,7 +722,6 @@ carries = "knob angles in, lights out"
 # ======================================================================================
 
 [sound_path]
-status = "decided"
 decisions = ["D-053", "D-055", "D-090"]
 rate = "48,000 samples a second, 24 bits"
 microphone = "48 V through two matched 6.81 kilohm resistors, then two quiet transistors and an op-amp, then the converter's left input, whose own 0 to 47.5 dB of gain replaces a gain knob"
@@ -740,68 +731,94 @@ headphones = "from the power chip's own converter, so they can carry the click a
 speakers = "from the main converter's second output through a small amplifier. Off when anything is plugged in, and never the live microphone, so they cannot howl"
 own_microphone = "none (R-38, owner)"
 
-[[back_panel]]
+# x from the middle, seen from the front; up from the metal's underside; hole: [across] for a round one, [wide, high] for a slot.
+[back]
+decisions = ["D-053"]
+
+[[back.sockets]]
 x = -93
+up = 17.05
+hole = [22.4]
 label = "MIC"
 socket = "takes XLR or 6.35 mm, held by a spring"
 does = "a microphone, with 48 V when switched on"
 
-[[back_panel]]
+[[back.sockets]]
 x = -74
+up = 7.1
+hole = [4.6, 2.6]
 label = "48 V"
 socket = "slide switch"
 does = "power for a condenser microphone"
 
-[[back_panel]]
+[[back.sockets]]
 x = -58
+up = 12.69
+hole = [11.4]
 label = "GUITAR / LINE"
 socket = "6.35 mm"
 does = "a guitar, a bass or a line, through the effects, and loopable"
 
-[[back_panel]]
+[[back.sockets]]
 x = -37
+up = 12.69
+hole = [11.4]
 label = "PEDAL"
 socket = "6.35 mm"
 does = "a two-switch pedal of the common kind; nothing needs it"
 
-[[back_panel]]
+[[back.sockets]]
 x = -16
+up = 12.69
+hole = [11.4]
 label = "OUT L / MONO"
 socket = "6.35 mm"
 does = "left, or everything in mono"
 
-[[back_panel]]
+[[back.sockets]]
 x = 3
+up = 12.69
+hole = [11.4]
 label = "OUT R"
 socket = "6.35 mm"
 does = "right"
 
-[[back_panel]]
+[[back.sockets]]
 x = 22
+up = 11.55
+hole = [6.4]
 label = "PHONES"
 socket = "3.5 mm"
 does = "headphones, with the click if wanted"
 
-[[back_panel]]
+[[back.sockets]]
 x = 37
+up = 11.55
+hole = [6.4]
 label = "MIDI IN"
 socket = "3.5 mm"
 does = "clock and notes in"
 
-[[back_panel]]
+[[back.sockets]]
 x = 52
+up = 11.55
+hole = [6.4]
 label = "MIDI OUT"
 socket = "3.5 mm"
 does = "clock and notes out"
 
-[[back_panel]]
+[[back.sockets]]
 x = 70
+up = 6.23
+hole = [9.5, 3.8]
 label = "USB-C"
 socket = "USB-C"
 does = "charging, patches, sessions, sound and MIDI to a computer"
 
-[[back_panel]]
+[[back.sockets]]
 x = 90
+up = 8.55
+hole = [8.4]
 label = "POWER"
 socket = "lit key"
 does = "sleep and wake"
@@ -811,7 +828,6 @@ does = "sleep and wake"
 # ======================================================================================
 
 [power]
-status = "decided"
 decisions = ["D-089", "D-097"]
 battery = "two flat lithium cells side by side in wiring, end to end in place, 110.5 x 40 x 6.2 mm each, with a safety board and a heat sensor"
 watt_hours = 25
@@ -823,6 +839,7 @@ sleep = "the power key puts it to sleep, never off, so everything is where it wa
 heat_rule = "charging stops when the cells reach 45 C; at 60 C it warns, keeps everything and sleeps"
 other_supplies = "four small boosts: 5 V for the lights, 5 V for the speakers, 48 V for the microphone, about 6 V for the screen's own light. Two quiet 5 V supplies, plus and minus, for the sound"
 conversion_share = 0.12           # lost in the supplies (Claude's estimate)
+measured = "every load below is Claude's estimate from datasheets; T-7 measures them"
 
 [[power.budget]]
 load = "Processor, memory and storage"
@@ -864,26 +881,18 @@ load = "Speakers"
 normal = 0.1
 flat_out = 0.6
 
-[power.derived]                   # watts and hours, worked out from the lines above and checked by tools/check.py
-normal_watts = 4.1
-flat_out_watts = 8.9
-normal_hours = 5.6
-flat_out_hours = 2.6
-note = "Every load is Claude's estimate from datasheets; T-7 measures them. Rivals state 4 hours (Ableton Move, Akai MPC Live III), 6 (Synthstrom Deluge) and 16 (OP-XY) (S-49, S-50)."
-
 # ======================================================================================
 # Firmware and its budgets
 # ======================================================================================
 
 [firmware]
-status = "decided"
 decisions = ["D-098"]
 split = "the second processor turns magnets into notes with a speed and a time, and lights what it is told. The main one turns notes into sound, keeps the loops, and draws the screen"
 clock = "one sample clock, the converter's. Every loop, light and MIDI tick is counted from it, so nothing drifts apart"
 saving = "a clip is written to storage while it is being played, and the session's state on every change. Pulling the battery loses at most the last second"
 updates = "from the web editor over USB. Two copies of the system are kept, so a failed update starts the old one"
 rescue = "hold the power key for ten seconds to restart; hold it with C and B on the front row to start the old copy"
-no_radio = true
+radio = "none: no Wi-Fi and no Bluetooth"
 
 [[firmware.latency]]              # from a key reaching its point to sound at the socket
 step = "Key read"
@@ -901,9 +910,7 @@ milliseconds = 2.67
 step = "Converter"
 milliseconds = 0.4
 
-[firmware.derived]
-latency_ms = 3.4                  # the sum of the lines above (Claude's sums)
-scan_us = 88                      # (42 fast + 2 slow channels) x 2 microseconds, inside the 125 of a pass
+[firmware.room]
 memory = "eight tracks of 16 bars at 40 beats a minute, stereo, take about 295 MB; the system and Sonido about 200 (Claude's estimate). 1 GB leaves room; whether 512 MB would do is measured in T-1"
 storage = "a session with all 64 clips full of recorded sound, 16 bars at 90 beats a minute, takes about 0.8 GB, so about eight fit beside the sounds; clips of notes take almost nothing (Claude's sums)"
 
@@ -912,14 +919,13 @@ storage = "a session with all 64 clips full of recorded sound, 16 bars at 90 bea
 # ======================================================================================
 
 [safety]
-status = "decided"
 decisions = ["D-099"]
 checked_by = "Claude, on the 3D model and on paper. Nobody qualified has checked it. Someone qualified must, before anything is built or sold."
 rules = [
-  "The cells sit in a closed steel tin with 1 mm to swell, a safety board and a heat sensor; the pack is bought with its own shipping test reports.",
+  "The cells have 1 mm to swell in their tin, and the pack is bought with its own shipping test reports.",
   "A steel wall stands between the battery's plug and the acrylic end, and a clip closes the notch its lead comes through.",
   "The acrylic ends burn slowly and can splinter: nothing hot touches them, and their edges are rounded.",
-  "Charging stops at 45 C and the instrument sleeps at 60 C, so a hot car does no harm.",
+  "When the cells grow hot, charging stops, and then the instrument sleeps (the temperatures are under Power), so a hot car does no harm.",
   "Nothing outside is live above 5 V but the microphone socket, whose 48 V is limited to 14 mA.",
   "Headphone level starts low after every sleep.",
   "Edges a hand can reach are broken by at least 0.3 mm; no gap between keys can trap a finger.",
@@ -927,7 +933,7 @@ rules = [
 
 [[compliance]]
 where = "United States"
-what = "FCC Part 15 B (radio noise; there is no radio in it)"
+what = "FCC Part 15 B, for radio noise"
 
 [[compliance]]
 where = "European Union"
@@ -946,7 +952,7 @@ test = "T-3"
 [[hard_problems]]
 id = "HP-2"
 title = "The key's feel"
-problem = "30 gf rising to 50 gf over 3.5 mm has to feel like an instrument to a keyboard player and still drum well. No number settles it; the owner's hands do."
+problem = "The switch's force has to feel like an instrument to a keyboard player and still drum well. No number settles it; the owner's hands do."
 test = "T-3"
 
 [[hard_problems]]
@@ -979,7 +985,7 @@ before = "any mould is cut"
 [[tests]]
 id = "T-4"
 what = "Lights outdoors: a key, a ring and a length of strip behind the smoked face"
-how = "in open shade and in sun, about 10,000 and 50,000 lux, from playing distance"
+how = "in open shade and in sun, about 10,000 and 50,000 lux, from playing distance; with aqua beside yellow for the bass (D-041)"
 pass = "bright states read at 10,000 lux; what does not is written down and the brightness raised"
 before = "the light board is laid out"
 
@@ -987,7 +993,7 @@ before = "the light board is laid out"
 id = "T-5"
 what = "The face at full size, printed and with moving keys"
 how = "the owner plays it: fast on the sharps, one finger on the seams of the eight, thumb on the wheel"
-pass = "no slip off an 8.5 mm sharp; one finger presses two of the eight nine times in ten"
+pass = "no slip off a sharp; one finger presses two of the eight nine times in ten"
 before = "any mould is cut"
 
 [[tests]]
@@ -1001,7 +1007,7 @@ before = "the second set of boards"
 id = "T-7"
 what = "Power and heat"
 how = "measure every load; play to empty; charge at 40 C; leave it in the sun"
-pass = "five hours of normal play; no surface over 48 C; charging stops at 45 C"
+pass = "five hours of normal play; no surface over 48 C; it stops charging, and sleeps, at the temperatures under Power"
 before = "the second set of boards"
 
 [[tests]]
@@ -1029,14 +1035,12 @@ runs = [
 note = "The plates and the back wall pass with little to spare. A palm on the eight goes mostly into the switches' feet, which stand on the mat; the plate is checked with 80 N of a 200 N hit."
 
 [model]
-status = "decided"
 what = "The whole instrument in 3D, every part to size: model/source, and model/instrument.step.gz for any other program. tools/check.py holds the face above to it."
 bodies = 345                      # 52 of them only light or print
 not_drawn = ["glue", "grease", "resistors, capacitors and other small electronic parts", "the wires from the main board to the speakers"]
 guessed = ["the length of the screen's own ribbon", "the small plugs' and chips' exact places on the boards, which the board house sets"]
 
 [campaign]
-status = "owner"
 decisions = ["D-026"]
 order = "a free plugin with the same interface first, then the hardware campaign"
 
@@ -1152,12 +1156,11 @@ sources = ["S-49", "S-64"]
 # ======================================================================================
 
 [cost]
-status = "decided"
 decisions = ["D-100"]
 currency = "US dollars"
 read_on = "2026-12-25"
-what_read_means = "a price read on the shop's public page on that day, at the break nearest below the number the run needs. Where no lower price was read, 10,000 instruments use the same one"
-what_estimate_means = "Claude's estimate; no page and no quote behind it. Quotes for the switches, the battery, the body and the memory would move the total most"
+what_read_means = "read on the shop's public page on that day, at the break nearest below the number the run needs. Where no lower price was read, 10,000 instruments use the same one"
+quotes_wanted = "the switches, the battery, the body and the memory"
 scrap_share = 0.03                # parts lost in building and testing (Claude's estimate)
 duty_share = 0.254                # United States duty on a musical keyboard made in China, as read on 2026-12-19
 retail_multiple = 2.5             # selling direct; makers' rule of thumb, not a finding
@@ -1165,7 +1168,6 @@ not_costed = "the firmware and the work on Sonido, the free plugin, marketing, r
 memory_warning = "working memory is expected to stay scarce all through 2027, and storage to fall by a fifth to a quarter by its end (S-74); so the memory is the price to watch"
 
 [cost.price]
-status = "proposed"
 decisions = ["D-101"]
 dollars = 799
 sold = "direct, on its own page"
@@ -1221,7 +1223,7 @@ model = ["tabs", "word_maj", "word_minor", "word_sus", "word_dim", "word_maj7", 
 [[parts]]
 id = "P-05"
 group = "Keys and the eight"
-part = "Low-profile magnetic key switch, 3.5 mm"
+part = "Low-profile magnetic key switch"
 number = 40
 maker = "Gateron KS-33CF10B030NW-D272"
 each = [0.35, 0.22]
@@ -1288,13 +1290,12 @@ shop = "LCSC C39843328"
 each = [1.3425, 1.3425]
 price = "read"
 basis = "read at 1,000 and more; 3,779 in stock"
-does = "reads the keys, knobs and wheel; drives every light"
 second = "RP2350B (C42415655) with 2 MB of flash beside it"
 
 [[parts]]
 id = "P-11"
 group = "Reading the hands"
-part = "Magnetic sensor: 40 keys, 16 knobs, 2 wheel"
+part = "Magnetic sensor"
 number = 58
 maker = "NOVOSENSE MT9102ET"
 shop = "LCSC C5447698"
@@ -1405,7 +1406,7 @@ second = "any 0603 red"
 [[parts]]
 id = "P-20"
 group = "Lights"
-part = "Light driver, 216 lights each"
+part = "Light driver"
 number = 6
 maker = "AWINIC(Shanghai Awinic Tech) AW20216SQNR"
 shop = "LCSC C7385556"
@@ -1498,7 +1499,7 @@ model = ["knob_domes"]
 [[parts]]
 id = "P-28"
 group = "Wheel"
-part = "Clear wheel, 40 mm, gold lines printed under it"
+part = "Clear wheel, gold lines printed under it"
 number = 1
 each = [0.90, 0.46]
 price = "estimate"
@@ -1581,13 +1582,13 @@ model = ["tapper"]
 [[parts]]
 id = "P-35"
 group = "Screen"
-part = "2.4-inch panel, 320 x 240, 1,000 nits"
+part = "Screen panel"
 number = 1
 maker = "Orient Display AFY240320B0-2.4"
 each = [8.61, 6.50]
 price = "estimate"
 basis = "a distributor's price at 1,000; a guess at 10,000"
-second = "any 2.4-inch panel with 48.96 x 36.72 mm of picture, dimmer"
+second = "any 2.4-inch panel with a picture of the same size, dimmer"
 model = ["screen"]
 
 [[parts]]
@@ -1609,7 +1610,6 @@ shop = "LCSC C2943786"
 each = [9.086, 9.086]
 price = "read"
 basis = "read at 102 and more; 1,260 in stock"
-does = "runs Sonido, the loops and the screen"
 second = "none with the same legs; RK3576 is the next chip up"
 
 [[parts]]
@@ -1622,7 +1622,6 @@ shop = "LCSC C2920231"
 each = [27.1683, 27.1683]
 price = "read"
 basis = "read at 30 and more; 456 in stock"
-does = "the loops being played"
 second = "Micron MT53E256M32D1KS-046, same footprint; a 512 MB chip also fits it"
 
 [[parts]]
@@ -1635,11 +1634,23 @@ shop = "LCSC C499918"
 each = [14.038, 14.038]
 price = "read"
 basis = "read at 112 and more; 208 in stock"
-does = "every sound, clip and session"
 second = "any 153-ball eMMC of 8 GB or more"
 
 [[parts]]
 id = "P-40"
+group = "Processor, memory and storage"
+part = "Crystal, 24 MHz"
+number = 1
+maker = "YXC Crystal Oscillators X322524MOB4SI"
+shop = "LCSC C70590"
+each = [0.0565, 0.0468]
+price = "read"
+basis = "read at 500 and more; at 6,000 and more for 10,000 instruments; 134,860 in stock"
+does = "the main processor's clock"
+second = "any 24 MHz crystal of the same size and load"
+
+[[parts]]
+id = "P-41"
 group = "Processor, memory and storage"
 part = "Crystal, 32.768 kHz"
 number = 1
@@ -1651,7 +1662,7 @@ basis = "read at 500 and more; at 6,000 and more for 10,000 instruments; 270,985
 does = "keeps time while asleep"
 
 [[parts]]
-id = "P-41"
+id = "P-42"
 group = "Processor, memory and storage"
 part = "Supply for the processor's cores"
 number = 1
@@ -1663,7 +1674,7 @@ basis = "read at 1,000 and more; 3,237 in stock"
 second = "TCS TCS4525, driven by the same Linux driver"
 
 [[parts]]
-id = "P-42"
+id = "P-43"
 group = "Processor, memory and storage"
 part = "Heat pad to the metal floor"
 number = 1
@@ -1674,22 +1685,21 @@ made_of = "silicone, 0.5 mm"
 model = ["heat_pad"]
 
 [[parts]]
-id = "P-43"
+id = "P-44"
 group = "Power"
-part = "Power chip: supplies, charger, battery gauge, clock, headphones"
+part = "Power chip"
 number = 1
 maker = "Rockchip RK817-5"
 shop = "LCSC C5179490"
 each = [1.5718, 1.537]
 price = "read"
 basis = "read at 1,000 and more; at 4,000 and more for 10,000 instruments; 130 in stock"
-does = "runs everything from the battery and charges it"
 second = "none; it belongs with the processor"
 
 [[parts]]
-id = "P-44"
+id = "P-45"
 group = "Power"
-part = "Boost supply: lights, speakers, the microphone's 48 V, the screen's own light"
+part = "Boost supply"
 number = 4
 maker = "XI'AN Aerosemi Tech MT3608"
 shop = "LCSC C84817"
@@ -1699,7 +1709,7 @@ basis = "read at 300 and more; 136,820 in stock"
 second = "many makers sell the same type"
 
 [[parts]]
-id = "P-45"
+id = "P-46"
 group = "Power"
 part = "Quiet plus and minus 5 V for the sound"
 number = 1
@@ -1711,7 +1721,7 @@ basis = "read at 1,000 and more; 7,142 in stock"
 second = "two small supplies in its place"
 
 [[parts]]
-id = "P-46"
+id = "P-47"
 group = "Power"
 part = "Rest of the 48 V supply: coil, doubler, filter, matched resistors"
 number = 1
@@ -1720,19 +1730,19 @@ price = "estimate"
 basis = "by its parts"
 
 [[parts]]
-id = "P-47"
+id = "P-48"
 group = "Power"
-part = "Battery: two flat cells, safety board, heat sensor, plug, shipping reports"
+part = "Battery pack, with its shipping reports"
 number = 1
-maker = "two cells of size 6240110, joined and fitted by a pack house"
 each = [15.00, 11.00]
 price = "estimate"
+made = "joined and fitted by a pack house"
 basis = "a pack house must quote"
-made_of = "lithium polymer, 3.7 V, about 25 Wh"
+made_of = "two cells of size 6240110, lithium polymer, 3.7 V; safety board, heat sensor and plug"
 model = ["battery"]
 
 [[parts]]
-id = "P-48"
+id = "P-49"
 group = "Power"
 part = "Battery's steel tin: tray, lid, label, foam, the clip over its lead"
 number = 1
@@ -1744,7 +1754,7 @@ made = "laser-cut and bent, or stamped"
 model = ["battery_tray", "battery_lid", "battery_film", "battery_strip", "lead_clip"]
 
 [[parts]]
-id = "P-49"
+id = "P-50"
 group = "Sound"
 part = "Main sound converter, two in and four out"
 number = 1
@@ -1756,7 +1766,7 @@ basis = "read at 1,000 and more; 45 in stock"
 second = "TI TLV320AIC3254, same legs"
 
 [[parts]]
-id = "P-50"
+id = "P-51"
 group = "Sound"
 part = "Quiet op-amp: microphone and guitar"
 number = 1
@@ -1768,7 +1778,7 @@ basis = "read at 1,000 and more; 140 in stock"
 second = "TI OPA1642"
 
 [[parts]]
-id = "P-51"
+id = "P-52"
 group = "Sound"
 part = "Quiet transistor for the microphone"
 number = 2
@@ -1780,7 +1790,7 @@ basis = "read at 600 and more; at 9,000 and more for 10,000 instruments; 102,540
 second = "onsemi BC807-40LT1G (C82369)"
 
 [[parts]]
-id = "P-52"
+id = "P-53"
 group = "Sound"
 part = "Output driver"
 number = 2
@@ -1792,7 +1802,7 @@ basis = "read at 500 and more; at 5,000 and more for 10,000 instruments; 83,390 
 second = "many makers sell the same type"
 
 [[parts]]
-id = "P-53"
+id = "P-54"
 group = "Sound"
 part = "Speaker amplifier"
 number = 1
@@ -1804,7 +1814,7 @@ basis = "read at 1,000 and more; 1,341 in stock"
 second = "many makers sell the same type"
 
 [[parts]]
-id = "P-54"
+id = "P-55"
 group = "Sound"
 part = "Speaker, 28 mm across, 5.2 mm thick, 8 ohm, 1.5 W"
 number = 2
@@ -1817,7 +1827,7 @@ second = "Same Sky CMS-28528N-L152, the same size, about 2.41 (S-53)"
 model = ["speakers"]
 
 [[parts]]
-id = "P-55"
+id = "P-56"
 group = "Sound"
 part = "Speaker's holder and foam seal"
 number = 2
@@ -1829,7 +1839,7 @@ made = "holder moulded"
 model = ["speaker_holders", "speaker_seals"]
 
 [[parts]]
-id = "P-56"
+id = "P-57"
 group = "Sockets"
 part = "Microphone socket, XLR and 6.35 mm in one, held by a spring"
 number = 1
@@ -1841,9 +1851,9 @@ second = "REAN RCJ6FA-H-0"
 model = ["mic_socket"]
 
 [[parts]]
-id = "P-57"
+id = "P-58"
 group = "Sockets"
-part = "6.35 mm socket, metal nose and nut: guitar or line, pedal, left, right"
+part = "6.35 mm socket, metal nose and nut"
 number = 4
 maker = "Neutrik NMJ6HCD2"
 shop = "LCSC C368502"
@@ -1854,9 +1864,9 @@ second = "REAN's like one"
 model = ["large_sockets", "socket_nuts"]
 
 [[parts]]
-id = "P-58"
+id = "P-59"
 group = "Sockets"
-part = "3.5 mm socket, lying flat: headphones, MIDI in, MIDI out"
+part = "3.5 mm socket, lying flat"
 number = 3
 maker = "XKB Connection PJ-325C5-B"
 shop = "LCSC C2884945"
@@ -1867,7 +1877,7 @@ second = "the same socket in another colour (C692438), 14,465 in stock"
 model = ["small_sockets"]
 
 [[parts]]
-id = "P-59"
+id = "P-60"
 group = "Sockets"
 part = "USB-C socket"
 number = 1
@@ -1880,7 +1890,7 @@ second = "many makers sell the same footprint"
 model = ["usb_socket"]
 
 [[parts]]
-id = "P-60"
+id = "P-61"
 group = "Sockets"
 part = "Guard against static on USB"
 number = 1
@@ -1892,7 +1902,7 @@ basis = "read at 500 and more; at 6,000 and more for 10,000 instruments; 31,915 
 second = "many makers sell the same type"
 
 [[parts]]
-id = "P-61"
+id = "P-62"
 group = "Sockets"
 part = "MIDI input isolator"
 number = 1
@@ -1904,7 +1914,7 @@ basis = "read at 1,000 and more; 17,726 in stock"
 second = "6N138 class"
 
 [[parts]]
-id = "P-62"
+id = "P-63"
 group = "Sockets"
 part = "48 V switch"
 number = 1
@@ -1917,7 +1927,7 @@ second = "many makers sell the SK12D07"
 model = ["volts_switch"]
 
 [[parts]]
-id = "P-63"
+id = "P-64"
 group = "Sockets"
 part = "Switch behind the power key"
 number = 1
@@ -1930,7 +1940,7 @@ second = "many makers sell the same type"
 model = ["power_switch"]
 
 [[parts]]
-id = "P-64"
+id = "P-65"
 group = "Sockets"
 part = "Power key and its light"
 number = 1
@@ -1942,9 +1952,9 @@ made = "moulded"
 model = ["power_key"]
 
 [[parts]]
-id = "P-65"
+id = "P-66"
 group = "Boards and cables"
-part = "Main board, six layers, 220 x 38 mm and an ear"
+part = "Main board"
 number = 1
 each = [7.50, 4.90]
 price = "estimate"
@@ -1954,9 +1964,9 @@ made = "made by a board house"
 model = ["main_board"]
 
 [[parts]]
-id = "P-66"
+id = "P-67"
 group = "Boards and cables"
-part = "Light board, four layers, 251 x 45 mm"
+part = "Light board"
 number = 1
 each = [3.20, 2.20]
 price = "estimate"
@@ -1966,9 +1976,9 @@ made = "made by a board house"
 model = ["light_board"]
 
 [[parts]]
-id = "P-67"
+id = "P-68"
 group = "Boards and cables"
-part = "Front key board, four layers, 251 x 47 mm"
+part = "Front key board"
 number = 1
 each = [3.30, 2.20]
 price = "estimate"
@@ -1978,9 +1988,9 @@ made = "made by a board house"
 model = ["front_board"]
 
 [[parts]]
-id = "P-68"
+id = "P-69"
 group = "Boards and cables"
-part = "Back key board, four layers, 251 x 39 mm"
+part = "Back key board"
 number = 1
 each = [2.80, 1.90]
 price = "estimate"
@@ -1990,7 +2000,7 @@ made = "made by a board house"
 model = ["back_board"]
 
 [[parts]]
-id = "P-69"
+id = "P-70"
 group = "Boards and cables"
 part = "Small parts: resistors, capacitors, coils, diodes"
 number = 1
@@ -1999,7 +2009,7 @@ price = "estimate"
 basis = "about 400 of them"
 
 [[parts]]
-id = "P-70"
+id = "P-71"
 group = "Boards and cables"
 part = "Soldering the main board and its sockets"
 number = 1
@@ -2008,7 +2018,7 @@ price = "estimate"
 basis = "by joints, with X-ray under the processor"
 
 [[parts]]
-id = "P-71"
+id = "P-72"
 group = "Boards and cables"
 part = "Soldering the other three boards, about 1,950 joints"
 number = 1
@@ -2017,9 +2027,9 @@ price = "estimate"
 basis = "0.2 and 0.147 of a cent a joint"
 
 [[parts]]
-id = "P-72"
+id = "P-73"
 group = "Boards and cables"
-part = "Plug for a 20-way flat cable"
+part = "Plug for a flat cable"
 number = 8
 maker = "XUNPU FPC-05F-20PH20"
 shop = "LCSC C2856803"
@@ -2029,7 +2039,7 @@ basis = "read at 4,000 and more; at 10,000 and more for 10,000 instruments; 65,5
 second = "many makers sell the same type"
 
 [[parts]]
-id = "P-73"
+id = "P-74"
 group = "Boards and cables"
 part = "Plug for the screen's own ribbon, 24 ways"
 number = 1
@@ -2041,9 +2051,9 @@ basis = "read at 500 and more; at 4,000 and more for 10,000 instruments; 47,780 
 second = "many makers sell the same type"
 
 [[parts]]
-id = "P-74"
+id = "P-75"
 group = "Boards and cables"
-part = "Flat cable, 20 ways, 0.5 mm apart: 36, 36, 42 and 50 mm long"
+part = "Flat cable"
 number = 4
 each = [0.15, 0.09]
 price = "estimate"
@@ -2052,7 +2062,7 @@ made_of = "polyester and copper"
 model = ["cable_front", "cable_main", "cable_lights", "cable_screen"]
 
 [[parts]]
-id = "P-75"
+id = "P-76"
 group = "Boards and cables"
 part = "Leads to the two speakers"
 number = 1
@@ -2061,19 +2071,19 @@ price = "estimate"
 basis = "bought"
 
 [[parts]]
-id = "P-76"
+id = "P-77"
 group = "Body"
-part = "Body: one extrusion, cut, back wall and floor machined, anodised black"
+part = "Body: one extrusion, cut, back wall and floor machined"
 number = 1
 each = [8.50, 6.50]
 price = "estimate"
 basis = "metal by weight, and machining only on the back wall and floor"
 made_of = "6063-T5 aluminium, about 350 g"
-made = "extruded, sawn, milled, anodised"
+made = "extruded, sawn, milled, anodised black"
 model = ["body"]
 
 [[parts]]
-id = "P-77"
+id = "P-78"
 group = "Body"
 part = "Hood face: gold and black printed on its back"
 number = 1
@@ -2085,7 +2095,7 @@ made = "laser-cut, printed"
 model = ["hood_face", "sunburst"]
 
 [[parts]]
-id = "P-78"
+id = "P-79"
 group = "Body"
 part = "Soft strip under the hood's metal lips"
 number = 2
@@ -2096,7 +2106,7 @@ made_of = "polyurethane foam, self-adhesive"
 model = ["hood_strips"]
 
 [[parts]]
-id = "P-79"
+id = "P-80"
 group = "Body"
 part = "End, left and right"
 number = 2
@@ -2108,7 +2118,7 @@ made = "laser-cut, drilled, edges rounded"
 model = ["cheek_right", "cheek_left"]
 
 [[parts]]
-id = "P-80"
+id = "P-81"
 group = "Body"
 part = "Words marked by laser, back wall and front lip"
 number = 1
@@ -2118,7 +2128,7 @@ basis = "by time"
 model = ["back_words", "lip_words"]
 
 [[parts]]
-id = "P-81"
+id = "P-82"
 group = "Body"
 part = "End screw, M3 x 12, thread-forming"
 number = 8
@@ -2129,7 +2139,7 @@ made_of = "steel, black"
 model = ["end_screws"]
 
 [[parts]]
-id = "P-82"
+id = "P-83"
 group = "Body"
 part = "Small screw: main board, microphone socket"
 number = 5
@@ -2140,7 +2150,7 @@ made_of = "steel, black"
 model = ["board_screws", "socket_screws"]
 
 [[parts]]
-id = "P-83"
+id = "P-84"
 group = "Body"
 part = "Foot strip, 240 x 6 x 2.5 mm"
 number = 3
@@ -2151,7 +2161,7 @@ made_of = "silicone, self-adhesive"
 model = ["feet"]
 
 [[parts]]
-id = "P-84"
+id = "P-85"
 group = "Building, packing and shipping"
 part = "Putting the key trays together"
 number = 40
@@ -2160,7 +2170,7 @@ price = "estimate"
 basis = "by hand, in a jig, for each switch"
 
 [[parts]]
-id = "P-85"
+id = "P-86"
 group = "Building, packing and shipping"
 part = "Final assembly and test"
 number = 1
@@ -2169,7 +2179,7 @@ price = "estimate"
 basis = "by hand, about 70 minutes at 1,000"
 
 [[parts]]
-id = "P-86"
+id = "P-87"
 group = "Building, packing and shipping"
 part = "Printed box, insert, cable, card"
 number = 1
@@ -2178,7 +2188,7 @@ price = "estimate"
 basis = "bought"
 
 [[parts]]
-id = "P-87"
+id = "P-88"
 group = "Building, packing and shipping"
 part = "Sea freight to the United States"
 number = 1
@@ -2492,7 +2502,7 @@ date = "2026-12-25"
 quote = "Bro if I ever see this (wrong placement of controls) ever again I'm going to be so disappointed. Consolidate the source of truth for the design/s of this product throughout the repo and make sure this never happens again... Make sure that you've properly specced everything in a professional manner and that the parts and chips and processors are decided upon and that the whole thing is priced and all that. Let's ensure we've no contradictions or redundancies anywhere"
 text = "The refused face is never shown again. One source of truth for the design, with checks that keep it so. A professional spec in which every part, chip and processor is decided and the whole is priced, with no contradictions and no repeats."
 asked = "Do you want the face made yours as well: nothing in the open area but the wheel and the eight chord keys, in two rows of four?"
-note = "Said over a picture of the old face, its chord keys in two columns, four hold keys beside them and the wheel at the far right. Claude reads it as a yes to the face in [face], and as an order to decide the parts and the engineering. Both readings are told to the owner, who can overturn them."
+note = "Claude reads it as a yes to the face in [face], which the owner had just been asked about, and as an order to decide the parts and the engineering. Both readings are told to the owner, who can overturn them."
 
 # ======================================================================================
 # The decisions that stand. What each one says is in the section it names; here is who decided it, why, and what else was weighed.
@@ -2503,7 +2513,6 @@ id = "D-001"
 date = "2026-12-16"
 status = "owner"
 title = "Two stacked rows of keys"
-where = ["keys", "face.front_row", "face.back_row"]
 quote = "What about how organs stack keyboards like imagine ... if it had like a full octave and then like the keys are just really shallow but then there was like a stacked a second keyboard on there"
 
 [[decisions]]
@@ -2511,7 +2520,6 @@ id = "D-002"
 date = "2026-12-17"
 status = "owner"
 title = "The hands decide who plays what, and one left hand can hold both rows"
-where = ["play"]
 quote = "that would be played with the left hand on the left side of the keyboard freeing up a person's right hand to then go and either play a melody ... or like the rest of a voicing on the higher end of the upper keyboard or while they're holding a cord also fiddle with the mini knobs and switches"
 note = "R-36 is newer and wider: all ten fingers on the keys is the owner's normal state."
 
@@ -2520,7 +2528,6 @@ id = "D-003"
 date = "2026-12-17"
 status = "owner"
 title = "A hood like the Orchid's"
-where = ["body", "face"]
 quote = "the way that the orchid is where it has like ... a little like Hood almost where like the knobs are like display buttons are like pointed at you like that could avoid the whole like oh no the knobs might snag on something"
 
 [[decisions]]
@@ -2528,7 +2535,6 @@ id = "D-005"
 date = "2026-12-17"
 status = "owner"
 title = "Both rows alike"
-where = ["keys"]
 quote = "why not have like no difference in the length of and the sizing of the keys, between the bottom row and the top row? It seems to just overly complicate things to have two different sizes of key and two different mechanisms underneath."
 sources = ["S-13", "S-14"]
 
@@ -2537,7 +2543,6 @@ id = "D-006"
 date = "2026-12-17"
 status = "owner"
 title = "Keys 50 mm long"
-where = ["keys"]
 quote = "I think 5 centimeters feels like, yeah, a good length of key"
 
 [[decisions]]
@@ -2545,7 +2550,6 @@ id = "D-014"
 date = "2026-12-17"
 status = "owner"
 title = "16 bars is the length a loop starts from"
-where = ["tracks"]
 quote = "If 16 bars is the default loop length (I think it should be)"
 
 [[decisions]]
@@ -2553,24 +2557,13 @@ id = "D-018"
 date = "2026-12-17"
 status = "owner"
 title = "No volume wheel on the side"
-where = ["play"]
 quote = "the volume slider on the outside, that just seems like more manufacturing cost than we need. Like, that seems easily cuttable."
-
-[[decisions]]
-id = "D-021"
-date = "2026-12-17"
-status = "owner"
-title = "The bar lights stand along the hood's crest"
-where = ["strip"]
-quote = "that's the kind of drift we can't afford with this kind of product design ... before you just, like, sneak something into being canonical, we need to, you know, actually ask ourselves, what's the logistics of that? How would that piece work? Best for a human and this instrument, and also best for production cost and, like, elegance. ... go with 64 lights in groups of four"
-note = "Their number and grouping are now D-094."
 
 [[decisions]]
 id = "D-026"
 date = "2026-12-17"
 status = "owner"
 title = "A free plugin first, then the hardware campaign"
-where = ["campaign"]
 quote = "we can use, like, Sonnet to create a VST or clap plugin that has the exact same, you know, interface on a screen that, like, this thing would have, and the controls of it are just mapped to, like, a keyboard or a mouse click ... Here's the VST, it's free. And if you want to back the actual standalone hardware, then boom, that's the Kickstarter."
 note = "The dictation wrote 'Sonnet' for Sonido, which already builds CLAP and VST3 plugins."
 
@@ -2579,15 +2572,13 @@ id = "D-027"
 date = "2026-12-17"
 status = "owner"
 title = "One canonical spec, and no drift"
-where = ["statuses"]
-quote = "All of these things need to be recorded in a document, not just, like, in a picture. You know, there should be a ... canonical data file that holds everything about this, that, like, is easily parsed by LLMs"
+quote = "that's the kind of drift we can't afford with this kind of product design ... before you just, like, sneak something into being canonical, we need to, you know, actually ask ourselves, what's the logistics of that? How would that piece work? Best for a human and this instrument, and also best for production cost and, like, elegance. All of these things need to be recorded in a document, not just, like, in a picture. You know, there should be a ... canonical data file that holds everything about this, that, like, is easily parsed by LLMs"
 
 [[decisions]]
 id = "D-030"
 date = "2026-12-17"
 status = "owner"
 title = "A rectangular screen, 2.4 inches"
-where = ["screen"]
 quote = "is that a screen and if it is then would it not just be cheaper and more powerful to have just like a rectangular screen instead of that circular one that could do more now and or in the future? ... go with the 2.4-inch screen"
 sources = ["S-21", "S-30"]
 
@@ -2596,7 +2587,6 @@ id = "D-031"
 date = "2026-12-17"
 status = "owner"
 title = "The circle of fifths has two rings"
-where = ["screen"]
 quote = "notice how in the app screenshots that I sent, there's like the outer ring of the major keys and then the inner ring of the minors. Like, that's the circle of fifths I'm familiar with, and I think we should go with."
 
 [[decisions]]
@@ -2604,7 +2594,6 @@ id = "D-032"
 date = "2026-12-17"
 status = "owner"
 title = "One view: the circle of fifths is the screen's border"
-where = ["screen"]
 quote = "between the two views of option D that you're showing me, like, can't they essentially be combined into one thing? Where, like, you know, and also ditch the, like, bubble lettering and the bubble cells around it, like the highlighted, like, keys that are bubbles. That's ugly. Like, embrace the, you know, rectangular nature of the thing and have each key split up evenly and aesthetically pleasing in a way around the, you know, to make the border of the display just, like, you know, like with straight lines going from the outside of the ring pointing towards the center of the, like, rectangular screen. So it's like the cells are all, you know, taking up as much space as possible with just like a white line between them or like a black line between them. You see what I'm saying? That way it's like there doesn't have to be two different views."
 
 [[decisions]]
@@ -2612,7 +2601,6 @@ id = "D-038"
 date = "2026-12-18"
 status = "owner"
 title = "The two rings are equally thick"
-where = ["screen"]
 quote = "the cells on the circle of fifths, or the rectangle of fifths that goes around, I think they should be equally thick. Like the inner ring shouldn't be bigger. There's no need for that. It also frees up a little bit of screen real estate."
 
 [[decisions]]
@@ -2620,7 +2608,6 @@ id = "D-054"
 date = "2026-12-19"
 status = "owner"
 title = "A body of metal and smoked glass, with a character"
-where = ["body"]
 quote = "sounds like it would look cool as hell"
 note = "The yes covers the metal, the smoked face and the coloured ends as parts. Each touch of the look waits in D-092."
 sources = ["S-48"]
@@ -2630,7 +2617,6 @@ id = "D-060"
 date = "2026-12-22"
 status = "owner"
 title = "Eight tracks that hold anything, under eight knobs"
-where = ["tracks", "knobs", "face.knobs"]
 quote = "the 8 hood knobs should be 8 tracks that can be whatever the user wants them to be"
 
 [[decisions]]
@@ -2638,7 +2624,6 @@ id = "D-061"
 date = "2026-12-22"
 status = "owner"
 title = "Any track is the sound engine or a sampler"
-where = ["tracks"]
 quote = "yeah I should be able to have a track either play from the sound engine or be a sampler... Maybe one day I wake up and want to have a session that's all just sampling/looping/creative effecting..."
 
 [[decisions]]
@@ -2646,7 +2631,6 @@ id = "D-068"
 date = "2026-12-22"
 status = "owner"
 title = "Patches are made in Sonido's web editor and loaded onto it"
-where = ["sound"]
 quote = "Should be able to create synth/sound/effect patches/rigs in the sonido web editor and load them up into the device."
 
 [[decisions]]
@@ -2654,7 +2638,6 @@ id = "D-071"
 date = "2026-12-22"
 status = "owner"
 title = "Hold a thing, pick with the eight, turn the wheel"
-where = ["play"]
 quote = "Sounds good to me"
 
 [[decisions]]
@@ -2662,18 +2645,16 @@ id = "D-080"
 date = "2026-12-25"
 status = "owner"
 title = "The face: beside the front row, the wheel, then the eight in two rows of four, and nothing else"
-where = ["face"]
 quote = "Bro if I ever see this (wrong placement of controls) ever again I'm going to be so disappointed."
 asked = "Do you want the face made yours as well: nothing in the open area but the wheel and the eight chord keys, in two rows of four?"
 why = "The right thumb rests on the wheel and four fingers on the eight. Every other job lives under a hold or a push."
-note = "Claude's reading of R-42 as a yes: the picture the owner called wrong was the old face, and this is the one they were asked about."
+note = "Claude's reading of R-42 as a yes: this is the face the owner had just been asked about."
 
 [[decisions]]
 id = "D-093"
 date = "2026-12-24"
 status = "owner"
 title = "Session View, folded onto eight knobs and eight keys"
-where = ["tracks.clips", "tracks.sections", "tracks.keeping"]
 quote = "Yeah go with both"
 asked = "Do you want those two made yours as well: the session layout on the knobs and the eight, and the 80-light strip?"
 sources = ["S-61", "S-62", "S-63", "S-64"]
@@ -2682,8 +2663,7 @@ sources = ["S-61", "S-62", "S-63", "S-64"]
 id = "D-094"
 date = "2026-12-24"
 status = "owner"
-title = "A strip of 80 even lights that forms any metre"
-where = ["strip"]
+title = "A strip of 80 even lights along the hood's crest that forms any metre"
 quote = "Yeah go with both"
 asked = "Do you want those two made yours as well: the session layout on the knobs and the eight, and the 80-light strip?"
 sources = ["S-63", "S-64", "S-65"]
@@ -2693,7 +2673,6 @@ id = "D-095"
 date = "2026-12-25"
 status = "owner"
 title = "A section is a copy with parts taken away, and a track plays on unless it is changed"
-where = ["tracks.sections"]
 quote = "Yeah that sits right, go with it"
 asked = "Does that sit right with you: sections made by copying and muting, and tracks that play on unless you change them?"
 sources = ["S-68", "S-69", "S-70", "S-71", "S-72"]
@@ -2703,7 +2682,6 @@ id = "D-007"
 date = "2026-12-25"
 status = "decided"
 title = "Sharps 8.5 mm wide, 6.5 mm above the naturals"
-where = ["keys"]
 why = "Narrow and low, so a finger fits between two and a slide over them is easy."
 considered = ["A piano's 9.5 mm: at 21 mm a key the gaps get too tight."]
 sources = ["S-15", "S-34"]
@@ -2713,8 +2691,7 @@ id = "D-008"
 date = "2026-12-25"
 status = "decided"
 title = "White keys 21 mm apart"
-where = ["keys"]
-why = "Between the two reduced sizes adult pianists already play. It is what lets two rows and the wheel fit under 262 mm."
+why = "Between the two reduced sizes adult pianists already play. It is what lets two rows and the wheel fit in 262 mm."
 considered = ["23.5 mm, a piano's: 290 mm wide, near the Orchid.", "18 mm: cramps a big hand."]
 sources = ["S-32", "S-33"]
 
@@ -2723,7 +2700,6 @@ id = "D-009"
 date = "2026-12-25"
 status = "decided"
 title = "The back row stands 8 mm higher"
-where = ["keys", "face.heights"]
 why = "The least that clears the front row's sharps, so one hand spans both rows."
 considered = ["Organ manuals, 60 mm apart: two hands' work."]
 
@@ -2732,8 +2708,7 @@ id = "D-052"
 date = "2026-12-25"
 status = "decided"
 title = "A wheel with ticks and no motor"
-where = ["wheel"]
-why = "A motor would cost about 15 dollars and its own hard problem, to do what a 60-cent tapper does."
+why = "A motor would cost about 15 dollars and its own hard problem, to do what a tapper does for 65 cents."
 considered = ["A small motor inside the wheel.", "A clicking encoder: it could never be smooth for morphing."]
 sources = ["S-29", "S-51"]
 
@@ -2742,7 +2717,6 @@ id = "D-053"
 date = "2026-12-25"
 status = "decided"
 title = "What is on the back"
-where = ["back_panel", "sound_path"]
 why = "A singer, a guitar, a room's speakers, headphones and another machine's clock, each with a full-size socket where a stage needs one."
 considered = ["3.5 mm outputs, as the Orchid has: they fail on stage.", "Two microphone sockets: no room, and one person sings.", "A microphone socket with a latch: it stands taller than its hole, and every socket goes through the wall in one push."]
 sources = ["S-49", "S-50"]
@@ -2752,7 +2726,6 @@ id = "D-055"
 date = "2026-12-25"
 status = "decided"
 title = "Plain parts where the player never meets them"
-where = ["electronics.lights", "electronics.sensing", "sound_path"]
 why = "Lights with no chip in them, magnets in place of worn contacts, two transistors in place of a preamp chip. Each is as good to the hand and ear, and cheaper."
 considered = ["Lights with a chip in each: dearer, and they draw power while dark."]
 sources = ["S-43"]
@@ -2762,8 +2735,7 @@ id = "D-057"
 date = "2026-12-25"
 status = "decided"
 title = "A processor that sleeps and never switches off"
-where = ["electronics.main", "electronics.second"]
-why = "Everything is where it was, in two seconds. A bought computer module costs three times as much and cannot sleep."
+why = "Everything is where it was, in two seconds. A bought computer module costs more, stands taller and cannot sleep."
 considered = ["Raspberry Pi's Compute Module 5: from 67.50 dollars, no sleep.", "RK3576: faster, dearer; the answer if T-1 fails.", "DDR3L memory in two chips: no cheaper today."]
 sources = ["S-44", "S-75", "S-76"]
 
@@ -2772,9 +2744,8 @@ id = "D-086"
 date = "2026-12-25"
 status = "decided"
 title = "Every key on a bought magnetic switch, with a wire that keeps it level"
-where = ["keys"]
 why = "One bought switch under all 40 gives travel, spring, speed and pressure, and has been pressed 100 million times by its maker. The wire lets a finger press anywhere along the key."
-considered = ["A key on its own steel arms: about 51 dollars of key parts, not 24, and an unproven hinge.", "A key that pivots, as a mini keyboard's does: heavy near the back.", "Leaf springs, as under Hammond's organ keys: level, and one more mechanism to make and prove."]
+considered = ["A key on its own steel arms: about twice the cost in key parts, and an unproven hinge.", "A key that pivots, as a mini keyboard's does: heavy near the back.", "Leaf springs, as under Hammond's organ keys: level, and one more mechanism to make and prove."]
 sources = ["S-01", "S-42", "S-73"]
 
 [[decisions]]
@@ -2782,7 +2753,6 @@ id = "D-087"
 date = "2026-12-25"
 status = "decided"
 title = "One extrusion, three trays, two ends, eight screws"
-where = ["body"]
 why = "One die makes the whole shape, and its tools cost less than one mould."
 considered = ["Moulded plastic: 12,000 to 50,000 dollars of tools and the Orchid's weak point.", "Milled from solid: 70 to 150 dollars each."]
 sources = ["S-48"]
@@ -2792,7 +2762,6 @@ id = "D-088"
 date = "2026-12-25"
 status = "decided"
 title = "Quiet, black steel under the keys"
-where = ["keys"]
 why = "Silicone along every edge and a mat under the front row: no metal touches metal, and a palm on the eight goes into the floor."
 considered = ["Mild steel: cheaper, and it dents.", "Posts under the eight: not needed once the switches' own feet stand on the mat."]
 sources = ["S-52"]
@@ -2802,7 +2771,6 @@ id = "D-089"
 date = "2026-12-25"
 status = "decided"
 title = "One main board with every socket, and a flat battery in a steel tin"
-where = ["electronics.boards", "power"]
 why = "The sockets take the back wall, so the battery lies flat under the back row. Anyone can take it out with a screwdriver."
 considered = ["Two round cells in the hood: 32 Wh, and no room beside the sockets."]
 sources = ["S-54", "S-58"]
@@ -2812,8 +2780,7 @@ id = "D-090"
 date = "2026-12-25"
 status = "decided"
 title = "Two small speakers behind the ends"
-where = ["sound_path"]
-why = "A hammock needs no cable. They cost under 3 dollars and take no room from anything else."
+why = "A hammock needs no cable. They cost about 2 dollars and take no room from anything else."
 considered = ["No speakers: headphones only in the hammock."]
 sources = ["S-53"]
 
@@ -2822,7 +2789,6 @@ id = "D-091"
 date = "2026-12-25"
 status = "decided"
 title = "Solid brass knobs in a hood made of flat sheets"
-where = ["knobs"]
 why = "The knob is what the hand judges. Magnets read it, so nothing wears. Flat sheets need no mould for the face."
 considered = ["Aluminium knobs: a little cheaper, half the weight.", "Encoders with contacts: worn out at 30,000 turns."]
 sources = ["S-08", "S-57"]
@@ -2832,8 +2798,7 @@ id = "D-096"
 date = "2026-12-25"
 status = "decided"
 title = "The chips, each one bought, priced and with a second source where one exists"
-where = ["electronics", "parts"]
-why = "Chosen from what a shop has on its shelf today, by what the instrument needs: the counts, the speeds and the pins are in [electronics]."
+why = "Chosen from chips on sale today, by what the instrument needs: the counts, the speeds and the pins are in [electronics]."
 considered = ["Light drivers from Lumissil: twice the price for fewer lights each.", "A separate charger chip: the power chip already has one.", "An angle chip under the wheel: the two plain sensors that read its press read its angle too.", "The smaller RP2354A: 30 pins where 34 are needed."]
 sources = ["S-75", "S-76", "S-77"]
 
@@ -2842,8 +2807,7 @@ id = "D-097"
 date = "2026-12-25"
 status = "decided"
 title = "Keys at rest let their sensors rest"
-where = ["electronics.sensing", "power"]
-why = "All 58 sensors at full speed draw 1.15 W, a quarter of the whole. Resting the still ones costs five small transistors."
+why = "All 58 sensors at full speed draw 1.15 W, about a quarter of what playing takes. Resting the still ones costs five small transistors."
 considered = ["Sensors that draw a third as much: about 5 dollars more an instrument.", "A bigger battery: no room for one."]
 sources = ["S-77"]
 
@@ -2852,7 +2816,6 @@ id = "D-098"
 date = "2026-12-25"
 status = "decided"
 title = "What each processor does, and how nothing is lost"
-where = ["firmware"]
 why = "Hands are read by a chip that does nothing else. Clips are saved as they are played, so there is no save button to forget."
 considered = ["One processor for everything: a late screen could make a late note."]
 
@@ -2861,7 +2824,6 @@ id = "D-099"
 date = "2026-12-25"
 status = "decided"
 title = "The safety rules"
-where = ["safety"]
 why = "A lithium battery, 48 volts and acrylic ends each need one."
 sources = ["S-54", "S-58", "S-59"]
 
@@ -2870,7 +2832,6 @@ id = "D-100"
 date = "2026-12-25"
 status = "decided"
 title = "One parts list, inside the spec"
-where = ["cost", "parts"]
 why = "A second list went stale within a week."
 considered = ["A spreadsheet beside the spec: one more place to disagree."]
 sources = ["S-74", "S-75"]
@@ -2880,7 +2841,6 @@ id = "D-103"
 date = "2026-12-25"
 status = "decided"
 title = "One kind of flat cable, and the second processor under the back row"
-where = ["electronics.cables", "electronics.boards"]
 why = "Four cables alike, straight, at one end, joined while everything lies open. The second processor sits in the middle of them, so no wire crosses two boards to reach it."
 considered = ["Two cables of 40 ways: too wide for the gap beside the battery.", "The second processor under the front row: its lines would run through two cables, and each would need twice the ways."]
 sources = ["S-75"]
@@ -2890,7 +2850,6 @@ id = "D-033"
 date = "2026-12-17"
 status = "proposed"
 title = "The screen's picture: two equal rings round the border, and the rest for the chord's name and the staff"
-where = ["screen.layout", "screen.middle"]
 why = "The middle is as large as the two rings allow, and the names stay readable from 40 cm."
 costs = "nothing: it is software"
 sources = ["S-20", "S-25"]
@@ -2900,7 +2859,6 @@ id = "D-036"
 date = "2026-12-18"
 status = "proposed"
 title = "Each note stands on the staff of its own pitch"
-where = ["screen.middle"]
 why = "A low note played by the right hand is still a low note. Middle C is on the top staff."
 costs = "nothing: it is software"
 considered = ["Each hand on its own staff: the instrument cannot see hands, and one hand holds both rows (R-36)."]
@@ -2910,7 +2868,6 @@ id = "D-039"
 date = "2026-12-18"
 status = "proposed"
 title = "Each of the eight adds the same interval every time, and keys pressed together stack"
-where = ["eight"]
 why = "Each key adds the same interval on every note, in a key or out of one, so the hand learns one thing."
 costs = "nothing: it is software"
 considered = ["A label for every chord: a menu."]
@@ -2921,7 +2878,6 @@ id = "D-041"
 date = "2026-12-18"
 status = "proposed"
 title = "One colour for each kind of sound; white is now, red is what a click will keep"
-where = ["colours"]
 why = "One meaning for each colour across the face."
 costs = "nothing: the lights are there"
 note = "Bass's yellow is close to the screen's yellow for the fifth chord (2.6 in CIEDE2000, where under 5 reads as one at a glance). T-4 tries aqua for bass beside it."
@@ -2932,7 +2888,6 @@ id = "D-047"
 date = "2026-12-19"
 status = "proposed"
 title = "A click on an empty knob, with nothing played, starts the sound's own part"
-where = ["play"]
 why = "A beat in one click, for a singer or a guitarist who wants to start now. It is asked for by name, so it is no surprise."
 costs = "nothing in parts; beats and bass lines have to be made for the sounds"
 considered = ["A row of drum buttons: wasted face.", "A list of patterns: a menu."]
@@ -2942,7 +2897,6 @@ id = "D-048"
 date = "2026-12-19"
 status = "proposed"
 title = "The pedal: its first switch keeps, its second goes to the next section"
-where = ["play"]
 why = "The two things a guitarist needs with both hands on a guitar."
 costs = "nothing: the socket is there, and any two-switch pedal works"
 
@@ -2951,7 +2905,6 @@ id = "D-059"
 date = "2026-12-19"
 status = "proposed"
 title = "It wakes as it slept; the first time, with a chord sound in your hands, in C"
-where = ["tracks.more"]
 why = "You can play at once, and nothing starts by itself."
 costs = "nothing: it is software"
 
@@ -2960,7 +2913,6 @@ id = "D-062"
 date = "2026-12-22"
 status = "proposed"
 title = "Loops move with new chords"
-where = ["tracks.more"]
 why = "16 bars built once become a verse and a chorus."
 costs = "nothing: it is software"
 note = "The owner agreed to the direction (\"I totally agree with you\"), and has not heard it."
@@ -2970,7 +2922,6 @@ id = "D-063"
 date = "2026-12-22"
 status = "proposed"
 title = "The room: an effect that rings in the chord being played"
-where = ["sound"]
 why = "Drums, voice and guitar sound as if they belong to the song. A knob holds it like any other sound."
 costs = "nothing: it is software"
 
@@ -2979,7 +2930,6 @@ id = "D-066"
 date = "2026-12-22"
 status = "proposed"
 title = "A recorded sound can be cut up across the keys"
-where = ["tracks.more"]
 why = "It is how a voice or a guitar becomes something to play."
 costs = "nothing: it is software"
 
@@ -2988,7 +2938,6 @@ id = "D-067"
 date = "2026-12-22"
 status = "proposed"
 title = "A muted loop goes on in silence, so it comes back where it would have been"
-where = ["tracks.more"]
 why = "It never comes back out of step with the rest."
 costs = "nothing: it is software"
 
@@ -2997,7 +2946,6 @@ id = "D-070"
 date = "2026-12-22"
 status = "proposed"
 title = "One patch holds the whole sound"
-where = ["sound"]
 why = "Choosing a sound is one act."
 costs = "nothing in parts; patches have to be made"
 sources = ["S-04"]
@@ -3007,7 +2955,6 @@ id = "D-074"
 date = "2026-12-22"
 status = "proposed"
 title = "Finish a song on it, or open the session in Ableton"
-where = ["tracks.more"]
 why = "A song can be finished without a computer, or carried on with one (R-31)."
 costs = "nothing in parts; the export is work on the editor"
 
@@ -3016,7 +2963,6 @@ id = "D-079"
 date = "2026-12-22"
 status = "proposed"
 title = "You play the outside of the chord; it plays the inside"
-where = ["play"]
 why = "The owner starts from roots and then looks for the top note (R-35). Play any note inside and it gives way to you (R-36)."
 costs = "nothing: the back row is there"
 considered = ["A roller for voicings: one more control, and it chooses the top note for you."]
@@ -3026,7 +2972,6 @@ id = "D-081"
 date = "2026-12-22"
 status = "proposed"
 title = "A knob turns for level and clicks for mute, and its ring is the whole loop"
-where = ["play", "colours"]
 why = "The most common acts, level and mute, take one finger and no look."
 costs = "nothing: the rings are there"
 sources = ["S-06", "S-61"]
@@ -3036,7 +2981,6 @@ id = "D-082"
 date = "2026-12-22"
 status = "proposed"
 title = "An empty knob finds the next sound: turn to try, click to keep"
-where = ["play"]
 why = "The empty knob is already where the part will go."
 costs = "nothing: it is software"
 note = "The eight show its clips while it is held (D-093), so kinds of sound moved to the wheel."
@@ -3046,7 +2990,6 @@ id = "D-083"
 date = "2026-12-22"
 status = "proposed"
 title = "KEY is one finger across Maj and Min, TEMPO across Sus and Dim; then roll the wheel"
-where = ["play"]
 why = "Neither earns a button (R-33). The two must go down within a fiftieth of a second of each other (Claude's starting value), so sliding from one to the other changes nothing."
 costs = "two words marked by laser on the front lip"
 sources = ["S-28"]
@@ -3056,7 +2999,6 @@ id = "D-084"
 date = "2026-12-22"
 status = "proposed"
 title = "Push the wheel: volume, stop and start"
-where = ["play"]
 why = "Volume and stop are always under the thumb."
 costs = "nothing: the wheel presses already"
 
@@ -3065,7 +3007,6 @@ id = "D-092"
 date = "2026-12-22"
 status = "proposed"
 title = "The look: orange ends that glow, gold behind the smoke, pale sharps"
-where = ["body", "keys", "face.wheel"]
 why = "High-quality and classy, and a little groovy, a little rock-n-roll and a little psychedelic (R-22)."
 costs = "about 3 dollars for the orange ends, the gold print and the smoked deck (Claude's estimate)"
 considered = ["Walnut ends.", "The metal in one deep colour.", "A strip of amplifier cloth across the back."]
@@ -3076,7 +3017,6 @@ id = "D-101"
 date = "2026-12-25"
 status = "proposed"
 title = "799 dollars, sold direct"
-where = ["cost.price"]
 why = "The Orchid, twelve keys and no inputs, sells out at 649. A shop would keep 30 to 40%."
 costs = "none"
 considered = ["699: about 100 dollars less kept on each.", "899: near the Digitakt's 1,099, and a harder first yes."]
@@ -3087,7 +3027,6 @@ id = "D-102"
 date = "2026-12-25"
 status = "proposed"
 title = "A bass, chords and a solo, each on its own keys"
-where = ["play"]
 why = "R-36: a root under the little finger, a third and a fifth above it, and a solo in the right hand, at once. Hold a knob, touch a key, and that sound takes the row from there up."
 costs = "nothing: it is software"
 considered = ["A split point in a menu.", "One sound under every key: the bass and the solo would have to share it."]
@@ -3133,7 +3072,7 @@ never = ["Capture bar", "Undo key"]
 what = "A roller for voicings"
 by = "Claude"
 date = "2026-12-22"
-why = "the back row picks the top note"
+why = "weighed under D-079"
 instead = "D-079"
 never = ["roller"]
 
@@ -3205,7 +3144,7 @@ never = ["side volume"]
 what = "Keys on steel arms, read by coils"
 by = "Claude, with the engineering"
 date = "2026-12-25"
-why = "D-086: about 27 dollars dearer, and unproven"
+why = "weighed under D-086"
 instead = "D-086"
 never = ["parallelogram", "spring-steel arms"]
 
@@ -3221,7 +3160,7 @@ never = ["flywheel"]
 what = "A motor in the wheel"
 by = "Claude, with the engineering"
 date = "2026-12-25"
-why = "D-052"
+why = "weighed under D-052"
 instead = "a tapper"
 never = []
 
@@ -3229,7 +3168,7 @@ never = []
 what = "Two round cells in the hood"
 by = "Claude, with the engineering"
 date = "2026-12-25"
-why = "no room beside the sockets"
+why = "weighed under D-089"
 instead = "D-089"
 never = ["21700"]
 

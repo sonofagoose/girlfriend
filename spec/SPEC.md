@@ -1,6 +1,6 @@
 # The instrument: specification
 
-Revision 23, 2026-12-25. It has no name yet (Q-13). Rendered from `spec/instrument.toml`, the only place the design is kept. Do not edit this page.
+Revision 23, 2026-12-25. It has no name yet (Q-13). Rendered from `spec/instrument.toml`; do not edit this page. One file holds the design, its parts and its prices. Every page and picture is made from it, and a check fails when anything disagrees with it.
 
 A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person builds a looping band live, plays over it, and can walk away to play guitar while it runs. It runs Sonido, the owner's own audio engine in Rust, and shows the harmony as it is played.
 
@@ -8,7 +8,7 @@ A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on w
 
 | Mark | What it means | How many |
 |---|---|---|
-| The owner's | decided by the owner, in their own words | 23 |
+| The owner's | decided by the owner, in their own words | 22 |
 | Decided | decided by Claude on the owner's order (R-42); the owner can overturn it | 19 |
 | Proposed | Claude's proposal for how it plays or looks; waits for the owner's yes | 21 |
 
@@ -21,16 +21,16 @@ A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on w
 | Size | 262 × 156.5 × 47.8 mm, 71% of the Orchid's footprint |
 | Weight | 1,266 g; the Orchid is 1,800 g |
 | Keys | 32 full-travel keys in two rows, C3 to B3 and C4 to G5, 50 mm long, with speed, release and pressure |
-| Controls | 8 knobs, one wheel, eight chord keys. No other button, fader or touch |
+| Controls | 8 knobs, one wheel, 8 chord keys. No other button, fader or touch |
 | Tracks | 8, each holding anything, with 8 clips; 8 sections; any metre |
 | Sound | Sonido, on every track: synth engine or sampler |
 | Screen | 2.4 inches, 320 × 240 pixels, seen from every side, 1,000 nits |
-| In and out | microphone with 48 V, guitar or line, pedal, left, right, headphones, MIDI in and out, USB-C, two small speakers |
+| In and out | MIC, GUITAR / LINE, PEDAL, OUT L / MONO, OUT R, PHONES, MIDI IN, MIDI OUT, USB-C; 2 small speakers |
 | Processors | Rockchip RK3566 with 1 GB LPDDR4 and 8 GB eMMC; Raspberry Pi RP2354B |
 | Key to sound | 3.4 ms (Claude's sums) |
 | Battery | 25 Wh, about 5.6 hours of playing, 2.6 flat out (Claude's sums) |
 | Cost, landed in the United States | $275 each from a run of 1,000; $218 from 10,000 (Claude's sums) |
-| Price | $799, sold direct (proposed, D-101) |
+| Price | $799, sold direct, on its own page (proposed, D-101) |
 
 ![The face from above, to scale](../drawings/face.png)
 
@@ -77,7 +77,7 @@ How it plays and looks, where the owner has not decided yet. The drawings and th
 
 ## The body
 
-*Decided: D-054, D-087*
+*Decided: D-003, D-054, D-087*
 
 |  |  |
 |---|---|
@@ -89,17 +89,30 @@ How it plays and looks, where the owner has not decided yet. The drawings and th
 | Metal, width | 252 mm |
 | Metal, depth | 154 mm |
 | Each end | 5 mm thick |
+| Each end reaches in front of the metal, and behind it | 1.5, 1 mm |
 | Floor | 1.6 mm |
 | Back wall | 2.6 mm |
-| Front lip | 12.5 mm high |
+| Front lip, above the metal's underside | 12.5 mm |
 | Hood lies back | 18.5 degrees |
 | Hood's front edge: from the front of the metal, and up from its underside | 104.2, 29.2 mm |
 | Feet | 2.5 mm |
-| Metal | one extrusion of 6063-T5 aluminium, black anodised: floor, front lip, key step, hood and back wall in one piece (D-054, owner) |
-| How it closes | the two key trays, the hood and the main board are joined on a cradle and tested while open; the metal is pushed over all four; the battery goes in from the left; two ends and eight M3 × 12 screws close it |
+| Metal | one extrusion of aluminium: floor, front lip, key step, hood and back wall in one piece (D-054, owner) |
+| How it closes | the two key trays, the hood and the main board are joined on a cradle and tested while open; the metal is pushed over all four; the battery goes in from the left; two ends and eight screws close it |
 | Heat | the processor presses a soft pad on the metal floor; no fan |
 
-![The back and the right-hand side, to scale](../drawings/sides.png)
+![From above, from behind and from the right, to scale, with every size that matters](../drawings/sizes.png)
+
+## The look
+
+*Proposed: D-092*
+
+|  |  |
+|---|---|
+| The metal | black, anodised, with its words marked by laser |
+| The ends | fluorescent orange acrylic, whose edges gather the light and glow |
+| The hood's face | smoked, so a light shows only when it is lit; gold rays printed behind it spread from the screen |
+| The keys and the eight | dark naturals with a 2 mm line of light, on the top and down the front; pale sharps that glow whole; the eight pale, and glowing whole |
+| The wheel and its deck | clear, with curling gold lines printed under it, in a smoked deck with the same lines |
 
 ## The face
 
@@ -108,15 +121,17 @@ How it plays and looks, where the owner has not decided yet. The drawings and th
 |  |  |
 |---|---|
 | The rule | Beside the front row, the wheel, and to its right the eight in two rows of four. Nothing else is in that area. The hood holds eight knobs, the screen between knobs 4 and 5, and the strip of lights on its crest. |
+| The places | what goes where is the owner's; the exact millimetres are Claude's, worked out on the 3D model |
+| A sharp's switch, behind the white keys' in its row | 22.5 mm |
 
 x is measured from the middle, y from the front of the metal.
 
 | What | x | y |
 |---|---|---|
 | Front row, C3 to B3: white keys | -115.5, -94.5, -73.5, -52.5, -31.5, -10.5, 10.5 | caps 4.5, 53.5; switches 19 |
-| Front row: sharps | -107.04, -81.96, -45.06, -21, 3.06 | switches 22.5 further back |
+| Front row: sharps | -107.04, -81.96, -45.06, -21, 3.06 | switches 41.5 |
 | Back row, C4 to G5: white keys | -115.5, -94.5, -73.5, -52.5, -31.5, -10.5, 10.5, 31.5, 52.5, 73.5, 94.5, 115.5 | caps 54.5, 103.5; switches 69 |
-| Back row: sharps | -107.04, -81.96, -45.06, -21, 3.06, 39.96, 65.04, 101.94 | switches 22.5 further back |
+| Back row: sharps | -107.04, -81.96, -45.06, -21, 3.06, 39.96, 65.04, 101.94 | switches 91.5 |
 | Wheel, 40 mm across | 42.5 | 29 |
 | Its deck, 42.5 × 49 mm, printed PUSH + TURN VOLUME and PUSH STOP | 42.5 | 29 |
 | The eight, near row: Maj, Min, Sus, Dim | 72.125, 87.375, 102.625, 117.875 | 16.5 |
@@ -126,13 +141,17 @@ x is measured from the middle, y from the front of the metal.
 | Screen's window, 49.4 × 37 mm | 0 | 23.7 up the hood |
 | Strip, 80 lights in one even row | -119.475 to 119.475 | 43.4 up the hood |
 
-| Height above the metal's underside, keys up | mm |
+### Heights, above the metal's underside, keys up
+
+|  | mm |
 |---|---|
 | Front naturals | 16.9 |
 | Front sharps | 23.4 |
 | Back naturals | 24.9 |
 | Back sharps | 31.4 |
-| Hood front edge | 29.2 |
+| Hood's front edge | 29.2 |
+
+Two rows alike: 12 keys in front, C3 to B3, and 20 behind, C4 to G5.
 
 ## The keys
 
@@ -140,33 +159,35 @@ x is measured from the middle, y from the front of the metal.
 
 |  |  |
 |---|---|
-| How many | 32 |
-| Rows | two alike: 12 keys in front, C3 to B3; 20 behind, C4 to G5 (D-001, D-005, owner) |
 | Key length, front to back | 50 mm |
 | White keys, centre to centre | 21 mm |
 | White key's front | 20.3 mm wide |
 | Sharp | 8.5 × 24.5 mm |
 | Sharps stand above the white keys by | 6.5 mm |
 | The back row stands higher by | 8 mm |
+| Top of a white key in front, above the metal's underside | 16.9 mm |
 | Travel | 3.5 mm |
 | Force | 30 gf at the top rising to 50 gf at the bottom, the switch maker's own figures (S-73) |
-| Switch | Gateron KS-33CF10B030NW-D272, one under every key and each of the eight, 40 in all |
-| What keeps a key level | beside each white key's switch a greased acetal rail holds a bent 1.5 mm steel wire that ties the cap's two ends together, so it sinks level |
-| Plate | 301 stainless steel, half hard, 1.2 mm, black, floating in silicone along both long edges |
-| Under the front row | a plain 1 mm silicone sheet on the floor; every switch's foot stands on it, so a palm goes straight into the floor |
-| How it is read | a magnetic sensor under every switch, read 8,000 times a second: speed, release and pressure. A drum sound can fire at the very top of the travel |
-| Colour | dark naturals with a 2 mm line of light, on the top and down the front; pale sharps that glow whole; the eight pale, and glowing whole |
+| Switch | Gateron's low-profile magnetic switch, one under every key and each of the eight |
+| What keeps a key level | beside each white key's switch a greased rail holds a bent steel wire that ties the cap's two ends together, so it sinks level |
+| Plate | black stainless steel, floating in silicone along both long edges |
+| Under the front row | a plain silicone sheet on the floor; every switch's foot stands on it, so a palm goes straight into the floor |
+| How it is read | a magnetic sensor under every switch: speed, release and pressure. A drum sound can fire at the very top of the travel |
 
 ## The eight
 
-*Proposed: D-039, D-080*
+*Proposed: D-080, D-039*
 
 |  |  |
 |---|---|
-| What they do | Near row, the kind of chord: Maj, Min, Sus, Dim. Far row, what is added: M7, 7, 9, 6. Tap to keep a kind on, hold to use it only while held. |
-| Centre to centre | 15.25 mm |
+| What they do | The near row is the kind of chord, the far row what is added. Tap to keep a kind on, hold to use it only while held. |
 | Acts on | the chord keys and chords in the key act on whichever sound a key plays, except drums |
 | One finger | the caps sit so close that one finger on a seam presses two, and one where four meet presses four |
+
+|  |  |
+|---|---|
+| Near row | Maj, Min, Sus, Dim |
+| Far row | M7, 7, 9, 6 |
 
 | Pressed together | Gives |
 |---|---|
@@ -180,46 +201,44 @@ x is measured from the middle, y from the front of the metal.
 
 ## The knobs
 
-*Decided: D-091, D-060*
+*Decided: D-060, D-091*
 
 |  |  |
 |---|---|
-| How many | 8 |
-| What it is | lead-free brass (C69300), one piece, 60 fine grooves, about 9 g, stiff grease in a milky bearing; turns for ever and clicks 0.3 mm |
+| What it is | lead-free brass, one piece, finely grooved, with stiff grease in a milky bearing; turns for ever and clicks 0.3 mm |
 | How it is read | a ring magnet on the knob's foot and two sensors under the light board; nothing touches, so nothing wears |
-| Its ring | sixteen windows in four groups of four, 10 to 12.3 mm from the centre, and one thin ring hugging the knob |
+| Its ring | sixteen windows in four groups of four, and one thin ring hugging the knob |
+| The ring, from the knob's centre | 10, 12.3 mm |
 | Lights in each | 20 |
 
 ## The wheel
 
-*Decided: D-092, D-052*
+*Decided: D-052*
 
 |  |  |
 |---|---|
-| What it is | 40 mm of clear acrylic on a brass hub in an oil-filled bearing, with 24 lights under it; turns for ever and presses 0.6 mm |
+| What it is | clear acrylic on a brass hub in an oil-filled bearing, its lights under it; turns for ever and presses 0.6 mm |
 | How it is read | a magnet on its shaft and two sensors under the board: the angle from their ratio, the press from their strength |
 | Ticks | a small tapper under it gives one tick a step while it changes something in steps; morphing is smooth and silent |
 | Lights | 24 |
 
 ## The strip
 
-*The owner's: D-021, D-094*
+*The owner's: D-094*
 
 |  |  |
 |---|---|
-| Lights | 80 |
-| What it shows | One even row along the hood's crest. A light is a beat, and a light left dark is the bar line, so the row forms any metre. In 4/4 it is 16 groups of four. |
+| What it shows | One even row along the hood's crest. A light is a beat, and a light left dark is the bar line, so the row forms any metre. |
 | Now | the beat now is brightest, with a short fading trail |
-| Red | the bars a click will keep glow red first (D-093) |
 | If the metre changes | a loop keeps its length in beats |
 
 | Metre | The strip shows |
 |---|---|
-| 4/4 | 16 bars |
+| 4/4 | 16 bars, in groups of four |
 | 3/4 | 16 bars of three |
 | 5/4 | 8 bars at a time |
-| 6/8 | 8 bars at a time, two threes, the first of each brighter |
-| 7/8 | 8 bars at a time, two, two and three, the first of each brighter |
+| 6/8 | 8 bars at a time: two threes, the first of each brighter |
+| 7/8 | 8 bars at a time: two, two and three, the first of each brighter |
 
 ## The screen
 
@@ -227,13 +246,20 @@ x is measured from the middle, y from the front of the metal.
 
 |  |  |
 |---|---|
-| Panel | Orient AFY240320B0-2.4: 2.4 inches, 320 × 240 pixels, seen from every side, 1,000 nits |
+| The picture | One view, never two. The circle of fifths, squared off, fills the border in two rings of equal thickness: the twelve major keys outside, their relative minors inside. The key's six chords are lit in colour, and the chord sounding is white. |
+| Only shows | nobody touches it, and nothing needs it in full sun |
+
+### The screen's panel
+
+*Decided: D-096*
+
+|  |  |
+|---|---|
+| Panel | 2.4 inches, 320 × 240 pixels, seen from every side, 1,000 nits |
 | Picture | 48.96 × 36.72 mm |
 | Pixel | 0.153 mm |
 | Glass | 60.3 × 42.7 mm |
-| Where | under a window in the light board, behind the smoked face, between knobs 4 and 5 |
-| The picture | One view, never two. The circle of fifths, squared off, fills the border in two rings of equal thickness: the twelve major keys outside, their relative minors inside. The key's six chords are lit in colour, and the chord sounding is white. |
-| Only shows | nobody touches it, and nothing needs it in full sun |
+| Where | under a window in the light board, behind the smoked face |
 
 ### The middle of the screen
 
@@ -292,12 +318,13 @@ x is measured from the middle, y from the front of the metal.
 
 ## What the lights mean
 
-*Proposed: D-041*
+*Proposed: D-041, D-081*
 
 |  |  |
 |---|---|
 | The rule | A light in a key, a ring or the wheel wears the colour of the kind of sound it belongs to. White is now: a key pressed, the chord sounding, the beat. Red is what a click will keep, and nothing else. Dark is empty, or outside the key. |
 | Keys | a dim line in the sound's colour; the notes of the chord playing now are bright; a key pressed is white |
+| The wheel | how far the sound in your hands is morphed, in that sound's colour; while the wheel changes anything else, how far along that is, in white |
 | A ring while its loop plays | the whole loop, clockwise from the top: what has gone is bright, what is to come is dim |
 | A ring that is muted | the thin ring bright, the windows very dim, so the state never rests on colour alone |
 | A ring that waits | it blinks until the bar line |
@@ -318,12 +345,12 @@ x is measured from the middle, y from the front of the metal.
 
 ## How it plays
 
-*Proposed: D-002, D-047, D-048, D-071, D-079, D-081, D-082, D-083, D-084, D-093, D-095, D-102*
+*Proposed: D-002, D-018, D-071, D-047, D-048, D-066, D-079, D-081, D-082, D-083, D-084, D-102*
 
 |  |  |
 |---|---|
 | The rule | Hold a thing, pick with the eight, turn the wheel (D-071, owner). Nothing guesses, nothing plays by itself, and what is asked lands on the next bar line (R-38, owner). |
-| Click or hold | a press shorter than a third of a second and turned less than ten degrees is a click; anything longer is a hold and never a click (Claude's starting values) |
+| Click or hold | a press is a click when it is shorter than a third of a second, turns less than ten degrees and nothing else is touched during it. Any other press is a hold, and never a click, so a hold can never mute or stop (Claude's starting values) |
 
 ![Both hands on the face, and what each thing does](../drawings/how-it-plays.png)
 
@@ -341,8 +368,8 @@ x is measured from the middle, y from the front of the metal.
 
 |  | Turn | Push in and turn | Click | Hold |  |
 |---|---|---|---|---|---|
-| **An empty knob** | try the sounds of that kind | the length to keep: 1, 2, 4, 8 or 16 bars, from 16 | keep the last full round of that length; with nothing played, start the sound's own part: a kit's beat, or a bass that follows the chords (D-047) | its eight clips on the eight; the wheel rolls through the kinds of sound; a key touched is where this sound starts (D-102) | Proposed, D-082 |
-| **A knob with a loop** | level | filter | mute, or bring back; keep, if a pass is waiting (red) | its eight clips on the eight; the other seven knobs shape its sound: Tone, Shape, Attack, Release, Space, Echo, Drive; the wheel changes its patch; a key touched is where this sound starts, and a recorded sound is cut up across the keys from there. Double click: hear it alone, until the next | Proposed, D-081 |
+| **An empty knob** | try the sounds of that kind | the length to keep | keep the last full round of that length; with nothing played, start the sound's own part: a kit's beat, or a bass that follows the chords (D-047) | its eight clips on the eight; the wheel rolls through the kinds of sound; a key touched is where this sound starts (D-102) | Proposed, D-082 |
+| **A knob with a loop** | level | filter | mute, or bring back; keep, if a pass is waiting (red) | its eight clips on the eight; the other seven knobs shape its sound: Tone, Shape, Attack, Release, Space, Echo, Drive; the wheel changes its patch; a key touched is where this sound starts, and a recorded sound is cut up across the keys from there. Double click: hear it alone, until the next | Proposed, D-081, D-066 |
 | **The wheel** | morph the sound in your hands | output volume | stop on the next downbeat; push again before it to play on; push when stopped to start from the top | the eight sections on the eight | Proposed, D-084 |
 | **Maj and Min together, one finger (KEY)** | roll the wheel: the key walks the circle of fifths, a tick a step | push the wheel: major or minor | chords in the key, on or off | the screen shows the circle with the new key | Proposed, D-083 |
 | **Sus and Dim together, one finger (TEMPO)** | roll the wheel: beats a minute | push the wheel and roll: the metre (D-094, owner) | tap four times: the tempo | the other six are the feel: straight, swung, and the click | Proposed, D-083 |
@@ -350,13 +377,14 @@ x is measured from the middle, y from the front of the metal.
 
 ## Tracks, clips and sections
 
-*The owner's: D-060, D-061, D-014, D-093, D-095*
+*The owner's: D-060, D-061, D-014*
 
 |  |  |
 |---|---|
 | Tracks | 8 |
 | What a track is | One under each knob. A track holds anything: the sound engine, a sampler, a voice or a guitar. Each loop keeps its own length, and all of them go round on one clock. |
-| A loop starts from | 16 bars |
+| A loop's length | 1, 2, 4, 8, 16 bars |
+| It starts from | 16 bars |
 
 ![Clips under a knob, sections under the wheel, and the strip in five metres](../drawings/sections-and-metres.png)
 
@@ -375,11 +403,11 @@ x is measured from the middle, y from the front of the metal.
 
 ### A new clip's length
 
-*Proposed: D-093*
+*Proposed: D-082*
 
 |  |  |
 |---|---|
-| How it is set | with the knob and a dark key held, roll the wheel: 1, 2, 4, 8 or 16 bars. So the length can be set on a knob that already holds loops |
+| How it is set | with the knob and a dark key held, roll the wheel. So the length can be set on a knob that already holds loops |
 
 ### Sections
 
@@ -396,14 +424,6 @@ x is measured from the middle, y from the front of the metal.
 | Remembers | its mutes |
 | On the screen | the same two rows of four, with the tracks each section holds |
 
-### What is not a stop
-
-*Decided: D-084*
-
-|  |  |
-|---|---|
-| The rule | a push during which the wheel turned, any of the eight was pressed, or a third of a second went by is never a stop |
-
 ### Keeping what was played
 
 *The owner's: D-093*
@@ -419,12 +439,11 @@ x is measured from the middle, y from the front of the metal.
 
 ### What else a loop can do
 
-*Proposed: D-062, D-066, D-067, D-074, D-059*
+*Proposed: D-062, D-067, D-074, D-059*
 
 |  |  |
 |---|---|
 | New chords | a loop remembers its place in the chord, so new chords in the left hand move the bass and the melody with them (the owner agreed to the direction) |
-| Sampler | a recorded sound is cut up across the keys from the key that was touched while its knob was held |
 | A muted loop | keeps going round silently, so it comes back where it would have been |
 | Finishing a song | playing the sections through is the song, kept as a stereo take and its parts; or the session opens in Ableton with tracks, clips and scenes |
 | What is kept | every clip, section, sound and setting is written to storage as it is made, and is there after sleep, a flat battery and the next day |
@@ -439,24 +458,68 @@ x is measured from the middle, y from the front of the metal.
 |  |  |
 |---|---|
 | The engine | Sonido: synth engines, 36 effects, rigs that morph between two settings, and a theory crate that knows keys, chords and the smallest moves between them |
-| Patches | synth, sound and effect patches and rigs are made in Sonido's web editor and loaded over USB (D-068, owner) |
-| One patch | one patch holds the whole sound: the synth or sample, its effects, its morph and, for drums, a beat |
-| What the other seven knobs shape | Tone; Shape; Attack; Release; Space; Echo; Drive |
-| Gain | for a microphone or a guitar, Drive is the input's gain, set by hand |
+| Patches | synth, sound and effect patches and rigs are made in Sonido's web editor and loaded over USB |
 | No menus | anything that would need a menu, a name or a word lives in the editor on a laptop |
+
+### What a sound holds
+
+*Proposed: D-063, D-070*
+
+|  |  |
+|---|---|
+| One patch | one patch holds the whole sound: the synth or sample, its effects, its morph and, for drums, a beat |
+| The room | an effect a knob holds like any other sound: whatever is sent to it rings in the chord being played |
+| Gain | for a microphone or a guitar, Drive is the input's gain, set by hand |
 
 ## The electronics
 
-*Decided: D-057, D-096*
+*Decided: D-057, D-096, D-103*
 
 |  |  |
 |---|---|
 | What | Two processors on four boards. The main one runs Sonido, the loops and the screen. The second one reads every key, the knobs and the wheel, and drives every light, so nothing under the hands ever waits for the main one. |
-| Made from | chips that can be bought today, each with its shop number and price in [[parts]] |
+| Made from | chips their makers sell today. Each one's shop number, its price and the stock on the day it was read are under Parts. A run of 1,000 is ordered ahead; no shop's shelf holds all of it |
+| The cables between the boards | flat, 0.5 mm apart, straight, at the right-hand end |
+| Ways in each cable | 20 |
 
 ![Every chip and board, and what passes between them](../drawings/system.png)
 
+| What is inside | Chip | On | Does |
+|---|---|---|---|
+| Main processor | Rockchip RK3566 | Main board | Sonido, the loops, the screen |
+| Memory | 1 GB LPDDR4 | Main board | the loops being played |
+| Storage | 8 GB eMMC | Main board | sounds, clips, sessions |
+| Power chip | Rockchip RK817-5 | Main board | supplies, charger, gauge, headphones |
+| Sound converter | TI TLV320AIC3204 | Main board | two in, four out |
+| Back sockets | mic, guitar, L, R, phones | Main board | preamp, drivers, speaker amplifier |
+| USB-C and MIDI | USB 2; MIDI in and out | Main board | charging, editor, computer, clock |
+| Second processor | Raspberry Pi RP2354B | Back key board | reads the hands, drives the lights |
+| Back row | 20 sensors, 20 lights | Back key board | a pair under every key |
+| Front row, wheel, the eight | 22 sensors, 44 lights | Front key board | under the keys and the wheel, and the tapper |
+| Knobs, rings, strip | 16 sensors, 320 lights | Light board | under the knobs and along the crest |
+| Screen | 2.4 inches, 320 × 240 | Light board | the circle and the staff |
+| Battery | two flat lithium cells | Under the back row | in a steel tin, and comes out |
+
+| From | To | By | Carries |
+|---|---|---|---|
+| Second processor | Main processor | SPI | keys, knobs, wheel; what to light |
+| Main processor | Screen | SPI | the picture |
+| Main processor | Sound converter | I2S | sound in and out |
+| Sound converter | Back sockets | analogue | microphone, guitar, left, right, speakers |
+| Main processor | Power chip | I2S, I2C | headphone mix, battery state |
+| Power chip | Back sockets | analogue | headphones |
+| Main processor | Memory | LPDDR4, 32 bits | everything running |
+| Main processor | Storage | eMMC, 8 bits | everything kept |
+| Main processor | USB-C and MIDI | USB 2, serial | patches, sessions, sound, MIDI |
+| USB-C and MIDI | Power chip | 5 V, 3 A | charging |
+| Battery | Power chip | 3.7 V | power |
+| Back row | Second processor | analogue, SPI | key heights in, lights out |
+| Front row, wheel, the eight | Second processor | analogue, SPI, I2C | key heights in, lights and ticks out |
+| Knobs, rings, strip | Second processor | analogue, SPI, I2C | knob angles in, lights out |
+
 ### Main processor
+
+*Decided: D-057, D-096*
 
 |  |  |
 |---|---|
@@ -469,6 +532,8 @@ x is measured from the middle, y from the front of the metal.
 | If it fails | the next chip up, Rockchip's RK3576, on the same plan; never a bought module |
 
 ### Second processor
+
+*Decided: D-057, D-096, D-103*
 
 |  |  |
 |---|---|
@@ -494,13 +559,11 @@ x is measured from the middle, y from the front of the metal.
 |  | Size, mm | Layers | Where | Carries |
 |---|---|---|---|---|
 | Main board | 220 × 38, with an ear 15.4 × 8.3 | 6 | back of the floor, processor underneath against a soft pad on the metal | processor, memory, storage, power chip, sound converters, preamp, every socket |
-| Light board | 251.2 × 45.4 | 4 | in the hood, behind the black mask and the smoked face | 160 strip lights, 160 ring and rim lights, 3 light drivers, 16 knob sensors, the room light sensor, and the plug for the screen, which sits under a window in it |
-| Front key board | 251.2 × 46.8 | 4 | under the front row, the wheel and the eight | 22 sensors, 44 lights, 2 light drivers, the tapper and its driver |
-| Back key board | 251.2 × 39.4 | 4 | under the back row | the second processor, 20 sensors, 20 lights, 1 light driver |
+| Light board | 251.2 × 45.4 | 4 | in the hood, behind the black mask and the smoked face | the strip's lights, the rings' and the rims', their drivers, the knobs' sensors, the room light sensor, the plug for the screen |
+| Front key board | 251.2 × 46.8 | 4 | under the front row, the wheel and the eight | the sensors and lights of the front row, the wheel and the eight, their drivers, the tapper and its driver |
+| Back key board | 251.2 × 39.4 | 4 | under the back row | the second processor, the back row's sensors and lights, their driver |
 
 ### Cables
-
-One kind everywhere: flat, 20 ways, 0.5 mm apart, straight, at the right-hand end.
 
 |  | Length, mm | Carries (ways) |
 |---|---|---|
@@ -511,33 +574,42 @@ One kind everywhere: flat, 20 ways, 0.5 mm apart, straight, at the right-hand en
 
 ### Reading the hands
 
+*Decided: D-055, D-097*
+
 |  |  |
 |---|---|
-| Sensors under the keys and the eight | 40 |
-| Under the knobs | 16 |
-| Under the wheel | 2 |
 | Sensor | MT9102ET, a plain magnetic sensor, 1.6 mV a gauss at 3.3 V |
-| Sixteen-way switches | 5 |
-| Read on every pass | 42 |
-| Knob sensors read on each pass | 2 |
 | A reading takes | 2 microseconds |
 | Passes a second | 8,000 |
+| Knob sensors read on each pass | 2 |
 | Groups, powered one by one | front keys; the eight and the wheel; back keys, left; back keys, right; knobs |
-| Resting | each sensor draws 6 mA, 348 mA for all 58. So a group whose keys are still is powered for 80 microseconds, a thousand times a second, and goes to full speed within a millisecond of the first movement (Claude's sums) |
+| Each draws | 6 mA |
+| Resting | a group whose keys are still is powered for 80 microseconds, a thousand times a second, and goes to full speed within a millisecond of the first movement (Claude's sums) |
 | Levels | each switch's own top and bottom are measured in the factory and again as it is played, so no key drifts |
+
+| Worked out from the face |  |
+|---|---|
+| Sensors | 58: 1 under each of 40 keys, 2 under each of 8 knobs, 2 under the wheel. Front key board 22; back key board 20; light board 16 |
+| All of them on | 348 mA |
+| Sixteen-way switches | 5: front key board 2; back key board 2; light board 1 |
+| Read on every pass | 42 sensors, and 2 of the knobs', in 88 of the 125 microseconds a pass has (Claude's sums) |
 
 ### Lights
 
+*Decided: D-055, D-096*
+
 |  |  |
 |---|---|
-| Small colour lights: rings, rims, wheel, the eight | 192 |
-| Brighter colour lights: under the keys | 32 |
-| White: the strip | 80 |
-| Red: beside each white one | 80 |
-| Drivers | 6 |
+| Kinds | small colour lights in the rings, the rims, under the wheel and in the eight; brighter colour lights under the keys; a white and a red side by side at each place on the strip |
 | Lights a driver can hold | 216 |
-| Dimming | 62,500 dimming cycles a second and about 5,200 refreshes, so a phone's camera sees no flicker (Claude's sums from the driver's datasheet) |
+| Why two under the front row | a driver lights its rows in turn, so the fewer lights it holds, the brighter each can be. The front keys have one to themselves; the wheel and the eight share the other |
+| Dimming | 62,500 dimming cycles a second and at least 4,600 refreshes, so a phone's camera sees no flicker (Claude's sums from the driver's datasheet, S-77) |
 | Daylight | a sensor behind the smoked face sets the brightness for sun, stage or a dark room |
+
+| Worked out from the face |  |
+|---|---|
+| Lights | 384: 192 small colour, 32 brighter colour, 80 white, 80 red. Front key board 44; back key board 20; light board 320 |
+| Drivers | 6: light board 3; front key board 2; back key board 1 |
 
 ## Sound in and out
 
@@ -553,21 +625,25 @@ One kind everywhere: flat, 20 ways, 0.5 mm apart, straight, at the right-hand en
 | Speakers | from the main converter's second output through a small amplifier. Off when anything is plugged in, and never the live microphone, so they cannot howl |
 | A microphone of its own | none (R-38, owner) |
 
-### The back, from the left as seen from the front
+## The back, from the left as seen from the front
 
-| Label | x, mm | Socket | Does |
-|---|---|---|---|
-| MIC | -93 | takes XLR or 6.35 mm, held by a spring | a microphone, with 48 V when switched on |
-| 48 V | -74 | slide switch | power for a condenser microphone |
-| GUITAR / LINE | -58 | 6.35 mm | a guitar, a bass or a line, through the effects, and loopable |
-| PEDAL | -37 | 6.35 mm | a two-switch pedal of the common kind; nothing needs it |
-| OUT L / MONO | -16 | 6.35 mm | left, or everything in mono |
-| OUT R | 3 | 6.35 mm | right |
-| PHONES | 22 | 3.5 mm | headphones, with the click if wanted |
-| MIDI IN | 37 | 3.5 mm | clock and notes in |
-| MIDI OUT | 52 | 3.5 mm | clock and notes out |
-| USB-C | 70 | USB-C | charging, patches, sessions, sound and MIDI to a computer |
-| POWER | 90 | lit key | sleep and wake |
+*Decided: D-053*
+
+x is measured from the middle, and up from the metal's underside.
+
+| Label | x, mm | Up, mm | Hole, mm | Socket | Does |
+|---|---|---|---|---|---|
+| MIC | -93 | 17.05 | 22.4 | takes XLR or 6.35 mm, held by a spring | a microphone, with 48 V when switched on |
+| 48 V | -74 | 7.1 | 4.6 × 2.6 | slide switch | power for a condenser microphone |
+| GUITAR / LINE | -58 | 12.69 | 11.4 | 6.35 mm | a guitar, a bass or a line, through the effects, and loopable |
+| PEDAL | -37 | 12.69 | 11.4 | 6.35 mm | a two-switch pedal of the common kind; nothing needs it |
+| OUT L / MONO | -16 | 12.69 | 11.4 | 6.35 mm | left, or everything in mono |
+| OUT R | 3 | 12.69 | 11.4 | 6.35 mm | right |
+| PHONES | 22 | 11.55 | 6.4 | 3.5 mm | headphones, with the click if wanted |
+| MIDI IN | 37 | 11.55 | 6.4 | 3.5 mm | clock and notes in |
+| MIDI OUT | 52 | 11.55 | 6.4 | 3.5 mm | clock and notes out |
+| USB-C | 70 | 6.23 | 9.5 × 3.8 | USB-C | charging, patches, sessions, sound and MIDI to a computer |
+| POWER | 90 | 8.55 | 8.4 | lit key | sleep and wake |
 
 ## Power
 
@@ -585,6 +661,7 @@ One kind everywhere: flat, 20 ways, 0.5 mm apart, straight, at the right-hand en
 | Heat | charging stops when the cells reach 45 C; at 60 C it warns, keeps everything and sleeps |
 | Other supplies | four small boosts: 5 V for the lights, 5 V for the speakers, 48 V for the microphone, about 6 V for the screen's own light. Two quiet 5 V supplies, plus and minus, for the sound |
 | Lost in the supplies | 0.12 |
+| Measured | every load below is Claude's estimate from datasheets; T-7 measures them |
 
 | Load, watts | Playing | Flat out |
 |---|---|---|
@@ -599,8 +676,6 @@ One kind everywhere: flat, 20 ways, 0.5 mm apart, straight, at the right-hand en
 | **From the battery, with what the supplies lose** | **4.1** | **8.9** |
 | **Hours** | **5.6** | **2.6** |
 
-Every load is Claude's estimate from datasheets; T-7 measures them. Rivals state 4 hours (Ableton Move, Akai MPC Live III), 6 (Synthstrom Deluge) and 16 (OP-XY) (S-49, S-50).
-
 ## Firmware
 
 *Decided: D-098*
@@ -612,7 +687,7 @@ Every load is Claude's estimate from datasheets; T-7 measures them. Rivals state
 | Saving | a clip is written to storage while it is being played, and the session's state on every change. Pulling the battery loses at most the last second |
 | Updates | from the web editor over USB. Two copies of the system are kept, so a failed update starts the old one |
 | Rescue | hold the power key for ten seconds to restart; hold it with C and B on the front row to start the old copy |
-| No radio in it | yes |
+| Radio | none: no Wi-Fi and no Bluetooth |
 
 | From key to sound | ms |
 |---|---|
@@ -629,19 +704,21 @@ Every load is Claude's estimate from datasheets; T-7 measures them. Rivals state
 
 *Decided: D-099*
 
-**Checked by:** Claude, on the 3D model and on paper. Nobody qualified has checked it. Someone qualified must, before anything is built or sold.
+|  |  |
+|---|---|
+| Checked by | Claude, on the 3D model and on paper. Nobody qualified has checked it. Someone qualified must, before anything is built or sold. |
 
-- The cells sit in a closed steel tin with 1 mm to swell, a safety board and a heat sensor; the pack is bought with its own shipping test reports.
+- The cells have 1 mm to swell in their tin, and the pack is bought with its own shipping test reports.
 - A steel wall stands between the battery's plug and the acrylic end, and a clip closes the notch its lead comes through.
 - The acrylic ends burn slowly and can splinter: nothing hot touches them, and their edges are rounded.
-- Charging stops at 45 C and the instrument sleeps at 60 C, so a hot car does no harm.
+- When the cells grow hot, charging stops, and then the instrument sleeps (the temperatures are under Power), so a hot car does no harm.
 - Nothing outside is live above 5 V but the microphone socket, whose 48 V is limited to 14 mA.
 - Headphone level starts low after every sleep.
 - Edges a hand can reach are broken by at least 0.3 mm; no gap between keys can trap a finger.
 
 | Where | What it must pass |
 |---|---|
-| United States | FCC Part 15 B (radio noise; there is no radio in it) |
+| United States | FCC Part 15 B, for radio noise |
 | European Union | CE: electromagnetic compatibility, RoHS, and the battery regulation 2023/1542, which from 18 February 2027 asks that the owner can take the battery out (S-54); it can |
 | Everywhere it is shipped | UN 38.3 for the battery, IEC 62133-2 for the cells, IEC 62368-1 for the whole |
 
@@ -650,7 +727,7 @@ Every load is Claude's estimate from datasheets; T-7 measures them. Rivals state
 |  | Problem | Settled by |
 |---|---|---|
 | HP-1 | **The key's motion.** Level, quiet and unchanged through years of drumming, on a bought switch with a greased wire beside it. Unproven in this size. | T-3 |
-| HP-2 | **The key's feel.** 30 gf rising to 50 gf over 3.5 mm has to feel like an instrument to a keyboard player and still drum well. No number settles it; the owner's hands do. | T-3 |
+| HP-2 | **The key's feel.** The switch's force has to feel like an instrument to a keyboard player and still drum well. No number settles it; the owner's hands do. | T-3 |
 | HP-3 | **Lights readable under the hands, in daylight.** On paper a full white line reads at 10,000 lux behind the smoke and a dim colour does not (S-46). Nobody has measured it. | T-4 |
 
 |  | Test | How | Passes when | Before |
@@ -658,10 +735,10 @@ Every load is Claude's estimate from datasheets; T-7 measures them. Rivals state
 | T-1 | Sonido on a bought RK3566 board | eight tracks, effects on each, a morph, the screen running, buffers of 64 samples, for an hour | no dropout; two of the four cores left mostly free; memory used written down | any board is laid out |
 | T-2 | Sleep and wake | wake it a thousand times with sound, screen and USB in use | keys lit in 0.05 s, sound in 2 s, nothing lost | any board is laid out |
 | T-3 | Three keys on a bench: switch, rail and wire, plate, board | press each at its front edge and its back; drum on them; run one ten million times; the owner plays them | both ends within 0.3 mm of level; no rattle at arm's length; the owner's yes to the feel | any mould is cut |
-| T-4 | Lights outdoors: a key, a ring and a length of strip behind the smoked face | in open shade and in sun, about 10,000 and 50,000 lux, from playing distance | bright states read at 10,000 lux; what does not is written down and the brightness raised | the light board is laid out |
-| T-5 | The face at full size, printed and with moving keys | the owner plays it: fast on the sharps, one finger on the seams of the eight, thumb on the wheel | no slip off an 8.5 mm sharp; one finger presses two of the eight nine times in ten | any mould is cut |
+| T-4 | Lights outdoors: a key, a ring and a length of strip behind the smoked face | in open shade and in sun, about 10,000 and 50,000 lux, from playing distance; with aqua beside yellow for the bass (D-041) | bright states read at 10,000 lux; what does not is written down and the brightness raised | the light board is laid out |
+| T-5 | The face at full size, printed and with moving keys | the owner plays it: fast on the sharps, one finger on the seams of the eight, thumb on the wheel | no slip off a sharp; one finger presses two of the eight nine times in ten | any mould is cut |
 | T-6 | The microphone's stage | 150 ohm source, 48 V on, lights running, 40 dB of gain | input noise at or under -125 dBu, no whine from the lights | the second set of boards |
-| T-7 | Power and heat | measure every load; play to empty; charge at 40 C; leave it in the sun | five hours of normal play; no surface over 48 C; charging stops at 45 C | the second set of boards |
+| T-7 | Power and heat | measure every load; play to empty; charge at 40 C; leave it in the sun | five hours of normal play; no surface over 48 C; it stops charging, and sleeps, at the temperatures under Power | the second set of boards |
 | T-8 | Drops | 0.75 m onto wood, on each corner and face, with the battery in | it plays on; the tin is shut; nothing sharp | any mould is cut |
 | T-9 | A real session | the owner builds a song with a second section, sings over it, and walks off to play guitar | their yes | the campaign |
 
@@ -679,8 +756,6 @@ Each part must take at least 2 times its load. Estimates on the 3D model, not te
 The plates and the back wall pass with little to spare. A palm on the eight goes mostly into the switches' feet, which stand on the mat; the plate is checked with 80 N of a 200 N hit.
 
 ## The 3D model
-
-*Decided*
 
 |  |  |
 |---|---|
@@ -701,20 +776,20 @@ The plates and the back wall pass with little to spare. A palm on the eight goes
 | Knobs | 9.60 | 5.92 |
 | Wheel | 2.45 | 1.61 |
 | Screen | 9.11 | 6.85 |
-| Processor, memory and storage | 50.71 | 50.66 |
+| Processor, memory and storage | 50.76 | 50.71 |
 | Power | 19.06 | 14.36 |
 | Sound | 3.72 | 3.60 |
 | Sockets | 10.30 | 10.16 |
 | Boards and cables | 31.57 | 21.42 |
 | Body | 14.10 | 10.04 |
-| **Parts** | **195.25** | **158.84** |
+| **Parts** | **195.31** | **158.89** |
 | Lost in building and testing, 3% | 5.86 | 4.77 |
 | Building, testing, box | 15.70 | 10.10 |
-| Duty into the United States, 25.4% | 55.07 | 44.12 |
+| Duty into the United States, 25.4% | 55.08 | 44.13 |
 | Sea freight | 3.00 | 0.50 |
-| **Landed in the United States** | **274.88** | **218.33** |
+| **Landed in the United States** | **274.95** | **218.39** |
 
-Of the parts' cost, 44% at 1,000 and 54% at 10,000 rests on prices read on a shop's page. The rest is Claude's estimate, with no quote behind it. A price counts as read when it is price read on the shop's public page on that day, at the break nearest below the number the run needs. Where no lower price was read, 10,000 instruments use the same one. Claude's estimate; no page and no quote behind it. Quotes for the switches, the battery, the body and the memory would move the total most.
+Of the parts' cost, 44% at 1,000 and 54% at 10,000 rests on prices read on a shop's page. The rest is Claude's estimate, with no quote behind it. A price counts as read when it is read on the shop's public page on that day, at the break nearest below the number the run needs. Where no lower price was read, 10,000 instruments use the same one. Quotes for the switches, the battery, the body and the memory would move the total most.
 
 **Watch:** working memory is expected to stay scarce all through 2027, and storage to fall by a fifth to a quarter by its end (S-74); so the memory is the price to watch. **Not counted:** the firmware and the work on Sonido, the free plugin, marketing, returns, payment and campaign fees, tax.
 
@@ -744,7 +819,7 @@ Of the parts' cost, 44% at 1,000 and 54% at 10,000 rests on prices read on a sho
 
 ## Parts
 
-All 87 lines. The same list for a spreadsheet is `spec/parts.csv`. "Read" is a price read on the shop's page; "estimate" is Claude's.
+All 88 lines. The same list for a spreadsheet is `spec/parts.csv`. "Read" is a price read on the shop's page; "estimate" is Claude's.
 
 ### Keys and the eight
 
@@ -754,7 +829,7 @@ All 87 lines. The same list for a spreadsheet is `spec/parts.csv`. "Read" is a p
 | P-02 | Line of light, pressed into each white key | milky polycarbonate. moulded | 19 | 0.0500 | 0.0250 | estimate: a small moulding |  |
 | P-03 | Pale sharp, glows whole | milky polycarbonate. moulded | 13 | 0.12 | 0.0500 | estimate: as a key cap |  |
 | P-04 | Chord key with its word | milky polycarbonate. moulded, word printed | 8 | 0.16 | 0.0800 | estimate: a key cap and a print |  |
-| P-05 | Low-profile magnetic key switch, 3.5 mm | Gateron KS-33CF10B030NW-D272 | 40 | 0.35 | 0.22 | estimate: from the retail price of its packs; the maker must quote | any maker's low-profile magnetic switch in the KS-33 footprint |
+| P-05 | Low-profile magnetic key switch | Gateron KS-33CF10B030NW-D272 | 40 | 0.35 | 0.22 | estimate: from the retail price of its packs; the maker must quote | any maker's low-profile magnetic switch in the KS-33 footprint |
 | P-06 | Leveller under each white key: wire and rail, greased | spring steel, 1.5 mm; acetal, black. wire bent and blacked; rail moulded | 19 | 0.0700 | 0.0400 | estimate: as a keyboard's wire stabiliser |  |
 | P-07 | Key plate, front and back | 301 stainless steel, half hard, 1.2 mm. laser-cut at 1,000, stamped at 10,000; coated black | 2 | 1.10 | 0.75 | estimate: about 0.12 kg of steel each, its cutting and its coat |  |
 | P-08 | Silicone strip along each plate's long edges | silicone, 50 Shore A, black. extruded, cut | 4 | 0.15 | 0.0900 | estimate: extruded strip, cut |  |
@@ -764,8 +839,8 @@ All 87 lines. The same list for a spreadsheet is `spec/parts.csv`. "Read" is a p
 
 |  | Part | What exactly | No. | Each, at 1,000 | at 10,000 | Price | If it runs out |
 |---|---|---|---|---|---|---|---|
-| P-10 | Second processor | Raspberry Pi RP2354B; LCSC C39843328. reads the keys, knobs and wheel; drives every light | 1 | 1.34 | 1.34 | read: read at 1,000 and more; 3,779 in stock | RP2350B (C42415655) with 2 MB of flash beside it |
-| P-11 | Magnetic sensor: 40 keys, 16 knobs, 2 wheel | NOVOSENSE MT9102ET; LCSC C5447698. turns the height of a magnet into a voltage | 58 | 0.17 | 0.17 | read: read at 6,000 and more; 0 in stock | JSMSEMI JSM602 (C2900635), 0.135 at 6,000 |
+| P-10 | Second processor | Raspberry Pi RP2354B; LCSC C39843328 | 1 | 1.34 | 1.34 | read: read at 1,000 and more; 3,779 in stock | RP2350B (C42415655) with 2 MB of flash beside it |
+| P-11 | Magnetic sensor | NOVOSENSE MT9102ET; LCSC C5447698. turns the height of a magnet into a voltage | 58 | 0.17 | 0.17 | read: read at 6,000 and more; 0 in stock | JSMSEMI JSM602 (C2900635), 0.135 at 6,000 |
 | P-12 | Sixteen-way switch | TI CD74HC4067SM96; LCSC C98457. hands the sensors to the processor in turn | 5 | 0.25 | 0.25 | read: read at 1,000 and more; 6,647 in stock | the same type from Nexperia or HGSEMI |
 | P-13 | Power switch for a group of sensors | AOS AO3401A; LCSC C15127. lets still keys rest, to save the battery | 5 | 0.0445 | 0.0428 | read: read at 3,000 and more; at 6,000 and more for 10,000 instruments; 1,077,015 in stock | any P-channel transistor in the same case |
 | P-14 | Crystal, 12 MHz | YXC Crystal Oscillators X322512MSB4SI; LCSC C9002. the second processor's clock | 1 | 0.0574 | 0.0468 | read: read at 500 and more; at 6,000 and more for 10,000 instruments; 274,060 in stock |  |
@@ -779,7 +854,7 @@ All 87 lines. The same list for a spreadsheet is `spec/parts.csv`. "Read" is a p
 | P-17 | Colour light, brighter: under the keys | EVERLIGHT 19-337/R6GHBHC-A01/2T; LCSC C264519 | 32 | 0.0352 | 0.0352 | read: read at 10,000 and more; 5,010 in stock | any 1.6 mm colour light with six legs |
 | P-18 | White light: the strip | XINGLIGHT XL-1608UWC-04; LCSC C965808 | 80 | 0.0029 | 0.0029 | read: read at 48,000 and more; 5,196,600 in stock | any 0603 white |
 | P-19 | Red light beside each white one: the bars a click will keep | XINGLIGHT XL-1608SURC-06; LCSC C965799 | 80 | 0.0022 | 0.0022 | read: read at 48,000 and more; 5,405,000 in stock | any 0603 red |
-| P-20 | Light driver, 216 lights each | AWINIC(Shanghai Awinic Tech) AW20216SQNR; LCSC C7385556 | 6 | 0.66 | 0.66 | read: read at 1,000 and more; 280 in stock | Lumissil IS31FL3743B, 198 lights each, seven of them |
+| P-20 | Light driver | AWINIC(Shanghai Awinic Tech) AW20216SQNR; LCSC C7385556 | 6 | 0.66 | 0.66 | read: read at 1,000 and more; 280 in stock | Lumissil IS31FL3743B, 198 lights each, seven of them |
 | P-21 | Room light sensor | LITEON LTR-303ALS-01; LCSC C364577 | 1 | 0.26 | 0.26 | read: read at 1,000 and more; 7,925 in stock |  |
 | P-22 | Light mask: a window for every light | ABS, black, 1.2 mm. moulded | 1 | 0.35 | 0.15 | estimate: one flat moulding |  |
 
@@ -797,7 +872,7 @@ All 87 lines. The same list for a spreadsheet is `spec/parts.csv`. "Read" is a p
 
 |  | Part | What exactly | No. | Each, at 1,000 | at 10,000 | Price | If it runs out |
 |---|---|---|---|---|---|---|---|
-| P-28 | Clear wheel, 40 mm, gold lines printed under it | clear acrylic. moulded, printed | 1 | 0.90 | 0.46 | estimate: a clear moulding and a print |  |
+| P-28 | Clear wheel, gold lines printed under it | clear acrylic. moulded, printed | 1 | 0.90 | 0.46 | estimate: a clear moulding and a print |  |
 | P-29 | Hub | lead-free brass C69300. turned | 1 | 0.35 | 0.20 | estimate: a small turned part |  |
 | P-30 | Bearing | oil-filled acetal. moulded | 1 | 0.0600 | 0.0300 | estimate: a small moulding |  |
 | P-31 | Wave washer and clip | spring steel | 1 | 0.0800 | 0.0500 | estimate: bought |  |
@@ -809,150 +884,158 @@ All 87 lines. The same list for a spreadsheet is `spec/parts.csv`. "Read" is a p
 
 |  | Part | What exactly | No. | Each, at 1,000 | at 10,000 | Price | If it runs out |
 |---|---|---|---|---|---|---|---|
-| P-35 | 2.4-inch panel, 320 × 240, 1,000 nits | Orient Display AFY240320B0-2.4 | 1 | 8.61 | 6.50 | estimate: a distributor's price at 1,000; a guess at 10,000 | any 2.4-inch panel with 48.96 × 36.72 mm of picture, dimmer |
+| P-35 | Screen panel | Orient Display AFY240320B0-2.4 | 1 | 8.61 | 6.50 | estimate: a distributor's price at 1,000; a guess at 10,000 | any 2.4-inch panel with a picture of the same size, dimmer |
 | P-36 | Coat against reflections, on the face over it |  | 1 | 0.50 | 0.35 | estimate: by area |  |
 
 ### Processor, memory and storage
 
 |  | Part | What exactly | No. | Each, at 1,000 | at 10,000 | Price | If it runs out |
 |---|---|---|---|---|---|---|---|
-| P-37 | Processor | Rockchip RK3566; LCSC C2943786. runs Sonido, the loops and the screen | 1 | 9.09 | 9.09 | read: read at 102 and more; 1,260 in stock | none with the same legs; RK3576 is the next chip up |
-| P-38 | Memory, 1 GB LPDDR4 | SAMSUNG K4F8E3S4HD-MGCL; LCSC C2920231. the loops being played | 1 | 27.17 | 27.17 | read: read at 30 and more; 456 in stock | Micron MT53E256M32D1KS-046, same footprint; a 512 MB chip also fits it |
-| P-39 | Storage, 8 GB eMMC | SAMSUNG KLM8G1GETF-B041; LCSC C499918. every sound, clip and session | 1 | 14.04 | 14.04 | read: read at 112 and more; 208 in stock | any 153-ball eMMC of 8 GB or more |
-| P-40 | Crystal, 32.768 kHz | EPSON Q13FC13500004; LCSC C32346. keeps time while asleep | 1 | 0.0812 | 0.0744 | read: read at 500 and more; at 6,000 and more for 10,000 instruments; 270,985 in stock |  |
-| P-41 | Supply for the processor's cores | Silergy SYR827PKC; LCSC C111839 | 1 | 0.23 | 0.23 | read: read at 1,000 and more; 3,237 in stock | TCS TCS4525, driven by the same Linux driver |
-| P-42 | Heat pad to the metal floor | silicone, 0.5 mm | 1 | 0.10 | 0.0600 | estimate: die-cut |  |
+| P-37 | Processor | Rockchip RK3566; LCSC C2943786 | 1 | 9.09 | 9.09 | read: read at 102 and more; 1,260 in stock | none with the same legs; RK3576 is the next chip up |
+| P-38 | Memory, 1 GB LPDDR4 | SAMSUNG K4F8E3S4HD-MGCL; LCSC C2920231 | 1 | 27.17 | 27.17 | read: read at 30 and more; 456 in stock | Micron MT53E256M32D1KS-046, same footprint; a 512 MB chip also fits it |
+| P-39 | Storage, 8 GB eMMC | SAMSUNG KLM8G1GETF-B041; LCSC C499918 | 1 | 14.04 | 14.04 | read: read at 112 and more; 208 in stock | any 153-ball eMMC of 8 GB or more |
+| P-40 | Crystal, 24 MHz | YXC Crystal Oscillators X322524MOB4SI; LCSC C70590. the main processor's clock | 1 | 0.0565 | 0.0468 | read: read at 500 and more; at 6,000 and more for 10,000 instruments; 134,860 in stock | any 24 MHz crystal of the same size and load |
+| P-41 | Crystal, 32.768 kHz | EPSON Q13FC13500004; LCSC C32346. keeps time while asleep | 1 | 0.0812 | 0.0744 | read: read at 500 and more; at 6,000 and more for 10,000 instruments; 270,985 in stock |  |
+| P-42 | Supply for the processor's cores | Silergy SYR827PKC; LCSC C111839 | 1 | 0.23 | 0.23 | read: read at 1,000 and more; 3,237 in stock | TCS TCS4525, driven by the same Linux driver |
+| P-43 | Heat pad to the metal floor | silicone, 0.5 mm | 1 | 0.10 | 0.0600 | estimate: die-cut |  |
 
 ### Power
 
 |  | Part | What exactly | No. | Each, at 1,000 | at 10,000 | Price | If it runs out |
 |---|---|---|---|---|---|---|---|
-| P-43 | Power chip: supplies, charger, battery gauge, clock, headphones | Rockchip RK817-5; LCSC C5179490. runs everything from the battery and charges it | 1 | 1.57 | 1.54 | read: read at 1,000 and more; at 4,000 and more for 10,000 instruments; 130 in stock | none; it belongs with the processor |
-| P-44 | Boost supply: lights, speakers, the microphone's 48 V, the screen's own light | XI'AN Aerosemi Tech MT3608; LCSC C84817 | 4 | 0.0466 | 0.0466 | read: read at 300 and more; 136,820 in stock | many makers sell the same type |
-| P-45 | Quiet plus and minus 5 V for the sound | TI TPS65133DPDR; LCSC C134100 | 1 | 0.60 | 0.60 | read: read at 1,000 and more; 7,142 in stock | two small supplies in its place |
-| P-46 | Rest of the 48 V supply: coil, doubler, filter, matched resistors |  | 1 | 0.55 | 0.40 | estimate: by its parts |  |
-| P-47 | Battery: two flat cells, safety board, heat sensor, plug, shipping reports | two cells of size 6240110, joined and fitted by a pack house. lithium polymer, 3.7 V, about 25 Wh | 1 | 15.00 | 11.00 | estimate: a pack house must quote |  |
-| P-48 | Battery's steel tin: tray, lid, label, foam, the clip over its lead | 304 stainless, 0.4 and 0.3 mm; polyimide; foam; ABS. laser-cut and bent, or stamped | 1 | 1.15 | 0.63 | estimate: small sheet-metal parts |  |
+| P-44 | Power chip | Rockchip RK817-5; LCSC C5179490 | 1 | 1.57 | 1.54 | read: read at 1,000 and more; at 4,000 and more for 10,000 instruments; 130 in stock | none; it belongs with the processor |
+| P-45 | Boost supply | XI'AN Aerosemi Tech MT3608; LCSC C84817 | 4 | 0.0466 | 0.0466 | read: read at 300 and more; 136,820 in stock | many makers sell the same type |
+| P-46 | Quiet plus and minus 5 V for the sound | TI TPS65133DPDR; LCSC C134100 | 1 | 0.60 | 0.60 | read: read at 1,000 and more; 7,142 in stock | two small supplies in its place |
+| P-47 | Rest of the 48 V supply: coil, doubler, filter, matched resistors |  | 1 | 0.55 | 0.40 | estimate: by its parts |  |
+| P-48 | Battery pack, with its shipping reports | two cells of size 6240110, lithium polymer, 3.7 V; safety board, heat sensor and plug. joined and fitted by a pack house | 1 | 15.00 | 11.00 | estimate: a pack house must quote |  |
+| P-49 | Battery's steel tin: tray, lid, label, foam, the clip over its lead | 304 stainless, 0.4 and 0.3 mm; polyimide; foam; ABS. laser-cut and bent, or stamped | 1 | 1.15 | 0.63 | estimate: small sheet-metal parts |  |
 
 ### Sound
 
 |  | Part | What exactly | No. | Each, at 1,000 | at 10,000 | Price | If it runs out |
 |---|---|---|---|---|---|---|---|
-| P-49 | Main sound converter, two in and four out | TI TLV320AIC3204IRHBR; LCSC C24109 | 1 | 1.10 | 1.10 | read: read at 1,000 and more; 45 in stock | TI TLV320AIC3254, same legs |
-| P-50 | Quiet op-amp: microphone and guitar | TI OPA1678IDR; LCSC C192421 | 1 | 0.65 | 0.65 | read: read at 1,000 and more; 140 in stock | TI OPA1642 |
-| P-51 | Quiet transistor for the microphone | Nexperia BC807-40,215; LCSC C57316 | 2 | 0.0143 | 0.0117 | read: read at 600 and more; at 9,000 and more for 10,000 instruments; 102,540 in stock | onsemi BC807-40LT1G (C82369) |
-| P-52 | Output driver | TI NE5532DR; LCSC C7426 | 2 | 0.0622 | 0.0568 | read: read at 500 and more; at 5,000 and more for 10,000 instruments; 83,390 in stock | many makers sell the same type |
-| P-53 | Speaker amplifier | DIODES PAM8403DR-H; LCSC C17337 | 1 | 0.26 | 0.26 | read: read at 1,000 and more; 1,341 in stock | many makers sell the same type |
-| P-54 | Speaker, 28 mm across, 5.2 mm thick, 8 ohm, 1.5 W | Dragonstate HDK-280852-1C; LCSC C36499313 | 2 | 0.66 | 0.66 | read: read at 1,000 and more; 109 in stock | Same Sky CMS-28528N-L152, the same size, about 2.41 (S-53) |
-| P-55 | Speaker's holder and foam seal | ABS, black; closed-cell foam. holder moulded | 2 | 0.12 | 0.0700 | estimate: a small moulding and foam |  |
+| P-50 | Main sound converter, two in and four out | TI TLV320AIC3204IRHBR; LCSC C24109 | 1 | 1.10 | 1.10 | read: read at 1,000 and more; 45 in stock | TI TLV320AIC3254, same legs |
+| P-51 | Quiet op-amp: microphone and guitar | TI OPA1678IDR; LCSC C192421 | 1 | 0.65 | 0.65 | read: read at 1,000 and more; 140 in stock | TI OPA1642 |
+| P-52 | Quiet transistor for the microphone | Nexperia BC807-40,215; LCSC C57316 | 2 | 0.0143 | 0.0117 | read: read at 600 and more; at 9,000 and more for 10,000 instruments; 102,540 in stock | onsemi BC807-40LT1G (C82369) |
+| P-53 | Output driver | TI NE5532DR; LCSC C7426 | 2 | 0.0622 | 0.0568 | read: read at 500 and more; at 5,000 and more for 10,000 instruments; 83,390 in stock | many makers sell the same type |
+| P-54 | Speaker amplifier | DIODES PAM8403DR-H; LCSC C17337 | 1 | 0.26 | 0.26 | read: read at 1,000 and more; 1,341 in stock | many makers sell the same type |
+| P-55 | Speaker, 28 mm across, 5.2 mm thick, 8 ohm, 1.5 W | Dragonstate HDK-280852-1C; LCSC C36499313 | 2 | 0.66 | 0.66 | read: read at 1,000 and more; 109 in stock | Same Sky CMS-28528N-L152, the same size, about 2.41 (S-53) |
+| P-56 | Speaker's holder and foam seal | ABS, black; closed-cell foam. holder moulded | 2 | 0.12 | 0.0700 | estimate: a small moulding and foam |  |
 
 ### Sockets
 
 |  | Part | What exactly | No. | Each, at 1,000 | at 10,000 | Price | If it runs out |
 |---|---|---|---|---|---|---|---|
-| P-56 | Microphone socket, XLR and 6.35 mm in one, held by a spring | Neutrik NCJ6FA-H-0 | 1 | 1.91 | 1.91 | estimate: as its twin with a latch, read at 1,000 and more (LCSC C368458) | REAN RCJ6FA-H-0 |
-| P-57 | 6.35 mm socket, metal nose and nut: guitar or line, pedal, left, right | Neutrik NMJ6HCD2; LCSC C368502 | 4 | 1.76 | 1.76 | read: read at 1,000 and more; 726 in stock | REAN's like one |
-| P-58 | 3.5 mm socket, lying flat: headphones, MIDI in, MIDI out | XKB Connection PJ-325C5-B; LCSC C2884945 | 3 | 0.21 | 0.20 | read: read at 2,500 and more; at 5,000 and more for 10,000 instruments; 780 in stock | the same socket in another colour (C692438), 14,465 in stock |
-| P-59 | USB-C socket | Korean Hroparts Elec TYPE-C-31-M-12; LCSC C165948 | 1 | 0.11 | 0.0975 | read: read at 1,000 and more; at 5,000 and more for 10,000 instruments; 167,140 in stock | many makers sell the same footprint |
-| P-60 | Guard against static on USB | ST USBLC6-2SC6; LCSC C7519 | 1 | 0.0964 | 0.0897 | read: read at 500 and more; at 6,000 and more for 10,000 instruments; 31,915 in stock | many makers sell the same type |
-| P-61 | MIDI input isolator | onsemi H11L1SR2M; LCSC C20082 | 1 | 0.30 | 0.30 | read: read at 1,000 and more; 17,726 in stock | 6N138 class |
-| P-62 | 48 V switch | hanxia HX SK12D07VG4; LCSC C5149833 | 1 | 0.0237 | 0.0180 | read: read at 600 and more; at 10,000 and more for 10,000 instruments; 3,600 in stock | many makers sell the SK12D07 |
-| P-63 | Switch behind the power key | SHOU HAN TS665ZJ; LCSC C557599 | 1 | 0.0227 | 0.0182 | read: read at 1,000 and more; at 10,000 and more for 10,000 instruments; 84,040 in stock | many makers sell the same type |
-| P-64 | Power key and its light | milky polycarbonate. moulded | 1 | 0.20 | 0.12 | estimate: a small moulding and a light |  |
+| P-57 | Microphone socket, XLR and 6.35 mm in one, held by a spring | Neutrik NCJ6FA-H-0 | 1 | 1.91 | 1.91 | estimate: as its twin with a latch, read at 1,000 and more (LCSC C368458) | REAN RCJ6FA-H-0 |
+| P-58 | 6.35 mm socket, metal nose and nut | Neutrik NMJ6HCD2; LCSC C368502 | 4 | 1.76 | 1.76 | read: read at 1,000 and more; 726 in stock | REAN's like one |
+| P-59 | 3.5 mm socket, lying flat | XKB Connection PJ-325C5-B; LCSC C2884945 | 3 | 0.21 | 0.20 | read: read at 2,500 and more; at 5,000 and more for 10,000 instruments; 780 in stock | the same socket in another colour (C692438), 14,465 in stock |
+| P-60 | USB-C socket | Korean Hroparts Elec TYPE-C-31-M-12; LCSC C165948 | 1 | 0.11 | 0.0975 | read: read at 1,000 and more; at 5,000 and more for 10,000 instruments; 167,140 in stock | many makers sell the same footprint |
+| P-61 | Guard against static on USB | ST USBLC6-2SC6; LCSC C7519 | 1 | 0.0964 | 0.0897 | read: read at 500 and more; at 6,000 and more for 10,000 instruments; 31,915 in stock | many makers sell the same type |
+| P-62 | MIDI input isolator | onsemi H11L1SR2M; LCSC C20082 | 1 | 0.30 | 0.30 | read: read at 1,000 and more; 17,726 in stock | 6N138 class |
+| P-63 | 48 V switch | hanxia HX SK12D07VG4; LCSC C5149833 | 1 | 0.0237 | 0.0180 | read: read at 600 and more; at 10,000 and more for 10,000 instruments; 3,600 in stock | many makers sell the SK12D07 |
+| P-64 | Switch behind the power key | SHOU HAN TS665ZJ; LCSC C557599 | 1 | 0.0227 | 0.0182 | read: read at 1,000 and more; at 10,000 and more for 10,000 instruments; 84,040 in stock | many makers sell the same type |
+| P-65 | Power key and its light | milky polycarbonate. moulded | 1 | 0.20 | 0.12 | estimate: a small moulding and a light |  |
 
 ### Boards and cables
 
 |  | Part | What exactly | No. | Each, at 1,000 | at 10,000 | Price | If it runs out |
 |---|---|---|---|---|---|---|---|
-| P-65 | Main board, six layers, 220 × 38 mm and an ear | FR4, black, 1.2 mm. made by a board house | 1 | 7.50 | 4.90 | estimate: by area |  |
-| P-66 | Light board, four layers, 251 × 45 mm | FR4, black, 1.6 mm. made by a board house | 1 | 3.20 | 2.20 | estimate: by area |  |
-| P-67 | Front key board, four layers, 251 × 47 mm | FR4, black, 1.2 mm. made by a board house | 1 | 3.30 | 2.20 | estimate: by area |  |
-| P-68 | Back key board, four layers, 251 × 39 mm | FR4, black, 1.2 mm. made by a board house | 1 | 2.80 | 1.90 | estimate: by area |  |
-| P-69 | Small parts: resistors, capacitors, coils, diodes |  | 1 | 3.00 | 2.00 | estimate: about 400 of them |  |
-| P-70 | Soldering the main board and its sockets |  | 1 | 6.60 | 4.40 | estimate: by joints, with X-ray under the processor |  |
-| P-71 | Soldering the other three boards, about 1,950 joints |  | 1 | 3.90 | 2.87 | estimate: 0.2 and 0.147 of a cent a joint |  |
-| P-72 | Plug for a 20-way flat cable | XUNPU FPC-05F-20PH20; LCSC C2856803 | 8 | 0.0562 | 0.0554 | read: read at 4,000 and more; at 10,000 and more for 10,000 instruments; 65,570 in stock | many makers sell the same type |
-| P-73 | Plug for the screen's own ribbon, 24 ways | XUNPU FPC-05F-24PH20; LCSC C2856805 | 1 | 0.0692 | 0.0538 | read: read at 500 and more; at 4,000 and more for 10,000 instruments; 47,780 in stock | many makers sell the same type |
-| P-74 | Flat cable, 20 ways, 0.5 mm apart: 36, 36, 42 and 50 mm long | polyester and copper | 4 | 0.15 | 0.0900 | estimate: bought, cut to length |  |
-| P-75 | Leads to the two speakers |  | 1 | 0.15 | 0.0900 | estimate: bought |  |
+| P-66 | Main board | 6 layers, 220 × 38 mm and an ear; FR4, black, 1.2 mm. made by a board house | 1 | 7.50 | 4.90 | estimate: by area |  |
+| P-67 | Light board | 4 layers, 251.2 × 45.4 mm; FR4, black, 1.6 mm. made by a board house | 1 | 3.20 | 2.20 | estimate: by area |  |
+| P-68 | Front key board | 4 layers, 251.2 × 46.8 mm; FR4, black, 1.2 mm. made by a board house | 1 | 3.30 | 2.20 | estimate: by area |  |
+| P-69 | Back key board | 4 layers, 251.2 × 39.4 mm; FR4, black, 1.2 mm. made by a board house | 1 | 2.80 | 1.90 | estimate: by area |  |
+| P-70 | Small parts: resistors, capacitors, coils, diodes |  | 1 | 3.00 | 2.00 | estimate: about 400 of them |  |
+| P-71 | Soldering the main board and its sockets |  | 1 | 6.60 | 4.40 | estimate: by joints, with X-ray under the processor |  |
+| P-72 | Soldering the other three boards, about 1,950 joints |  | 1 | 3.90 | 2.87 | estimate: 0.2 and 0.147 of a cent a joint |  |
+| P-73 | Plug for a flat cable | XUNPU FPC-05F-20PH20; LCSC C2856803 | 8 | 0.0562 | 0.0554 | read: read at 4,000 and more; at 10,000 and more for 10,000 instruments; 65,570 in stock | many makers sell the same type |
+| P-74 | Plug for the screen's own ribbon, 24 ways | XUNPU FPC-05F-24PH20; LCSC C2856805 | 1 | 0.0692 | 0.0538 | read: read at 500 and more; at 4,000 and more for 10,000 instruments; 47,780 in stock | many makers sell the same type |
+| P-75 | Flat cable | 20 ways, 36, 36, 42 and 50 mm long; polyester and copper | 4 | 0.15 | 0.0900 | estimate: bought, cut to length |  |
+| P-76 | Leads to the two speakers |  | 1 | 0.15 | 0.0900 | estimate: bought |  |
 
 ### Body
 
 |  | Part | What exactly | No. | Each, at 1,000 | at 10,000 | Price | If it runs out |
 |---|---|---|---|---|---|---|---|
-| P-76 | Body: one extrusion, cut, back wall and floor machined, anodised black | 6063-T5 aluminium, about 350 g. extruded, sawn, milled, anodised | 1 | 8.50 | 6.50 | estimate: metal by weight, and machining only on the back wall and floor |  |
-| P-77 | Hood face: gold and black printed on its back | extruded acrylic, dark tint, 3 mm. laser-cut, printed | 1 | 3.00 | 1.80 | estimate: about 40 g of sheet |  |
-| P-78 | Soft strip under the hood's metal lips | polyurethane foam, self-adhesive | 2 | 0.0500 | 0.0300 | estimate: bought |  |
-| P-79 | End, left and right | cast acrylic, fluorescent orange, 5 mm. laser-cut, drilled, edges rounded | 2 | 0.75 | 0.55 | estimate: by area |  |
-| P-80 | Words marked by laser, back wall and front lip |  | 1 | 0.30 | 0.15 | estimate: by time |  |
-| P-81 | End screw, M3 × 12, thread-forming | steel, black | 8 | 0.0300 | 0.0200 | estimate: bought |  |
-| P-82 | Small screw: main board, microphone socket | steel, black | 5 | 0.0200 | 0.0120 | estimate: bought |  |
-| P-83 | Foot strip, 240 × 6 × 2.5 mm | silicone, self-adhesive | 3 | 0.12 | 0.0700 | estimate: bought |  |
+| P-77 | Body: one extrusion, cut, back wall and floor machined | 6063-T5 aluminium, about 350 g. extruded, sawn, milled, anodised black | 1 | 8.50 | 6.50 | estimate: metal by weight, and machining only on the back wall and floor |  |
+| P-78 | Hood face: gold and black printed on its back | extruded acrylic, dark tint, 3 mm. laser-cut, printed | 1 | 3.00 | 1.80 | estimate: about 40 g of sheet |  |
+| P-79 | Soft strip under the hood's metal lips | polyurethane foam, self-adhesive | 2 | 0.0500 | 0.0300 | estimate: bought |  |
+| P-80 | End, left and right | cast acrylic, fluorescent orange, 5 mm. laser-cut, drilled, edges rounded | 2 | 0.75 | 0.55 | estimate: by area |  |
+| P-81 | Words marked by laser, back wall and front lip |  | 1 | 0.30 | 0.15 | estimate: by time |  |
+| P-82 | End screw, M3 × 12, thread-forming | steel, black | 8 | 0.0300 | 0.0200 | estimate: bought |  |
+| P-83 | Small screw: main board, microphone socket | steel, black | 5 | 0.0200 | 0.0120 | estimate: bought |  |
+| P-84 | Foot strip, 240 × 6 × 2.5 mm | silicone, self-adhesive | 3 | 0.12 | 0.0700 | estimate: bought |  |
 
 ### Building, packing and shipping
 
 |  | Part | What exactly | No. | Each, at 1,000 | at 10,000 | Price | If it runs out |
 |---|---|---|---|---|---|---|---|
-| P-84 | Putting the key trays together |  | 40 | 0.0300 | 0.0150 | estimate: by hand, in a jig, for each switch |  |
-| P-85 | Final assembly and test |  | 1 | 8.00 | 6.00 | estimate: by hand, about 70 minutes at 1,000 |  |
-| P-86 | Printed box, insert, cable, card |  | 1 | 6.50 | 3.50 | estimate: bought |  |
-| P-87 | Sea freight to the United States |  | 1 | 3.00 | 0.50 | estimate: by volume |  |
+| P-85 | Putting the key trays together |  | 40 | 0.0300 | 0.0150 | estimate: by hand, in a jig, for each switch |  |
+| P-86 | Final assembly and test |  | 1 | 8.00 | 6.00 | estimate: by hand, about 70 minutes at 1,000 |  |
+| P-87 | Printed box, insert, cable, card |  | 1 | 6.50 | 3.50 | estimate: bought |  |
+| P-88 | Sea freight to the United States |  | 1 | 3.00 | 0.50 | estimate: by volume |  |
+
+## Plan
+
+*The owner's: D-026*
+
+|  |  |
+|---|---|
+| Order | a free plugin with the same interface first, then the hardware campaign |
 
 ## Decisions
 
-What each one says is in the section it names. Here is who decided it, why, and what else was weighed. The proposed ones are near the top of this page.
+What each one says is under the heading it names. Here is who decided it, why, and what else was weighed. The proposed ones are near the top of this page.
 
 ### The owner's
 
 |  | What | The owner's words | Where |
 |---|---|---|---|
-| D-001 | Two stacked rows of keys | "What about how organs stack keyboards like imagine ... if it had like a full octave and then like the keys are just really shallow but then there was like a stacked a second keyboard on there" | `keys`, `face.front_row`, `face.back_row` |
-| D-002 | The hands decide who plays what, and one left hand can hold both rows. R-36 is newer and wider: all ten fingers on the keys is the owner's normal state. | "that would be played with the left hand on the left side of the keyboard freeing up a person's right hand to then go and either play a melody ... or like the rest of a voicing on the higher end of the upper keyboard or while they're holding a cord also fiddle with the mini knobs and switches" | `play` |
-| D-003 | A hood like the Orchid's | "the way that the orchid is where it has like ... a little like Hood almost where like the knobs are like display buttons are like pointed at you like that could avoid the whole like oh no the knobs might snag on something" | `body`, `face` |
-| D-005 | Both rows alike | "why not have like no difference in the length of and the sizing of the keys, between the bottom row and the top row? It seems to just overly complicate things to have two different sizes of key and two different mechanisms underneath." | `keys` |
-| D-006 | Keys 50 mm long | "I think 5 centimeters feels like, yeah, a good length of key" | `keys` |
-| D-014 | 16 bars is the length a loop starts from | "If 16 bars is the default loop length (I think it should be)" | `tracks` |
-| D-018 | No volume wheel on the side | "the volume slider on the outside, that just seems like more manufacturing cost than we need. Like, that seems easily cuttable." | `play` |
-| D-021 | The bar lights stand along the hood's crest. Their number and grouping are now D-094. | "that's the kind of drift we can't afford with this kind of product design ... before you just, like, sneak something into being canonical, we need to, you know, actually ask ourselves, what's the logistics of that? How would that piece work? Best for a human and this instrument, and also best for production cost and, like, elegance. ... go with 64 lights in groups of four" | `strip` |
-| D-026 | A free plugin first, then the hardware campaign. The dictation wrote 'Sonnet' for Sonido, which already builds CLAP and VST3 plugins. | "we can use, like, Sonnet to create a VST or clap plugin that has the exact same, you know, interface on a screen that, like, this thing would have, and the controls of it are just mapped to, like, a keyboard or a mouse click ... Here's the VST, it's free. And if you want to back the actual standalone hardware, then boom, that's the Kickstarter." | `campaign` |
-| D-027 | One canonical spec, and no drift | "All of these things need to be recorded in a document, not just, like, in a picture. You know, there should be a ... canonical data file that holds everything about this, that, like, is easily parsed by LLMs" | `statuses` |
-| D-030 | A rectangular screen, 2.4 inches | "is that a screen and if it is then would it not just be cheaper and more powerful to have just like a rectangular screen instead of that circular one that could do more now and or in the future? ... go with the 2.4-inch screen" | `screen` |
-| D-031 | The circle of fifths has two rings | "notice how in the app screenshots that I sent, there's like the outer ring of the major keys and then the inner ring of the minors. Like, that's the circle of fifths I'm familiar with, and I think we should go with." | `screen` |
-| D-032 | One view: the circle of fifths is the screen's border | "between the two views of option D that you're showing me, like, can't they essentially be combined into one thing? Where, like, you know, and also ditch the, like, bubble lettering and the bubble cells around it, like the highlighted, like, keys that are bubbles. That's ugly. Like, embrace the, you know, rectangular nature of the thing and have each key split up evenly and aesthetically pleasing in a way around the, you know, to make the border of the display just, like, you know, like with straight lines going from the outside of the ring pointing towards the center of the, like, rectangular screen. So it's like the cells are all, you know, taking up as much space as possible with just like a white line between them or like a black line between them. You see what I'm saying? That way it's like there doesn't have to be two different views." | `screen` |
-| D-038 | The two rings are equally thick | "the cells on the circle of fifths, or the rectangle of fifths that goes around, I think they should be equally thick. Like the inner ring shouldn't be bigger. There's no need for that. It also frees up a little bit of screen real estate." | `screen` |
-| D-054 | A body of metal and smoked glass, with a character. The yes covers the metal, the smoked face and the coloured ends as parts. Each touch of the look waits in D-092. | "sounds like it would look cool as hell" | `body` |
-| D-060 | Eight tracks that hold anything, under eight knobs | "the 8 hood knobs should be 8 tracks that can be whatever the user wants them to be" | `tracks`, `knobs`, `face.knobs` |
-| D-061 | Any track is the sound engine or a sampler | "yeah I should be able to have a track either play from the sound engine or be a sampler... Maybe one day I wake up and want to have a session that's all just sampling/looping/creative effecting..." | `tracks` |
-| D-068 | Patches are made in Sonido's web editor and loaded onto it | "Should be able to create synth/sound/effect patches/rigs in the sonido web editor and load them up into the device." | `sound` |
-| D-071 | Hold a thing, pick with the eight, turn the wheel | "Sounds good to me" | `play` |
-| D-080 | The face: beside the front row, the wheel, then the eight in two rows of four, and nothing else. Claude's reading of R-42 as a yes: the picture the owner called wrong was the old face, and this is the one they were asked about. | "Bro if I ever see this (wrong placement of controls) ever again I'm going to be so disappointed." | `face` |
-| D-093 | Session View, folded onto eight knobs and eight keys | "Yeah go with both" | `tracks.clips`, `tracks.sections`, `tracks.keeping` |
-| D-094 | A strip of 80 even lights that forms any metre | "Yeah go with both" | `strip` |
-| D-095 | A section is a copy with parts taken away, and a track plays on unless it is changed | "Yeah that sits right, go with it" | `tracks.sections` |
+| D-001 | Two stacked rows of keys | "What about how organs stack keyboards like imagine ... if it had like a full octave and then like the keys are just really shallow but then there was like a stacked a second keyboard on there" | The face. The keys. Chords and notes |
+| D-002 | The hands decide who plays what, and one left hand can hold both rows. R-36 is newer and wider: all ten fingers on the keys is the owner's normal state. | "that would be played with the left hand on the left side of the keyboard freeing up a person's right hand to then go and either play a melody ... or like the rest of a voicing on the higher end of the upper keyboard or while they're holding a cord also fiddle with the mini knobs and switches" | How it plays |
+| D-003 | A hood like the Orchid's | "the way that the orchid is where it has like ... a little like Hood almost where like the knobs are like display buttons are like pointed at you like that could avoid the whole like oh no the knobs might snag on something" | The body. The face |
+| D-005 | Both rows alike | "why not have like no difference in the length of and the sizing of the keys, between the bottom row and the top row? It seems to just overly complicate things to have two different sizes of key and two different mechanisms underneath." | The keys |
+| D-006 | Keys 50 mm long | "I think 5 centimeters feels like, yeah, a good length of key" | The keys |
+| D-014 | 16 bars is the length a loop starts from | "If 16 bars is the default loop length (I think it should be)" | Tracks, clips and sections |
+| D-018 | No volume wheel on the side | "the volume slider on the outside, that just seems like more manufacturing cost than we need. Like, that seems easily cuttable." | How it plays |
+| D-026 | A free plugin first, then the hardware campaign. The dictation wrote 'Sonnet' for Sonido, which already builds CLAP and VST3 plugins. | "we can use, like, Sonnet to create a VST or clap plugin that has the exact same, you know, interface on a screen that, like, this thing would have, and the controls of it are just mapped to, like, a keyboard or a mouse click ... Here's the VST, it's free. And if you want to back the actual standalone hardware, then boom, that's the Kickstarter." | Plan |
+| D-027 | One canonical spec, and no drift | "that's the kind of drift we can't afford with this kind of product design ... before you just, like, sneak something into being canonical, we need to, you know, actually ask ourselves, what's the logistics of that? How would that piece work? Best for a human and this instrument, and also best for production cost and, like, elegance. All of these things need to be recorded in a document, not just, like, in a picture. You know, there should be a ... canonical data file that holds everything about this, that, like, is easily parsed by LLMs" | The top of this page |
+| D-030 | A rectangular screen, 2.4 inches | "is that a screen and if it is then would it not just be cheaper and more powerful to have just like a rectangular screen instead of that circular one that could do more now and or in the future? ... go with the 2.4-inch screen" | The face. The screen |
+| D-031 | The circle of fifths has two rings | "notice how in the app screenshots that I sent, there's like the outer ring of the major keys and then the inner ring of the minors. Like, that's the circle of fifths I'm familiar with, and I think we should go with." | The screen |
+| D-032 | One view: the circle of fifths is the screen's border | "between the two views of option D that you're showing me, like, can't they essentially be combined into one thing? Where, like, you know, and also ditch the, like, bubble lettering and the bubble cells around it, like the highlighted, like, keys that are bubbles. That's ugly. Like, embrace the, you know, rectangular nature of the thing and have each key split up evenly and aesthetically pleasing in a way around the, you know, to make the border of the display just, like, you know, like with straight lines going from the outside of the ring pointing towards the center of the, like, rectangular screen. So it's like the cells are all, you know, taking up as much space as possible with just like a white line between them or like a black line between them. You see what I'm saying? That way it's like there doesn't have to be two different views." | The screen |
+| D-038 | The two rings are equally thick | "the cells on the circle of fifths, or the rectangle of fifths that goes around, I think they should be equally thick. Like the inner ring shouldn't be bigger. There's no need for that. It also frees up a little bit of screen real estate." | The screen |
+| D-054 | A body of metal and smoked glass, with a character. The yes covers the metal, the smoked face and the coloured ends as parts. Each touch of the look waits in D-092. | "sounds like it would look cool as hell" | The body |
+| D-060 | Eight tracks that hold anything, under eight knobs | "the 8 hood knobs should be 8 tracks that can be whatever the user wants them to be" | The face. The knobs. Tracks, clips and sections |
+| D-061 | Any track is the sound engine or a sampler | "yeah I should be able to have a track either play from the sound engine or be a sampler... Maybe one day I wake up and want to have a session that's all just sampling/looping/creative effecting..." | Tracks, clips and sections |
+| D-068 | Patches are made in Sonido's web editor and loaded onto it | "Should be able to create synth/sound/effect patches/rigs in the sonido web editor and load them up into the device." | Sound |
+| D-071 | Hold a thing, pick with the eight, turn the wheel | "Sounds good to me" | How it plays |
+| D-080 | The face: beside the front row, the wheel, then the eight in two rows of four, and nothing else. Claude's reading of R-42 as a yes: this is the face the owner had just been asked about. | "Bro if I ever see this (wrong placement of controls) ever again I'm going to be so disappointed." | The face. The eight |
+| D-093 | Session View, folded onto eight knobs and eight keys | "Yeah go with both" | Clips. Sections. Keeping what was played |
+| D-094 | A strip of 80 even lights along the hood's crest that forms any metre | "Yeah go with both" | The strip |
+| D-095 | A section is a copy with parts taken away, and a track plays on unless it is changed | "Yeah that sits right, go with it" | Sections |
 
 ### Decided by Claude, on the owner's order
 
 |  | What | Why | Also weighed | Where |
 |---|---|---|---|---|
-| D-007 | Sharps 8.5 mm wide, 6.5 mm above the naturals | Narrow and low, so a finger fits between two and a slide over them is easy. | A piano's 9.5 mm: at 21 mm a key the gaps get too tight. | `keys` |
-| D-008 | White keys 21 mm apart | Between the two reduced sizes adult pianists already play. It is what lets two rows and the wheel fit under 262 mm. | 23.5 mm, a piano's: 290 mm wide, near the Orchid. 18 mm: cramps a big hand. | `keys` |
-| D-009 | The back row stands 8 mm higher | The least that clears the front row's sharps, so one hand spans both rows. | Organ manuals, 60 mm apart: two hands' work. | `keys`, `face.heights` |
-| D-052 | A wheel with ticks and no motor | A motor would cost about 15 dollars and its own hard problem, to do what a 60-cent tapper does. | A small motor inside the wheel. A clicking encoder: it could never be smooth for morphing. | `wheel` |
-| D-053 | What is on the back | A singer, a guitar, a room's speakers, headphones and another machine's clock, each with a full-size socket where a stage needs one. | 3.5 mm outputs, as the Orchid has: they fail on stage. Two microphone sockets: no room, and one person sings. A microphone socket with a latch: it stands taller than its hole, and every socket goes through the wall in one push. | `back_panel`, `sound_path` |
-| D-055 | Plain parts where the player never meets them | Lights with no chip in them, magnets in place of worn contacts, two transistors in place of a preamp chip. Each is as good to the hand and ear, and cheaper. | Lights with a chip in each: dearer, and they draw power while dark. | `electronics.lights`, `electronics.sensing`, `sound_path` |
-| D-057 | A processor that sleeps and never switches off | Everything is where it was, in two seconds. A bought computer module costs three times as much and cannot sleep. | Raspberry Pi's Compute Module 5: from 67.50 dollars, no sleep. RK3576: faster, dearer; the answer if T-1 fails. DDR3L memory in two chips: no cheaper today. | `electronics.main`, `electronics.second` |
-| D-086 | Every key on a bought magnetic switch, with a wire that keeps it level | One bought switch under all 40 gives travel, spring, speed and pressure, and has been pressed 100 million times by its maker. The wire lets a finger press anywhere along the key. | A key on its own steel arms: about 51 dollars of key parts, not 24, and an unproven hinge. A key that pivots, as a mini keyboard's does: heavy near the back. Leaf springs, as under Hammond's organ keys: level, and one more mechanism to make and prove. | `keys` |
-| D-087 | One extrusion, three trays, two ends, eight screws | One die makes the whole shape, and its tools cost less than one mould. | Moulded plastic: 12,000 to 50,000 dollars of tools and the Orchid's weak point. Milled from solid: 70 to 150 dollars each. | `body` |
-| D-088 | Quiet, black steel under the keys | Silicone along every edge and a mat under the front row: no metal touches metal, and a palm on the eight goes into the floor. | Mild steel: cheaper, and it dents. Posts under the eight: not needed once the switches' own feet stand on the mat. | `keys` |
-| D-089 | One main board with every socket, and a flat battery in a steel tin | The sockets take the back wall, so the battery lies flat under the back row. Anyone can take it out with a screwdriver. | Two round cells in the hood: 32 Wh, and no room beside the sockets. | `electronics.boards`, `power` |
-| D-090 | Two small speakers behind the ends | A hammock needs no cable. They cost under 3 dollars and take no room from anything else. | No speakers: headphones only in the hammock. | `sound_path` |
-| D-091 | Solid brass knobs in a hood made of flat sheets | The knob is what the hand judges. Magnets read it, so nothing wears. Flat sheets need no mould for the face. | Aluminium knobs: a little cheaper, half the weight. Encoders with contacts: worn out at 30,000 turns. | `knobs` |
-| D-096 | The chips, each one bought, priced and with a second source where one exists | Chosen from what a shop has on its shelf today, by what the instrument needs: the counts, the speeds and the pins are in [electronics]. | Light drivers from Lumissil: twice the price for fewer lights each. A separate charger chip: the power chip already has one. An angle chip under the wheel: the two plain sensors that read its press read its angle too. The smaller RP2354A: 30 pins where 34 are needed. | `electronics`, `parts` |
-| D-097 | Keys at rest let their sensors rest | All 58 sensors at full speed draw 1.15 W, a quarter of the whole. Resting the still ones costs five small transistors. | Sensors that draw a third as much: about 5 dollars more an instrument. A bigger battery: no room for one. | `electronics.sensing`, `power` |
-| D-098 | What each processor does, and how nothing is lost | Hands are read by a chip that does nothing else. Clips are saved as they are played, so there is no save button to forget. | One processor for everything: a late screen could make a late note. | `firmware` |
-| D-099 | The safety rules | A lithium battery, 48 volts and acrylic ends each need one. |  | `safety` |
-| D-100 | One parts list, inside the spec | A second list went stale within a week. | A spreadsheet beside the spec: one more place to disagree. | `cost`, `parts` |
-| D-103 | One kind of flat cable, and the second processor under the back row | Four cables alike, straight, at one end, joined while everything lies open. The second processor sits in the middle of them, so no wire crosses two boards to reach it. | Two cables of 40 ways: too wide for the gap beside the battery. The second processor under the front row: its lines would run through two cables, and each would need twice the ways. | `electronics.cables`, `electronics.boards` |
+| D-007 | Sharps 8.5 mm wide, 6.5 mm above the naturals | Narrow and low, so a finger fits between two and a slide over them is easy. | A piano's 9.5 mm: at 21 mm a key the gaps get too tight. | The keys |
+| D-008 | White keys 21 mm apart | Between the two reduced sizes adult pianists already play. It is what lets two rows and the wheel fit in 262 mm. | 23.5 mm, a piano's: 290 mm wide, near the Orchid. 18 mm: cramps a big hand. | The keys |
+| D-009 | The back row stands 8 mm higher | The least that clears the front row's sharps, so one hand spans both rows. | Organ manuals, 60 mm apart: two hands' work. | The keys |
+| D-052 | A wheel with ticks and no motor | A motor would cost about 15 dollars and its own hard problem, to do what a tapper does for 65 cents. | A small motor inside the wheel. A clicking encoder: it could never be smooth for morphing. | The wheel |
+| D-053 | What is on the back | A singer, a guitar, a room's speakers, headphones and another machine's clock, each with a full-size socket where a stage needs one. | 3.5 mm outputs, as the Orchid has: they fail on stage. Two microphone sockets: no room, and one person sings. A microphone socket with a latch: it stands taller than its hole, and every socket goes through the wall in one push. | Sound in and out. The back, from the left as seen from the front |
+| D-055 | Plain parts where the player never meets them | Lights with no chip in them, magnets in place of worn contacts, two transistors in place of a preamp chip. Each is as good to the hand and ear, and cheaper. | Lights with a chip in each: dearer, and they draw power while dark. | Reading the hands. Lights. Sound in and out |
+| D-057 | A processor that sleeps and never switches off | Everything is where it was, in two seconds. A bought computer module costs more, stands taller and cannot sleep. | Raspberry Pi's Compute Module 5: from 67.50 dollars, no sleep. RK3576: faster, dearer; the answer if T-1 fails. DDR3L memory in two chips: no cheaper today. | The electronics |
+| D-086 | Every key on a bought magnetic switch, with a wire that keeps it level | One bought switch under all 40 gives travel, spring, speed and pressure, and has been pressed 100 million times by its maker. The wire lets a finger press anywhere along the key. | A key on its own steel arms: about twice the cost in key parts, and an unproven hinge. A key that pivots, as a mini keyboard's does: heavy near the back. Leaf springs, as under Hammond's organ keys: level, and one more mechanism to make and prove. | The keys |
+| D-087 | One extrusion, three trays, two ends, eight screws | One die makes the whole shape, and its tools cost less than one mould. | Moulded plastic: 12,000 to 50,000 dollars of tools and the Orchid's weak point. Milled from solid: 70 to 150 dollars each. | The body |
+| D-088 | Quiet, black steel under the keys | Silicone along every edge and a mat under the front row: no metal touches metal, and a palm on the eight goes into the floor. | Mild steel: cheaper, and it dents. Posts under the eight: not needed once the switches' own feet stand on the mat. | The keys |
+| D-089 | One main board with every socket, and a flat battery in a steel tin | The sockets take the back wall, so the battery lies flat under the back row. Anyone can take it out with a screwdriver. | Two round cells in the hood: 32 Wh, and no room beside the sockets. | Power |
+| D-090 | Two small speakers behind the ends | A hammock needs no cable. They cost about 2 dollars and take no room from anything else. | No speakers: headphones only in the hammock. | Sound in and out |
+| D-091 | Solid brass knobs in a hood made of flat sheets | The knob is what the hand judges. Magnets read it, so nothing wears. Flat sheets need no mould for the face. | Aluminium knobs: a little cheaper, half the weight. Encoders with contacts: worn out at 30,000 turns. | The knobs |
+| D-096 | The chips, each one bought, priced and with a second source where one exists | Chosen from chips on sale today, by what the instrument needs: the counts, the speeds and the pins are in [electronics]. | Light drivers from Lumissil: twice the price for fewer lights each. A separate charger chip: the power chip already has one. An angle chip under the wheel: the two plain sensors that read its press read its angle too. The smaller RP2354A: 30 pins where 34 are needed. | The screen's panel. The electronics |
+| D-097 | Keys at rest let their sensors rest | All 58 sensors at full speed draw 1.15 W, about a quarter of what playing takes. Resting the still ones costs five small transistors. | Sensors that draw a third as much: about 5 dollars more an instrument. A bigger battery: no room for one. | Reading the hands. Power |
+| D-098 | What each processor does, and how nothing is lost | Hands are read by a chip that does nothing else. Clips are saved as they are played, so there is no save button to forget. | One processor for everything: a late screen could make a late note. | Firmware |
+| D-099 | The safety rules | A lithium battery, 48 volts and acrylic ends each need one. |  | Safety and rules |
+| D-100 | One parts list, inside the spec | A second list went stale within a week. | A spreadsheet beside the spec: one more place to disagree. | The top of this page. What it costs |
+| D-103 | One kind of flat cable, and the second processor under the back row | Four cables alike, straight, at one end, joined while everything lies open. The second processor sits in the middle of them, so no wire crosses two boards to reach it. | Two cables of 40 ways: too wide for the gap beside the battery. The second processor under the front row: its lines would run through two cables, and each would need twice the ways. | The electronics |
 
 ### Turned down, and not coming back
 
@@ -962,7 +1045,7 @@ What each one says is in the section it names. Here is who decided it, why, and 
 | A shift bar along the front edge | the owner | 2026-12-22 | R-33 | D-071 |
 | Chord keys in two columns of four, with the wheel at the far right | the owner | 2026-12-25 | R-42 | D-080 |
 | A capture bar and an undo key | the owner | 2026-12-22 | R-32: wasted face | D-093: a click on the knob keeps; a muted clip is replaced |
-| A roller for voicings | Claude | 2026-12-22 | the back row picks the top note | D-079 |
+| A roller for voicings | Claude | 2026-12-22 | weighed under D-079 | D-079 |
 | Seven named tracks and a master knob | the owner | 2026-12-22 | R-24 | D-060 |
 | A microphone of its own | the owner | 2026-12-24 | "No need for it's own mic." | the socket |
 | A part that carries on by itself when the hands stop | the owner | 2026-12-24 | R-38 | D-093: nothing happens unless a hand asks |
@@ -971,10 +1054,10 @@ What each one says is in the section it names. Here is who decided it, why, and 
 | 64 lights in fixed groups of four | the owner | 2026-12-25 | R-41: it cannot show another metre | D-094 |
 | A round screen, and a screen that changes between two views | the owner | 2026-12-17 | D-030, D-032 | one rectangular view |
 | A touchscreen, faders, and a volume wheel on the side | the owner | 2026-12-17 | D-018; looking down breaks the flow | D-084 |
-| Keys on steel arms, read by coils | Claude, with the engineering | 2026-12-25 | D-086: about 27 dollars dearer, and unproven | D-086 |
+| Keys on steel arms, read by coils | Claude, with the engineering | 2026-12-25 | weighed under D-086 | D-086 |
 | Spinning weights, latches or magnet drag under the keys | Claude, with the engineering | 2026-12-25 | one switch gives the feel; nothing else is needed until T-3 says so | D-086 |
-| A motor in the wheel | Claude, with the engineering | 2026-12-25 | D-052 | a tapper |
-| Two round cells in the hood | Claude, with the engineering | 2026-12-25 | no room beside the sockets | D-089 |
+| A motor in the wheel | Claude, with the engineering | 2026-12-25 | weighed under D-052 | a tapper |
+| Two round cells in the hood | Claude, with the engineering | 2026-12-25 | weighed under D-089 | D-089 |
 
 ## Open questions
 
@@ -982,10 +1065,6 @@ What each one says is in the section it names. Here is who decided it, why, and 
 |---|---|---|
 | Q-13 | What is it called? | the name on the back, the plugin and the campaign |
 | Q-26 | When you jam with other people, who is there and what are they playing? | whether another player needs a way in: a second pedal, a key colour of their own, or only the clock |
-
-## Plan
-
-The owner's: D-026. A free plugin with the same interface first, then the hardware campaign.
 
 ## The owner's requirements
 
@@ -1034,7 +1113,7 @@ In their own words, exactly as dictated. Newer words win over older ones.
 | R-39 | 2026-12-25 | "Idk do a web search to see what artists say about that..." | How a loop grows into a song is to be taken from what artists say, not from the owner's own habit in Session View. The reading is research/2026-12-25-artists-from-loop-to-song.md. |
 | R-40 | 2026-12-25 | "Yeah that sits right, go with it" | Sections are made by copying and muting, and a track plays on unless it is changed. |
 | R-41 | 2026-12-25 | "Yeah go with both" | The session layout on the knobs and the eight, and the strip of 80 lights, are the owner's. |
-| R-42 | 2026-12-25 | "Bro if I ever see this (wrong placement of controls) ever again I'm going to be so disappointed. Consolidate the source of truth for the design/s of this product throughout the repo and make sure this never happens again... Make sure that you've properly specced everything in a professional manner and that the parts and chips and processors are decided upon and that the whole thing is priced and all that. Let's ensure we've no contradictions or redundancies anywhere" | The refused face is never shown again. One source of truth for the design, with checks that keep it so. A professional spec in which every part, chip and processor is decided and the whole is priced, with no contradictions and no repeats. Said over a picture of the old face, its chord keys in two columns, four hold keys beside them and the wheel at the far right. Claude reads it as a yes to the face in [face], and as an order to decide the parts and the engineering. Both readings are told to the owner, who can overturn them. |
+| R-42 | 2026-12-25 | "Bro if I ever see this (wrong placement of controls) ever again I'm going to be so disappointed. Consolidate the source of truth for the design/s of this product throughout the repo and make sure this never happens again... Make sure that you've properly specced everything in a professional manner and that the parts and chips and processors are decided upon and that the whole thing is priced and all that. Let's ensure we've no contradictions or redundancies anywhere" | The refused face is never shown again. One source of truth for the design, with checks that keep it so. A professional spec in which every part, chip and processor is decided and the whole is priced, with no contradictions and no repeats. Claude reads it as a yes to the face in [face], which the owner had just been asked about, and as an order to decide the parts and the engineering. Both readings are told to the owner, who can overturn them. |
 
 ## Sources
 

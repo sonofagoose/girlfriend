@@ -1,6 +1,9 @@
-"""Loads spec/instrument.toml and does its arithmetic: cost, power, delay, pins, colours. Nothing here is typed twice."""
+"""Loads spec/instrument.toml and works out what follows from it: who decided each section, the counts of lights and sensors,
+cost, power, delay, colours. Every other tool and drawing reads the spec through load(), so there is one reading of it."""
 import hashlib
+import json
 import math
+import sys
 import tomllib
 from pathlib import Path
 
@@ -11,8 +14,71 @@ FREIGHT = "Sea freight to the United States"
 RUNS = (1000, 10000)
 
 
+SETTLED = ("proposed", "decided", "owner")          # from the least settled to the most
+
+
+def citing(s):
+    """Every table of the spec that names the decisions it rests on, as (path, table)."""
+    def walk(t, path):
+        if isinstance(t, dict):
+            if path and "decisions" in t:
+                yield path, t
+            for k, v in t.items():
+                if not (path == "" and k == "decisions"):
+                    yield from walk(v, f"{path}.{k}" if path else k)
+        elif isinstance(t, list):
+            for v in t:
+                if isinstance(v, dict):
+                    yield from walk(v, path)
+    yield from walk(s, "")
+
+
 def load(path=SPEC):
-    return tomllib.loads(Path(path).read_text(encoding="utf-8"))
+    """The spec, with what follows from it worked out, so none of it is typed twice: a section's status, which is that of the least
+    settled decision it rests on; the places each decision reaches ("where"); the heights of both rows; the sensors and lights in a block
+    of the chip map; and the size of a board or a cable in the parts list."""
+    s = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+    by = {d["id"]: d for d in s["decisions"]}
+    where = {i: [] for i in by}
+    for name, t in citing(s):
+        unknown = [i for i in t["decisions"] if i not in by]
+        if unknown or not t["decisions"]:
+            raise SystemExit(f"[{name}] rests on decisions that do not exist: {unknown or 'none named'}")
+        t["status"] = min((by[i]["status"] for i in t["decisions"]), key=SETTLED.index)
+        for i in t["decisions"]:
+            if name not in where[i]:
+                where[i].append(name)
+    for i, d in by.items():
+        d["where"] = [w for w in where[i] if not any(w.startswith(x + ".") for x in where[i])]
+    k, el, n = s["keys"], s["electronics"], counts(s)
+    front, up, step = k["front_naturals_top"], k["sharp_above_naturals"], k["step_between_rows"]
+    s["face"]["heights"] = {"front_naturals": front, "front_sharps": round(front + up, 3), "back_naturals": round(front + step, 3), "back_sharps": round(front + step + up, 3)}
+    for b in el["blocks"]:
+        b.setdefault("chip", f"{n['sensors'].get(b['board'])} sensors, {n['lights'].get(b['board'])} lights")
+    size = {b["name"]: f"{b['layers']} layers, {b['size'][0]:g} x {b['size'][1]:g} mm" + (" and an ear" if b.get("ear") else "") for b in el["boards"]}
+    long = sorted(c["length"] for c in el["cables"])
+    size["Flat cable"] = f"{el['cable_ways']} ways, {', '.join(map(str, long[:-1]))} and {long[-1]} mm long"
+    for p in s["parts"]:
+        if p["part"] in size:
+            p["made_of"] = f"{size[p['part']]}; {p['made_of']}"
+    return s
+
+
+def counts(s):
+    """How many keys, sensors and lights there are, on which board, worked out from the face."""
+    f, e = s["face"], s["electronics"]
+    row = lambda r: len(f[r]["naturals_x"]) + len(f[r]["sharps_x"])
+    front, back, knobs = row("front_row"), row("back_row"), len(f["knobs"]["x"])
+    eight = len(f["eight"]["columns_x"]) * len(f["eight"]["rows_y"])
+    ring, strip, se = s["knobs"]["lights_each"], f["strip"]["lights"], e["sensing"]
+    boards = ("Front key board", "Back key board", "Light board")
+    sensors = dict(zip(boards, ((front + eight) * se["a_key"] + se["the_wheel"], back * se["a_key"], knobs * se["a_knob"])))
+    small = {"rings and rims": knobs * ring, "wheel": s["wheel"]["lights"], "eight": eight}
+    lights = dict(zip(boards, (front + eight + s["wheel"]["lights"], back, knobs * ring + 2 * strip)))
+    lines = dict(zip(boards, (3 * (front + eight + s["wheel"]["lights"]), 3 * back, 3 * knobs * ring + 2 * strip)))
+    return dict(front=front, back=back, keys=front + back, eight=eight, knobs=knobs, switches=front + back + eight, strip=strip, small=sum(small.values()),
+                under_keys=front + back, sensors=sensors, all_sensors=sum(sensors.values()), lights=lights, all_lights=sum(lights.values()), lines=lines,
+                fast=(front + back + eight) * se["a_key"] + se["the_wheel"])
 
 
 def sha(*paths):
@@ -60,7 +126,7 @@ def power(s):
 def firmware(s):
     e = s["electronics"]["sensing"]
     return {"latency_ms": sum(x["milliseconds"] for x in s["firmware"]["latency"]),
-            "scan_us": (e["fast_channels"] + e["slow_channels_a_pass"]) * e["microseconds_a_reading"]}
+            "scan_us": (counts(s)["fast"] + e["slow_channels_a_pass"]) * e["microseconds_a_reading"], "pass_us": 1e6 / e["passes_a_second"]}
 
 
 # ---- colour: how far apart two of them look (CIEDE2000, Sharma, Wu and Dalal), and contrast (WCAG)
@@ -105,3 +171,7 @@ def contrast(a, b):
     lum = lambda h: sum(w * _lin(v) for w, v in zip((0.2126, 0.7152, 0.0722), _rgb(h)))
     hi, lo = sorted((lum(a), lum(b)), reverse=True)
     return (hi + 0.05) / (lo + 0.05)
+
+
+if __name__ == "__main__":          # the drawings read the spec through this: python3 tools/instrument.py [file]
+    print(json.dumps(load(*sys.argv[1:2])))

@@ -16,7 +16,7 @@ part "End cheek" {
   let hood = formula(l, n, is: [104.2 + l * slope[0] - n * slope[1], 29.2 + l * slope[1] + n * slope[0]])
   let crest = hood(47, -3.97)
   let r = 3.97 + proud
-  let wave = [[108.2, 31.7], [104, 29.7], [100.4, 26.3], [96.6, 23], [91, 21.5], [80, 21.2], [70, 20.3], [63, 18.4], [56.4, 16.3], [50, 14.3], [42, 13.5], [28, 13.4], [14, 13], [5, 11.4], [0.4, 8.8], [-1.5, 5]]
+  let wave = [[108.2, 31.7], [104, 29.8], [100.4, 27], [96.6, 24.6], [91, 23.6], [80, 23.4], [70, 22.5], [63, 20.6], [56.4, 18.5], [50, 16.5], [42, 15.7], [28, 15.6], [14, 15.2], [5, 13.6], [0.2, 10.6], [-1.5, 6]]
 
   // One flowing line runs from the crest down over both rows of keys to the front edge.
   sketch side on yz {
@@ -25,7 +25,7 @@ part "End cheek" {
   sheet = extrude(side, thick)
 
   // Four screws go into the holes that run the length of the extrusion.
-  screw_holes = hole(sheet.right, at: [[2.9, 2.35], [58.6, 9.9], [107, 8], [151.3, 32.1]], d: 3.4, counterbore_d: 6, counterbore_depth: 2.2)
+  screw_holes = hole(sheet.right, at: [[2.9, 2.35], [58.6, 12.2], [107, 8], [151.3, 32.1]], d: 3.4, counterbore_d: 6, counterbore_depth: 2.2)
 
   // The speaker behind it is heard through a spiral of small holes, like seeds in a sunflower.
   sketch grille on sheet.right {

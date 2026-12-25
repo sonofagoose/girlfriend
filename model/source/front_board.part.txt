@@ -25,8 +25,9 @@ part "Front key board" {
     front_legs = repeat(rect(1.7, 2.3, center: [0, -5]), at: wires)
     back_legs = repeat(rect(1.7, 2.3, center: [0, 5.5]), at: wires)
     deck_legs = repeat(rect(2.3, 2.3), at: [[24.2, 8], [61.3, 8], [24.2, 50], [61.3, 50]])
-    posts = repeat(circle(d: 3.2), at: [[79.75, 29], [95, 29], [110.25, 29]])
-    outline = edge - front_legs - back_legs - deck_legs - posts
+    // Every switch goes through the board: its foot, 5.2 mm, and a pin each side, 1.7 mm (the maker's own layout).
+    one_switch = circle(d: 5.2) + circle(d: 1.7, center: [-5.075, 0]) + circle(d: 1.7, center: [5.075, 0])
+    outline = edge - front_legs - back_legs - deck_legs - repeat(one_switch, at: naturals) - repeat(one_switch, at: sharps) - repeat(one_switch, at: eight)
   }
   board = extrude(plan, thick)
 
@@ -40,29 +41,30 @@ part "Front key board" {
   lights = extrude(lights_plan, 0.55)
   color lights.sides + lights.end "#f4f1e6"
 
-  // The second processor and the lights' drivers sit beside the wheel, where there is room above the board.
+  // The tapper's driver (DRV2605L) and one of the two light drivers (AW20216S) sit beside the wheel.
   sketch chips_plan on board.top {
-    key_processor = rect(7, 7, center: [29, 13])
-    memory = rect(3, 2, center: [36, 9.5])
     light_driver = rect(5, 5, center: [55.5, 13])
     tapper_driver = rect(3, 3, center: [48, 9.5])
-    outline = key_processor + memory + light_driver + tapper_driver
+    outline = light_driver + tapper_driver
   }
   chips = extrude(chips_plan, 0.85)
   color chips.sides + chips.end "#26282d"
 
-  // A magnetic sensor lies under each switch, on the underside, and two under the wheel.
-  // why: 1.2 mm is all the room there is above the floor, so the sensors must be the thin kind.
+  // A magnetic sensor (MT9102ET) lies under each switch, on the underside, and two under the wheel.
   sketch sensors_plan on board.bottom {
-    one = rect(1.6, 1.6)
-    outline = repeat(one, at: mirrored_naturals) + repeat(one, at: mirrored_sharps) + repeat(one, at: mirrored_eight) + repeat(one, at: [[47, -29], [42.5, -24.5]])
+    // why: the maker puts the sensor 4 mm from the middle of the stem, away from the light, because the magnet sits there.
+    one = rect(3, 1.4, center: [0, -4.05])
+    under_wheel = repeat(rect(3, 1.4), at: [[47, -29], [42.5, -24.5]])
+    // Two sixteen-way switches (CD74HC4067) hand the sensors to the processor in turn, and the second light driver sits by them.
+    pickers = rect(8.2, 5.3, center: [30, -46]) + rect(8.2, 5.3, center: [56, -46]) + rect(5, 5, center: [43, -47])
+    outline = repeat(one, at: mirrored_naturals) + repeat(one, at: mirrored_sharps) + repeat(one, at: mirrored_eight) + under_wheel + pickers
   }
-  sensors = extrude(sensors_plan, 0.5)
+  sensors = extrude(sensors_plan, 1.1)
   color sensors.sides + sensors.end "#26282d"
 
-  // The flat cable from the back row's board plugs in here.
-  sketch plug_plan on board.bottom { outline = rect(12, 4, center: [117, -50]) }
-  cable_plug = extrude(plug_plan, 1)
+  // The flat cable to the back row's board plugs in here, at the right-hand end. Every plug for a flat cable is this one kind (20 ways).
+  sketch plug_plan on board.bottom { outline = rect(14.4, 5.2, center: [117.55, -50.2]) }
+  cable_plug = extrude(plug_plan, 2)
   color cable_plug.sides + cable_plug.end "#e8e2cf"
 
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])

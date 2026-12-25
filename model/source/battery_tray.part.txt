@@ -15,7 +15,7 @@ part "Battery tray" {
   // A tongue at each end reaches almost to the end pieces, so the tin can't slide either way.
   sketch floor_plan on xy {
     base = rect(length, width, center: [-3, middle])
-    left_stop = rect(9.7, 16, center: [-120.85, 72], corner: 0.5)
+    left_stop = rect(9.7, 34.5, center: [-120.85, 81.25], corner: 0.5)
     right_stop = rect(15.7, 24, center: [117.85, 82], corner: 0.5)
     outline = base + left_stop + right_stop
   }
@@ -26,6 +26,9 @@ part "Battery tray" {
     outline = front + back
   }
   walls = extrude(walls_plan, height)
+  // why: a steel wall stands between the battery's plug and the acrylic end, so a broken end can't reach the plug.
+  sketch guard_plan on xy { outline = rect(thick, 19.5, center: [-125.5, 88.5]) }
+  guard = extrude(guard_plan, 6.4)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame lid_seat = place(origin: [0, 0, height], z: [0, 0, 1])
 }

@@ -1,20 +1,13 @@
-// The screen's one picture (D-032, owner; its exact division and sizes, D-033, proposed), shared by every
-// drawing that shows it. The circle of fifths fills the screen's border: majors in the outer band, their
-// relative minors in the inner band, cell against cell with a thin dark line between them. Along each side the
-// lines point at the screen's centre; at the corners they run from the screen's corner to the middle's corner,
-// like the mitres of a picture frame. Cells carry names only. The middle shows the chord's name over the double
-// staff, with its numeral between the staves, or whatever is being changed while it is changed.
-// Units are mm, in SVG coordinates (y down). Text that must fit its room carries data-maxw; checkFit() measures
-// it in the browser and the drawing fails if any overflows. Layout errors the code can see itself throw.
-const { loadSpec, decision } = require('../tools/spec.js');
-const SPEC = loadSpec();
-const PANEL = SPEC.hood.compass.picture_size;          // [48.96, 36.72], the 2.4-inch panel (D-030, S-21)
-const layoutFromSpec = () => decision(SPEC, 'D-033').layout;
-// D-033's first alternative: every line at the centre, the bands scaled with the screen, smaller names.
-const literalLayout = () => {
-  const L = layoutFromSpec(), lit = decision(SPEC, 'D-033').literal;
-  return { ...L, band_top: lit.band_top, side_ratio: lit.side_ratio, fonts: { ...L.fonts, ...lit.fonts } };
-};
+// The screen's one picture (D-032), shared by every drawing that shows it. The circle of fifths fills the
+// screen's border: majors in the outer band, their relative minors in the inner band, cell against cell with a
+// thin dark line between them. Along each side the lines point at the screen's centre; at the corners they run
+// from the screen's corner to the middle's corner, like the mitres of a picture frame. The middle shows the
+// chord's name over the double staff, with its numeral between the staves, or whatever is held.
+// Every size and colour comes from [screen] in the spec. Units are mm, y down. Text that must fit its room
+// carries data-maxw; checkFit() measures it in the browser. Layout errors the code can see itself throw.
+const SPEC = require('../../tools/spec.js').loadSpec();
+const PANEL = SPEC.screen.panel.picture_size;
+const layoutFromSpec = () => SPEC.screen.layout;
 
 const f = (n) => (Math.round(n * 1000) / 1000).toString();
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -31,7 +24,7 @@ function signature(key, mode) {
   return SIG[i];
 }
 
-// The cells at the seam between sharps and flats are spelled as the key spells them (D-033): with sharps,
+// The cells at the seam between sharps and flats are spelled as the key spells them: with sharps,
 // C♯ and A♯m; with flats, G♭ and E♭m; in C and A minor, as the owner's app spells them.
 function spell(name, sig) {
   if (sig > 0) return { 'D♭': 'C♯', 'B♭m': 'A♯m' }[name] || name;
@@ -132,8 +125,8 @@ function spanAt(points, y) {
   return xs.length >= 2 ? [Math.min(...xs), Math.max(...xs)] : null;
 }
 
-// Spelled notes, written letter, accidental, octave: 'A3', 'F♯4', 'B♭2'. Spelling is the chord's or the key's
-// (D-040); the renderer only writes what it is given.
+// Spelled notes, written letter, accidental, octave: 'A3', 'F♯4', 'B♭2'. Spelling is the chord's or the key's;
+// the renderer only writes what it is given.
 const LETTERS = 'CDEFGAB';
 const ALT = { '': 0, '♯': 1, '♭': -1, '𝄪': 2, '𝄫': -2 };
 function parseNote(s) {
@@ -259,7 +252,7 @@ const NAME_EM = {
   s: 0.5601, u: 0.6226, d: 0.6304, o: 0.6133, '°': 0.4595, 'ø': 0.6133, '0': 0.6743, '1': 0.4312, '2': 0.6299,
   '3': 0.6455, '4': 0.6763, '5': 0.6392, '6': 0.6494, '7': 0.5815, '8': 0.6509, '9': 0.6494, '/': 0.3882,
   '(': 0.377, ')': 0.377, '♯': 0.5, '♭': 0.4717, '+': 0.6787, ',': 0.27,   // a comma alone is 0.334, kerned between digits 0.214
-  ' ': 0.2368, r: 0.4072, i: 0.271, n: 0.6226,      // a key's name while Key is held: D major, A minor
+  ' ': 0.2368, r: 0.4072, i: 0.271, n: 0.6226,      // a key's name: D major, A minor
 };
 const nameWidth = (s, size) => [...s].reduce((a, ch) => {
   if (!(ch in NAME_EM)) throw new Error(`no measured width for '${ch}' in a chord's name`);
@@ -268,7 +261,7 @@ const nameWidth = (s, size) => [...s].reduce((a, ch) => {
 const SUPER = 0.62;          // a raised extension's size, against the name's
 const NAME_FLOOR = 0.8;      // the least a name may shrink to, after raising its extension
 
-// The chord's name on the middle's top row (D-040): as it is if it fits; else with everything between the root
+// The chord's name on the middle's top row: as it is if it fits; else with everything between the root
 // and the slash raised and smaller, as chord charts often print it (Am11 becomes A m11 raised); else, rarely,
 // the whole name smaller, down to NAME_FLOOR of its size.
 function nameRow(name, cx, base, room, size) {
@@ -291,7 +284,7 @@ const extWidth = (s, size) => [...s].reduce((a, ch) => {
   return a + EXT_EM[ch];
 }, 0) * size;
 
-// Where everything in the middle goes, without drawing it: the rows, the numeral's or strip's reach, and the
+// Where everything in the middle goes, without drawing it: the rows, the numeral's reach, and the
 // chord's place. The staves start at x; the chord's left column stands at nx. need is how far right of x the
 // chord's ink would have to reach, against the staff's width; over is by how much it would run past the end.
 function middleLayout(scene, box, L) {
@@ -302,15 +295,11 @@ function middleLayout(scene, box, L) {
   const gapTop = tm + 2 * sp, gapBottom = bm - 2 * sp;     // the treble's bottom line, the bass's top line
   const sig = m.sig !== undefined ? m.sig : signature(scene.key, scene.mode);
   const col = x + 4.3 * sp;                                // after the clef: the key signature's column
-  const top = gapTop + 0.35 * sp;                          // the numeral's or the strip's top
+  const top = gapTop + 0.35 * sp;                          // the numeral's top
   let colEnd = col;
-  if (m.strip) {
-    if (m.strip.items.length > 4) throw new Error('a strip of more than R, 1, 2, 3: an extended chord inverts by its root, third, fifth and seventh only (D-040)');
-    const n = m.strip.items.length, sw = F.small * 1.45, gap = 0.3;
-    colEnd = col + n * sw + (n - 1) * gap;
-  } else if (m.numeral) {
+  if (m.numeral) {
     const nz = F.numeral, fz = nz * 0.55, figs = [...(m.figure || '')];
-    if (figs.length && m.ext) throw new Error('a numeral takes a figure (an inversion) or an extension, not both (D-040)');
+    if (figs.length && m.ext) throw new Error('a numeral takes a figure (an inversion) or an extension, not both');
     const fx = col + numeralWidth(m.numeral, nz) + 0.12;
     colEnd = figs.length ? fx + TABULAR_DIGIT_EM * fz : m.ext ? fx + extWidth(m.ext, fz) : col + numeralWidth(m.numeral, nz);
   }
@@ -318,7 +307,7 @@ function middleLayout(scene, box, L) {
   const eng = { treble: engraveStaff(staves.treble), bass: engraveStaff(staves.bass) };
   const any = eng.treble.notes.length + eng.bass.notes.length > 0;
   const left = Math.max(eng.treble.left, eng.bass.left) * sp, right = Math.max(eng.treble.right, eng.bass.right) * sp;
-  // the key signature's last ink, then room before the chord; and clear of the numeral or strip between the staves
+  // the key signature's last ink, then room before the chord; and clear of the numeral between the staves
   const keyEnd = Math.abs(sig) ? col + (Math.abs(sig) - 1) * sp + (sig > 0 ? ACC['1'].r : ACC['-1'].r) * sp : col - 0.09 * sp;
   const leftmost = Math.max(keyEnd + AFTER_KEY * sp, colEnd + 0.4 + (LEDGER - HEAD) * sp);
   let nx = Math.max(x + width * 0.6, leftmost + left);
@@ -327,22 +316,13 @@ function middleLayout(scene, box, L) {
   return { sp, F, x, width, nameBase, topLine, tm, bm, gapTop, gapBottom, sig, col, top, colEnd, eng, nx, need: any ? need : 0, over };
 }
 
-// The middle while nothing is held, or while Key or Voicing is: the chord's name centred on the top row, over
-// the treble and bass staves (each note on the staff of its pitch, D-036). Between the staves, just after the
-// clef: the chord's Roman numeral with its figure or extension, or while Voicing is held the R, 1, 2 strip with
-// the current one lit (D-029). The notes stand right of both, and right of the key signature.
+// The middle at rest: the chord's name centred on the top row, over the treble and bass staves (each note on
+// the staff of its pitch, D-036). Between the staves, just after the clef: the chord's Roman numeral with its
+// figure or extension. The notes stand right of it, and right of the key signature.
 function middleStaff(scene, box, L) {
   const m = scene.middle, P = middleLayout(scene, box, L), { sp, F, x, width, tm, bm, gapBottom, sig, col, top } = P;
   let s = m.name ? nameRow(m.name, box.x + box.w / 2, P.nameBase, width, F.name) : '', between = '';
-  if (m.strip) {
-    const sw = F.small * 1.45, gap = 0.3, h = F.small * 1.35;
-    m.strip.items.forEach((it, i) => {
-      const sx = col + i * (sw + gap), on = i === m.strip.at;
-      between += `<rect x="${f(sx)}" y="${f(top)}" width="${f(sw)}" height="${f(h)}" fill="${on ? '#ffffff' : '#2a2a31'}"/>`;
-      between += `<text x="${f(sx + sw / 2)}" y="${f(top + h / 2 + F.small * 0.365)}" text-anchor="middle" font-size="${f(F.small)}" class="scrs" data-maxw="${f(sw - 0.2)}" style="fill:${on ? '#111114' : '#9a9aa4'}">${esc(it)}</text>`;
-    });
-    if (top + h > gapBottom - 1.15) throw new Error('the strip comes too near the bass staff\'s key signature');
-  } else if (m.numeral) {
+  if (m.numeral) {
     const nz = F.numeral, cap = nz * 0.73, base = top + cap, fz = nz * 0.55, fcap = fz * 0.73;
     const figs = [...(m.figure || '')], fx = col + numeralWidth(m.numeral, nz) + 0.12;
     const fig = (ch, y, tnum = true) => `<tspan x="${f(fx)}" y="${f(y)}" font-size="${f(fz)}"${tnum ? ` style="font-feature-settings:'tnum'"` : ''}>${esc(ch)}</tspan>`;
@@ -366,8 +346,8 @@ function middleStaff(scene, box, L) {
   return s;
 }
 
-// The middle while a knob or Master is held: what is being changed, large, with a line or two under it, and
-// for a value inside a range, a thin bar.
+// The middle while one value is being changed: it, large, with a line or two under it, and for a value inside a
+// range, a thin bar.
 function middleText(m, box, L) {
   const cx = box.x + box.w / 2, F = L.fonts, big = m.big_size || F.held, lines = m.small || [];
   const blockH = big * 0.73 + lines.length * F.small * 1.5 + (m.bar !== undefined ? 2.4 : 0);
@@ -381,6 +361,21 @@ function middleText(m, box, L) {
   return s;
 }
 
+// The middle while a knob or the wheel is held: the eight, as they lie under the hand, in two rows of four (D-093).
+// A clip's cell carries its length in bars; a section's carries a dot for each track that plays in it.
+function middleEight(m, box, L) {
+  const cx = box.x + box.w / 2, F = L.fonts, title = F.small * 1.45, cw = box.w / 4, top = box.y + 0.9 + title, ch = (box.y + box.h - 0.5 - top - 0.7) / 2;
+  let s = `<text x="${f(cx)}" y="${f(box.y + 0.9 + title * 0.73)}" text-anchor="middle" font-size="${f(title)}" class="scr" data-maxw="${f(box.w - 1.4)}">${esc(m.title)}</text>`;
+  m.cells.forEach((c, i) => {
+    const x = box.x + (i % 4) * cw + 0.45, y = top + 0.35 + Math.floor(i / 4) * ch, w = cw - 0.9, h = ch - 0.7;
+    s += `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="0.7" fill="${c ? c.col : 'none'}" fill-opacity="${c ? (c.dots ? (c.now ? 0.36 : 0.13) : c.now ? 1 : 0.38) : 0}" stroke="${c ? (c.now ? '#ffffff' : c.col) : '#3c3c46'}" stroke-width="${c && c.now ? 0.45 : 0.25}"/>`;
+    if (c && c.text) s += `<text x="${f(x + w / 2)}" y="${f(y + h / 2 + F.numeral * 0.365)}" text-anchor="middle" font-size="${f(F.numeral)}" class="scr" data-maxw="${f(w - 0.6)}" style="fill:${c.now ? C_NOW_INK : '#ffffff'}">${esc(c.text)}</text>`;
+    if (c && c.dots) c.dots.forEach((d, k) => { s += `<circle cx="${f(x + w / 2 + ((k % 4) - 1.5) * 1.28)}" cy="${f(y + h / 2 + (k < 4 ? -0.8 : 0.8))}" r="0.47" fill="${d || '#2e2e36'}"/>`; });
+  });
+  return s;
+}
+const C_NOW_INK = '#0b0b0d';
+
 // The middle's box, inside the dark line round it, for a picture centred at (cx, cy).
 function middleBox(cx, cy, L) {
   const [mw, mh] = frame(L).rects[2];
@@ -389,9 +384,10 @@ function middleBox(cx, cy, L) {
 
 // The picture, centred at (cx, cy). scene: { key, mode, sounding, dim, middle }: the key's six chords light in
 // their colours, the sounding chord's cell lights white (as a pressed key does), and middle is
-//   { kind: 'staff', name, numeral, figure | ext | strip: { items, at }, notes }  (notes spelled, as 'F♯4';
+//   { kind: 'staff', name, numeral, figure | ext, notes }  (notes spelled, as 'F♯4';
 //     the key signature follows the key unless middle.sig overrides it)
-//   or { kind: 'text', big, big_size, small: [lines], accent, bar }.
+//   or { kind: 'text', big, big_size, small: [lines], accent, bar }
+//   or { kind: 'eight', title, cells: eight of null or { col, text | dots: [colours], now } }, as the eight lie, far row first.
 function picture(cx, cy, scene, L = layoutFromSpec()) {
   const { W2, H2, rects } = frame(L), F = L.fonts, C = L.colours;
   const lit = keyChords(scene.key, scene.mode, L.function_colours), sig = signature(scene.key, scene.mode);
@@ -410,7 +406,7 @@ function picture(cx, cy, scene, L = layoutFromSpec()) {
       const ink = hit || now ? C.lit_ink : band === 0 ? C.unlit_ink_outer : C.unlit_ink_inner;
       const y = my + fz * 0.365, a = spanAt(inner, y - fz * 0.73), b = spanAt(inner, y);
       const room = a && b ? Math.min(a[1], b[1]) - Math.max(a[0], b[0]) - 2 * L.pad : 0;
-      // a minor's m may be set smaller than its letter (D-033's minor_m), so the names fit the equal rings (D-038)
+      // a minor's m is set smaller than its letter, so the names fit the equal rings (D-038)
       const shown = spell(name, sig), mm = band === 1 && L.minor_m && L.minor_m !== 1 && shown.endsWith('m');
       const body = mm ? `${esc(shown.slice(0, -1))}<tspan font-size="${f(fz * L.minor_m)}">m</tspan>` : esc(shown);
       labels += `<text x="${f(mx)}" y="${f(y)}" text-anchor="middle" font-size="${f(fz)}" class="cell" data-maxw="${f(room)}" style="fill:${ink}">${body}</text>`;
@@ -419,22 +415,15 @@ function picture(cx, cy, scene, L = layoutFromSpec()) {
   const box = middleBox(cx, cy, L);
   s += `<rect x="${f(box.x)}" y="${f(box.y)}" width="${f(box.w)}" height="${f(box.h)}" fill="${C.middle}"/>`;
   s += `<g opacity="${scene.dim || 1}">${cells}${labels}</g>`;
-  s += scene.middle.kind === 'staff' ? middleStaff(scene, box, L) : middleText(scene.middle, box, L);
+  s += { staff: () => middleStaff(scene, box, L), text: () => middleText(scene.middle, box, L), eight: () => middleEight(scene.middle, box, L) }[scene.middle.kind]();
   return s;
-}
-
-// The hood's eight knob centres (mm from the body's left edge) at the spec's spacing; the screen takes the
-// room between knobs 4 and 5.
-function knobCentres() {
-  const BW = SPEC.body.width, CHEEK = SPEC.body.cheek, pitch = SPEC.hood.knobs.pitch;
-  return [...[0, 1, 2, 3].map((i) => CHEEK + pitch * (i + 0.5)), ...[3, 2, 1, 0].map((i) => BW - CHEEK - pitch * (i + 0.5))];
 }
 
 // Run in the page after rendering: every text with data-maxw must fit. Returns the ones that do not.
 async function checkFit(page) {
   return page.evaluate(() => [...document.querySelectorAll('text[data-maxw]')]
-    .map((t) => ({ text: t.textContent, w: t.getBBox().width, max: +t.dataset.maxw }))
-    .filter((r) => r.w > r.max + 0.01)
+    .map((t) => ({ text: t.textContent, w: t.getBBox().width, max: +t.dataset.maxw, slack: 0.3 / (t.getScreenCTM().a * devicePixelRatio) }))
+    .filter((r) => r.w > r.max + Math.max(0.01, r.slack))           // the browser rounds each letter to part of a pixel
     .map((r) => `${r.text}: ${r.w.toFixed(2)} mm in ${r.max.toFixed(2)}`));
 }
 
@@ -446,21 +435,14 @@ const PICTURE_CSS = `
     .scr { font-family: Inter, sans-serif; font-weight: 700; fill: #ffffff; }
     .scrs { font-family: Inter, sans-serif; font-weight: 600; fill: #b8b8c2; }`;
 
-// The moment most drawings show: key of G, C/E sounding (IV6, first inversion): G4 and C5 from the back row on
-// the treble staff, E3 from the front row on the bass.
-const SCENE_AT_REST = {
+// The moment the drawings show: key of G, and a C chord with its major seventh. C3 from the front row, E4 on
+// top from the back row, and between them what the instrument filled in (D-079).
+const SCENE = {
   key: 'G', mode: 'major', sounding: 'C',
-  middle: { kind: 'staff', name: 'C/E', numeral: 'IV', figure: '6', notes: ['E3', 'G4', 'C5'] },
-};
-
-// The moment the face and hood drawings show: key of G; the left hand holds C3 on the front row (Chords, so a
-// C chord, root position) and the right hand E5 on the back row (Lead).
-const SCENE_FACE = {
-  key: 'G', mode: 'major', sounding: 'C',
-  middle: { kind: 'staff', name: 'C', numeral: 'IV', notes: ['C3', 'E3', 'G3', 'E5'] },
+  middle: { kind: 'staff', name: 'Cmaj7', numeral: 'IV', figure: '7', notes: ['C3', 'G3', 'B3', 'E4'] },
 };
 
 module.exports = {
-  picture, keyChords, knobCentres, checkFit, frame, bandCells, signature, spell, literalLayout, layoutFromSpec,
-  middleBox, middleLayout, nameWidth, parseNote, keyAlt, PANEL, PICTURE_CSS, SCENE_AT_REST, SCENE_FACE, MAJ, MIN, SIG,
+  SPEC, picture, keyChords, checkFit, frame, bandCells, signature, spell, layoutFromSpec, middleBox, middleLayout,
+  nameWidth, parseNote, keyAlt, PANEL, PICTURE_CSS, SCENE, MAJ, MIN, SIG,
 };

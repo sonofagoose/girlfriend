@@ -1,12 +1,16 @@
 partdown 2
 part "Socket nut" {
-  // The ring nut outside pulls the socket, and the board with it, tight to the back wall. It comes with the socket.
+  // The nut outside pulls the socket, and the board with it, tight to the back wall. It comes with the socket.
+  // rough: its thread goes into the socket's nose, and is left out here.
   material "Brass, nickel plated" (density: 0.0085 g/mm3)
   color "#c9ccd1"
   bought
   designation ""
-  let axis_z = 8
-  sketch plan on xz(-2) { outline = circle(d: 14.4, center: [0, axis_z]) - circle(d: 11.02, center: [0, axis_z]) - rect(1.6, 1.4, center: [7.2, axis_z]) - rect(1.6, 1.4, center: [-7.2, axis_z]) }
-  nut = extrude(plan, 1.8, down: true)
+  let axis_z = 8.14
+  sketch rim_plan on xz(-2.02) { outline = circle(d: 15.6, center: [0, axis_z]) - circle(d: 6.6, center: [0, axis_z]) }
+  rim = extrude(rim_plan, 1.9, down: true)
+  soft_rim = chamfer(edges(rim.end, rim.sides), 0.5)
+  sketch hex_plan on xz(-3.8) { outline = polygon([[6.35, axis_z], [3.175, axis_z + 5.5], [-3.175, axis_z + 5.5], [-6.35, axis_z], [-3.175, axis_z - 5.5], [3.175, axis_z - 5.5]]) - circle(d: 6.6, center: [0, axis_z]) }
+  hex = extrude(hex_plan, 1.96, down: true)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

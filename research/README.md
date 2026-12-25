@@ -17,6 +17,7 @@ What was read on the way: other instruments, parts, making, hands and players. I
 | `2026-12-19-electronics-and-making/` | Seven reports: processors and power, lights and sensors, how keys are made and what they cost, whether they can be made, bodies and finishes, and two on what is on sale |
 | `2026-12-24-sessions-and-metres.md` | How Ableton's Live, Push and Move and eight other instruments make, show and switch loops, and handle time signatures |
 | `2026-12-25-artists-from-loop-to-song.md` | What producers, loop-station performers and Session View players do between the first loop and the second section |
+| `2026-12-25-black-keys-and-mini-keys.md` | How high black keys stand against their travel, what players say, what is inside a standard mini key, and three ways to build ours |
 
 ## Reading the tags
 

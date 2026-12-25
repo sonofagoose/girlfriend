@@ -10,7 +10,7 @@
 # "(Claude's sums)" marks arithmetic, "(Claude's estimate)" an unpriced or unmeasured guess. Sizes in millimetres, weights in grams.
 
 schema = 3
-revision = 26
+revision = 27
 updated = "2026-12-25"
 name = ""                         # the owner has not named it yet (Q-13)
 summary = "A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person builds a looping band live, plays over it, and can walk away to play guitar while it runs. It runs Sonido, the owner's own audio engine in Rust, and shows the harmony as it is played."
@@ -2506,6 +2506,13 @@ text = "The refused face is never shown again. One source of truth for the desig
 asked = "Do you want the face made yours as well: nothing in the open area but the wheel and the eight chord keys, in two rows of four?"
 note = "Claude reads it as a yes to the face (D-080), which the owner had just been asked about, and as an order to decide the parts and the engineering. Both readings are told to the owner, who can overturn them."
 
+[[requirements]]
+id = "R-43"
+date = "2026-12-25"
+quote = "I notice in the model (might just be me) The \"black keys\" (sharps/flats) seem like they're taller than the whole vertical travel of the \"white keys\"... How does the ratio compare to what's typically used in piano keys / mini keys and what players would prefer? Also the mechanism under the keys... Should we just stick with standard mini keys? Our own design? I'm looking for the simplicity that still feels great to play and is durable and cheap to manufacturer/assemble... Web search"
+text = "The sharps look too tall for their travel. What is under the keys is to be simple, feel great, last, and be cheap to make and to put together."
+note = "The reading is research/2026-12-25-black-keys-and-mini-keys.md. The sharps are Q-27."
+
 # ======================================================================================
 # The decisions that stand. What each one says is in the section it names; here is who decided it, why, and what else was weighed.
 # ======================================================================================
@@ -2747,8 +2754,8 @@ date = "2026-12-25"
 status = "decided"
 title = "Every key on a bought magnetic switch, and a wire that keeps each white key level"
 why = "One bought switch under all 40 gives travel, spring, speed and pressure, and its maker rates it for 100 million presses (S-42). The wire lets a finger press anywhere along a white key."
-considered = ["A key on its own steel arms: about twice the cost in key parts, and an unproven hinge.", "A key that pivots, as a mini keyboard's does: heavy near the back.", "Leaf springs, as under Hammond's organ keys: level, and one more mechanism to make and prove."]
-sources = ["S-01", "S-42", "S-73"]
+considered = ["A key on its own steel arms: about twice the cost in key parts, and an unproven hinge.", "Standard mini keys, bought by the octave: about 13 dollars less an instrument at 1,000 (Claude's estimate), and far fewer pieces to fit. They turn on a hinge, so they are 80 to 88 mm long, and two rows would be at least 60 mm deeper (S-79).", "A hinged key of our own: at 50 mm it is heavy near the back.", "Leaf springs, as under Hammond's organ keys: level, and one more mechanism to make and prove."]
+sources = ["S-01", "S-42", "S-73", "S-79"]
 
 [[decisions]]
 id = "D-087"
@@ -3188,6 +3195,11 @@ id = "Q-26"
 question = "When you jam with other people, who is there and what are they playing?"
 decides = "whether another player needs a way in: a second pedal, a key colour of their own, or only the clock"
 
+[[questions]]
+id = "Q-27"
+question = "Should the sharps of both rows come down to 5 mm above the naturals?"
+decides = "how much of a pressed sharp is left standing: 1.5 mm at that height, where a piano leaves about 2 (S-80)"
+
 # ======================================================================================
 # Sources: only what the text above cites
 # ======================================================================================
@@ -3530,3 +3542,16 @@ what = "Small MIDI sockets: type A, with the tip on pin 5 and the ring on pin 4,
 url = "https://minimidi.world/"
 also = ["https://midi.org/updated-how-to-make-your-own-3-5mm-mini-stereo-trs-to-midi-5-pin-din-cables"]
 note = "Read on 2026-12-25."
+
+[[sources]]
+id = "S-79"
+what = "Mini keys: a Yamaha Reface's white keys are 88 mm long and Korg's Natural Touch 80; a patent on such keyboards says few parts make them cheap and that their thin hinge may break"
+url = "http://sandsoftwaresound.net/category/reface/"
+also = ["https://patents.google.com/patent/US6156963"]
+note = "Read on 2026-12-25; research/2026-12-25-black-keys-and-mini-keys.md."
+
+[[sources]]
+id = "S-80"
+what = "Kawai's manual for regulating a grand: black keys 12.5 mm above the white, 10.1 mm of travel, and about 2 mm of a black key left above the white when it is pressed down"
+url = "https://ericjohnsonpianos.com/wp-content/uploads/2016/08/kawaigrandregulation.pdf"
+note = "Read on 2026-12-25; research/2026-12-25-black-keys-and-mini-keys.md."

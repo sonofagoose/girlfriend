@@ -170,12 +170,12 @@
   },
   {
    "name": "New section",
-   "value": "play new chords",
+   "value": "copy, then take away",
    "parts": [
     "knobs[3]",
     "tabs"
    ],
-   "note": "Play the same chords and they layer. Play different ones and the whole band follows your hands. Click a dark knob to keep them. After that, one click on either set moves the band there and brings back who was playing with it."
+   "note": "A section is a copy of what's playing with parts muted, or one played again. Move to another section and any track with nothing new there plays on. This part is decided. Reaching a section is still a proposal: hold the wheel in, and the eight are eight sections."
   },
   {
    "name": "Voice, guitar",
@@ -194,7 +194,7 @@
    "parts": [
     "large_sockets[1]"
    ],
-   "note": "A common two-switch pedal. The first switch keeps what you just played. The second goes to the next chords. Your hands stay on the guitar.",
+   "note": "A common two-switch pedal. The first switch keeps what you just played. The second goes to the next section. Your hands stay on the guitar.",
    "look": "back",
    "zoom": true
   }

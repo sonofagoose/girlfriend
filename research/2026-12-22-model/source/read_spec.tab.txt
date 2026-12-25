@@ -449,7 +449,7 @@
   {
    "name": "Not settled",
    "value": "look and layout",
-   "note": "The body of metal and glass has its yes. The rest here is a proposal: the top-note chords, this layout, the orange, the gold, the pale sharps, the speakers."
+   "note": "The body of metal and glass has its yes, and so does how a section is made. The rest here is a proposal: the top-note chords, this layout, the orange, the gold, the pale sharps, the speakers."
   },
   {
    "name": "Prove first",

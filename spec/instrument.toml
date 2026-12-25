@@ -22,7 +22,7 @@
 #   ("cord" is chord, "base" is bass).
 
 schema = "instrument-spec/1"
-revision = 19
+revision = 20
 updated = "2026-12-25"
 name = "untitled"
 summary = """A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person \
@@ -327,6 +327,15 @@ quote = "Idk do a web search to see what artists say about that..."
 asked = "When you build a song in Session View, what do your hands do between the first loop and the second section?"
 note = "The reading is research/2026-12-25-artists-from-loop-to-song.md. As with harmony, the method comes from people who do it."
 
+[[requirements]]
+id = "R-40"
+date = "2026-12-25"
+status = "owner"
+text = "Sections are made by copying and muting, and a track plays on unless it is changed."
+quote = "Yeah that sits right, go with it"
+asked = "Does that sit right with you: sections made by copying and muting, and tracks that play on unless you change them?"
+note = "Recorded as the owner's decision D-095. It covers the two rules asked about, and no more of D-093."
+
 # --------------------------------------------------------------------------------------
 # The design. Each table names the decision(s) it rests on.
 # --------------------------------------------------------------------------------------
@@ -451,8 +460,16 @@ list = [
 master = { name = "Master", colour = "#ffffff" }
 capturing_colour = "#ff3b30"
 muted_colour = "#8a8a94"
-pending = ["D-041", "D-062", "D-063", "D-064", "D-066", "D-067", "D-081", "D-082", "D-085", "D-093"]   # proposed: colours; chords that change under the loop; the room; play then click a slot; a loop across the keys; a muted loop keeps its place; keeping and the rings; the sound in your hands; sections; Session View on the knobs and the eight
+pending = ["D-041", "D-062", "D-063", "D-064", "D-066", "D-067", "D-081", "D-082", "D-093"]   # proposed: colours; chords that change under the loop; the room; play then click a slot; a loop across the keys; a muted loop keeps its place; keeping and the rings; the sound in your hands; sections; Session View on the knobs and the eight
 loop_length_bars = 16            # default (D-014, owner); changeable under Master (Bars)
+
+[tracks.sections]
+status = "owner"
+decision = "D-095"
+pending = ["D-093"]              # proposed: how a section is reached, and a track's eight clips
+made_by = "copying everything that is playing, then muting parts or playing one part again"
+on_a_change = "a track with nothing of its own in the new section plays on"
+remembers = "its mutes"
 
 [hood]
 status = "proposed"
@@ -600,7 +617,7 @@ macros = ["Tone", "Shape", "Attack", "Release", "Space", "Echo", "Drive"]
 
 [io]
 status = "open"
-pending = ["D-048", "D-053", "D-085", "D-089", "D-090"]   # proposed: a footswitch socket and its jobs; the back panel; one board with every socket; two speakers
+pending = ["D-048", "D-053", "D-089", "D-090", "D-093"]   # proposed: a footswitch socket and its jobs; the back panel; one board with every socket; two speakers
 required = ["microphone in, with a preamp (R-09)", "line in (R-10)", "stereo out, left alone works as mono (R-09)", "MIDI clock in (R-08)"]
 undecided = ["MIDI out", "USB audio and MIDI", "headphones", "built-in speakers (Q-01)", "connectors"]
 
@@ -2293,8 +2310,10 @@ alternatives = [
 [[decisions]]
 id = "D-085"
 date = "2026-12-22"
-status = "proposed"
+status = "superseded"
+superseded_by = ["D-095"]
 title = "A new section is new chords"
+superseded_note = "The owner chose sections made by copying and muting (D-095), so a section no longer takes a knob. New chords still move the loops (D-062). The pedal's second switch would go to the next section (D-093)."
 amends = ["D-048", "D-062"]
 what = "Play the same chords and they layer. Play different ones and the whole band follows your hands (D-062). Click an empty knob to keep them, and there are two sets of chords. From then on, one click on either set takes the band there on the next bar and brings back whoever was playing with it. On the pedal (D-048), the first switch keeps the pass and the second goes to the next chords; it was Undo, which D-081 no longer needs."
 human = "A verse and a chorus with no song mode, and both hands on the guitar."
@@ -2437,7 +2456,7 @@ id = "D-093"
 date = "2026-12-24"
 status = "proposed"
 title = "Session View, folded onto eight knobs and eight keys"
-would_replace = ["D-085"]
+partly_decided = "2026-12-25: two of its rules are now the owner's, as D-095: a section is a copy with parts taken away, and a track with nothing of its own in a section plays on. The rest is still proposed: how a section is reached, a track's eight clips, the keep at a chosen length, and taking the last layer off."
 amends = ["D-046", "D-064", "D-073", "D-081", "D-083", "D-084"]
 found = "The owner refused a part that carries on by itself, and any surprise or guess (R-38), and pointed at Ableton's Session View. Its manuals were read (S-61, S-62, S-63): a pie for each track, clips that start on the bar, scenes that move every track at once, and a new scene made by copying what is playing. Its Capture guesses the phrase and the tempo, but its Fixed Length keeps the last bars with no guess. D-085 spent a knob on every section."
 what = "A knob is a track and its ring is that track's pie (D-060, D-081). Nothing happens unless a hand asks, and what is asked lands on the next bar line, with the ring blinking until it does. Clips: hold a knob and the eight are its eight clips, read like a page, far row first. A lit key holds a loop and the bright one is playing. Press a lit key and it takes over on the next bar. Press a dark key and the next loop kept on that knob goes there. Sections: push the wheel in and hold, and the eight are eight sections, as Ableton's scenes are. Press a lit one and every track goes there on the next bar; a track with nothing of its own in that section plays on, so a beat carries over a change of chords. Press a dark one and everything playing is copied there, with its mutes, and the band is in it with no change to the ear; then parts are muted, or one is played again, which is how a verse becomes a chorus. While either is held, the screen's middle shows the same two rows of four: a clip's length in bars, or the tracks a section holds. Keeping: an empty knob is turned to choose the sound (D-082), pushed and turned to choose the length, 1, 2, 4, 8 or 16 bars, and clicked to keep. A click keeps the last whole phrase of that length, counted from the top of the clock, and the strip shows those bars in red before the click (D-094). So the click may come at any time in the round after the good one, and the loop joins in step. On a clip that is sounding the pass goes on top; on a muted one it takes its place (D-081). While a knob is held, a second press on its bright key takes the last layer off, and another puts it back. The tempo is tapped, rolled or clocked (R-08) and the key is set by hand (D-083)."
@@ -2446,7 +2465,7 @@ amended = "2026-12-25, revision 19, after reading what artists say (S-68 to S-72
 production_power = "Arrangement: 64 clips in eight sections, built and launched live, with no arranger to fill in (R-06)."
 cost = "Nothing in parts. The red on the strip is in D-094."
 elegance = "The owner's one rule does all of it: hold a thing, pick with the eight (D-071). The rings are Ableton's row of pies, and the eight are its rows of clips."
-note = "What it drops, by R-38: D-046's finding of a length by listening, D-083's first loop setting the key and the tempo, and a border that follows the hands. Not settled: how a loop is doubled (R-24); whether a section carries its own tempo and metre, as Ableton's can; whether a loop may be 32 bars, as one performer's are (S-70). The length starts at the owner's 16 bars (D-014) and stays where it was last put. Chord kinds cannot be chosen while a knob or the wheel is held. Nothing here has been tried."
+note = "What it drops, by R-38: D-046's finding of a length by listening, D-083's first loop setting the key and the tempo, and a border that follows the hands. Not settled: how a loop is doubled (R-24); whether a section carries its own tempo and metre, as Ableton's can; whether a loop may be 32 bars, as one performer's are (S-70). The length starts at the owner's 16 bars (D-014) and stays where it was last put. Chord kinds cannot be chosen while a knob or the wheel is held. The pedal's second switch, which D-085 gave to the next chords, would go to the next section. Nothing here has been tried."
 alternatives = ["D-085: each set of chords takes a knob, so eight knobs fill.", "Arm, then record, as every looper does (S-49): the take must be chosen before it is played, which is not how the owner plays (R-23).", "Ableton's Capture (S-61): it keeps after playing, but guesses which bars were meant.", "A grid of pads, as Push and the MPC have: a second surface and a larger instrument."]
 
 [[decisions]]
@@ -2463,6 +2482,23 @@ cost = "16 more white lights and 80 red ones, about 40 cents an instrument at 1,
 elegance = "Under the smoked face an unlit light is not seen, so in 4/4 it looks as it does now."
 note = "Whether brightness alone marks the beats of 6/8 and 7/8 in daylight rests on HP-3. Whether each section has its own metre is open (D-093). Drawn in research/2026-12-24-sessions-and-metres/session-and-metres.png."
 alternatives = ["Keep 64 in fixed fours and light three of each four in 3/4: five and seven cannot be shown.", "96 lights in an even row, so that 5/4 shows 16 bars: 2.5 mm apart, and 32 more lights than this.", "16 lights, one a bar, with the beat as a pulse: the owner turned that down as option C of D-021.", "The metre on the screen only: nothing to read at a glance."]
+
+[[decisions]]
+id = "D-095"
+date = "2026-12-25"
+status = "owner"
+title = "A section is a copy with parts taken away, and a track plays on unless it is changed"
+supersedes = ["D-085"]
+owner_quote = "Yeah that sits right, go with it"
+asked = "Does that sit right with you: sections made by copying and muting, and tracks that play on unless you change them?"
+what = "A new section is made by copying everything that is playing, and then taking parts away by muting them, or playing one part again. When the band moves from one section to another, a track with nothing of its own in the new one plays on. A section remembers its mutes."
+why = "It is what artists say they do (research/2026-12-25-artists-from-loop-to-song.md, S-68 to S-72): most make the loop into a long block and take parts away, and those who perform keep the rhythm going under a change. It is also how the owner's own performance goes: the chords stop, a beat comes in, the chords come back."
+human = "Two moves make a second section: copy, then click parts off. A beat carries over a change of chords."
+production_power = "Arrangement."
+cost = "Nothing: rules in software."
+elegance = "The mute that mixes is the mute that arranges."
+note = "The owner's yes covers these two rules and no more. How a section is reached and copied (the wheel held in, and the eight), a track's eight clips and the keep at a chosen length are still D-093's proposals, and the strip is D-094's."
+alternatives = ["A track with nothing in the new section stops, as Ableton does unless told otherwise: one performer read takes those stops out (S-69).", "Each set of chords takes a knob (D-085): eight knobs fill."]
 
 # --------------------------------------------------------------------------------------
 # Sources. Web pages were read through a summarising page reader; check a figure at its

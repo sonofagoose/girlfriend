@@ -1,4 +1,4 @@
-"""Renders the spec for reading: spec/SPEC.md, spec/parts.csv, and the page that tools/pdf.js prints as spec/spec.pdf.
+"""Renders the spec for reading: spec/SPEC.md, spec/parts.csv, the 3D model's own pages, and the page that tools/pdf.js prints as spec/spec.pdf.
 
 Every line comes from spec/instrument.toml. If a section of the spec gains a key that this script does not know, it stops, so
 nothing in the spec can be left out of the sheet. Usage: python3 tools/render.py [file for the PDF's page]"""
@@ -10,18 +10,10 @@ import sys
 from pathlib import Path
 
 import instrument as I
+import model_pages
 
-ROOT = I.ROOT
+ROOT, num = I.ROOT, I.num
 STATUS = {"owner": "The owner's", "decided": "Decided", "proposed": "Proposed"}
-
-
-def num(x, places=None):
-    if isinstance(x, bool):
-        return "yes" if x else "no"
-    if isinstance(x, float):
-        t = f"{x:,.{places}f}" if places is not None else f"{x:,.4f}".rstrip("0").rstrip(".")
-        return t
-    return f"{x:,}" if isinstance(x, int) else str(x)
 
 
 def usd(x, cents=True):
@@ -184,7 +176,7 @@ def build(s):
         ("width", "Width, over the ends", "mm"), ("depth", "Depth", "mm"), ("height", "Height, table to the top of the ends", "mm"), ("sockets_stand_out", "Sockets stand out behind", "mm"),
         ("weight", "Weight", "g"), ("metal_width", "Metal, width", "mm"), ("metal_depth", "Metal, depth", "mm"), ("end_thickness", "Each end", "mm thick"), ("ends_reach", "Each end reaches in front of the metal, and behind it", "each mm"), ("floor", "Floor", "mm"), ("back_wall", "Back wall", "mm"),
         ("front_lip_height", "Front lip, above the metal's underside", "mm"), ("hood_slope_degrees", "Hood lies back", "degrees"), ("hood_front_edge", "Hood's front edge: from the front of the metal, and up from its underside", "each mm"), ("feet", "Feet", "mm"),
-        ("material", "Metal"), ("closing", "How it closes"), ("heat", "Heat")])
+        ("material", "Metal"), ("closing", "How it closes"), ("main_board_forward", "The main board sits forward while the metal goes on", "mm"), ("heat", "Heat")])
     d.img("../drawings/sizes.png", "From above, from behind and from the right, to scale, with every size that matters")
 
     section(d, s["look"], "The look", [("metal", "The metal"), ("ends", "The ends"), ("hood", "The hood's face"), ("keys", "The keys and the eight"), ("wheel", "The wheel and its deck")])
@@ -300,7 +292,7 @@ def build(s):
     d.table(["", "Part", "Takes, times the load", "Bends, mm"], [(x["name"], x["part"], num(x["times_the_load"]), num(x["bends_mm"])) for x in s["strength"]["runs"]])
     d.p(s["strength"]["note"])
     m = s["model"]
-    section(d, m, "The 3D model", [("what", "What"), ("bodies", "Bodies"), ("not_drawn", "Not drawn"), ("guessed", "Guessed")])
+    section(d, m, "The 3D model", [("what", "What"), ("bodies", "Bodies"), ("only_light_or_print", "Of them, only light or print"), ("not_drawn", "Not drawn"), ("guessed", "Guessed")])
 
     # ---- money
     co = s["cost"]
@@ -387,7 +379,7 @@ def page(d, s):
 
 def outputs(s):
     d = build(s)
-    return {ROOT / "spec" / "SPEC.md": d.md(), ROOT / "spec" / "parts.csv": parts_csv(s)}, page(d, s)
+    return {ROOT / "spec" / "SPEC.md": d.md(), ROOT / "spec" / "parts.csv": parts_csv(s)} | model_pages.outputs(s), page(d, s)
 
 
 if __name__ == "__main__":

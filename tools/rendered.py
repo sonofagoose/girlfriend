@@ -6,6 +6,7 @@ import json
 import sys
 
 import instrument as I
+import measured
 
 ROOT, LIST = I.ROOT, I.ROOT / "tools" / "rendered.json"
 PICTURES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".pdf", ".bmp", ".tif", ".tiff", ".heic"}
@@ -27,7 +28,7 @@ def made():
     out["spec/spec.pdf"] = spec + files("tools/render.py", "tools/pdf.js", "drawings/*.png")
     for p in files("model/*"):
         if p.suffix in PICTURES | SHAPES:
-            out[f"model/{p.name}"] = files("model/source/*")
+            out[f"model/{p.name}"] = measured.source()
     return out
 
 

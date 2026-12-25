@@ -17,6 +17,15 @@ RUNS = (1000, 10000)
 SETTLED = ("proposed", "decided", "owner")          # from the least settled to the most
 
 
+def num(x, places=None):
+    """A number, or a yes or no, as every page writes it."""
+    if isinstance(x, bool):
+        return "yes" if x else "no"
+    if isinstance(x, float):
+        return f"{x:,.{places}f}" if places is not None else f"{x:,.4f}".rstrip("0").rstrip(".")
+    return f"{x:,}" if isinstance(x, int) else str(x)
+
+
 def citing(s):
     """Every table of the spec that names the decisions it rests on, as (path, table)."""
     def walk(t, path):

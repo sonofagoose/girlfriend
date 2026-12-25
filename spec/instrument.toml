@@ -10,7 +10,7 @@
 # "(Claude's sums)" marks arithmetic, "(Claude's estimate)" an unpriced or unmeasured guess. Sizes in millimetres, weights in grams.
 
 schema = 3
-revision = 23
+revision = 24
 updated = "2026-12-25"
 name = ""                         # the owner has not named it yet (Q-13)
 summary = "A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person builds a looping band live, plays over it, and can walk away to play guitar while it runs. It runs Sonido, the owner's own audio engine in Rust, and shows the harmony as it is played."
@@ -47,7 +47,8 @@ hood_slope_degrees = 18.5
 hood_front_edge = [104.2, 29.2]   # from the front of the metal, and up from its underside
 feet = 2.5
 material = "one extrusion of aluminium: floor, front lip, key step, hood and back wall in one piece (D-054, owner)"
-closing = "the two key trays, the hood and the main board are joined on a cradle and tested while open; the metal is pushed over all four; the battery goes in from the left; two ends and eight screws close it"
+closing = "the two key trays, the main board and the hood are joined on a cradle and tested while open. The hood's two cables are unplugged again, and the metal is pushed over the trays and the main board, which is held a little forward and then pushed back until its sockets meet the wall. The hood slides in from the right and is plugged in through the open end. The battery goes in from the left; two ends and eight screws close it"
+main_board_forward = 6.4          # while the metal goes on, so the sockets clear the back wall
 heat = "the processor presses a soft pad on the metal floor; no fan"
 
 [look]
@@ -977,7 +978,7 @@ before = "any board is laid out"
 
 [[tests]]
 id = "T-3"
-what = "Three keys on a bench: switch, rail and wire, plate, board"
+what = "A three-key sample on a bench: switch, rail and wire, plate, board"
 how = "press each at its front edge and its back; drum on them; run one ten million times; the owner plays them"
 pass = "both ends within 0.3 mm of level; no rattle at arm's length; the owner's yes to the feel"
 before = "any mould is cut"
@@ -1027,16 +1028,17 @@ before = "the campaign"
 [strength]                        # estimates on the 3D model, one part at a time; none is a test of a real part
 pass_mark = 2.0
 runs = [
-  { name = "The heel of a hand hits the back row", part = "back key plate", times_the_load = 2.01, bends_mm = 0.18 },
-  { name = "A palm lands on the eight", part = "front key plate", times_the_load = 2.16, bends_mm = 0.26 },
-  { name = "Someone leans on the hood", part = "smoked face", times_the_load = 2.61, bends_mm = 0.45 },
-  { name = "A cable is yanked", part = "extrusion", times_the_load = 2.54, bends_mm = 0.09 },
+  { name = "The heel of a hand hits the back row", test = "hit_hard", part = "back key plate", times_the_load = 2.01, bends_mm = 0.18 },
+  { name = "A palm lands on the eight", test = "hit_the_eight", part = "front key plate", times_the_load = 2.16, bends_mm = 0.26 },
+  { name = "Someone leans on the hood", test = "lean_on_the_hood", part = "smoked face", times_the_load = 2.61, bends_mm = 0.45 },
+  { name = "A cable is yanked", test = "cable_yank", part = "extrusion", times_the_load = 2.54, bends_mm = 0.09 },
 ]
 note = "The plates and the back wall pass with little to spare. A palm on the eight goes mostly into the switches' feet, which stand on the mat; the plate is checked with 80 N of a 200 N hit."
 
 [model]
 what = "The whole instrument in 3D, every part to size: model/source, and model/instrument.step.gz for any other program. tools/check.py holds the face above to it."
-bodies = 345                      # 52 of them only light or print
+bodies = 345
+only_light_or_print = 52
 not_drawn = ["glue", "grease", "resistors, capacitors and other small electronic parts", "the wires from the main board to the speakers"]
 guessed = ["the length of the screen's own ribbon", "the small plugs' and chips' exact places on the boards, which the board house sets"]
 
@@ -1493,7 +1495,7 @@ number = 8
 each = [0.05, 0.03]
 price = "estimate"
 basis = "bought"
-made_of = "stainless steel"
+made_of = "304 stainless steel"
 model = ["knob_domes"]
 
 [[parts]]
@@ -1749,7 +1751,7 @@ number = 1
 each = [1.15, 0.63]
 price = "estimate"
 basis = "small sheet-metal parts"
-made_of = "304 stainless, 0.4 and 0.3 mm; polyimide; foam; ABS"
+made_of = "304 stainless steel, 0.4 and 0.3 mm; polyimide film; soft polyurethane foam; acetal, black"
 made = "laser-cut and bent, or stamped"
 model = ["battery_tray", "battery_lid", "battery_film", "battery_strip", "lead_clip"]
 
@@ -2078,7 +2080,7 @@ number = 1
 each = [8.50, 6.50]
 price = "estimate"
 basis = "metal by weight, and machining only on the back wall and floor"
-made_of = "6063-T5 aluminium, about 350 g"
+made_of = "6063-T5 aluminium, about 366 g"
 made = "extruded, sawn, milled, anodised black"
 model = ["body"]
 
@@ -2090,7 +2092,7 @@ number = 1
 each = [3.00, 1.80]
 price = "estimate"
 basis = "about 40 g of sheet"
-made_of = "extruded acrylic, dark tint, 3 mm"
+made_of = "extruded acrylic, clear, dark tint, 3 mm"
 made = "laser-cut, printed"
 model = ["hood_face", "sunburst"]
 
@@ -2841,7 +2843,7 @@ id = "D-103"
 date = "2026-12-25"
 status = "decided"
 title = "One kind of flat cable, and the second processor under the back row"
-why = "Four cables alike, straight, at one end, joined while everything lies open. The second processor sits in the middle of them, so no wire crosses two boards to reach it."
+why = "Four cables alike, straight, all at the right-hand end, so the hood's two can be plugged in there before the end goes on. The second processor sits in the middle of them, so no wire crosses two boards to reach it."
 considered = ["Two cables of 40 ways: too wide for the gap beside the battery.", "The second processor under the front row: its lines would run through two cables, and each would need twice the ways."]
 sources = ["S-75"]
 

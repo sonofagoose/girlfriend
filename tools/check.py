@@ -247,7 +247,7 @@ def said(s):
                 "chord keys": {n["eight"]}, "keys": {n["front"], n["back"], n["keys"], n["eight"], n["switches"], 2}, "sensors": {n["all_sensors"], *n["sensors"].values(), el["sensing"]["a_knob"], el["sensing"]["the_wheel"]}, "even lights": {n["strip"]}, "light drivers": {sum(el["lights"]["drivers"].values())}}
     count = re.compile(r"(?<![\w.-])(\d+|" + "|".join(WORDS) + r") (" + "|".join(sorted(how_many, key=len, reverse=True)) + r")\b", re.I)
     about_others = re.compile(r"^(turned_down|requirements|sources|rivals|tests|strength)|\.(quote|asked|considered)\b")
-    for where, words in [(w, x) for w, x in strings(s) if not about_others.search(w)] + [(str(p.relative_to(ROOT)), p.read_text(encoding="utf-8")) for p in live() if p.parts[-2] != "source" and p.name != "check.py"]:
+    for where, words in [(w, x) for w, x in strings(s) if not about_others.search(w)] + [(str(p.relative_to(ROOT)), p.read_text(encoding="utf-8")) for p in live() if (p.parts[-2] != "source" or ".tab." in p.name) and p.name != "check.py"]:
         for a, what in count.findall(words):
             if number(a) not in how_many[what.lower()] and number(a) > 1:
                 out.append(f"{where} says '{a} {what}'; the design has {' or '.join(str(x) for x in sorted(how_many[what.lower()]))}")

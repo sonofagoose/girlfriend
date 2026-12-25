@@ -1,6 +1,6 @@
 {
  "title": "Read spec",
- "about": "Sizes, feel, sound, sockets, power and what is still open",
+ "about": "Sizes, feel, chips, sockets, power and what is still open",
  "show": "model",
  "format": "2.118",
  "let": {
@@ -9,13 +9,13 @@
   "high": "(cheek_right.zmax - feet.zmin)",
   "share": "100 * wide * deep / (305 mm * 190 mm)",
   "knob_one": "knobs.grams / 8",
-  "part_1": "body.grams + cheek_right.grams + cheek_left.grams + front_plate.grams + back_plate.grams + gaskets.grams + front_switches.grams + front_sharp_switches.grams + tab_switches.grams + back_switches.grams + back_sharp_switches.grams + stems.grams + c_keys.grams + d_keys.grams + e_keys.grams + f_keys.grams + g_keys.grams + a_keys.grams + b_keys.grams + g_end_keys.grams + front_sharps.grams + back_sharps.grams + tabs.grams + lines.grams + rails.grams + wires.grams",
-  "part_2": "front_board.grams + back_board.grams + posts.grams + front_mat.grams + deck.grams + bearing.grams + hub.grams + clip.grams + wheel_magnet.grams + wave_spring.grams + wheel.grams + tapper.grams + hood_face.grams + light_mask.grams + light_board.grams + screen.grams + knob_bearings.grams + knob_domes.grams + knob_washers.grams + knob_magnets.grams + knobs.grams + hood_strips.grams",
-  "part_3": "main_board.grams + heat_pad.grams + mic_socket.grams + volts_switch.grams + large_sockets.grams + socket_nuts.grams + small_sockets.grams + usb_socket.grams + power_switch.grams + power_key.grams + battery_tray.grams + battery.grams + battery_lid.grams + battery_film.grams + battery_strip.grams + speakers.grams + speaker_seals.grams + speaker_holders.grams + end_screws.grams + board_screws.grams + socket_screws.grams + feet.grams",
+  "part_1": "body.grams + cheek_right.grams + cheek_left.grams + front_plate.grams + back_plate.grams + gaskets.grams + front_switches.grams + front_sharp_switches.grams + tab_switches.grams + back_switches.grams + back_sharp_switches.grams + stems.grams + a_keys.grams + b_keys.grams + c_keys.grams + d_keys.grams + e_keys.grams + f_keys.grams + g_end_keys.grams + g_keys.grams + front_sharps.grams + back_sharps.grams + tabs.grams + lines.grams + rails.grams + wires.grams",
+  "part_2": "front_board.grams + back_board.grams + front_mat.grams + deck.grams + bearing.grams + hub.grams + clip.grams + wheel_magnet.grams + wave_spring.grams + wheel.grams + tapper.grams + hood_face.grams + light_mask.grams + light_board.grams + screen.grams + knob_bearings.grams + knob_domes.grams + knob_washers.grams + knob_magnets.grams + knobs.grams + hood_strips.grams",
+  "part_3": "main_board.grams + heat_pad.grams + mic_socket.grams + volts_switch.grams + large_sockets.grams + small_sockets.grams + usb_socket.grams + power_switch.grams + power_key.grams + socket_nuts.grams + lead_clip.grams + battery.grams + battery_tray.grams + battery_lid.grams + battery_film.grams + battery_strip.grams + cable_front.grams + cable_main.grams + cable_lights.grams + cable_screen.grams + speakers.grams + speaker_holders.grams + speaker_seals.grams + end_screws.grams + board_screws.grams + socket_screws.grams + feet.grams",
   "whole": "part_1 + part_2 + part_3"
  },
  "headline": "{wide:0} × {deep:0} × {high:0}, {whole as mass}",
- "note": "Drawn whole, every part to size. Click a line for the full story.",
+ "note": "Every part to size. Click a line for more.",
  "look": "home",
  "rows": [
   {
@@ -67,24 +67,35 @@
   {
    "name": "Weight",
    "value": "{whole as mass}",
-   "note": "Without the cables inside, which aren't drawn."
+   "note": "Not drawn: glue, grease, resistors, capacitors and other small electronic parts, the wires from the main board to the speakers."
   },
   {
    "name": "Keys",
    "value": "32, in two alike rows",
    "parts": [
-    "c_keys",
-    "d_keys",
-    "e_keys",
-    "f_keys",
-    "g_keys",
-    "a_keys",
-    "b_keys",
+    "c_keys[0]",
+    "d_keys[0]",
+    "e_keys[0]",
+    "f_keys[0]",
+    "g_keys[0]",
+    "a_keys[0]",
+    "b_keys[0]",
+    "c_keys[1]",
+    "d_keys[1]",
+    "e_keys[1]",
+    "f_keys[1]",
+    "g_keys[1]",
+    "a_keys[1]",
+    "b_keys[1]",
+    "c_keys[2]",
+    "d_keys[2]",
+    "e_keys[2]",
+    "f_keys[2]",
     "g_end_keys",
     "front_sharps",
     "back_sharps"
    ],
-   "note": "White keys are 50 mm long and 21 mm apart (a piano's are 23.6 mm apart). Sharps stand 6.5 mm above them. Front row C3 to B3. Back row C4 to G5, 8 mm higher."
+   "note": "12 in front, C3 to B3, and 20 behind, C4 to G5, 8 mm higher. Each row is 50 mm deep, its white keys 21 mm apart, its sharps 8.5 mm wide and 6.5 mm above them."
   },
   {
    "name": "Key feel",
@@ -96,7 +107,7 @@
     "stems[6]",
     "front_switches[6]"
    ],
-   "note": "Each key rides a magnetic switch, 30 to 45 g at the top, the weight to be picked by hand. A sensor reads its height 8,000 times a second: speed, release and pressure, and a drum hit can fire at the very top. A steel wire keeps a white key level wherever you press it.",
+   "note": "30 gf at the top rising to 50 gf at the bottom, the switch maker's own figures. Beside each white key's switch a greased rail holds a bent steel wire that ties the cap's two ends together, so it sinks level. A magnetic sensor under every switch: speed, release and pressure. A drum sound can fire at the very top of the travel.",
    "look": "right",
    "section": {
     "axis": "x",
@@ -106,7 +117,7 @@
   },
   {
    "name": "The eight",
-   "value": "15.25 mm apart",
+   "value": "{tabs[1].x - tabs[0].x:2} mm apart",
    "parts": [
     "tabs",
     "word_maj",
@@ -118,7 +129,7 @@
     "word_nine",
     "word_six"
    ],
-   "note": "The same switches as the keys, set close so one finger presses two on a seam, and four where they meet.",
+   "note": "Gateron's low-profile magnetic switch, one under every key and each of the eight. The caps sit so close that one finger on a seam presses two, and one where four meet presses four.",
    "zoom": true
   },
   {
@@ -130,16 +141,16 @@
     "hub",
     "bearing"
    ],
-   "note": "Clear acrylic on a brass hub in an oil-filled bearing. It sinks 0.6 mm when you push, and a small tapper ticks under your hand. 24 lights shine up through it.",
+   "note": "Clear acrylic on a brass hub in an oil-filled bearing, its lights under it; turns for ever and presses 0.6 mm. A magnet on its shaft and two sensors under the board: the angle from their ratio, the press from their strength. A small tapper under it gives one tick a step while it changes something in steps; morphing is smooth and silent.",
    "zoom": true
   },
   {
    "name": "Knobs",
-   "value": "8, solid brass, {knob.knob_d:0} mm",
+   "value": "8, brass, {knob.knob_d:0} mm",
    "parts": [
     "knobs"
    ],
-   "note": "Turned from one piece of lead-free brass, {knob_one:0} g each, in stiff grease. They turn for ever and click 0.3 mm. Magnets read them, so there's no contact to wear out.",
+   "note": "Lead-free brass, one piece, finely grooved, with stiff grease in a milky bearing; turns for ever and clicks 0.3 mm. A ring magnet on the knob's foot and two sensors under the light board; nothing touches, so nothing wears. {knob_one:0} g each.",
    "zoom": true,
    "look": [
     0,
@@ -149,19 +160,19 @@
   },
   {
    "name": "Lights",
-   "value": "304, no flicker",
+   "value": "384, no flicker",
    "parts": [
     "ring_drums_gone",
     "ring_drums_left",
     "ring_bass_gone",
     "ring_bass_left",
-    "halo_chords",
     "ring_lead_gone",
     "ring_lead_left",
-    "ring_mic",
-    "halo_mic",
     "ring_line_gone",
     "ring_line_left",
+    "ring_mic",
+    "halo_chords",
+    "halo_mic",
     "beat_lights",
     "beat_now",
     "wheel_glow",
@@ -169,7 +180,7 @@
     "key_glows_soft",
     "kind_glows"
    ],
-   "note": "192 in the rings, the wheel and the eight, 32 in the keys and 80 along the crest, which can also glow red. Dimmed 29,000 times a second, so a phone's video should show no bands.",
+   "note": "Small colour lights in the rings, the rims, under the wheel and in the eight; brighter colour lights under the keys; a white and a red side by side at each place on the strip. 62,500 dimming cycles a second and at least 4,600 refreshes, so a phone's camera sees no flicker. A sensor behind the smoked face sets the brightness for sun, stage or a dark room.",
    "look": [
     0,
     -0.35,
@@ -178,12 +189,12 @@
   },
   {
    "name": "Screen",
-   "value": "2.4 in, 320 × 240",
+   "value": "2.4 inches, 320 × 240",
    "parts": [
     "screen",
     "picture"
    ],
-   "note": "Listed at 1,000 nits, meant to be read outdoors through the smoked face. It only shows, so it has no touch layer.",
+   "note": "2.4 inches, 320 × 240 pixels, seen from every side, 1,000 nits. Nobody touches it, and nothing needs it in full sun. Under a window in the light board, behind the smoked face.",
    "zoom": true,
    "look": [
     0,
@@ -192,12 +203,12 @@
    ]
   },
   {
-   "name": "Engine",
-   "value": "Sonido, on four cores",
+   "name": "Processor",
+   "value": "Rockchip RK3566",
    "parts": [
     "main_board"
    ],
-   "note": "A Rockchip RK3566 at 1.8 GHz, 1 GB of memory, 8 GB of storage. Patches come from Sonido's web editor over USB. It sleeps and never switches off, so last night's loop should be there about a second after you press the key. First to prove: Sonido's busiest moment on this chip.",
+   "note": "Rockchip RK3566, four Cortex-A55 cores at up to 1.8 GHz. 1 GB LPDDR4, one chip, 32 bits wide. 8 GB eMMC. Linux with a real-time kernel; Sonido, the looper and the screen, all in Rust. First to prove: T-1 proves it on a bought board before any board is laid out.",
    "hide": [
     "hood_face",
     "light_mask",
@@ -217,20 +228,107 @@
     "ring_drums_left",
     "ring_bass_gone",
     "ring_bass_left",
-    "halo_chords",
     "ring_lead_gone",
     "ring_lead_left",
-    "ring_mic",
-    "halo_mic",
     "ring_line_gone",
-    "ring_line_left"
+    "ring_line_left",
+    "ring_mic",
+    "halo_chords",
+    "halo_mic"
    ],
    "zoom": true
   },
   {
-   "name": "Reflexes",
-   "value": "a second processor",
-   "note": "A small RP2350 reads every key, knob and the wheel and drives the lights, so your hands never wait for the sound."
+   "name": "Second",
+   "value": "Raspberry Pi RP2354B",
+   "parts": [
+    "back_board"
+   ],
+   "note": "Raspberry Pi RP2354B, two Cortex-M33 cores at 150 MHz, 2 MB of flash inside. The second one reads every key, the knobs and the wheel, and drives every light, so nothing under the hands ever waits for the main one. It reads every key 8,000 times a second.",
+   "hide": [
+    "back_plate",
+    "gaskets[2]",
+    "gaskets[3]",
+    "back_switches",
+    "back_sharp_switches",
+    "stems[12]",
+    "stems[13]",
+    "stems[14]",
+    "stems[15]",
+    "stems[16]",
+    "stems[17]",
+    "stems[18]",
+    "stems[19]",
+    "stems[20]",
+    "stems[21]",
+    "stems[22]",
+    "stems[23]",
+    "stems[24]",
+    "stems[25]",
+    "stems[26]",
+    "stems[27]",
+    "stems[28]",
+    "stems[29]",
+    "stems[30]",
+    "stems[31]",
+    "c_keys[1]",
+    "d_keys[1]",
+    "e_keys[1]",
+    "f_keys[1]",
+    "g_keys[1]",
+    "a_keys[1]",
+    "b_keys[1]",
+    "c_keys[2]",
+    "d_keys[2]",
+    "e_keys[2]",
+    "f_keys[2]",
+    "g_end_keys",
+    "back_sharps",
+    "lines[7]",
+    "lines[8]",
+    "lines[9]",
+    "lines[10]",
+    "lines[11]",
+    "lines[12]",
+    "lines[13]",
+    "lines[14]",
+    "lines[15]",
+    "lines[16]",
+    "lines[17]",
+    "lines[18]",
+    "rails[7]",
+    "rails[8]",
+    "rails[9]",
+    "rails[10]",
+    "rails[11]",
+    "rails[12]",
+    "rails[13]",
+    "rails[14]",
+    "rails[15]",
+    "rails[16]",
+    "rails[17]",
+    "rails[18]",
+    "wires[7]",
+    "wires[8]",
+    "wires[9]",
+    "wires[10]",
+    "wires[11]",
+    "wires[12]",
+    "wires[13]",
+    "wires[14]",
+    "wires[15]",
+    "wires[16]",
+    "wires[17]",
+    "wires[18]",
+    "key_glows[1]",
+    "key_glows_soft"
+   ],
+   "zoom": true
+  },
+  {
+   "name": "Key to sound",
+   "value": "3.4 ms",
+   "note": "Key read 0.13; decided, and sent to the main processor 0.2; two buffers of 64 samples 2.67; converter 0.4."
   },
   {
    "name": "Microphone",
@@ -239,7 +337,7 @@
     "mic_socket",
     "volts_switch"
    ],
-   "note": "A quiet preamp, and 48 volts for a studio microphone on its own small switch. The socket's flange is screwed to the metal wall.",
+   "note": "MIC: a microphone, with 48 V when switched on. 48 V: power for a condenser microphone.",
    "look": "back",
    "zoom": true
   },
@@ -249,38 +347,38 @@
    "parts": [
     "large_sockets[0]"
    ],
-   "note": "Plug straight in. The instrument hears which it is and sets the level.",
-   "look": "back",
-   "zoom": true
-  },
-  {
-   "name": "Out",
-   "value": "left and right, 6.35 mm",
-   "parts": [
-    "large_sockets[2]",
-    "large_sockets[3]"
-   ],
-   "note": "Left alone gives mono.",
-   "look": "back",
-   "zoom": true
-  },
-  {
-   "name": "Phones",
-   "value": "3.5 mm, with the click",
-   "parts": [
-    "small_sockets[0]"
-   ],
-   "note": "The click is in your ears and nobody else's.",
+   "note": "A guitar, a bass or a line, through the effects, and loopable.",
    "look": "back",
    "zoom": true
   },
   {
    "name": "Pedal",
-   "value": "6.35 mm, two switches",
+   "value": "6.35 mm",
    "parts": [
     "large_sockets[1]"
    ],
-   "note": "Keep what I just played, and go to the next chords.",
+   "note": "A two-switch pedal of the common kind; nothing needs it.",
+   "look": "back",
+   "zoom": true
+  },
+  {
+   "name": "Outputs",
+   "value": "two, 6.35 mm",
+   "parts": [
+    "large_sockets[2]",
+    "large_sockets[3]"
+   ],
+   "note": "OUT L / MONO: left, or everything in mono. OUT R: right.",
+   "look": "back",
+   "zoom": true
+  },
+  {
+   "name": "Headphones",
+   "value": "3.5 mm",
+   "parts": [
+    "small_sockets[0]"
+   ],
+   "note": "Headphones, with the click if wanted.",
    "look": "back",
    "zoom": true
   },
@@ -291,7 +389,7 @@
     "small_sockets[1]",
     "small_sockets[2]"
    ],
-   "note": "It follows another machine's clock, or leads.",
+   "note": "MIDI IN: clock and notes in. MIDI OUT: clock and notes out.",
    "look": "back",
    "zoom": true
   },
@@ -301,7 +399,17 @@
    "parts": [
     "usb_socket"
    ],
-   "note": "Charging, sound and MIDI to a computer, and patches from Sonido's editor. No radio.",
+   "note": "Charging, patches, sessions, sound and MIDI to a computer.",
+   "look": "back",
+   "zoom": true
+  },
+  {
+   "name": "Power key",
+   "value": "sleep and wake",
+   "parts": [
+    "power_key"
+   ],
+   "note": "Sleep and wake.",
    "look": "back",
    "zoom": true
   },
@@ -313,20 +421,20 @@
     "cheek_right",
     "cheek_left"
    ],
-   "note": "28 mm each, for the hammock. Chords and tunes come through; deep bass needs headphones or a real speaker. The live microphone never plays through them, so they can't howl.",
+   "note": "From the main converter's second output through a small amplifier. Off when anything is plugged in, and never the live microphone, so they cannot howl.",
    "look": "right",
    "zoom": true
   },
   {
    "name": "Battery",
-   "value": "25 Wh, about 6.5 hours",
+   "value": "25 Wh, 5.6 hours",
    "parts": [
     "battery",
     "battery_tray",
     "battery_lid",
     "battery_film"
    ],
-   "note": "Two flat cells in a closed steel tin, with room to swell as they age. Four screws take the left end off, and an orange ribbon pulls the tin out, so anyone can change it. About 4 hours with everything flat out. The hours are sums, not a test.",
+   "note": "With everything flat out, 2.6 hours. These are sums, not a test. A closed steel tin under the back row; four screws take the left end off and an orange ribbon pulls it out. USB-C at 5 V and 3 A from any charger; no fast-charge chip. About 2.5 hours asleep, 4 while playing. The power key puts it to sleep, never off, so everything is where it was. Asleep, about three weeks.",
    "hide": [
     "back_plate",
     "gaskets[2]",
@@ -411,11 +519,11 @@
   },
   {
    "name": "Body",
-   "value": "one length of aluminium",
+   "value": "one piece of aluminium",
    "parts": [
     "body"
    ],
-   "note": "One extruded piece is the floor, the front lip, the step, the hood and the back wall, black anodised. The floor is the heatsink, so there's no fan."
+   "note": "One extrusion of aluminium: floor, front lip, key step, hood and back wall in one piece. The processor presses a soft pad on the metal floor; no fan."
   },
   {
    "name": "Ends",
@@ -424,16 +532,16 @@
     "cheek_right",
     "cheek_left"
    ],
-   "note": "{cheek.thick:0} mm fluorescent sheet, whose cut edges glow with no light of their own. It may fade in strong sun, and it's the likeliest part to crack in a drop. Four screws change it. Walnut fits too."
+   "note": "Fluorescent orange acrylic, whose edges gather the light and glow. The acrylic ends burn slowly and can splinter: nothing hot touches them, and their edges are rounded."
   },
   {
-   "name": "Face",
+   "name": "Hood",
    "value": "smoked, gold behind",
    "parts": [
     "hood_face",
     "sunburst"
    ],
-   "note": "One flat dark sheet over every light and the screen. Switched off, it's a plain black slab with gold rays behind the glass.",
+   "note": "Smoked, so a light shows only when it is lit; gold rays printed behind it spread from the screen.",
    "look": [
     0,
     -0.35,
@@ -443,23 +551,23 @@
   },
   {
    "name": "Tests",
-   "value": "four, in their own tabs",
-   "note": "A hard hit on the keys, a palm on the eight, a yanked microphone cable and a lean on the hood, each asked to hold twice the load. Drops and years of drumming aren't tested."
+   "value": "4, in their own tabs",
+   "note": "The heel of a hand hits the back row; A palm lands on the eight; Someone leans on the hood; A cable is yanked. They are estimates on the model, one part at a time. Drops, wear, heat and years of playing are not in them."
   },
   {
-   "name": "Not settled",
-   "value": "look and chords",
-   "note": "Yours: the body of metal and glass, the strip of 80 lights, and clips, sections and keeping. Still a proposal: the top-note chords, where the wheel and the eight sit, the orange, the gold, the pale sharps, the speakers."
+   "name": "Waiting for your yes",
+   "value": "21",
+   "note": "The screen's picture; Each note stands on the staff of its own pitch; Each of the eight adds the same interval every time, and keys pressed together stack; One colour for each kind of sound; white is now, red is what a click will keep; A click on an empty knob, with nothing played, starts the sound's own part; The pedal; It wakes as it slept; the first time, with a chord sound in your hands, in C; Loops move with new chords; The room; A recorded sound can be cut up across the keys; A muted loop goes on in silence, so it comes back where it would have been; One patch holds the whole sound; Finish a song on it, or open the session in Ableton; You play the outside of the chord; it plays the inside; A knob turns for level and clicks for mute, and its ring is the whole loop; An empty knob finds the next sound: turn to try, click to keep; KEY is one finger across Maj and Min, TEMPO across Sus and Dim; then roll the wheel; Push the wheel: volume, stop and start; The look; 799 dollars, sold direct; A bass, chords and a solo, each on its own keys."
   },
   {
    "name": "Prove first",
    "value": "key, feel, daylight",
-   "note": "Three things that paper can't promise: a 50 mm key that neither rattles nor rocks, a feel a pianist likes, and key lights you can read in the sun."
+   "note": "The key's motion: Level, quiet and unchanged through years of drumming, on a bought switch with a greased wire beside it. Unproven in this size. The key's feel: The switch's force has to feel like an instrument to a keyboard player and still drum well. No number settles it; the owner's hands do. Lights readable under the hands, in daylight: On paper a full white line reads at 10,000 lux behind the smoke and a dim colour does not. Nobody has measured it."
   },
   {
    "name": "Check first",
-   "value": "each maker's sizes",
-   "note": "The key switch, the sockets, the cells, the speakers and the tapper are drawn from family drawings or from memory. Get each maker's own drawing first."
+   "value": "someone qualified",
+   "note": "Nobody qualified has checked it. Someone qualified must, before anything is built or sold. Guessed in the model: the length of the screen's own ribbon and the small plugs' and chips' exact places on the boards, which the board house sets."
   }
  ]
 }

@@ -4,7 +4,7 @@
  "show": "model",
  "format": "2.118",
  "headline": "Two hands, no menus",
- "note": "You play the outside of the chord. It plays the inside. Click a line to see how.",
+ "note": "Click a line to see how.",
  "look": [
   0,
   -0.62,
@@ -24,7 +24,7 @@
     "b_keys[0]",
     "front_sharps"
    ],
-   "note": "With a kind of chord lit, this row gives the chord its root. With none lit, both rows are a plain keyboard.",
+   "note": "With a kind of chord on: the root. With none on, both rows are a plain keyboard.",
    "label": "Root"
   },
   {
@@ -32,21 +32,65 @@
    "value": "the top note",
    "parts": [
     "c_keys[1]",
-    "c_keys[2]",
     "d_keys[1]",
-    "d_keys[2]",
     "e_keys[1]",
-    "e_keys[2]",
     "f_keys[1]",
-    "f_keys[2]",
     "g_keys[1]",
-    "g_end_keys",
     "a_keys[1]",
     "b_keys[1]",
+    "c_keys[2]",
+    "d_keys[2]",
+    "e_keys[2]",
+    "f_keys[2]",
+    "g_end_keys",
     "back_sharps"
    ],
-   "note": "Pick the note you want on top. The instrument fills the notes between, close under it so they hardly move, and lights them. Played alone, a back key is just its note.",
+   "note": "The top note; the instrument fills the notes between, close under the top so they hardly move, and lights them.",
    "label": "Top note"
+  },
+  {
+   "name": "Your own notes",
+   "value": "just as played",
+   "parts": [
+    "c_keys[0]",
+    "d_keys[0]",
+    "e_keys[0]",
+    "f_keys[0]",
+    "g_keys[0]",
+    "a_keys[0]",
+    "b_keys[0]",
+    "c_keys[1]",
+    "d_keys[1]",
+    "e_keys[1]",
+    "f_keys[1]",
+    "g_keys[1]",
+    "a_keys[1]",
+    "b_keys[1]",
+    "c_keys[2]",
+    "d_keys[2]",
+    "e_keys[2]",
+    "f_keys[2]",
+    "g_end_keys",
+    "front_sharps",
+    "back_sharps"
+   ],
+   "note": "Play the third, the fifth or a tune yourself: exactly what you play; every note held on the chord's keys goes into the chord."
+  },
+  {
+   "name": "Split",
+   "value": "hold a knob, touch a key",
+   "parts": [
+    "knobs[1]",
+    "c_keys[0]",
+    "d_keys[0]",
+    "e_keys[0]",
+    "f_keys[0]",
+    "g_keys[0]",
+    "a_keys[0]",
+    "b_keys[0]",
+    "front_sharps"
+   ],
+   "note": "That sound takes the row from that key up, so a bass, chords and a solo each have keys of their own."
   },
   {
    "name": "The eight",
@@ -54,7 +98,7 @@
    "parts": [
     "tabs"
    ],
-   "note": "Near row: Maj, Min, Sus, Dim. Far row: M7, 7, 9, 6. One finger on a seam presses two. Maj and 7 is a dominant, Min and 7 a minor seventh, and the corner of Min, Sus, 7 and 9 a minor eleventh. Under a held knob they are its clips, and under the wheel the sections.",
+   "note": "The near row is the kind of chord, the far row what is added. Tap to keep a kind on, hold to use it only while held. The caps sit so close that one finger on a seam presses two, and one where four meet presses four. Maj + M7: major seventh; Min + 7: minor seventh; Sus + 9: suspended ninth; Dim + 6: diminished seventh; Maj + 7: dominant seventh, with two fingers; Min + Sus + 7 + 9: minor eleventh, one finger where the four meet; Maj + 7 + 9 + 6: thirteenth.",
    "label": "Kind of chord",
    "zoom": true
   },
@@ -64,28 +108,37 @@
    "parts": [
     "wheel"
    ],
-   "note": "Roll it to morph the sound in your hands. Push and roll for volume. Push and let go to stop on the next downbeat. Push again to start from the top. Push and hold for the sections.",
+   "note": "Turn: morph the sound in your hands. Push and turn: output volume. Click: stop on the next downbeat; push again before it to play on; push when stopped to start from the top. Hold: the eight sections on the eight.",
    "label": "Morph, volume, stop",
    "zoom": true
   },
   {
-   "name": "Knobs",
-   "value": "eight tracks",
+   "name": "Empty knob",
+   "value": "try, then keep",
+   "parts": [
+    "knobs[6]"
+   ],
+   "note": "Turn: try the sounds of that kind. Push and turn: the length to keep. Click: keep the last full round of that length; with nothing played, start the sound's own part: a kit's beat, or a bass that follows the chords. Hold: its eight clips on the eight; the wheel rolls through the kinds of sound; a key touched is where this sound starts.",
+   "zoom": true,
+   "look": [
+    0,
+    -0.35,
+    1
+   ]
+  },
+  {
+   "name": "Knob with a loop",
+   "value": "level, mute",
    "parts": [
     "knobs"
    ],
-   "note": "A knob is a track. Dark knob: turn to try sounds, push and turn to set how many bars, click to keep. Knob with a loop: turn for level, click to mute, push and turn for the filter, double-click to hear it alone. Hold one and the other seven shape its sound.",
-   "label": "Eight tracks"
-  },
-  {
-   "name": "Clips",
-   "value": "hold a knob",
-   "parts": [
-    "knobs[2]",
-    "tabs"
-   ],
-   "note": "Hold a knob and the eight are that track's eight clips. A lit key holds a loop, and the bright one is playing. Press a lit key and it takes over on the next bar. Press a dark key and the next loop you keep goes there. Press the bright one again to take the last layer off.",
-   "zoom": true
+   "note": "Turn: level. Push and turn: filter. Click: mute, or bring back; keep, if a pass is waiting (red). Double-click: hear it alone, until the next. Hold: its eight clips on the eight; the other seven knobs shape its sound: Tone, Shape, Attack, Release, Space, Echo, Drive; the wheel changes its patch; a key touched is where this sound starts, and a recorded sound is cut up across the keys from there.",
+   "label": "Eight tracks",
+   "look": [
+    0,
+    -0.35,
+    1
+   ]
   },
   {
    "name": "Rings",
@@ -97,11 +150,13 @@
     "ring_bass_left",
     "ring_lead_gone",
     "ring_lead_left",
-    "ring_mic",
     "ring_line_gone",
-    "ring_line_left"
+    "ring_line_left",
+    "ring_mic",
+    "halo_chords",
+    "halo_mic"
    ],
-   "note": "A ring is the whole loop, clockwise from the top. Bars gone are bright, bars to come are dim. It blinks while something waits for the bar line. A thin ring hugging the knob marks the sound in your hands. A muted track keeps its thin ring and its windows go very dim.",
+   "note": "The whole loop, clockwise from the top: what has gone is bright, what is to come is dim. Muted: the thin ring bright, the windows very dim, so the state never rests on colour alone. Waiting: it blinks until the bar line. The sound in your hands: the thin ring alone; for a microphone or a guitar the windows show its level, and a full ring is too loud.",
    "zoom": true,
    "look": [
     0,
@@ -110,13 +165,71 @@
    ]
   },
   {
+   "name": "Clips",
+   "value": "hold a knob",
+   "parts": [
+    "knobs[2]",
+    "tabs"
+   ],
+   "note": "Hold the knob: the eight are its clips, read like a page, far row first. Lit: it holds a loop; the bright one is playing. Press it and it takes over on the next bar. Dark: it is empty. Press it and the next loop kept on that knob goes there. Press the bright one again: the last layer comes off; press once more and it is back.",
+   "zoom": true
+  },
+  {
+   "name": "Keep",
+   "value": "click the knob",
+   "parts": [
+    "knobs[2]",
+    "halo_chords",
+    "beat_lights"
+   ],
+   "note": "A click keeps the last whole phrase of the length chosen, counted from the top of the clock. It may come at any time in the round after the good one. First, those bars glow red on the strip before the click. On a sounding clip, the pass goes on top; on a muted one, the pass takes its place, so a bad take needs no undo.",
+   "zoom": true,
+   "look": [
+    0,
+    -0.35,
+    1
+   ]
+  },
+  {
+   "name": "Sections",
+   "value": "hold the wheel in",
+   "parts": [
+    "wheel",
+    "tabs"
+   ],
+   "note": "Push the wheel in and hold: the eight are eight sections. Lit: press it and every track goes there on the next bar. Dark: press it and everything playing is copied there, with its mutes, with no change to the ear. A new one is made by copying what is playing, then muting parts or playing one part again. A track with nothing of its own in the new section plays on.",
+   "zoom": true
+  },
+  {
+   "name": "Key",
+   "value": "Maj + Min, one finger",
+   "parts": [
+    "tabs[0]",
+    "tabs[1]",
+    "wheel"
+   ],
+   "note": "Turn: roll the wheel: the key walks the circle of fifths, a tick a step. Push and turn: push the wheel: major or minor. Click: chords in the key, on or off. Hold: the screen shows the circle with the new key.",
+   "zoom": true
+  },
+  {
+   "name": "Tempo",
+   "value": "Sus + Dim, one finger",
+   "parts": [
+    "tabs[2]",
+    "tabs[3]",
+    "wheel"
+   ],
+   "note": "Turn: roll the wheel: beats a minute. Push and turn: push the wheel and roll: the metre. Click: tap four times: the tempo. Hold: the other six are the feel: straight, swung, and the click.",
+   "zoom": true
+  },
+  {
    "name": "Screen",
    "value": "key, chord, notes",
    "parts": [
     "screen",
     "picture"
    ],
-   "note": "The circle of fifths, squared off, with your key lit in colour. In the middle: the chord's name, its place in the key, and its notes on two staffs. It only shows. You never touch it.",
+   "note": "One view, never two. The circle of fifths, squared off, fills the border in two rings of equal thickness: the twelve major keys outside, their relative minors inside. The key's six chords are lit in colour, and the chord sounding is white. In the middle: the chord's name over a double staff with the key signature, its Roman numeral between the staves, and the notes sounding now, each on the staff of its pitch. While something is held, that thing instead: a track's eight clips, the eight sections, the key, the tempo or the metre; a knob's name and value while it turns.",
    "label": "Key, chord, notes",
    "zoom": true,
    "look": [
@@ -126,13 +239,13 @@
    ]
   },
   {
-   "name": "Crest lights",
+   "name": "Strip",
    "value": "bar and beat",
    "parts": [
     "beat_lights",
     "beat_now"
    ],
-   "note": "80 lights in an even row. A light is a beat, and a light left dark is the bar line, so the row forms any time signature. In 4/4 that's 16 groups of four. The bars a click will keep glow red.",
+   "note": "One even row along the hood's crest. A light is a beat, and a light left dark is the bar line, so the row forms any metre. The beat now is brightest, with a short fading trail. In red: the bars a click will keep before the click.",
    "label": "Bar and beat",
    "zoom": true,
    "look": [
@@ -142,71 +255,12 @@
    ]
   },
   {
-   "name": "Keep a loop",
-   "value": "click the knob",
-   "parts": [
-    "knobs[2]",
-    "halo_chords",
-    "beat_lights"
-   ],
-   "note": "Play it round until it sits. Then click the knob, any time in the next round: it keeps the last full round, and the strip shows those bars in red first. The length is the one you set, so nothing is guessed. If that knob was sounding, the new pass goes on top. If it was muted, it replaces it.",
-   "zoom": true,
-   "look": [
-    0,
-    -0.35,
-    1
-   ]
-  },
-  {
-   "name": "Key",
-   "value": "Maj + Min, roll",
-   "parts": [
-    "tabs[0]",
-    "tabs[1]",
-    "wheel"
-   ],
-   "note": "Hold Maj and Min with one finger and roll the wheel round the circle of fifths. The band moves on the next bar. Push the wheel to flip major and minor.",
-   "zoom": true
-  },
-  {
-   "name": "Tempo",
-   "value": "Sus + Dim, tap or roll",
-   "parts": [
-    "tabs[2]",
-    "tabs[3]",
-    "wheel"
-   ],
-   "note": "Press Sus and Dim with one finger: tap four times, or hold and roll. Push the wheel in and roll to choose the time signature, and the strip re-forms. While they're held, the other six pick straight, swung and the click.",
-   "zoom": true
-  },
-  {
-   "name": "Sections",
-   "value": "hold the wheel in",
-   "parts": [
-    "wheel",
-    "tabs"
-   ],
-   "note": "Push the wheel in and hold: the eight are eight sections. Press a lit one and the whole band goes there on the next bar; a track with nothing new there plays on. Press a dark one and everything playing is copied there. Then mute parts, or play one again: that's a new section.",
-   "zoom": true
-  },
-  {
-   "name": "Voice, guitar",
-   "value": "plug in and loop",
-   "parts": [
-    "mic_socket",
-    "large_sockets[0]"
-   ],
-   "note": "Plugging in turns a dark knob its colour. Turn it for level, click it to loop the phrase, hold it and roll the wheel for its effects.",
-   "look": "back",
-   "zoom": true
-  },
-  {
    "name": "Pedal",
    "value": "keep, then next",
    "parts": [
     "large_sockets[1]"
    ],
-   "note": "A common two-switch pedal. The first switch keeps what you just played. The second would go to the next section, which isn't settled yet. Your hands stay on the guitar.",
+   "note": "First switch: keep what was just played. Second switch: the next section.",
    "look": "back",
    "zoom": true
   }

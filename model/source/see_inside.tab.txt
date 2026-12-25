@@ -3,8 +3,8 @@
  "about": "How it opens, and what holds it together",
  "show": "model",
  "format": "2.118",
- "headline": "Three trays, 8 screws",
- "note": "Take off an end and everything slides out like drawers.",
+ "headline": "Three trays, eight screws",
+ "note": "The hood slides out first, once its two cables are unplugged. The key trays and the main board follow together.",
  "look": [
   0.7,
   -0.75,
@@ -20,9 +20,45 @@
     "end_screws[3]"
    ],
    "by": [
-    "open * 330 mm",
-    0,
-    0
+    "300 mm * min(max(open - 0, 0) / 0.5, 1)",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "parts": [
+    "hood_face",
+    "light_mask",
+    "light_board",
+    "screen",
+    "picture",
+    "beat_lights",
+    "beat_now",
+    "sunburst",
+    "knob_bearings",
+    "knob_domes",
+    "knob_washers",
+    "knob_magnets",
+    "knobs",
+    "hood_strips",
+    "ring_drums_gone",
+    "ring_drums_left",
+    "ring_bass_gone",
+    "ring_bass_left",
+    "ring_lead_gone",
+    "ring_lead_left",
+    "ring_line_gone",
+    "ring_line_left",
+    "ring_mic",
+    "halo_chords",
+    "halo_mic",
+    "cable_lights",
+    "cable_screen"
+   ],
+   "by": [
+    "170 mm * min(max(open - 0.08, 0) / 0.42, 1)",
+    "0",
+    "0"
    ]
   },
   {
@@ -92,8 +128,9 @@
     "wires[5]",
     "wires[6]",
     "front_board",
-    "front_mat",
-    "posts",
+    "tapper",
+    "kind_glows",
+    "key_glows[0]",
     "deck",
     "deck_art",
     "bearing",
@@ -105,18 +142,6 @@
     "wheel_art",
     "wheel_glow",
     "wheel_dots",
-    "tapper",
-    "kind_glows",
-    "key_glows[0]"
-   ],
-   "by": [
-    "open * 95 mm",
-    0,
-    0
-   ]
-  },
-  {
-   "parts": [
     "back_plate",
     "gaskets[2]",
     "gaskets[3]",
@@ -193,46 +218,56 @@
     "wires[18]",
     "back_board",
     "key_glows[1]",
-    "key_glows_soft"
+    "key_glows_soft",
+    "cable_front",
+    "cable_main"
    ],
    "by": [
-    "open * 175 mm",
-    0,
-    0
+    "170 mm * min(max(open - 0.56, 0) / 0.44, 1)",
+    "0",
+    "0"
    ]
   },
   {
    "parts": [
-    "hood_face",
-    "light_mask",
-    "light_board",
-    "screen",
-    "picture",
-    "beat_lights",
-    "beat_now",
-    "sunburst",
-    "knob_bearings",
-    "knob_domes",
-    "knob_washers",
-    "knob_magnets",
-    "knobs",
-    "hood_strips",
-    "ring_drums_gone",
-    "ring_drums_left",
-    "ring_bass_gone",
-    "ring_bass_left",
-    "halo_chords",
-    "ring_lead_gone",
-    "ring_lead_left",
-    "ring_mic",
-    "halo_mic",
-    "ring_line_gone",
-    "ring_line_left"
+    "main_board",
+    "heat_pad",
+    "mic_socket",
+    "volts_switch",
+    "large_sockets",
+    "small_sockets",
+    "usb_socket",
+    "power_switch",
+    "power_key",
+    "speakers",
+    "speaker_holders",
+    "speaker_seals"
    ],
    "by": [
-    "open * 255 mm",
-    0,
-    0
+    "170 mm * min(max(open - 0.56, 0) / 0.44, 1)",
+    "-6.4 mm * min(max(open - 0.5, 0) / 0.06, 1)",
+    "0"
+   ]
+  },
+  {
+   "parts": [
+    "socket_nuts",
+    "socket_screws"
+   ],
+   "by": [
+    "0",
+    "40 mm * min(max(open - 0, 0) / 0.08, 1)",
+    "0"
+   ]
+  },
+  {
+   "parts": [
+    "board_screws"
+   ],
+   "by": [
+    "0",
+    "0",
+    "-25 mm * min(max(open - 0, 0) / 0.08, 1)"
    ]
   },
   {
@@ -244,9 +279,9 @@
     "end_screws[7]"
    ],
    "by": [
-    "open * -210 mm",
-    0,
-    0
+    "-190 mm * min(max(open - 0, 0) / 0.5, 1)",
+    "0",
+    "0"
    ]
   },
   {
@@ -255,12 +290,13 @@
     "battery_tray",
     "battery_lid",
     "battery_film",
-    "battery_strip"
+    "battery_strip",
+    "lead_clip"
    ],
    "by": [
-    "open * -150 mm",
-    0,
-    0
+    "-130 mm * min(max(open - 0.08, 0) / 0.52, 1)",
+    "0",
+    "0"
    ]
   }
  ],
@@ -276,6 +312,14 @@
    "step": 0.01,
    "play": true,
    "value": "{open * 100:0}%"
+  },
+  {
+   "name": "Closing",
+   "value": "the hood goes in last",
+   "parts": [
+    "body"
+   ],
+   "note": "The two key trays, the main board and the hood are joined on a cradle and tested while open. The hood's two cables are unplugged again, and the metal is pushed over the trays and the main board, which is held a little forward and then pushed back until its sockets meet the wall. The hood slides in from the right and is plugged in through the open end. The battery goes in from the left; two ends and eight screws close it."
   },
   {
    "name": "Front tray",
@@ -346,8 +390,9 @@
     "wires[5]",
     "wires[6]",
     "front_board",
-    "front_mat",
-    "posts",
+    "tapper",
+    "kind_glows",
+    "key_glows[0]",
     "deck",
     "deck_art",
     "bearing",
@@ -358,12 +403,9 @@
     "wheel",
     "wheel_art",
     "wheel_glow",
-    "wheel_dots",
-    "tapper",
-    "kind_glows",
-    "key_glows[0]"
+    "wheel_dots"
    ],
-   "note": "Built and tested on a bench, then slid in. One black steel plate holds 20 switches, the wheel and its deck. The board clips on underneath with no screws.",
+   "note": "One plate of black stainless steel, floating in silicone along both long edges. Its board carries the sensors and lights of the front row, the wheel and the eight, their drivers, the tapper and its driver.",
    "color": "green"
   },
   {
@@ -448,7 +490,7 @@
     "key_glows[1]",
     "key_glows_soft"
    ],
-   "note": "The same parts again, 8 mm higher.",
+   "note": "The same parts again, 8 mm higher. Its board carries the second processor, the back row's sensors and lights, their driver.",
    "color": "blue"
   },
   {
@@ -473,16 +515,64 @@
     "ring_drums_left",
     "ring_bass_gone",
     "ring_bass_left",
-    "halo_chords",
     "ring_lead_gone",
     "ring_lead_left",
-    "ring_mic",
-    "halo_mic",
     "ring_line_gone",
-    "ring_line_left"
+    "ring_line_left",
+    "ring_mic",
+    "halo_chords",
+    "halo_mic"
    ],
-   "note": "A sandwich: the smoked face with gold on its back, a black mask with a window for every light, the light board, and the screen under that. The slots in the metal hold it, and a soft strip under each lip stops any rattle.",
+   "note": "Flat sheets in the metal's own slots. The light board carries the strip's lights, the rings' and the rims', their drivers, the knobs' sensors, the room light sensor, the plug for the screen.",
    "color": "yellow"
+  },
+  {
+   "name": "Main board",
+   "value": "every socket on it",
+   "parts": [
+    "main_board",
+    "heat_pad",
+    "mic_socket",
+    "volts_switch",
+    "large_sockets",
+    "small_sockets",
+    "usb_socket",
+    "power_switch",
+    "power_key",
+    "speakers",
+    "speaker_holders",
+    "speaker_seals"
+   ],
+   "note": "It carries processor, memory, storage, power chip, sound converters, preamp, every socket. Back of the floor, processor underneath against a soft pad on the metal.",
+   "color": "red"
+  },
+  {
+   "name": "Cables",
+   "value": "four, 20 ways each",
+   "parts": [
+    "cable_front",
+    "cable_main",
+    "cable_lights",
+    "cable_screen"
+   ],
+   "note": "One kind: flat, 0.5 mm apart, straight, at the right-hand end. Front key board to back key board, 36 mm; Back key board to main board, 42 mm; Back key board to light board, 50 mm; Light board to main board, for the screen, 36 mm.",
+   "color": "orange",
+   "hide": [
+    "cheek_right",
+    "end_screws[0]",
+    "end_screws[1]",
+    "end_screws[2]",
+    "end_screws[3]",
+    "speakers[0]",
+    "speaker_holders[0]",
+    "speaker_seals[0]"
+   ],
+   "look": [
+    1,
+    -0.35,
+    0.5
+   ],
+   "zoom": true
   },
   {
    "name": "Battery",
@@ -492,25 +582,11 @@
     "battery_tray",
     "battery_lid",
     "battery_film",
-    "battery_strip"
+    "battery_strip",
+    "lead_clip"
    ],
-   "note": "A closed steel tin behind the left end. Unplug it, and an orange ribbon pulls it out. A tongue at each end stops it sliding, and soft foam holds it down.",
+   "note": "A closed steel tin under the back row; four screws take the left end off and an orange ribbon pulls it out. The cells have 1 mm to swell in their tin, and the pack is bought with its own shipping test reports. A steel wall stands between the battery's plug and the acrylic end, and a clip closes the notch its lead comes through.",
    "color": "purple"
-  },
-  {
-   "name": "Main board",
-   "value": "every socket on it",
-   "parts": [
-    "main_board",
-    "mic_socket",
-    "volts_switch",
-    "large_sockets",
-    "small_sockets",
-    "usb_socket",
-    "power_switch"
-   ],
-   "note": "One board, so no wires run to the back panel. The sockets' own nuts hold it to the wall, with three small screws in the floor.",
-   "color": "red"
   },
   {
    "name": "Under a key",
@@ -522,32 +598,22 @@
     "stems[6]",
     "front_switches[6]"
    ],
-   "note": "A bought switch does the moving. A bent steel wire in a greased rail ties a white key's two ends together, so it can't rock.",
+   "note": "Gateron's low-profile magnetic switch, one under every key and each of the eight. Beside each white key's switch a greased rail holds a bent steel wire that ties the cap's two ends together, so it sinks level.",
    "look": "right",
    "section": {
     "axis": "x",
-    "mm": "10.5 + open * 95"
+    "mm": "10.5 + 170 * min(max(open - 0.56, 0) / 0.44, 1)"
    },
    "zoom": true
   },
   {
-   "name": "Key plates",
-   "value": "black stainless",
-   "parts": [
-    "front_plate",
-    "back_plate"
-   ],
-   "note": "1.2 mm, half hard, so a hard hit springs back. Black, so nothing bright shows between the keys."
-  },
-  {
    "name": "Quiet",
-   "value": "plates float in silicone",
+   "value": "soft edges, soft feet",
    "parts": [
     "gaskets",
-    "front_mat",
-    "posts"
+    "front_mat"
    ],
-   "note": "Soft strips along both edges of each plate stop the steel ringing. A soft mat under the front row and three posts under the eight carry a hard press to the floor."
+   "note": "Each plate is black stainless steel, floating in silicone along both long edges. Under the front row, a plain silicone sheet on the floor; every switch's foot stands on it, so a palm goes straight into the floor."
   },
   {
    "name": "Heat",
@@ -556,7 +622,7 @@
     "heat_pad",
     "body"
    ],
-   "note": "The processor hangs under its board and presses a soft pad on the metal floor. No fan."
+   "note": "The processor presses a soft pad on the metal floor; no fan."
   },
   {
    "name": "Speakers",
@@ -566,7 +632,7 @@
     "speaker_holders",
     "speaker_seals"
    ],
-   "note": "One at each end, so no wire crosses to the end pieces."
+   "note": "One at each end of the main board, so no wire crosses to the end pieces."
   }
  ]
 }

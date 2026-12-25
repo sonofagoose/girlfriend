@@ -6,7 +6,7 @@ Start with `spec/SPEC.md`. Edit only `spec/instrument.toml`.
 
 ## Rules
 
-- **One source.** `spec/instrument.toml` is the design. Every page and picture is rendered from it and never edited by hand. A fact stands in one place in it; anything that can be worked out is worked out by `tools/`, not typed.
+- **One source.** `spec/instrument.toml` is the design. Every page and picture is rendered from it and never edited by hand. A fact stands in one place in it; anything that can be worked out is worked out by `tools/`, not typed. A decision holds its own status; a section only names its decisions, and its status is worked out from them.
 - **A design that is turned down goes the same day,** from the spec, the pictures, the model and every page. It is never kept with a label such as "refused" or "old". One line in `[[turned_down]]` says what it was, why, and what stands instead, with the words the check then refuses everywhere. Git keeps the rest. The owner should never see a refused design again.
 - **Who decides what.** `owner`: the owner decided it, with their words. `decided`: Claude decided it, as the owner ordered for the parts, the electronics and the engineering (R-42); the owner can overturn it. `proposed`: how it plays or looks, where the owner has not said yes. A proposal says what changes and why, what it costs to make, and what else was weighed. Never pass a proposal off as decided.
 - **The owner's words** go into `[[requirements]]`, quoted exactly as dictated, slips included. Newer words win over older ones, and the older design goes.

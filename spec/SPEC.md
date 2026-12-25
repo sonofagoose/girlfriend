@@ -1,6 +1,6 @@
 # The instrument: specification
 
-Revision 23, 2026-12-25. It has no name yet (Q-13). Rendered from `spec/instrument.toml`; do not edit this page. One file holds the design, its parts and its prices. Every page and picture is made from it, and a check fails when anything disagrees with it.
+Revision 24, 2026-12-25. It has no name yet (Q-13). Rendered from `spec/instrument.toml`; do not edit this page. One file holds the design, its parts and its prices. Every page and picture is made from it, and a check fails when anything disagrees with it.
 
 A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person builds a looping band live, plays over it, and can walk away to play guitar while it runs. It runs Sonido, the owner's own audio engine in Rust, and shows the harmony as it is played.
 
@@ -97,7 +97,8 @@ How it plays and looks, where the owner has not decided yet. The drawings and th
 | Hood's front edge: from the front of the metal, and up from its underside | 104.2, 29.2 mm |
 | Feet | 2.5 mm |
 | Metal | one extrusion of aluminium: floor, front lip, key step, hood and back wall in one piece (D-054, owner) |
-| How it closes | the two key trays, the hood and the main board are joined on a cradle and tested while open; the metal is pushed over all four; the battery goes in from the left; two ends and eight screws close it |
+| How it closes | the two key trays, the main board and the hood are joined on a cradle and tested while open. The hood's two cables are unplugged again, and the metal is pushed over the trays and the main board, which is held a little forward and then pushed back until its sockets meet the wall. The hood slides in from the right and is plugged in through the open end. The battery goes in from the left; two ends and eight screws close it |
+| The main board sits forward while the metal goes on | 6.4 mm |
 | Heat | the processor presses a soft pad on the metal floor; no fan |
 
 ![From above, from behind and from the right, to scale, with every size that matters](../drawings/sizes.png)
@@ -734,7 +735,7 @@ x is measured from the middle, and up from the metal's underside.
 |---|---|---|---|---|
 | T-1 | Sonido on a bought RK3566 board | eight tracks, effects on each, a morph, the screen running, buffers of 64 samples, for an hour | no dropout; two of the four cores left mostly free; memory used written down | any board is laid out |
 | T-2 | Sleep and wake | wake it a thousand times with sound, screen and USB in use | keys lit in 0.05 s, sound in 2 s, nothing lost | any board is laid out |
-| T-3 | Three keys on a bench: switch, rail and wire, plate, board | press each at its front edge and its back; drum on them; run one ten million times; the owner plays them | both ends within 0.3 mm of level; no rattle at arm's length; the owner's yes to the feel | any mould is cut |
+| T-3 | A three-key sample on a bench: switch, rail and wire, plate, board | press each at its front edge and its back; drum on them; run one ten million times; the owner plays them | both ends within 0.3 mm of level; no rattle at arm's length; the owner's yes to the feel | any mould is cut |
 | T-4 | Lights outdoors: a key, a ring and a length of strip behind the smoked face | in open shade and in sun, about 10,000 and 50,000 lux, from playing distance; with aqua beside yellow for the bass (D-041) | bright states read at 10,000 lux; what does not is written down and the brightness raised | the light board is laid out |
 | T-5 | The face at full size, printed and with moving keys | the owner plays it: fast on the sharps, one finger on the seams of the eight, thumb on the wheel | no slip off a sharp; one finger presses two of the eight nine times in ten | any mould is cut |
 | T-6 | The microphone's stage | 150 ohm source, 48 V on, lights running, 40 dB of gain | input noise at or under -125 dBu, no whine from the lights | the second set of boards |
@@ -761,6 +762,7 @@ The plates and the back wall pass with little to spare. A palm on the eight goes
 |---|---|
 | What | The whole instrument in 3D, every part to size: model/source, and model/instrument.step.gz for any other program. tools/check.py holds the face above to it. |
 | Bodies | 345 |
+| Of them, only light or print | 52 |
 | Not drawn | glue; grease; resistors, capacitors and other small electronic parts; the wires from the main board to the speakers |
 | Guessed | the length of the screen's own ribbon; the small plugs' and chips' exact places on the boards, which the board house sets |
 
@@ -866,7 +868,7 @@ All 88 lines. The same list for a spreadsheet is `spec/parts.csv`. "Read" is a p
 | P-24 | Knob's bearing, whose rim is the thin ring of light | milky polycarbonate. moulded | 8 | 0.10 | 0.0500 | estimate: a small moulding |  |
 | P-25 | Snap washer | acetal. moulded | 8 | 0.0200 | 0.0100 | estimate: a small moulding |  |
 | P-26 | Ring magnet, 7 × 4 × 2 mm | ferrite | 8 | 0.0800 | 0.0500 | estimate: bought |  |
-| P-27 | Click dome, 4 mm | stainless steel | 8 | 0.0500 | 0.0300 | estimate: bought |  |
+| P-27 | Click dome, 4 mm | 304 stainless steel | 8 | 0.0500 | 0.0300 | estimate: bought |  |
 
 ### Wheel
 
@@ -908,7 +910,7 @@ All 88 lines. The same list for a spreadsheet is `spec/parts.csv`. "Read" is a p
 | P-46 | Quiet plus and minus 5 V for the sound | TI TPS65133DPDR; LCSC C134100 | 1 | 0.60 | 0.60 | read: read at 1,000 and more; 7,142 in stock | two small supplies in its place |
 | P-47 | Rest of the 48 V supply: coil, doubler, filter, matched resistors |  | 1 | 0.55 | 0.40 | estimate: by its parts |  |
 | P-48 | Battery pack, with its shipping reports | two cells of size 6240110, lithium polymer, 3.7 V; safety board, heat sensor and plug. joined and fitted by a pack house | 1 | 15.00 | 11.00 | estimate: a pack house must quote |  |
-| P-49 | Battery's steel tin: tray, lid, label, foam, the clip over its lead | 304 stainless, 0.4 and 0.3 mm; polyimide; foam; ABS. laser-cut and bent, or stamped | 1 | 1.15 | 0.63 | estimate: small sheet-metal parts |  |
+| P-49 | Battery's steel tin: tray, lid, label, foam, the clip over its lead | 304 stainless steel, 0.4 and 0.3 mm; polyimide film; soft polyurethane foam; acetal, black. laser-cut and bent, or stamped | 1 | 1.15 | 0.63 | estimate: small sheet-metal parts |  |
 
 ### Sound
 
@@ -956,8 +958,8 @@ All 88 lines. The same list for a spreadsheet is `spec/parts.csv`. "Read" is a p
 
 |  | Part | What exactly | No. | Each, at 1,000 | at 10,000 | Price | If it runs out |
 |---|---|---|---|---|---|---|---|
-| P-77 | Body: one extrusion, cut, back wall and floor machined | 6063-T5 aluminium, about 350 g. extruded, sawn, milled, anodised black | 1 | 8.50 | 6.50 | estimate: metal by weight, and machining only on the back wall and floor |  |
-| P-78 | Hood face: gold and black printed on its back | extruded acrylic, dark tint, 3 mm. laser-cut, printed | 1 | 3.00 | 1.80 | estimate: about 40 g of sheet |  |
+| P-77 | Body: one extrusion, cut, back wall and floor machined | 6063-T5 aluminium, about 366 g. extruded, sawn, milled, anodised black | 1 | 8.50 | 6.50 | estimate: metal by weight, and machining only on the back wall and floor |  |
+| P-78 | Hood face: gold and black printed on its back | extruded acrylic, clear, dark tint, 3 mm. laser-cut, printed | 1 | 3.00 | 1.80 | estimate: about 40 g of sheet |  |
 | P-79 | Soft strip under the hood's metal lips | polyurethane foam, self-adhesive | 2 | 0.0500 | 0.0300 | estimate: bought |  |
 | P-80 | End, left and right | cast acrylic, fluorescent orange, 5 mm. laser-cut, drilled, edges rounded | 2 | 0.75 | 0.55 | estimate: by area |  |
 | P-81 | Words marked by laser, back wall and front lip |  | 1 | 0.30 | 0.15 | estimate: by time |  |
@@ -1035,7 +1037,7 @@ What each one says is under the heading it names. Here is who decided it, why, a
 | D-098 | What each processor does, and how nothing is lost | Hands are read by a chip that does nothing else. Clips are saved as they are played, so there is no save button to forget. | One processor for everything: a late screen could make a late note. | Firmware |
 | D-099 | The safety rules | A lithium battery, 48 volts and acrylic ends each need one. |  | Safety and rules |
 | D-100 | One parts list, inside the spec | A second list went stale within a week. | A spreadsheet beside the spec: one more place to disagree. | The top of this page. What it costs |
-| D-103 | One kind of flat cable, and the second processor under the back row | Four cables alike, straight, at one end, joined while everything lies open. The second processor sits in the middle of them, so no wire crosses two boards to reach it. | Two cables of 40 ways: too wide for the gap beside the battery. The second processor under the front row: its lines would run through two cables, and each would need twice the ways. | The electronics |
+| D-103 | One kind of flat cable, and the second processor under the back row | Four cables alike, straight, all at the right-hand end, so the hood's two can be plugged in there before the end goes on. The second processor sits in the middle of them, so no wire crosses two boards to reach it. | Two cables of 40 ways: too wide for the gap beside the battery. The second processor under the front row: its lines would run through two cables, and each would need twice the ways. | The electronics |
 
 ### Turned down, and not coming back
 

@@ -6,28 +6,30 @@
  "let": {
   "many": "max(1000, min(10000, run))",
   "step": "log10(many / 1000)",
-  "keys": "29.84 * (0.5824) ^ step",
-  "lights": "9.32 * (0.7474) ^ step",
-  "knobs_": "11.20 * (0.6143) ^ step",
-  "wheel_": "5.70 * (0.5404) ^ step",
-  "screen_": "9.11 * (0.7519) ^ step",
-  "brain": "70.34 * (0.7501) ^ step",
-  "speak": "2.84 * (0.5845) ^ step",
-  "socks": "11.70 * (0.8274) ^ step",
-  "boards": "13.45 * (0.6892) ^ step",
-  "shell_": "14.10 * (0.7121) ^ step",
-  "make": "17.50 * (0.5714) ^ step",
-  "sea": "3 * (0.1667) ^ step",
-  "parts_": "keys + lights + knobs_ + wheel_ + screen_ + brain + speak + socks + boards + shell_",
-  "factory": "parts_ * 1.03 + make - sea",
-  "duty": "factory * 0.254",
-  "landed": "factory + duty + sea",
-  "once_low": "87800 / many",
-  "once_high": "199000 / many",
-  "price": "landed * 2.5"
+  "g1": "24.5000 * (0.583878) ^ step",
+  "g2": "13.2556 * (0.998559) ^ step",
+  "g3": "6.8802 * (0.970931) ^ step",
+  "g4": "9.6000 * (0.616667) ^ step",
+  "g5": "2.4533 * (0.657604) ^ step",
+  "g6": "9.1100 * (0.751921) ^ step",
+  "g7": "50.7642 * (0.998887) ^ step",
+  "g8": "19.0601 * (0.753160) ^ step",
+  "g9": "3.7188 * (0.968807) ^ step",
+  "g10": "10.2993 * (0.986737) ^ step",
+  "g11": "31.5688 * (0.678423) ^ step",
+  "g12": "14.1000 * (0.712057) ^ step",
+  "parts_": "g1 + g2 + g3 + g4 + g5 + g6 + g7 + g8 + g9 + g10 + g11 + g12",
+  "making": "15.7000 * (0.643312) ^ step",
+  "sea": "3.0000 * (0.166667) ^ step",
+  "built": "parts_ * 1.03 + making",
+  "duty": "built * 0.254",
+  "landed": "built + duty + sea",
+  "price": "799",
+  "least": "price - landed - 199000 / many",
+  "most": "price - landed - 87800 / many"
  },
- "headline": "${parts_:0} of parts each",
- "note": "Estimates in US dollars, not quotes. Between 1,000 and 10,000 it's a smooth guess.",
+ "headline": "${landed:0} each, landed",
+ "note": "US dollars, read on 2026-12-25. 44% of the parts' cost is a shop's price; the rest waits for quotes.",
  "look": "home",
  "faint": [
   "hood_face"
@@ -45,158 +47,204 @@
    "value": "{many:0}"
   },
   {
-   "name": "Brain, sound, battery",
-   "value": "${brain:2}",
+   "name": "Processor and memory",
+   "value": "${g7:2}",
    "parts": [
-    "main_board",
-    "battery",
-    "battery_tray",
-    "battery_lid",
-    "battery_film"
+    "heat_pad"
    ],
-   "note": "The processor, memory and storage are 23 dollars of it and the battery 15. Memory has about doubled in price since late 2025.",
-   "bar": "brain / brain",
+   "note": "The most of it, at 1,000: Memory, 1 GB LPDDR4, $27.17; Storage, 8 GB eMMC, $14.04; Processor, $9.09. Working memory is expected to stay scarce all through 2027, and storage to fall by a fifth to a quarter by its end; so the memory is the price to watch.",
+   "bar": "g7 / g7",
    "color": "red"
   },
   {
-   "name": "Keys and the eight",
-   "value": "${keys:2}",
+   "name": "Boards, cables",
+   "value": "${g11:2}",
    "parts": [
+    "back_board",
+    "cable_front",
+    "cable_lights",
+    "cable_main",
+    "cable_screen",
+    "front_board",
+    "light_board",
+    "main_board"
+   ],
+   "note": "The most of it, at 1,000: Main board, $7.50; Soldering the main board and its sockets, $6.60; Soldering the other three boards, about 1,950 joints, $3.90.",
+   "bar": "g11 / g7",
+   "color": "blue"
+  },
+  {
+   "name": "Keys and the eight",
+   "value": "${g1:2}",
+   "parts": [
+    "a_keys",
+    "b_keys",
+    "back_plate",
+    "back_sharp_switches",
+    "back_sharps",
+    "back_switches",
     "c_keys",
     "d_keys",
     "e_keys",
     "f_keys",
-    "g_keys",
-    "a_keys",
-    "b_keys",
-    "g_end_keys",
-    "front_sharps",
-    "back_sharps",
-    "tabs",
-    "lines",
-    "front_switches",
-    "front_sharp_switches",
-    "tab_switches",
-    "back_switches",
-    "back_sharp_switches",
-    "rails",
-    "wires",
+    "front_mat",
     "front_plate",
-    "back_plate"
+    "front_sharp_switches",
+    "front_sharps",
+    "front_switches",
+    "g_end_keys",
+    "g_keys",
+    "gaskets",
+    "lines",
+    "rails",
+    "stems",
+    "tab_switches",
+    "tabs",
+    "wires",
+    "word_dim",
+    "word_dom7",
+    "word_maj",
+    "word_maj7",
+    "word_minor",
+    "word_nine",
+    "word_six",
+    "word_sus"
    ],
-   "note": "40 magnetic switches are half of it. The hard part of the instrument becomes a bought one, made by the million.",
-   "bar": "keys / brain",
+   "note": "The most of it, at 1,000: Low-profile magnetic key switch × 40, $14.00; White key, eight shapes from one mould × 19, $2.28; Key plate, front and back × 2, $2.20.",
+   "bar": "g1 / g7",
    "color": "green"
   },
   {
-   "name": "Body",
-   "value": "${shell_:2}",
+   "name": "Power",
+   "value": "${g8:2}",
    "parts": [
-    "body",
-    "cheek_right",
-    "cheek_left",
-    "hood_face"
+    "battery",
+    "battery_film",
+    "battery_lid",
+    "battery_strip",
+    "battery_tray",
+    "lead_clip"
    ],
-   "note": "One extrusion. Its hood needs no machining, since the face is one flat sheet that slides in.",
-   "bar": "shell_ / brain",
-   "color": "blue"
-  },
-  {
-   "name": "Three other boards",
-   "value": "${boards:2}",
-   "parts": [
-    "front_board",
-    "back_board",
-    "light_board"
-   ],
-   "note": "Two under the keys and one under the lights.",
-   "bar": "boards / brain"
-  },
-  {
-   "name": "Sockets",
-   "value": "${socks:2}",
-   "parts": [
-    "mic_socket",
-    "large_sockets",
-    "small_sockets",
-    "usb_socket"
-   ],
-   "note": "Metal noses with nuts, so a yanked cable pulls on the body and not on the board.",
-   "bar": "socks / brain",
+   "note": "The most of it, at 1,000: Battery pack, with its shipping reports, $15.00; Power chip, $1.57; Battery's steel tin, $1.15.",
+   "bar": "g8 / g7",
    "color": "purple"
   },
   {
-   "name": "Knobs",
-   "value": "${knobs_:2}",
+   "name": "Body",
+   "value": "${g12:2}",
    "parts": [
-    "knobs",
-    "knob_bearings"
+    "back_words",
+    "board_screws",
+    "body",
+    "cheek_left",
+    "cheek_right",
+    "end_screws",
+    "feet",
+    "hood_face",
+    "hood_strips",
+    "lip_words",
+    "socket_screws",
+    "sunburst"
    ],
-   "note": "Brass, turned in one piece. This is where the hand decides if it feels dear, so the money stays here.",
-   "bar": "knobs_ / brain",
+   "note": "The most of it, at 1,000: Body, $8.50; Hood face, $3.00; End, left and right × 2, $1.50.",
+   "bar": "g12 / g7",
+   "color": "orange"
+  },
+  {
+   "name": "Reading the hands",
+   "value": "${g2:2}",
+   "parts": [
+    "back_board"
+   ],
+   "note": "The most of it, at 1,000: Magnetic sensor × 58, $9.61; Second processor, $1.34; Sixteen-way switch × 5, $1.26.",
+   "bar": "g2 / g7"
+  },
+  {
+   "name": "Sockets",
+   "value": "${g10:2}",
+   "parts": [
+    "large_sockets",
+    "mic_socket",
+    "power_key",
+    "power_switch",
+    "small_sockets",
+    "socket_nuts",
+    "usb_socket",
+    "volts_switch"
+   ],
+   "note": "The most of it, at 1,000: 6.35 mm socket, metal nose and nut × 4, $7.02; Microphone socket, XLR and 6.35 mm in one, held by a spring, $1.91; 3.5 mm socket, lying flat × 3, $0.62.",
+   "bar": "g10 / g7"
+  },
+  {
+   "name": "Knobs",
+   "value": "${g4:2}",
+   "parts": [
+    "knob_bearings",
+    "knob_domes",
+    "knob_magnets",
+    "knob_washers",
+    "knobs"
+   ],
+   "note": "The most of it, at 1,000: Knob, cap and shaft in one piece × 8, $7.60; Knob's bearing, whose rim is the thin ring of light × 8, $0.80; Ring magnet, 7 × 4 × 2 mm × 8, $0.64.",
+   "bar": "g4 / g7",
    "color": "yellow"
   },
   {
-   "name": "Lights",
-   "value": "${lights:2}",
+   "name": "Screen",
+   "value": "${g6:2}",
    "parts": [
-    "ring_drums_gone",
-    "ring_drums_left",
-    "ring_bass_gone",
-    "ring_bass_left",
-    "halo_chords",
-    "ring_lead_gone",
-    "ring_lead_left",
-    "ring_mic",
-    "halo_mic",
-    "ring_line_gone",
-    "ring_line_left",
-    "beat_lights",
-    "light_mask"
+    "screen"
    ],
-   "note": "Plain lights on three driver chips, in place of lights with a chip in each.",
-   "bar": "lights / brain"
+   "note": "The most of it, at 1,000: Screen panel, $8.61; Coat against reflections, on the face over it, $0.50.",
+   "bar": "g6 / g7"
   },
   {
-   "name": "Screen",
-   "value": "${screen_:2}",
+   "name": "Lights",
+   "value": "${g3:2}",
    "parts": [
-    "screen",
-    "picture"
+    "light_mask"
    ],
-   "note": "A stock panel. The smoked face is its glass.",
-   "bar": "screen_ / brain"
+   "note": "The most of it, at 1,000: Light driver × 6, $3.97; Colour light, brighter × 32, $1.13; Colour light, 1 × 1 mm × 192, $0.77.",
+   "bar": "g3 / g7"
+  },
+  {
+   "name": "Sound",
+   "value": "${g9:2}",
+   "parts": [
+    "speaker_holders",
+    "speaker_seals",
+    "speakers"
+   ],
+   "note": "The most of it, at 1,000: Speaker, 28 mm across, 5.2 mm thick, 8 ohm, 1.5 W × 2, $1.32; Main sound converter, two in and four out, $1.10; Quiet op-amp, $0.65.",
+   "bar": "g9 / g7"
   },
   {
    "name": "Wheel",
-   "value": "${wheel_:2}",
+   "value": "${g5:2}",
    "parts": [
-    "wheel",
+    "bearing",
+    "clip",
+    "deck",
+    "deck_art",
     "hub",
-    "deck"
+    "tapper",
+    "wave_spring",
+    "wheel",
+    "wheel_art",
+    "wheel_magnet"
    ],
-   "note": "A plain bearing and a tapper in place of a motor.",
-   "bar": "wheel_ / brain"
-  },
-  {
-   "name": "Speakers",
-   "value": "${speak:2}",
-   "parts": [
-    "speakers",
-    "speaker_holders"
-   ],
-   "note": "Two small speakers, their holders and an amplifier.",
-   "bar": "speak / brain"
+   "note": "The most of it, at 1,000: Clear wheel, gold lines printed under it, $0.90; Tapper, 8 mm, the kind in phones, $0.65; Hub, $0.35.",
+   "bar": "g5 / g7"
   },
   {
    "name": "Building, box, freight",
-   "value": "${make:2}",
-   "note": "About 70 minutes of hands at 1,000. Three trays, two ends and eight screws may need less."
+   "value": "${making + sea:2}",
+   "note": "Putting the key trays together; Final assembly and test; Printed box, insert, cable, card; Sea freight to the United States."
   },
   {
    "name": "United States duty",
    "value": "${duty:2}",
-   "note": "25.4% of the factory price for a musical keyboard made in China, as read in December 2026. It changes often. Into Europe it was about 10%."
+   "note": "25.4% of what it costs to build. It changes often."
   },
   {
    "name": "Each one, landed",
@@ -204,14 +252,14 @@
    "note": "Parts, 3% lost in building, work, box, freight and duty."
   },
   {
-   "name": "Paid once, each",
-   "value": "${once_low:0} to ${once_high:0}",
-   "note": "Moulds, one die, test jigs, the board's layout and the safety tests: about 87,800 to 199,000 dollars in all, shared over the run."
+   "name": "Price",
+   "value": "${price:0}",
+   "note": "Proposed, sold direct, on its own page. The makers' rule of thumb, 2.5 times the landed cost, gives ${landed * 2.5:0}."
   },
   {
-   "name": "Usual direct price",
-   "value": "${price:0}",
-   "note": "2.5 times the landed cost, a maker's rule of thumb and not a finding. The Orchid sells for 649 dollars."
+   "name": "Kept from each",
+   "value": "${least:0} to ${most:0}",
+   "note": "After what is paid once: 87,800 to 199,000 dollars for tools, tests and the board's layout, shared over the run. Not in it: the firmware and the work on Sonido, the free plugin, marketing, returns, payment and campaign fees, tax."
   }
  ],
  "charts": [

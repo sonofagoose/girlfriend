@@ -4,6 +4,7 @@ import math
 import re
 
 import instrument as I
+import measured
 
 SOURCE = I.ROOT / "model" / "source"
 NUM = r"-?\d+(?:\.\d+)?"
@@ -39,6 +40,11 @@ def first(part, pattern, what):
     if not m:
         raise LookupError(f"model/source/{part}.part.txt: cannot find {what}")
     return [float(x) for x in m.groups()]
+
+
+def numbers(sentence, unit):
+    """The numbers in a sentence that carry a unit."""
+    return [float(x) for x in re.findall(rf"({NUM}) {unit}\b", sentence)]
 
 
 def words(part):
@@ -188,6 +194,25 @@ def same(a, b):
     return a == b
 
 
+# The words that name a material. A part's line in the parts list must hold each one that its shape in the model holds.
+STUFF = ["ABS", "polycarbonate", "acetal", "oil-filled", "silicone", r"\d\d Shore A", "301", "304", "stainless", "spring steel", "steel", "C69300", "brass", "acrylic", "clear", "smoked", "tint", "cast", "extruded", "fluorescent orange",
+         "FR4", "polyimide", "foam", "ferrite", "neodymium", "6063-T5", "aluminium", "polyester", "copper", "milky", "charcoal"]
+
+
+def materials(s):
+    """Every part whose line in the parts list and whose shape in the model are made of two different things."""
+    out, used = [], uses()
+    for p in s["parts"]:
+        for n in (n for n in p.get("model", []) if p.get("made_of") and n in used):
+            stuff = re.search(r'^\s*material "([^"]+)"', text(f"{used[n][0]}.part"), re.M)[1]
+            if "ink" in stuff.lower() or "laser mark" in stuff.lower():
+                continue
+            lost = [m[0] for w in STUFF if (m := re.search(rf"(?<!\w){w}(?!\w)", stuff, re.I)) and m[0].lower() not in p["made_of"].lower()]
+            if lost:
+                out.append(f"{p['id']} {p['part']}: the 3D model's {n} is {stuff}, the parts list says {p['made_of']}")
+    return out
+
+
 def disagreements(s):
     """Every place where the spec and the 3D model say two different things, and every part one has and the other has not."""
     out = [f"{what}: the spec says {a}, the 3D model {b}" for what, a, b in places(s) if not same(a, b)]
@@ -207,7 +232,7 @@ def disagreements(s):
         if copies and p["number"] not in sums:
             out.append(f"{p['id']} {p['part']}: {p['number']} in the parts list, {copies} in the 3D model")
     out += [f"the 3D model's {n} is in no line of the parts list" for n, (f, _) in used.items() if n not in named and not only_light_or_print(f)]
-    return out
+    return out + materials(s) + measured.problems(s)
 
 
 if __name__ == "__main__":

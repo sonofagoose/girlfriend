@@ -24,4 +24,4 @@ python3 tools/check.py     # the check alone; it also runs on every push
 python3 tools/prove.py     # breaks a copy in every way we know, and fails if the check misses one; also on every push
 ```
 
-After changing the spec, raise `revision` and `updated`, run `tools/build.sh`, and commit the spec with everything rendered from it. After changing the 3D model, copy its source into `model/source/` and render its pictures again, as `model/README.md` says.
+After changing the spec, raise `revision` and `updated`, run `tools/build.sh`, and commit the spec with everything rendered from it. The check compares numbers, names, statuses and pictures; it cannot judge meaning. So read what you changed against every sentence near it that says only, never, every or nothing: that is where contradictions have hidden. After changing the 3D model, copy its source into `model/source/` and render its pictures again, as `model/README.md` says.

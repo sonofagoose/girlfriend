@@ -24,6 +24,6 @@ A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on w
 2. Run `tools/build.sh`. It renders every page and picture from the spec, then runs the check.
 3. Commit it all together.
 
-`tools/check.py` runs on every push. It fails if a page or picture was not made from the spec as it stands, if one part of the spec contradicts another or the 3D model, if a part has no price, or if a design that was turned down turns up anywhere outside the short list of refusals. A picture that no tool here made fails it too. `tools/prove.py` then breaks a copy of all this in more than eighty ways, and fails if the check lets one through.
+`tools/check.py` runs on every push. It fails if a page or picture was not made from the spec as it stands, if a number, a name or a status in one place contradicts another or the 3D model, if a part has no price, or if a design that was turned down turns up anywhere outside the short list of refusals. A picture that no tool here made fails it too. It cannot judge what a sentence means, so a change in words still has to be read against the rest. `tools/prove.py` then breaks a copy of all this in more than eighty ways, and fails if the check lets one through.
 
 The check and its proof need Python 3.13 and nothing more. The drawings also need the Python package shapely, and Node with Playwright and its Chromium.

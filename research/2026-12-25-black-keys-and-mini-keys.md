@@ -2,6 +2,8 @@
 
 > **Evidence, not the design.** What was read on the day it was written. Where it speaks of this instrument, it means a design that has changed since. The design is only in `spec/instrument.toml`.
 
+**The owner said yes to 5 mm the same day (R-44, D-104).** Below, "ours" is the key as it was that morning, 6.5 mm high.
+
 The owner asked (R-43) how the height of our black keys compares with their travel, next to a piano and next to mini keys; what players would prefer; and whether to use standard mini keys or something of our own. Read by Claude itself. Pages only, no videos.
 
 Marks: **[page]** read on the fetched page; **[search]** seen only in a search result. Arithmetic is marked "(Claude's sums)", unpriced guesses "(Claude's estimate)".
@@ -13,7 +15,7 @@ Marks: **[page]** read on the fetched page; **[search]** seen only in a search r
 3. **Too low is a fault as well.** A "buried" black key is uncomfortable, and the nearly flat ones of the Xkey are easy to miss.
 4. **No measured height was found for the black keys of any mini keyboard.** Makers do not print it. Their travel is 7 to 9 mm.
 5. **A standard mini key is the cheapest key there is, and it needs its length.** It turns on a thin plastic hinge, so it is 80 to 88 mm long. Two rows of them would be 60 to 76 mm deeper than ours (Claude's sums).
-6. **What it suggests:** black keys 5 mm high, and under the keys what is there now. The first is a question for the owner (Q-27).
+6. **What it suggests:** black keys 5 mm high, and under the keys what is there now.
 
 ## How high they stand, and what is left
 
@@ -93,13 +95,13 @@ For the 32 keys alone. The eight, the knobs and the boards cost the same each wa
 
 ## What it suggests for the black keys
 
-A proposal, not the design. It waits for the owner's yes.
+Written as a proposal; the owner said yes to it.
 
 - **What:** the black keys of both rows stand 5 mm above the whites. Nothing else changes: not their width, their length, the travel, or the step between the rows.
-- **How it plays:** 1.5 mm is left when one is pressed, inside the 1 to 2 of an accordion and near a piano's. A slide from white to black is a smaller climb. And the front row gets out of the back row's way: its black keys now stand 2 mm above a back-row key that is pressed down, and at 5 mm only half a millimetre (Claude's sums).
+- **How it plays:** 1.5 mm is left when one is pressed, inside the 1 to 2 of an accordion and near a piano's. A slide from white to black is a smaller climb. And the front row gets out of the back row's way: at 6.5 its black keys stand 2 mm above a back-row key that is pressed down, and at 5 only half a millimetre (Claude's sums).
 - **What it costs:** nothing. No mould is cut yet.
 - **How it looks:** lower and longer, less like blocks.
-- **Weighed:** 4.3 mm, the piano's ratio: nearly buried. 5.5 mm: a piano's 2 mm left, and the one to try if a hard press on 5 touches the white keys beside it. 6.5 mm, as now: easy to find, and more of a climb than anything read here asks for.
+- **Weighed:** 4.3 mm, the piano's ratio: nearly buried. 5.5 mm: a piano's 2 mm left, and the one to try if a hard press on 5 touches the white keys beside it. 6.5 mm, as they were: easy to find, and more of a climb than anything read here asks for.
 - **What proves it:** caps of 4.5, 5 and 5.5 mm on the full-size face (T-5), before any mould is cut.
 
 **A first feel, before any sample.** Gateron's low-profile Magnetic Jade switch, 30 gf rising to 50, is sold for NuPhy's Air60 HE and Air75 HE. [page, [NuPhy](https://pay.nuphy.com/products/gateron-low-profile-magnetic-jade-switches)] The Air60 HE is 119.95 dollars. [search] It has 61 keys. On the usual 61-key layout the right Shift is about 51 mm long (Claude's sums), on one switch and a wire; ours is 49. Pressing that key at both ends is close to pressing ours.

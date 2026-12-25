@@ -10,7 +10,7 @@
 # "(Claude's sums)" marks arithmetic, "(Claude's estimate)" an unpriced or unmeasured guess. Sizes in millimetres, weights in grams.
 
 schema = 3
-revision = 27
+revision = 28
 updated = "2026-12-25"
 name = ""                         # the owner has not named it yet (Q-13)
 summary = "A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person builds a looping band live, plays over it, and can walk away to play guitar while it runs. It runs Sonido, the owner's own audio engine in Rust, and shows the harmony as it is played."
@@ -35,7 +35,7 @@ width = 262                       # over the two ends
 depth = 156.5
 height = 47.8                     # from the table to the top of the ends, feet included
 sockets_stand_out = 3.7           # behind the metal: the nuts of the large sockets
-weight = 1266                     # g, from the 3D model
+weight = 1264                     # g, from the 3D model
 metal_width = 252
 metal_depth = 154
 end_thickness = 5
@@ -119,12 +119,12 @@ up_the_slope = 43.4
 # ======================================================================================
 
 [keys]
-decisions = ["D-001", "D-005", "D-006", "D-007", "D-008", "D-009", "D-086", "D-088"]
+decisions = ["D-001", "D-005", "D-006", "D-104", "D-007", "D-008", "D-009", "D-086", "D-088"]
 row_pitch = 50                    # the owner's 50 mm key (D-006): a 49 mm cap and a 1 mm gap
 white_pitch = 21
 white_front_width = 20.3
 sharp = [8.5, 24.5]
-sharp_above_naturals = 6.5
+sharp_above_naturals = 5
 front_naturals_top = 16.9         # above the metal's underside, keys up; the other three heights follow from it
 step_between_rows = 8
 travel = 3.5
@@ -2511,7 +2511,14 @@ id = "R-43"
 date = "2026-12-25"
 quote = "I notice in the model (might just be me) The \"black keys\" (sharps/flats) seem like they're taller than the whole vertical travel of the \"white keys\"... How does the ratio compare to what's typically used in piano keys / mini keys and what players would prefer? Also the mechanism under the keys... Should we just stick with standard mini keys? Our own design? I'm looking for the simplicity that still feels great to play and is durable and cheap to manufacturer/assemble... Web search"
 text = "The sharps look too tall for their travel. What is under the keys is to be simple, feel great, last, and be cheap to make and to put together."
-note = "The reading is research/2026-12-25-black-keys-and-mini-keys.md. The sharps are Q-27."
+note = "The reading is research/2026-12-25-black-keys-and-mini-keys.md. The sharps are D-104."
+
+[[requirements]]
+id = "R-44"
+date = "2026-12-25"
+quote = "Yes and audit all the places we can save space/material without losing good-feeling and functional controls/display"
+text = "The sharps come down to 5 mm. Then an audit of every place that can lose size or material, with the feel, the controls and the screen kept."
+asked = "Do you want the black keys lowered to 5 mm throughout the design?"
 
 # ======================================================================================
 # The decisions that stand. What each one says is in the section it names; here is who decided it, why, and what else was weighed.
@@ -2687,11 +2694,22 @@ asked = "Does that sit right with you: sections made by copying and muting, and 
 sources = ["S-68", "S-69", "S-70", "S-71", "S-72"]
 
 [[decisions]]
+id = "D-104"
+date = "2026-12-25"
+status = "owner"
+title = "Sharps 5 mm above the naturals"
+quote = "Yes"
+asked = "Do you want the black keys lowered to 5 mm throughout the design?"
+why = "Pressed, one still stands 1.5 mm, where a piano leaves about 2 (S-80), and a slide over it is a small climb."
+considered = ["4.3 mm, a piano's height against its travel: pressed, it is all but level with the naturals, and easily missed.", "5.5 mm: what a piano leaves. The one to try next if a hard press at 5 touches the naturals beside it."]
+sources = ["S-80"]
+
+[[decisions]]
 id = "D-007"
 date = "2026-12-25"
 status = "decided"
-title = "Sharps 8.5 mm wide, 6.5 mm above the naturals"
-why = "Narrow and low, so a finger fits between two and a slide over them is easy."
+title = "Sharps 8.5 mm wide"
+why = "Narrow, so a finger fits between two."
 considered = ["A piano's 9.5 mm: at 21 mm a key the gaps get too tight."]
 sources = ["S-15", "S-34"]
 
@@ -2709,7 +2727,7 @@ id = "D-009"
 date = "2026-12-25"
 status = "decided"
 title = "The back row stands 8 mm higher"
-why = "The least that clears the front row's sharps, so one hand spans both rows."
+why = "It clears the front row's sharps by 3 mm, so one hand spans both rows, and the flat battery lies in the step."
 considered = ["Organ manuals, 60 mm apart: two hands' work."]
 
 [[decisions]]
@@ -3181,6 +3199,14 @@ why = "weighed under D-089"
 instead = "D-089"
 never = ["21700"]
 
+[[turned_down]]
+what = "Sharps 6.5 mm above the naturals"
+by = "the owner"
+date = "2026-12-25"
+why = "R-43: taller than the whole travel; 3 mm still stood when one was pressed"
+instead = "D-104"
+never = ["6.5 mm above"]
+
 # ======================================================================================
 # What only the owner can answer, and is not answered yet
 # ======================================================================================
@@ -3194,11 +3220,6 @@ decides = "the name on the back, the plugin and the campaign"
 id = "Q-26"
 question = "When you jam with other people, who is there and what are they playing?"
 decides = "whether another player needs a way in: a second pedal, a key colour of their own, or only the clock"
-
-[[questions]]
-id = "Q-27"
-question = "Should the sharps of both rows come down to 5 mm above the naturals?"
-decides = "how much of a pressed sharp is left standing: 1.5 mm at that height, where a piano leaves about 2 (S-80)"
 
 # ======================================================================================
 # Sources: only what the text above cites

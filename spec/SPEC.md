@@ -1,6 +1,6 @@
 # The instrument: specification
 
-Revision 27, 2026-12-25. It has no name yet (Q-13). Rendered from `spec/instrument.toml`; do not edit this page. One file holds the design, its parts and its prices. Every page and picture is made from it, and a check fails when anything disagrees with it.
+Revision 28, 2026-12-25. It has no name yet (Q-13). Rendered from `spec/instrument.toml`; do not edit this page. One file holds the design, its parts and its prices. Every page and picture is made from it, and a check fails when anything disagrees with it.
 
 A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person builds a looping band live, plays over it, and can walk away to play guitar while it runs. It runs Sonido, the owner's own audio engine in Rust, and shows the harmony as it is played.
 
@@ -10,7 +10,7 @@ A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on w
 
 | Mark | What it means | How many |
 |---|---|---|
-| The owner's | decided by the owner, in their own words | 22 |
+| The owner's | decided by the owner, in their own words | 23 |
 | Decided | decided by Claude on the owner's order (R-42); the owner can overturn it | 19 |
 | Proposed | Claude's proposal for how it plays or looks; waits for the owner's yes | 21 |
 
@@ -21,7 +21,7 @@ A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on w
 |  |  |
 |---|---|
 | Size | 262 × 156.5 × 47.8 mm, 71% of the Orchid's footprint |
-| Weight | 1,266 g; the Orchid is 1,800 g |
+| Weight | 1,264 g; the Orchid is 1,800 g |
 | Keys | 32 full-travel keys in two rows, C3 to B3 and C4 to G5, 50 mm long, with speed, release and pressure |
 | Controls | 8 knobs, one wheel, 8 chord keys. No other button, fader or touch |
 | Tracks | 8, each holding anything, with 8 clips; 8 sections; any metre |
@@ -68,7 +68,7 @@ How it plays and looks, where the owner has not decided yet. The drawings and th
 
 |  | Price | Size, mm | Weight, g | Battery | Tracks | Played on | 48 V microphone | Guitar | Sections | Metre | Source |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| **This** | $799 | 262 × 156.5 × 47.8 | 1,266 | about 5.6 hours | 8 | 32 keys, 8 chord keys | one | yes | 8, copied live | any, shown in light |  |
+| **This** | $799 | 262 × 156.5 × 47.8 | 1,264 | about 5.6 hours | 8 | 32 keys, 8 chord keys | one | yes | 8, copied live | any, shown in light |  |
 | Orchid | $649 | 305 × 190 × 50 | 1,800 | yes | one loop | 12 keys | no | no | one | in a submenu | S-02, S-50, S-66 |
 | Move | $549 | 313.5 × 146.3 × 34 | 970 | up to 4 hours | 4 | 32 pads | no | through another box | clips in a grid | a number in a menu | S-49, S-63, S-66 |
 | Push 3, standalone | $1,799 | 380 × 318 × 45 | 3,950 | 2 to 2.5 hours | many | 64 pads | none stated | yes | Live's scenes | a number under a held button | S-62 |
@@ -87,7 +87,7 @@ How it plays and looks, where the owner has not decided yet. The drawings and th
 | Depth | 156.5 mm |
 | Height, table to the top of the ends | 47.8 mm |
 | Sockets stand out behind | 3.7 mm |
-| Weight | 1,266 g |
+| Weight | 1,264 g |
 | Metal, width | 252 mm |
 | Metal, depth | 154 mm |
 | Each end | 5 mm thick |
@@ -148,14 +148,14 @@ Marked on the front lip: KEY under Maj and Min, TEMPO under Sus and Dim.
 |  | mm |
 |---|---|
 | Front naturals | 16.9 |
-| Front sharps | 23.4 |
+| Front sharps | 21.9 |
 | Back naturals | 24.9 |
-| Back sharps | 31.4 |
+| Back sharps | 29.9 |
 | Hood's front edge | 29.2 |
 
 ## The keys
 
-*The owner's: D-001, D-005, D-006. Decided: D-007, D-008, D-009, D-086, D-088*
+*The owner's: D-001, D-005, D-006, D-104. Decided: D-007, D-008, D-009, D-086, D-088*
 
 |  |  |
 |---|---|
@@ -163,7 +163,7 @@ Marked on the front lip: KEY under Maj and Min, TEMPO under Sus and Dim.
 | White keys, centre to centre | 21 mm |
 | White key's top, without the gaps | 20.3 × 49 mm |
 | Sharp | 8.5 × 24.5 mm |
-| Sharps stand above the white keys by | 6.5 mm |
+| Sharps stand above the white keys by | 5 mm |
 | The back row stands higher by | 8 mm |
 | Top of a white key in front, above the metal's underside | 16.9 mm |
 | Travel | 3.5 mm |
@@ -1019,14 +1019,15 @@ What each one says is under the heading it names. Here is who decided it, why, a
 | D-093 | Session View, folded onto eight knobs and eight keys | "Yeah go with both" | Clips. Sections. Keeping what was played |
 | D-094 | A strip of 80 even lights along the hood's crest that forms any metre | "Yeah go with both" | The strip |
 | D-095 | A section is a copy with parts taken away, and a track plays on unless it is changed | "Yeah that sits right, go with it" | Sections |
+| D-104 | Sharps 5 mm above the naturals | "Yes" | The keys |
 
 ### Decided by Claude, on the owner's order
 
 |  | What | Why | Also weighed | Where |
 |---|---|---|---|---|
-| D-007 | Sharps 8.5 mm wide, 6.5 mm above the naturals | Narrow and low, so a finger fits between two and a slide over them is easy. | A piano's 9.5 mm: at 21 mm a key the gaps get too tight. | The keys |
+| D-007 | Sharps 8.5 mm wide | Narrow, so a finger fits between two. | A piano's 9.5 mm: at 21 mm a key the gaps get too tight. | The keys |
 | D-008 | White keys 21 mm apart | Between the two reduced sizes adult pianists already play. It is what lets two rows and the wheel fit in 262 mm. | 23.5 mm, a piano's: 290 mm wide, near the Orchid. 18 mm: cramps a big hand. | The keys |
-| D-009 | The back row stands 8 mm higher | The least that clears the front row's sharps, so one hand spans both rows. | Organ manuals, 60 mm apart: two hands' work. | The keys |
+| D-009 | The back row stands 8 mm higher | It clears the front row's sharps by 3 mm, so one hand spans both rows, and the flat battery lies in the step. | Organ manuals, 60 mm apart: two hands' work. | The keys |
 | D-052 | A wheel with ticks and no motor | A motor and its drive would cost about 10 dollars (Claude's estimate) and bring a hard problem of their own, to do what a tapper and its driver do for 1.42 dollars. | A small motor inside the wheel. A clicking encoder: it could never be smooth for morphing. | The wheel |
 | D-053 | What is on the back | A singer, a guitar, a room's speakers, headphones and another machine's clock, each with a full-size socket where a stage needs one. | 3.5 mm outputs, as the Orchid has: they fail on stage. Two microphone sockets: no room, and one person sings. A microphone socket with a latch: it stands taller than its hole, and every socket goes through the wall in one push. | Sound in and out. The back, from the left as seen from the front |
 | D-055 | Plain parts where the player never meets them | Lights with no chip in them, magnets in place of worn contacts, two transistors in place of a preamp chip. Each is as good to the hand and ear, and cheaper. | Lights with a chip in each: dearer, and they draw power while dark. | Reading the hands. Lights. Sound in and out |
@@ -1065,6 +1066,7 @@ What each one says is under the heading it names. Here is who decided it, why, a
 | Spinning weights, latches or magnet drag under the keys | Claude, with the engineering | 2026-12-25 | one switch gives the feel; nothing else is needed until T-3 says so | D-086 |
 | A motor in the wheel | Claude, with the engineering | 2026-12-25 | weighed under D-052 | a tapper |
 | Two round cells in the hood | Claude, with the engineering | 2026-12-25 | weighed under D-089 | D-089 |
+| Sharps 6.5 mm above the naturals | the owner | 2026-12-25 | R-43: taller than the whole travel; 3 mm still stood when one was pressed | D-104 |
 
 ## Open questions
 
@@ -1072,7 +1074,6 @@ What each one says is under the heading it names. Here is who decided it, why, a
 |---|---|---|
 | Q-13 | What is it called? | the name on the back, the plugin and the campaign |
 | Q-26 | When you jam with other people, who is there and what are they playing? | whether another player needs a way in: a second pedal, a key colour of their own, or only the clock |
-| Q-27 | Should the sharps of both rows come down to 5 mm above the naturals? | how much of a pressed sharp is left standing: 1.5 mm at that height, where a piano leaves about 2 (S-80) |
 
 ## The owner's requirements
 
@@ -1122,7 +1123,8 @@ In their own words, exactly as dictated. Newer words win over older ones.
 | R-40 | 2026-12-25 | "Yeah that sits right, go with it" | Sections are made by copying and muting, and a track plays on unless it is changed. |
 | R-41 | 2026-12-25 | "Yeah go with both" | The session layout on the knobs and the eight, and the strip of 80 lights, are the owner's. |
 | R-42 | 2026-12-25 | "Bro if I ever see this (wrong placement of controls) ever again I'm going to be so disappointed. Consolidate the source of truth for the design/s of this product throughout the repo and make sure this never happens again... Make sure that you've properly specced everything in a professional manner and that the parts and chips and processors are decided upon and that the whole thing is priced and all that. Let's ensure we've no contradictions or redundancies anywhere" | The refused face is never shown again. One source of truth for the design, with checks that keep it so. A professional spec in which every part, chip and processor is decided and the whole is priced, with no contradictions and no repeats. Claude reads it as a yes to the face (D-080), which the owner had just been asked about, and as an order to decide the parts and the engineering. Both readings are told to the owner, who can overturn them. |
-| R-43 | 2026-12-25 | "I notice in the model (might just be me) The "black keys" (sharps/flats) seem like they're taller than the whole vertical travel of the "white keys"... How does the ratio compare to what's typically used in piano keys / mini keys and what players would prefer? Also the mechanism under the keys... Should we just stick with standard mini keys? Our own design? I'm looking for the simplicity that still feels great to play and is durable and cheap to manufacturer/assemble... Web search" | The sharps look too tall for their travel. What is under the keys is to be simple, feel great, last, and be cheap to make and to put together. The reading is research/2026-12-25-black-keys-and-mini-keys.md. The sharps are Q-27. |
+| R-43 | 2026-12-25 | "I notice in the model (might just be me) The "black keys" (sharps/flats) seem like they're taller than the whole vertical travel of the "white keys"... How does the ratio compare to what's typically used in piano keys / mini keys and what players would prefer? Also the mechanism under the keys... Should we just stick with standard mini keys? Our own design? I'm looking for the simplicity that still feels great to play and is durable and cheap to manufacturer/assemble... Web search" | The sharps look too tall for their travel. What is under the keys is to be simple, feel great, last, and be cheap to make and to put together. The reading is research/2026-12-25-black-keys-and-mini-keys.md. The sharps are D-104. |
+| R-44 | 2026-12-25 | "Yes and audit all the places we can save space/material without losing good-feeling and functional controls/display" | The sharps come down to 5 mm. Then an audit of every place that can lose size or material, with the feel, the controls and the screen kept. |
 
 ## Sources
 

@@ -95,7 +95,7 @@
     "front_sharps",
     "back_sharps"
    ],
-   "note": "12 in front, C3 to B3, and 20 behind, C4 to G5, 8 mm higher. Each row is 50 mm deep, its white keys 21 mm apart, its sharps 8.5 mm wide and 6.5 mm above them."
+   "note": "12 in front, C3 to B3, and 20 behind, C4 to G5, 8 mm higher. Each row is 50 mm deep, its white keys 21 mm apart, its sharps 8.5 mm wide and 5 mm above them."
   },
   {
    "name": "Key feel",

@@ -8,7 +8,7 @@ part "Black key" {
 
   param width: length = 8.5 in 8..10 "Width"
   param length: length = 24.5 in 20..30 "Length"
-  param above: length = 6.5 in 4..9 "Height above the naturals"
+  param above: length = 5 in 4..6 "Height above the naturals"
 
   let top = 8.1 + above
 

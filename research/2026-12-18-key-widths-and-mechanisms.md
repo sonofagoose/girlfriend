@@ -1,6 +1,8 @@
 # Key widths and mechanisms
 
-*Research agent, 2026-12-18. Read standards, anthropometric data, patents, prices and reviews; quotes checked against direct copies where marked. Fed: D-007, D-008, D-010, D-044, HP-6 and sources S-32 to S-41. Kept as the report was handed back; only local file paths were removed. Check a figure at its source before relying on it; the spec's `[[sources]]` are the citations of record.*
+> **Evidence, not the design.** What was read on the day it was written. Where it speaks of this instrument, it means a design that has changed since. The design is only in `spec/instrument.toml`.
+
+*Research agent, 2026-12-18. Read standards, anthropometric data, patents, prices and reviews; quotes checked against direct copies where marked. Kept as the report was handed back; only local file paths were removed. Check a figure at its source before relying on it.*
 
 ---
 

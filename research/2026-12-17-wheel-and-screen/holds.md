@@ -1,6 +1,8 @@
 # Named holds and modifiers on other instruments
 
-*Research agent, 2026-12-17, one of five run together. Each finding gives the claim, the evidence as read, its source and how sure the agent was. Fed: D-034. Kept as the report was handed back; only local file paths were removed. Check a figure at its source before relying on it; the spec's `[[sources]]` are the citations of record.*
+> **Evidence, not the design.** What was read on the day it was written. Where it speaks of this instrument, it means a design that has changed since. The design is only in `spec/instrument.toml`.
+
+*Research agent, 2026-12-17, one of five run together. Each finding gives the claim, the evidence as read, its source and how sure the agent was. Kept as the report was handed back; only local file paths were removed. Check a figure at its source before relying on it.*
 
 ---
 

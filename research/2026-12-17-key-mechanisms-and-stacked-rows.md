@@ -1,12 +1,14 @@
 # Key mechanisms and stacked rows
 
-*Research agent, 2026-12-17. Read pages and patents on key actions and stacked manuals. Fed: D-001, D-004 and D-009. Kept as the report was handed back; only local file paths were removed. Check a figure at its source before relying on it; the spec's `[[sources]]` are the citations of record.*
+> **Evidence, not the design.** What was read on the day it was written. Where it speaks of this instrument, it means a design that has changed since. The design is only in `spec/instrument.toml`.
+
+*Research agent, 2026-12-17. Read pages and patents on key actions and stacked manuals. Kept as the report was handed back; only local file paths were removed. Check a figure at its source before relying on it.*
 
 ---
 
 # Key mechanisms and stacked key rows: research pass 2 (facts only)
 
-**Scope.** 54 searches/fetches (over the ~40 budget; 14 fetches failed with 403/404/DNS, listed at the end). Tags: **[page]** = wording returned by the page reader for a page I fetched (short excerpts; I did not see raw HTML); **[search]** = seen only in a search result, often the search tool's paraphrase; **[mine]** = my arithmetic, inputs named; **[memory]** = unverified recall. Inches converted at 25.4 mm. Nothing here comes from the user's stored memory.
+**Scope.** 54 searches/fetches (over the ~40 budget; 14 fetches failed with 403/404/DNS, listed at the end). Tags: **[page]** = wording returned by the page reader for a page I fetched (short excerpts; I did not see raw HTML); **[search]** = seen only in a search result, often the search tool's paraphrase; **[mine]** = my arithmetic, inputs named; **[memory]** = unverified recall. Inches converted at 25.4 mm.
 
 **Headlines**
 - The only hard geometry found for a Moór-type instrument is in Christopher Taylor's own patent for his new two-keyboard console: a raised step on each lower white key 12.7 mm high x 19 mm long beside the front of the upper keys, a 140 mm wedge tilting the visible end of each upper key upward, lower key lever about 483 mm, upper about 559 mm. **No source gives the height difference or set-back between the two keyboards**, for his console or for any original Moór piano.

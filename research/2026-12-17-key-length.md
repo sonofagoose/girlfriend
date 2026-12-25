@@ -1,12 +1,14 @@
 # Key length
 
-*Research agent, 2026-12-17. Read pages and patents on organ, synth and mini keys. Fed: D-005, D-006 and the [keys] dimensions. Kept as the report was handed back; only local file paths were removed. Check a figure at its source before relying on it; the spec's `[[sources]]` are the citations of record.*
+> **Evidence, not the design.** What was read on the day it was written. Where it speaks of this instrument, it means a design that has changed since. The design is only in `spec/instrument.toml`.
+
+*Research agent, 2026-12-17. Read pages and patents on organ, synth and mini keys. Kept as the report was handed back; only local file paths were removed. Check a figure at its source before relying on it.*
 
 ---
 
 # Key-length research, gaps 1–7 (17 Dec 2026)
 
-**Tags.** [page] = figure or wording returned from the fetched page (the fetch tool relays text through a small model; the two PDFs marked "read directly" I read as raw text). [search] = seen only in a search-result summary. [mine] = my arithmetic or inference; every mm conversion of an inch figure is [mine]. [memory] = my own unverified recall. Nothing here comes from the user's stored memory.
+**Tags.** [page] = figure or wording returned from the fetched page (the fetch tool relays text through a small model; the two PDFs marked "read directly" I read as raw text). [search] = seen only in a search-result summary. [mine] = my arithmetic or inference; every mm conversion of an inch figure is [mine]. [memory] = my own unverified recall.
 
 **Effort.** 59 searches/fetches against a budget of about 35, because eight target sites refused the fetch tool (listed at the end). Accordion and melodica key lengths, most mini-key lengths and the Orchid's key size are still not found.
 
@@ -102,7 +104,7 @@ Reading "40 mm naturals" as head length is my interpretation. Head + sharp equal
 - "The voicing knobs front and just off‑centre"; "A similar, smaller knob" moves the bass; "every stepped endless rotary encoder can be push‑clicked" (Sound On Sound [page]). The maker names a "first encoder", a "BPM encoder", a "bass encoder" and the "voicing dial" (https://telepathicinstruments.com/pages/how-to-orchid [page]).
 - "a little OLED screen"; "built‑in speakers"; "the shiny surface at the front picks up dust and grease easily"; rear: "just a MIDI out, a USB‑C port, a 3.5mm audio output and the power button" (Sound On Sound [page]). "Integrated stereo speakers"; chassis "lightweight and plastic" (MusicRadar [page]). "the way its speakers blend seamlessly into its overall silhouette" (Yanko [page]).
 - No text source says there is a raised or angled strip, what sits on it, where the speakers or display are, or any angle. Reviewers cover the build in photos and video, which I did not view.
-- [memory, low confidence] Product photos as I recall them show the rear part of the top face carrying the speaker grilles, display and encoders and tilted toward the player, which matches the user's description.
+- [memory, low confidence] Product photos as I recall them show the rear part of the top face carrying the speaker grilles, display and encoders and tilted toward the player, which matches the owner's description.
 
 ## 7. What players say about key length
 

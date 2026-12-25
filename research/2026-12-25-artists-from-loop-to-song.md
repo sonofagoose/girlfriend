@@ -1,10 +1,8 @@
 # From a loop to a song: what artists say, 2026-12-25
 
-Claude asked the owner, on 2026-12-24: when you build a song in Session View, what do your hands do between the first loop and the second section? (Q-27.) The owner answered (R-39):
+> **Evidence, not the design.** What was read on the day it was written. Where it speaks of this instrument, it means a design that has changed since. The design is only in `spec/instrument.toml`.
 
-> Idk do a web search to see what artists say about that...
-
-So Claude read interviews and articles itself on 2026-12-25, with no agents. Pages only: several of the best-known accounts are videos, and were not watched.
+What producers, loop-station performers and Session View players say they do between the first loop and the second section. Read by Claude itself; pages only. Several of the best-known accounts are videos, and were not watched.
 
 Marks: **[page]** read on the fetched page; **[search]** seen only in a search result.
 
@@ -63,19 +61,6 @@ Marks: **[page]** read on the fetched page; **[search]** seen only in a search r
 | Blond:ish | "Scenes are a different way to record and catch a vibe that you didn't get from other DAWs in that moment". | [page] S-69 |
 | Rachel K Collier | She can launch by scene but would sooner bring clips in one at a time and loop them. | [search] S-72 |
 | Ableton's manual | Capture and Insert Scene lets you "capture an interesting moment as a new scene and move on". | [page] S-61 |
-
-## What it means for D-093
-
-D-093 already had the two moves artists use: change one track's clip while the rest carries on (hold a knob), and change everything at once (hold the wheel in). The reading settles three of its open points and sharpens a fourth.
-
-1. **A track with nothing of its own in a section plays on.** Ableton stops it by default; the people who perform take that stop out (Kayla Painter), keep the rhythm going under a change (Johnny A, Premier Guitar), or lock tracks across parts (the Aeros, S-64).
-2. **A section can be made with mutes alone.** Copy what is playing to a dark key, then click knobs off. That is the commonest second section there is, and it costs two moves. A section remembers its mutes.
-3. **The last layer can be taken off.** Improvisers add for an hour. While a knob is held, a second press on its bright key takes the last layer off, and another puts it back.
-4. **The drop is already there:** a double-click on a knob leaves it alone until the next (D-082), and a push of the wheel lands the band together (D-084). Beardyman's list of drops is the test: dead stops, rolling drops, build-ups.
-
-Still open: whether a loop may be 32 bars, as ARIatHOME's are, where the strip shows 16.
-
-The owner's own performance, as described on 2026-12-16, fits the first finding: the chords stop, a beat comes in, the chords come back. It has one progression, and parts that come and go. D-062 covers the song writer's need another way: new chords in the left hand move the loops, with no second loop.
 
 ## Not read, and unsure
 

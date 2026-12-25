@@ -1,0 +1,107 @@
+"""Loads spec/instrument.toml and does its arithmetic: cost, power, delay, pins, colours. Nothing here is typed twice."""
+import hashlib
+import math
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SPEC = ROOT / "spec" / "instrument.toml"
+MAKING = {"Building, packing and shipping"}          # the group that is work and boxes, not parts
+FREIGHT = "Sea freight to the United States"
+RUNS = (1000, 10000)
+
+
+def load(path=SPEC):
+    return tomllib.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def sha(*paths):
+    h = hashlib.sha256()
+    for p in paths:
+        h.update(str(p.relative_to(ROOT)).encode() + b"\0" + p.read_bytes() + b"\0")
+    return h.hexdigest()[:16]
+
+
+def costs(s):
+    """What one instrument costs at 1,000 and at 10,000, in dollars, worked out from [[parts]]."""
+    c, groups, parts, making, freight = s["cost"], {}, [0, 0], [0, 0], [0, 0]
+    for p in s["parts"]:
+        line = [p["number"] * e for e in p["each"]]
+        groups.setdefault(p["group"], [0, 0])
+        for i in (0, 1):
+            groups[p["group"]][i] += line[i]
+            if p["part"] == FREIGHT:
+                freight[i] += line[i]
+            elif p["group"] in MAKING:
+                making[i] += line[i]
+            else:
+                parts[i] += line[i]
+    scrap = [parts[i] * c["scrap_share"] for i in (0, 1)]
+    built = [parts[i] + scrap[i] + making[i] for i in (0, 1)]
+    duty = [built[i] * c["duty_share"] for i in (0, 1)]
+    landed = [built[i] + duty[i] + freight[i] for i in (0, 1)]
+    once = [sum(x["range"][i] for x in s["paid_once"]) for i in (0, 1)]
+    price = c["price"]["dollars"]
+    kept = [[price - landed[i] - once[k] / RUNS[i] for k in (1, 0)] for i in (0, 1)]      # least, most
+    read = [sum(p["number"] * p["each"][i] for p in s["parts"] if p["price"] == "read") for i in (0, 1)]
+    return dict(groups=groups, parts=parts, scrap=scrap, making=making, freight=freight, built=built, duty=duty, landed=landed,
+                once=once, price=price, kept=kept, rule=[c["retail_multiple"] * x for x in landed], read=read)
+
+
+def power(s):
+    p = s["power"]
+    out = {}
+    for k in ("normal", "flat_out"):
+        watts = sum(b[k] for b in p["budget"]) / (1 - p["conversion_share"])
+        out[f"{k}_watts"], out[f"{k}_hours"] = watts, p["watt_hours"] * p["usable_share"] / watts
+    return out
+
+
+def firmware(s):
+    e = s["electronics"]["sensing"]
+    return {"latency_ms": sum(x["milliseconds"] for x in s["firmware"]["latency"]),
+            "scan_us": (e["fast_channels"] + e["slow_channels_a_pass"]) * e["microseconds_a_reading"]}
+
+
+# ---- colour: how far apart two of them look (CIEDE2000, Sharma, Wu and Dalal), and contrast (WCAG)
+def _rgb(h):
+    return [int(h.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+
+
+def _lin(c):
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def _lab(h):
+    r, g, b = [_lin(v) for v in _rgb(h)]
+    x = (0.4124564 * r + 0.3575761 * g + 0.1804375 * b) / 0.95047
+    y = 0.2126729 * r + 0.7151522 * g + 0.0721750 * b
+    z = (0.0193339 * r + 0.1191920 * g + 0.9503041 * b) / 1.08883
+    f = lambda t: t ** (1 / 3) if t > (6 / 29) ** 3 else t / (3 * (6 / 29) ** 2) + 4 / 29
+    return 116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))
+
+
+def colour_distance(p, q):
+    (L1, a1, b1), (L2, a2, b2) = _lab(p), _lab(q)
+    cb = (math.hypot(a1, b1) + math.hypot(a2, b2)) / 2
+    g = 0.5 * (1 - math.sqrt(cb ** 7 / (cb ** 7 + 25 ** 7)))
+    a1p, a2p = (1 + g) * a1, (1 + g) * a2
+    c1, c2 = math.hypot(a1p, b1), math.hypot(a2p, b2)
+    h1, h2 = math.degrees(math.atan2(b1, a1p)) % 360, math.degrees(math.atan2(b2, a2p)) % 360
+    dh = 0 if c1 * c2 == 0 else (h2 - h1 if abs(h2 - h1) <= 180 else (h2 - h1 - 360 if h2 > h1 else h2 - h1 + 360))
+    dH = 2 * math.sqrt(c1 * c2) * math.sin(math.radians(dh / 2))
+    lb, cbp = (L1 + L2) / 2, (c1 + c2) / 2
+    hb = h1 + h2 if c1 * c2 == 0 else ((h1 + h2) / 2 if abs(h1 - h2) <= 180 else (h1 + h2 + (360 if h1 + h2 < 360 else -360)) / 2)
+    t = (1 - 0.17 * math.cos(math.radians(hb - 30)) + 0.24 * math.cos(math.radians(2 * hb))
+         + 0.32 * math.cos(math.radians(3 * hb + 6)) - 0.20 * math.cos(math.radians(4 * hb - 63)))
+    rc = 2 * math.sqrt(cbp ** 7 / (cbp ** 7 + 25 ** 7))
+    sl = 1 + 0.015 * (lb - 50) ** 2 / math.sqrt(20 + (lb - 50) ** 2)
+    sc, sh = 1 + 0.045 * cbp, 1 + 0.015 * cbp * t
+    rt = -math.sin(math.radians(60 * math.exp(-((hb - 275) / 25) ** 2))) * rc
+    return math.sqrt(((L2 - L1) / sl) ** 2 + ((c2 - c1) / sc) ** 2 + (dH / sh) ** 2 + rt * ((c2 - c1) / sc) * (dH / sh))
+
+
+def contrast(a, b):
+    lum = lambda h: sum(w * _lin(v) for w, v in zip((0.2126, 0.7152, 0.0722), _rgb(h)))
+    hi, lo = sorted((lum(a), lum(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)

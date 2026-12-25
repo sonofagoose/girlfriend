@@ -1,5 +1,7 @@
 # What the makers' manuals say
 
+> **Evidence, not the design.** What was read on the day it was written. Where it speaks of this instrument, it means a design that has changed since. The design is only in `spec/instrument.toml`.
+
 Read by Claude on 2026-12-16, before this repository, through a page reader that summarises; added here on 2026-12-22. Check a detail in the manual before leaning on it. The owner asked for the controls and functions to be read, not reviews. `2026-12-17-wheel-and-screen/orchid.md` goes deeper on the Orchid.
 
 - **Telepathic Instruments Orchid** (manual v3.1 and three support articles): 12 keys. The left hand holds Maj, Min, Sus or Dim plus 6, m7, M7 or 9; the right presses the root. The voicing dial moves the lowest note up an octave to the top, or the highest down; the number of steps depends on the notes; pressing it switches Split and Octave. No voice leading or spread voicings described. Key mode gives one-finger chords in key. Bass has four modes and its own voicing dial. The looper is free or 1, 2, 4, 8 or 16 bars, overdubs with undo, and loops cannot be saved "at this stage". No MIDI clock, no audio input, sounds not editable, MIDI out on three channels. Playstyles: Simple (hold a chord type, then a key), Advanced (a bare key is a single note; a chord type pressed while it is held makes the chord), Free (as Advanced, and chords can be struck again).

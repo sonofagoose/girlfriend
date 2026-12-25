@@ -1,6 +1,8 @@
 # Verification of the six reports
 
-*Verifying agent, 2026-12-17. Re-checked the six reports' claims against their sources. Fed: the six reports in this folder. Kept as the report was handed back; only local file paths were removed. Check a figure at its source before relying on it; the spec's `[[sources]]` are the citations of record.*
+> **Evidence, not the design.** What was read on the day it was written. Where it speaks of this instrument, it means a design that has changed since. The design is only in `spec/instrument.toml`.
+
+*Verifying agent, 2026-12-17. Re-checked the six reports' claims against their sources. Kept as the report was handed back; only local file paths were removed. Check a figure at its source before relying on it.*
 
 ---
 

@@ -146,6 +146,11 @@ def main() -> int:
     d021 = next(d for d in spec["decisions"] if d["id"] == bars["decision"])
     if bars["current"] not in {o["id"] for o in d021.get("options", [])}:
         errors.append("hood.bar_indicator.current is not one of its decision's options")
+    if bars.get("row") == "even":      # D-094: one light a beat and one left dark for each bar line, drawn in 4/4
+        want = spec["tracks"]["loop_length_bars"] * (4 + 1)
+        if bars["lights"] != want:
+            errors.append(f"hood.bar_indicator.lights is {bars['lights']}: {spec['tracks']['loop_length_bars']} bars of four beats, "
+                          f"each with a light left dark, need {want} (D-094)")
 
     # the count of hard problems
     unconditional = [h for h in spec["hard_problems"] if "conditional" not in h]

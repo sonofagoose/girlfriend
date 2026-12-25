@@ -23,6 +23,19 @@ T.muted = SPEC.tracks.muted_colour;
 // The bar indicator's options (spec decision for hood.bar_indicator), as in drawings/face.js.
 function barLights(option, x0, x1, st) {
   const out = [], bars = SPEC.tracks.loop_length_bars, now = st.bar * 4 + st.beat, pitch = (x1 - x0) / bars;
+  if (option === 'E') {   // D-094, the owner's: one even row. A light is a beat and a light left dark is the bar line. Drawn in 4/4.
+    const n = SPEC.hood.bar_indicator.lights, step = (x1 - x0) / n;
+    for (let i = 0; i < n; i++) {
+      const bar = Math.floor(i / 5), beat = i % 5, x = x0 + (i + 0.5) * step;
+      if (beat === 4) { out.push({ kind: 'dot', x, r: 0.66, col: '#23232a', op: 1, glow: false }); continue; }
+      const k = bar * 4 + beat, isNow = k === now, trail = k < now && k >= now - 3;
+      let col = '#5a5a64', r = 0.66, op = 1;
+      if (trail) { col = '#ffffff'; op = 0.25 + 0.15 * (k - now + 3); }
+      if (isNow) { col = '#ffffff'; r = 0.95; }
+      out.push({ kind: 'dot', x, r, col, op, glow: isNow });
+    }
+    return out;
+  }
   if (option === 'C') {
     for (let k = 0; k < bars; k++) {
       const isNow = k === st.bar, past = k < st.bar;
@@ -52,7 +65,7 @@ function strip(ox, oy, cfg) {
   s += `<rect x="${f(ox + CHEEK - 3)}" y="${f(oy)}" width="${f(BW - 2 * (CHEEK - 3))}" height="${HH}" rx="3.5" fill="${T.hood}" stroke="${T.stroke}" stroke-width="0.4"/>`;
   // the bars along the crest: whichever option the spec says is current
   const cx0 = CHEEK + 1.5, cx1 = BW - CHEEK - 1.5, cy = 2.9;
-  for (const el of barLights(H.bar_indicator.current, cx0, cx1, { bar: 5, beat: 1 })) {
+  for (const el of barLights(H.bar_indicator.row === 'even' ? 'E' : H.bar_indicator.current, cx0, cx1, { bar: 5, beat: 1 })) {
     const shape = el.kind === 'dot' ? `<circle cx="${f(ox + el.x)}" cy="${f(oy + cy)}" r="${f(el.r)}" fill="${el.col}" opacity="${el.op}"/>`
       : `<line x1="${f(ox + el.x0)}" y1="${f(oy + cy)}" x2="${f(ox + el.x1)}" y2="${f(oy + cy)}" stroke="${el.col}" stroke-width="${el.w}" stroke-linecap="round" opacity="${el.op}"/>`;
     s += shape; if (el.glow) glow += shape;
@@ -136,7 +149,7 @@ if (require.main === module) (async () => {
     y += 4 + HH + 7 + lines.length * 6.4 + 12;
   }
   // the footer, wrapped to the page and checked like every other label
-  const footer = `Rendered from spec/instrument.toml, revision ${SPEC.revision} (${SPEC.updated}). Bar lights: option ${H.bar_indicator.current}, ${H.bar_indicator.status === 'owner' ? 'the owner\'s choice' : 'still ' + H.bar_indicator.status} (${H.bar_indicator.decision}). Screen: the owner's one view (D-032), laid out and coloured as D-033 ${decision(SPEC, 'D-033').status === 'owner' ? 'decides (the owner\'s)' : 'proposes'}.`;
+  const footer = `Rendered from spec/instrument.toml, revision ${SPEC.revision} (${SPEC.updated}). Bar lights: ${H.bar_indicator.row === 'even' ? H.bar_indicator.lights + ' in one even row, the owner\'s (' + H.bar_indicator.amended_by + ')' : 'option ' + H.bar_indicator.current + ', ' + (H.bar_indicator.status === 'owner' ? 'the owner\'s choice' : 'still ' + H.bar_indicator.status) + ' (' + H.bar_indicator.decision + ')'}. Screen: the owner's one view (D-032), laid out and coloured as D-033 ${decision(SPEC, 'D-033').status === 'owner' ? 'decides (the owner\'s)' : 'proposes'}.`;
   const footLines = wrap(footer, 112);
   const H_total = y + footLines.length * 6.4 + 4;
   const foot = footLines.map((line, i) => `<text x="${W / 2}" y="${f(y + i * 6.4)}" text-anchor="middle" class="lab" data-maxw="${f(W - 2 * 8)}">${esc(line)}</text>`).join('');

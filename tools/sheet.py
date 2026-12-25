@@ -311,7 +311,9 @@ def build(spec: dict, text: str) -> list:
                    f"{tr['loop_length_bars']} bars by default", tr["status"], refs([tr["decision"], "D-014"])),
         ("Knobs", f"{kn['count']} endless knobs, {kn['diameter']} mm across and {number(kn['pitch'])} mm apart, each in a "
                   f"ring of {kn['ring_leds']} lights; {kn['sensing']}", kn["status"], refs(kn["decision"])),
-        ("Bar lights", f"{bars['lights']} lights in {bars['grouping']}", bars["status"], refs(bars["decision"])),
+        ("Bar lights", f"{bars['lights']} lights in one even row: {bars['grouping']}" if bars.get("row") == "even"
+         else f"{bars['lights']} lights in {bars['grouping']}", bars["status"],
+         refs([bars["decision"], bars["amended_by"]] if bars.get("amended_by") else bars["decision"])),
         ("Screen", comp["screen"], comp["status"], refs(comp["decisions"])),
         ("Open area", f"{oa['width']} × {oa['depth']} mm: a capture bar, an undo key, {len(oa['chord_types']['keys'])} "
                       f"chord-type keys ({', '.join(oa['chord_types']['keys'])}), a voicing roller and a "

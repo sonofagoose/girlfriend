@@ -48,6 +48,19 @@ const NAT_PC = [0, 2, 4, 5, 7, 9, 11];
 // The bar indicator's options (spec decision for hood.bar_indicator). x runs from x0 to x1; st.bar and st.beat give "now".
 function barLights(option, x0, x1, st) {
   const out = [], bars = SPEC.tracks.loop_length_bars, now = st.bar * 4 + st.beat, pitch = (x1 - x0) / bars;
+  if (option === 'E') {   // D-094, the owner's: one even row. A light is a beat and a light left dark is the bar line. Drawn in 4/4.
+    const n = SPEC.hood.bar_indicator.lights, step = (x1 - x0) / n;
+    for (let i = 0; i < n; i++) {
+      const bar = Math.floor(i / 5), beat = i % 5, x = x0 + (i + 0.5) * step;
+      if (beat === 4) { out.push({ kind: 'dot', x, r: 0.66, col: '#23232a', op: 1, glow: false }); continue; }
+      const k = bar * 4 + beat, isNow = k === now, trail = k < now && k >= now - 3;
+      let col = '#5a5a64', r = 0.66, op = 1;
+      if (trail) { col = '#ffffff'; op = 0.25 + 0.15 * (k - now + 3); }
+      if (isNow) { col = '#ffffff'; r = 0.95; }
+      out.push({ kind: 'dot', x, r, col, op, glow: isNow });
+    }
+    return out;
+  }
   if (option === 'C') {
     for (let k = 0; k < bars; k++) {
       const isNow = k === st.bar, past = k < st.bar;
@@ -131,7 +144,7 @@ function topView(ox, oy, st) {
   // ---- hood: 16 bars along the crest ----
   const crestY = P.yHood + P.hood - 2.7;
   const cx0 = P.cheek + 1.5, cx1 = P.bodyW - P.cheek - 1.5;
-  for (const el of barLights(H.bar_indicator.current, cx0, cx1, st)) {
+  for (const el of barLights(H.bar_indicator.row === 'even' ? 'E' : H.bar_indicator.current, cx0, cx1, st)) {
     const shape = el.kind === 'dot' ? circ(el.x, crestY, el.r, `fill="${el.col}" opacity="${el.op}"`)
       : seg(el.x0, crestY, el.x1, crestY, `stroke="${el.col}" stroke-width="${el.w}" stroke-linecap="round" opacity="${el.op}"`);
     s += shape; if (el.glow) glow += shape;
@@ -309,7 +322,7 @@ function vdim(x, y1, y2, label, side = 1) {
     ['1', `Eight slots (D-060, the owner's): any part in any knob, in any order, each loop its own length, all on one clock. Each ring times its loop as it goes round, as Ableton's pie timers do; the brightest light is where the loop is now. Shown: drums 4 bars, bass and chords 16, guitar 8, a voice loop muted, three slots empty.`],
     ['2', `Screen (the owner's, ${CO.decisions.join(', ')}): ${CO.screen}. ${cap(CO.picture)}. In the middle: ${CO.middle}.`],
     ['', `${decision(SPEC, 'D-033').status === 'owner' ? 'Drawn as the owner decided' : 'Drawn as proposed'} (D-033): the division and its lines, the key's chords in the app's colours, the chord sounding in white, names only in the cells, the chord's name over the staves and its numeral between them.`],
-    ['3', BI.status === 'owner' ? `The ${SPEC.tracks.loop_length_bars} bars (${BI.decision}, the owner's choice): ${barOpt.what.charAt(0).toLowerCase() + barOpt.what.slice(1)}` : `The ${SPEC.tracks.loop_length_bars} bars, still ${BI.status} (${BI.decision}); shown: option ${BI.current}, ${barOpt.what.charAt(0).toLowerCase() + barOpt.what.slice(1)}`],
+    ['3', BI.row === 'even' ? `The ${SPEC.tracks.loop_length_bars} bars: ${BI.lights} lights in one even row, where a light left dark is the bar line, so the strip forms any metre (${BI.amended_by}, the owner's). In 4/4, as drawn, it is 16 groups of four (${BI.decision}).` : BI.status === 'owner' ? `The ${SPEC.tracks.loop_length_bars} bars (${BI.decision}, the owner's choice): ${barOpt.what.charAt(0).toLowerCase() + barOpt.what.slice(1)}` : `The ${SPEC.tracks.loop_length_bars} bars, still ${BI.status} (${BI.decision}); shown: option ${BI.current}, ${barOpt.what.charAt(0).toLowerCase() + barOpt.what.slice(1)}`],
     ['', `Every control works one way (${D71.id}, the owner's): hold a thing, pick with the eight keys, turn the wheel. Keys 4 and 6 below are ${D72.id}, which the owner refused (R-32, R-33): this part of the face waits to be designed (Q-23).`],
     ['4', `Undo, in the Capture bar's place: a part is kept by clicking an empty knob after playing it (D-064, proposed).`],
     ['5', `The eight keys. At rest: chord types, the Orchid's eight (tap: ${OA.chord_types.tap}; hold: ${OA.chord_types.hold}). Under a hold: which one of eight; a lit key brings back what it holds, a dark one keeps what was just done (D-073, proposed).`],

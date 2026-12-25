@@ -33,7 +33,7 @@ const BI = SPEC.hood.bar_indicator, D = decision(SPEC, BI.decision);
     }
     y = ly + 10;
   }
-  const H_total = y + 6;
+  const H_total = y + (BI.row === 'even' ? 12 : 6);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${f(H_total)}" width="${W * 4}" height="${f(H_total * 4)}">
   <defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.4"/></filter></defs>
   <style>
@@ -49,7 +49,8 @@ const BI = SPEC.hood.bar_indicator, D = decision(SPEC, BI.decision);
   <text x="${W / 2}" y="20" text-anchor="middle" class="lab">Actual width across the crest. Each shows bar 6, beat 3.</text>
   ${body}
   <g filter="url(#glow)" opacity="0.85">${glow}</g>
-  <text x="${W / 2}" y="${f(H_total - 5)}" text-anchor="middle" class="lab">Rendered from spec/instrument.toml, revision ${SPEC.revision} (${SPEC.updated}).</text>
+  <text x="${W / 2}" y="${f(H_total - 5)}" text-anchor="middle" class="lab">Rendered from spec/instrument.toml, revision ${SPEC.revision} (${SPEC.updated}).</text>${BI.row === 'even' ? `
+  <text x="${W / 2}" y="${f(H_total - 11)}" text-anchor="middle" class="lab">Since ${BI.amended_by} the lights stand in one even row of ${BI.lights}, and a light left dark is the bar line. In 4/4 it looks like B.</text>` : ''}
   </svg>`;
   const out = path.join(__dirname, 'bar-options');
   fs.writeFileSync(out + '.svg', svg);

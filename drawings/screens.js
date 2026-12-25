@@ -74,7 +74,7 @@ function grandStaff(x, top, width, sp, nameSize, infoSize) {
 function hood(ox, oy, depth, opening) {
   let s = '', glow = '';
   s += `<rect x="${f(ox + CHEEK - 3)}" y="${f(oy)}" width="${f(BW - 2 * (CHEEK - 3))}" height="${f(depth)}" rx="3.5" fill="#1c1c23" stroke="#3a3a44" stroke-width="0.4"/>`;
-  for (const el of barLights(SPEC.hood.bar_indicator.current, CHEEK + 1.5, BW - CHEEK - 1.5, { bar: 5, beat: 1 })) {
+  for (const el of barLights(SPEC.hood.bar_indicator.row === 'even' ? 'E' : SPEC.hood.bar_indicator.current, CHEEK + 1.5, BW - CHEEK - 1.5, { bar: 5, beat: 1 })) {
     const shape = el.kind === 'dot' ? `<circle cx="${f(ox + el.x)}" cy="${f(oy + 2.9)}" r="${f(el.r)}" fill="${el.col}" opacity="${el.op}"/>`
       : `<line x1="${f(ox + el.x0)}" y1="${f(oy + 2.9)}" x2="${f(ox + el.x1)}" y2="${f(oy + 2.9)}" stroke="${el.col}" stroke-width="${el.w}" opacity="${el.op}"/>`;
     s += shape; if (el.glow) glow += shape;

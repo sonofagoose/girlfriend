@@ -1,6 +1,6 @@
 # Hand-off
 
-For a session that has seen none of the work so far. Rewritten on 2026-12-22 at revision 14 of the spec, when the owner moved the work to a new session, and brought up to date at revision 15 that day, at revisions 16 to 18 on 2026-12-24 and at revisions 19 and 20 on 2026-12-25. Wherever this page and the spec differ, the spec is right.
+For a session that has seen none of the work so far. Rewritten on 2026-12-22 at revision 14 of the spec, when the owner moved the work to a new session, and brought up to date at revision 15 that day, at revisions 16 to 18 on 2026-12-24 and at revisions 19 to 21 on 2026-12-25. Wherever this page and the spec differ, the spec is right.
 
 ## Start here
 
@@ -18,7 +18,11 @@ The owner did not answer either. They asked next for the whole possibility space
 
 **Then (2026-12-25).** Asked what their hands do in Session View between the first loop and the second section, the owner said they did not know, and to see what artists say (R-39, Q-27). Claude read it: `research/2026-12-25-artists-from-loop-to-song.md`. Most make the loop into a long block and take parts away; song people keep a loop for each section and switch; improvisers start from nothing and keep adding. D-093 was amended to match: a track with nothing of its own in a section plays on, a section can be made by mutes alone, and the last layer can be taken off. 
 
-**The owner's first yes to it (R-40, D-095).** Asked whether sections made by copying and muting, and tracks that play on unless changed, sat right, the owner said: "Yeah that sits right, go with it". Those two rules are now the owner's, as D-095, and D-085 is superseded. The yes was taken for exactly what was asked. **Still waiting for a yes or no:** the rest of D-093 (how a section is reached, a track's eight clips, the keep at a chosen length) and D-094 (the 80-light strip, which would change the owner's D-021).
+**The owner's first yes to it (R-40, D-095).** Asked whether sections made by copying and muting, and tracks that play on unless changed, sat right, the owner said: "Yeah that sits right, go with it". Those two rules are now the owner's, as D-095, and D-085 is superseded. The yes was taken for exactly what was asked. 
+
+**Then the owner's yes to both (R-41).** Asked whether the session layout on the knobs and the eight, and the 80-light strip, should be theirs as well: "Yeah go with both". D-093 and D-094 are the owner's, and are in the design sections: `[tracks.clips]`, `[tracks.sections]`, `[tracks.keeping]` and `[hood.bar_indicator]`. D-094 amends the owner's own D-021. The drawings draw the even strip, the checker holds its count, and the 3D model and its parts list have it too.
+
+**What still waits for the owner:** the top-note chords (D-079), the place of the wheel and the eight (D-080), the sound on an empty knob (D-082, which loses its kinds of sound on the eight), the key and tempo holds (D-083, and with them the gesture that chooses the metre), the wheel's push for volume and stop (D-084), the hardware (D-086 to D-092), the look's touches, and what the pedal's second switch does (Q-28). Q-26 is open too.
 
 **What was proposed on 2026-12-22.** You play the outside of the chord; it plays the inside. One left hand gives the root on the front row and the top note on the back row, and the instrument fills in the notes between (D-079). The right hand has one home: thumb on the wheel, fingers on the eight (D-080). Red on a knob's ring means a click keeps what was just played (D-081). The sound is found on an empty knob (D-082). The first loop sets the key and the tempo, and one finger across two chord keys changes them (D-083). Push the wheel for volume, stop and start (D-084). A new section is new chords (D-085, since superseded by the owner's D-095). D-086 to D-092 are the hardware.
 
@@ -70,10 +74,10 @@ The plan is the owner's (D-026): a free plugin with the same interface first, th
 
 ## What is settled
 
-Of the spec's 95 decisions the owner has made 20; 68 are proposed, 5 superseded and 2 rejected. The owner's 20:
+Of the spec's 95 decisions the owner has made 22; 66 are proposed, 5 superseded and 2 rejected. The owner's 22:
 
 - two stacked rows of keys (D-001), played by one left hand across both rows with the right hand free (D-002), and identical, 50 mm long, in both rows (D-005, D-006);
-- a hood like the Orchid's (D-003), with no volume wheel on the side (D-018) and the bar lights on its crest, 64 in groups of four (D-021);
+- a hood like the Orchid's (D-003), with no volume wheel on the side (D-018) and the bar lights on its crest, 80 in one even row that forms any metre, 16 groups of four in 4/4 (D-021, D-094);
 - loops of 16 bars by default (D-014);
 - a 2.4-inch rectangular screen (D-030) whose one view has the circle of fifths as its border (D-032), in two rings, majors outside (D-031), equally thick (D-038);
 - a free plugin first (D-026), and a canonical spec with no drift (D-027);
@@ -81,9 +85,10 @@ Of the spec's 95 decisions the owner has made 20; 68 are proposed, 5 superseded 
 - eight tracks that hold anything (D-060), any of them the sound engine or a sampler (D-061);
 - patches made in Sonido's web editor and loaded onto it (D-068);
 - one rule for every control: hold a thing, pick with the eight, turn the wheel (D-071; the grammar only);
+- Ableton's Session View folded onto the eight knobs and the eight: eight clips a track, eight sections, and a keep that never guesses (D-093);
 - a section is a copy with parts taken away, and a track plays on unless it is changed (D-095).
 
-The requirements, R-01 to R-40, are the owner's too.
+The requirements, R-01 to R-41, are the owner's too.
 
 ## What is not
 
@@ -91,7 +96,7 @@ Everything else is Claude's proposal, waiting on the owner, or open. The newest,
 
 - **The key.** The owner wants the most comfortable compact key that is cheap to make and good to play, near familiar mini keys (R-26). Proposed: a mini-key face over the magnetic switches gaming keyboards use (D-051), about 25 dollars of key parts at 1,000 instruments against 51 for the parallelogram (Claude's estimates). It would replace D-004, D-010, D-011, D-044 and D-045. White pitch 21 mm (D-008), low narrow black keys (D-007), the back row 8 mm higher (D-009).
 - **The loop whose chords change** (D-062). The owner agreed to the direction; how it works is Claude's and nobody has heard it. Each part remembers its place in the chord, so 16 bars built once can become a verse and a chorus.
-- **Keeping a part:** play until it sits (R-23), then click any empty knob, and the last pass loops there (D-064, by D-046's rule). A muted loop keeps its place (D-067).
+- **Keeping a part** is now the owner's (D-093), which amends D-064 and D-046. Still proposed beside it: a muted loop keeps its place (D-067).
 - **The knobs at rest** (D-016): turn for level, click to mute, push and turn for the filter. D-078 would give push-and-turn to undo and takes, so one of the two has to move.
 - **The rings as pies:** closed, one slice a bar, all meeting at 12 (D-077).
 - **The chord types** in two rows of four (D-076), and a dark key keeping what a lit one brings back (D-073).
@@ -100,7 +105,7 @@ Everything else is Claude's proposal, waiting on the owner, or open. The newest,
 - **The key lights** (D-012, D-013), the screen's layout and holds (D-028, D-029, D-033, D-034, D-036, D-037, D-040), rich chords (D-039), the colours (D-041).
 - **The electronics:** an RK3566 that sleeps and never switches off (D-057), two cells in the hood (D-058) or a flat battery under the back row (D-089), the back panel (D-053).
 
-Of the spec's 27 questions, 7 are answered and 20 are open. The ones that change the design most: who is there when the owner jams with others (Q-26), how often a melody runs past one octave (Q-05, asked twice), and whether it plays aloud or into headphones (Q-01). Q-21, Q-22 and Q-23 have proposed answers.
+Of the spec's 28 questions, 7 are answered and 21 are open. The ones that change the design most: who is there when the owner jams with others (Q-26), how often a melody runs past one octave (Q-05, asked twice), and whether it plays aloud or into headphones (Q-01). Q-21, Q-22 and Q-23 have proposed answers.
 
 **Three hard problems, all hardware:** the key's motion (HP-1), its feel (HP-2), and lights readable under the hands in daylight (HP-3). HP-4 to HP-7 count only if an option that causes them is taken. HP-8 to HP-12 are software: judged by ear and hand, not counted (R-28).
 
@@ -131,7 +136,7 @@ The 14 proposals: what Capture takes (D-046); a click on an empty track fills it
 
 - **Three tests would settle more than any further paper**: a tray of real magnetic key switches (D-051); Sonido's worst case timed on a cheap RK3566 board (D-057); and keeping a part by clicking a knob, tried in the plugin (D-046, D-064, D-026). For the face, a print at real size costs a sheet of paper (`research/2026-12-22-face/real-size-print.pdf`).
 - **The parts lists are data.** Change `parts.toml` in `research/2026-12-22-model/` (the instrument as modelled) or `research/2026-12-19-audit/` (the audit's three builds) and run `python3 tools/parts.py`; it works out every sum. `python3 tools/parts.py --check` fails if either `parts.md` is stale.
-- **Rendering.** Revisions 15 to 20 were rendered with Playwright and its Chromium, and every label fitted its room. The sessions from 2026-12-19 up to revision 14 had no browser, so their pictures were checked only by eye.
+- **Rendering.** Revisions 15 to 21 were rendered with Playwright and its Chromium, and every label fitted its room. The sessions from 2026-12-19 up to revision 14 had no browser, so their pictures were checked only by eye.
 - **No subagents.** On 2026-12-22 the owner asked for no more of them on this work. It holds until they ask for them again, whatever `CLAUDE.md` says about research.
 - **The eight slots in the drawings** come from `drawings/slots.js`: what each slot holds, its loop length, and the pie each ring shows at a given bar. The spec's `[tracks]` list still names seven fixed tracks; its `redraw` row says so.
 - **What the audit could not do**: get a single quote; read a price for the processor; find a page on Negative's Rotation Station; time Sonido on any chip; feel a key.

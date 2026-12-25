@@ -2,7 +2,7 @@
 
 A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person builds a looping band live, layer by layer, plays over it, and can walk away to play guitar while it loops. It runs Sonido, the owner's Rust audio engine, and teaches harmony as it is played.
 
-Revision 21, 2026-12-25. Name: untitled. Rendered from spec/instrument.toml by tools/sheet.py; never edited by hand. Where this sheet and the spec differ, the spec is right.
+Revision 22, 2026-12-25. Name: untitled. Rendered from spec/instrument.toml by tools/sheet.py; never edited by hand. Where this sheet and the spec differ, the spec is right.
 
 95 decisions: 22 owner, 66 proposed, 2 rejected, 5 superseded. 41 requirements in the owner's words. 28 questions, 21 open and 7 answered. 12 hard problems, 3 of them certain, 4 only if an option that causes them is taken, and 5 in software, listed and not counted.
 
@@ -564,8 +564,8 @@ Status: open. Proposals pending: D-057 (proposed), D-058 (proposed), D-089 (prop
 | Drawings | started: drawings/, rendered from this file |
 | Spec sheet | started: spec/SHEET.md and spec/sheet.pdf, rendered from this file by tools/sheet.py |
 | Research records | started: research/, with the audit of 2026-12-19 in research/2026-12-19-audit/ and the 3D model in research/2026-12-22-model/, and the owner's hands and the direction proposed in answer in research/2026-12-24-hands/, with a map of the experience across five roles in research/2026-12-24-ux-possibility-space.md, and the reading of other hardware on sessions and metres in research/2026-12-24-sessions-and-metres/, and what artists say about getting from a loop to a song in research/2026-12-25-artists-from-loop-to-song.md |
-| Parts list with costs | started, twice: research/2026-12-19-audit/parts.md, three builds of revision 8; and research/2026-12-22-model/parts.md, the instrument as modelled, 79 lines at 1,000 and at 10,000. Both rendered by tools/parts.py. Most prices are Claude's estimates and none is a quote |
-| Cad | started: a 3D model of the whole instrument, 343 bodies, in research/2026-12-22-model/ as source files and STEP. It follows D-079 to D-092, all proposed. Switches, sockets, cells and speakers are drawn from family drawings or from memory |
+| Parts list with costs | started, twice: research/2026-12-19-audit/parts.md, three builds of revision 8; and research/2026-12-22-model/parts.md, the instrument as modelled, 80 lines at 1,000 and at 10,000, with the owner's strip of 80 lights (D-094). Both rendered by tools/parts.py. Most prices are Claude's estimates and none is a quote |
+| Cad | started: a 3D model of the whole instrument, 343 bodies, in research/2026-12-22-model/ as source files and STEP. It follows D-079 to D-092, proposed, and since 2026-12-25 carries the owner's strip of 80 lights (D-094), with its pages on the controls following D-093 and D-095. Switches, sockets, cells and speakers are drawn from family drawings or from memory |
 | Electronics | not started: a processor (D-057), a battery (D-058 or D-089) and the sockets (D-053) are proposed, with a power budget in Claude's sums; the boards' outlines are modelled (D-089); no schematic |
 | Firmware | not started on the instrument; Sonido, the engine it runs, is the owner's own and exists |
 | Test plans | not started. The hard problems say what needs testing first: three keys on a bench (D-086). Four strength estimates were run on the 3D model; drops, wear and heat were not |

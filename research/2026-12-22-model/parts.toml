@@ -5,7 +5,7 @@
 # Each line gives m = [number per instrument, price each at 1,000 instruments, price each at 10,000], in US dollars,
 # what it is made of, how it is made, and the names it has in the 3D model.
 
-basis = "the 3D model of 2026-12-22 (D-079 to D-092, all proposed)"
+basis = "the 3D model of 2026-12-22 (D-079 to D-092, proposed), with the owner's strip of 80 lights (D-094)"
 date = "2026-12-22"
 scrap_share = 0.03        # parts lost in building and testing (Claude's estimate), as in the audit
 duty_share = 0.254        # United States duty on a musical keyboard made in China, as read on 2026-12-19 for the audit
@@ -120,10 +120,10 @@ of = ""
 made = "by hand, in a jig"
 src = "(Claude's estimate) as the audit's line"
 
-# --------------------------------------------------------------- lights (192 colour, 32 in the keys, 64 white)
+# -------------------------------------------------------- lights (192 colour, 32 in the keys, 80 on the crest)
 
 [[line]]
-g = "Lights (192 colour, 32 in the keys, 64 white)"
+g = "Lights (192 colour, 32 in the keys, 80 on the crest)"
 part = "Plain colour light, 1 x 1 mm: rings, halos, wheel, the eight"
 m = [192, 0.0128, 0.009]
 of = ""
@@ -131,7 +131,7 @@ made = "bought, on the boards"
 src = "(Claude's estimate) as the audit's line (D-055): 128 in the rings, 32 under the knobs' rims, 24 in the wheel, 8 in the eight"
 
 [[line]]
-g = "Lights (192 colour, 32 in the keys, 64 white)"
+g = "Lights (192 colour, 32 in the keys, 80 on the crest)"
 part = "Plain colour light, brighter package: the keys"
 m = [32, 0.028, 0.02]
 of = ""
@@ -139,15 +139,23 @@ made = "bought, on the key boards"
 src = "(Claude's estimate) as the audit's line (D-055)"
 
 [[line]]
-g = "Lights (192 colour, 32 in the keys, 64 white)"
-part = "White light: the 64 bar lights"
-m = [64, 0.004, 0.003]
+g = "Lights (192 colour, 32 in the keys, 80 on the crest)"
+part = "White light: the 80 bar lights (D-094)"
+m = [80, 0.004, 0.003]
 of = ""
 made = "bought, on the light board"
 src = "(Claude's estimate) as the audit's line"
 
 [[line]]
-g = "Lights (192 colour, 32 in the keys, 64 white)"
+g = "Lights (192 colour, 32 in the keys, 80 on the crest)"
+part = "Red light beside each bar light, for the bars a click will keep (D-093)"
+m = [80, 0.004, 0.003]
+of = ""
+made = "bought, on the light board"
+src = "(Claude's estimate) as the white one"
+
+[[line]]
+g = "Lights (192 colour, 32 in the keys, 80 on the crest)"
 part = "Driver for 351 lights (IS31FL3741A)"
 m = [2, 1.75, 1.4]
 of = ""
@@ -155,7 +163,7 @@ made = "bought"
 src = "as the audit's line, S-43"
 
 [[line]]
-g = "Lights (192 colour, 32 in the keys, 64 white)"
+g = "Lights (192 colour, 32 in the keys, 80 on the crest)"
 part = "Driver for 198 lights (IS31FL3743B)"
 m = [1, 1.18, 0.95]
 of = ""
@@ -163,7 +171,7 @@ made = "bought"
 src = "as the audit's line, S-43"
 
 [[line]]
-g = "Lights (192 colour, 32 in the keys, 64 white)"
+g = "Lights (192 colour, 32 in the keys, 80 on the crest)"
 part = "Sensor for the room's light"
 m = [1, 0.3, 0.22]
 of = ""
@@ -171,7 +179,7 @@ made = "bought"
 src = "(Claude's estimate) as the audit's line"
 
 [[line]]
-g = "Lights (192 colour, 32 in the keys, 64 white)"
+g = "Lights (192 colour, 32 in the keys, 80 on the crest)"
 part = "Light mask: a window for every light"
 m = [1, 0.35, 0.15]
 of = "ABS, black, 1.2 mm"

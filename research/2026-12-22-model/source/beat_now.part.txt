@@ -10,8 +10,9 @@ part "Beat light, now" {
 
   param bar: count = 6 in 1..16 "Bar playing"
   param beat: count = 3 in 1..4 "Beat playing"
-  let bars = row(from: [-114.375, 43.4], to: [114.375, 43.4], count: 16)
-  let beats = row(from: [-5.1, 0], to: [5.1, 0], count: 4)
+  // why: eighty lights stand in one even row. In 4/4 every fifth is left dark, and that is the bar line.
+  let bars = row(from: [-119.475, 43.4], to: [107.3763, 43.4], count: 16)
+  let beats = row(from: [0, 0], to: [9.0741, 0], count: 4)
   sketch plan on xy(-4.5) { outline = circle(d: 1.8, center: [bars[bar - 1][0] + beats[beat - 1][0], 43.4]) }
   dot = extrude(plan, 0.2)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])

@@ -1,6 +1,6 @@
 # Hand-off
 
-For a session that has seen none of the work so far. Rewritten on 2026-12-22 at revision 14 of the spec, when the owner moved the work to a new session, and brought up to date at revision 15 that day, at revisions 16 to 18 on 2026-12-24 and at revisions 19 to 21 on 2026-12-25. Wherever this page and the spec differ, the spec is right.
+For a session that has seen none of the work so far. Rewritten on 2026-12-22 at revision 14 of the spec, when the owner moved the work to a new session, and brought up to date at revision 15 that day, at revisions 16 to 18 on 2026-12-24 and at revisions 19 to 22 on 2026-12-25. Wherever this page and the spec differ, the spec is right.
 
 ## Start here
 
@@ -22,7 +22,7 @@ The owner did not answer either. They asked next for the whole possibility space
 
 **Then the owner's yes to both (R-41).** Asked whether the session layout on the knobs and the eight, and the 80-light strip, should be theirs as well: "Yeah go with both". D-093 and D-094 are the owner's, and are in the design sections: `[tracks.clips]`, `[tracks.sections]`, `[tracks.keeping]` and `[hood.bar_indicator]`. D-094 amends the owner's own D-021. The drawings draw the even strip, the checker holds its count, and the 3D model and its parts list have it too.
 
-**What still waits for the owner:** the top-note chords (D-079), the place of the wheel and the eight (D-080), the sound on an empty knob (D-082, which loses its kinds of sound on the eight), the key and tempo holds (D-083, and with them the gesture that chooses the metre), the wheel's push for volume and stop (D-084), the hardware (D-086 to D-092), the look's touches, and what the pedal's second switch does (Q-28). Q-26 is open too.
+**What still waits for the owner:** the top-note chords (D-079), the place of the wheel and the eight (D-080), the sound on an empty knob (D-082, which loses its kinds of sound on the eight), the key and tempo holds (D-083, and with them the gesture that chooses the metre), the wheel's push for volume and stop (D-084), the hardware (D-086 to D-092), the look's touches, and what the pedal's second switch does (Q-28). Q-26 is open too. Two gaps in D-093 are marked not settled in its note: how the length is set for a new clip on a knob that already holds loops, and how a push of the wheel that picks a section is kept from also stopping the band.
 
 **What was proposed on 2026-12-22.** You play the outside of the chord; it plays the inside. One left hand gives the root on the front row and the top note on the back row, and the instrument fills in the notes between (D-079). The right hand has one home: thumb on the wheel, fingers on the eight (D-080). Red on a knob's ring means a click keeps what was just played (D-081). The sound is found on an empty knob (D-082). The first loop sets the key and the tempo, and one finger across two chord keys changes them (D-083). Push the wheel for volume, stop and start (D-084). A new section is new chords (D-085, since superseded by the owner's D-095). D-086 to D-092 are the hardware.
 
@@ -136,7 +136,7 @@ The 14 proposals: what Capture takes (D-046); a click on an empty track fills it
 
 - **Three tests would settle more than any further paper**: a tray of real magnetic key switches (D-051); Sonido's worst case timed on a cheap RK3566 board (D-057); and keeping a part by clicking a knob, tried in the plugin (D-046, D-064, D-026). For the face, a print at real size costs a sheet of paper (`research/2026-12-22-face/real-size-print.pdf`).
 - **The parts lists are data.** Change `parts.toml` in `research/2026-12-22-model/` (the instrument as modelled) or `research/2026-12-19-audit/` (the audit's three builds) and run `python3 tools/parts.py`; it works out every sum. `python3 tools/parts.py --check` fails if either `parts.md` is stale.
-- **Rendering.** Revisions 15 to 21 were rendered with Playwright and its Chromium, and every label fitted its room. The sessions from 2026-12-19 up to revision 14 had no browser, so their pictures were checked only by eye.
+- **Rendering.** Revisions 15 to 22 were rendered with Playwright and its Chromium, and every label fitted its room. The sessions from 2026-12-19 up to revision 14 had no browser, so their pictures were checked only by eye.
 - **No subagents.** On 2026-12-22 the owner asked for no more of them on this work. It holds until they ask for them again, whatever `CLAUDE.md` says about research.
 - **The eight slots in the drawings** come from `drawings/slots.js`: what each slot holds, its loop length, and the pie each ring shows at a given bar. The spec's `[tracks]` list still names seven fixed tracks; its `redraw` row says so.
 - **What the audit could not do**: get a single quote; read a price for the processor; find a page on Negative's Rotation Station; time Sonido on any chip; feel a key.

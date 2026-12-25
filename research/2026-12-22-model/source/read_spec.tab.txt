@@ -149,7 +149,7 @@
   },
   {
    "name": "Lights",
-   "value": "288, no flicker",
+   "value": "304, no flicker",
    "parts": [
     "ring_drums_gone",
     "ring_drums_left",
@@ -169,7 +169,7 @@
     "key_glows_soft",
     "kind_glows"
    ],
-   "note": "192 in the rings, the wheel and the eight, 32 in the keys and 64 along the crest. Dimmed 29,000 times a second, so a phone's video should show no bands.",
+   "note": "192 in the rings, the wheel and the eight, 32 in the keys and 80 along the crest, which can also glow red. Dimmed 29,000 times a second, so a phone's video should show no bands.",
    "look": [
     0,
     -0.35,
@@ -448,8 +448,8 @@
   },
   {
    "name": "Not settled",
-   "value": "look and layout",
-   "note": "The body of metal and glass has its yes, and so does how a section is made. The rest here is a proposal: the top-note chords, this layout, the orange, the gold, the pale sharps, the speakers."
+   "value": "look and chords",
+   "note": "Yours: the body of metal and glass, the strip of 80 lights, and clips, sections and keeping. Still a proposal: the top-note chords, where the wheel and the eight sit, the orange, the gold, the pale sharps, the speakers."
   },
   {
    "name": "Prove first",

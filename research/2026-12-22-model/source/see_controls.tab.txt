@@ -54,7 +54,7 @@
    "parts": [
     "tabs"
    ],
-   "note": "Near row: Maj, Min, Sus, Dim. Far row: M7, 7, 9, 6. One finger on a seam presses two. Maj and 7 is a dominant, Min and 7 a minor seventh, and the corner of Min, Sus, 7 and 9 a minor eleventh.",
+   "note": "Near row: Maj, Min, Sus, Dim. Far row: M7, 7, 9, 6. One finger on a seam presses two. Maj and 7 is a dominant, Min and 7 a minor seventh, and the corner of Min, Sus, 7 and 9 a minor eleventh. Under a held knob they are its clips, and under the wheel the sections.",
    "label": "Kind of chord",
    "zoom": true
   },
@@ -64,7 +64,7 @@
    "parts": [
     "wheel"
    ],
-   "note": "Roll it to morph the sound in your hands. Push and roll for volume. Push and let go to stop on the next downbeat. Push again to start from the top.",
+   "note": "Roll it to morph the sound in your hands. Push and roll for volume. Push and let go to stop on the next downbeat. Push again to start from the top. Push and hold for the sections.",
    "label": "Morph, volume, stop",
    "zoom": true
   },
@@ -74,8 +74,18 @@
    "parts": [
     "knobs"
    ],
-   "note": "Dark knob: turn to try sounds, hold it and the eight choose drums, bass, keys and so on. Knob with a loop: turn for level, click to mute, push and turn for the filter, double-click to hear it alone. Hold one and the other seven shape its sound.",
+   "note": "A knob is a track. Dark knob: turn to try sounds, push and turn to set how many bars, click to keep. Knob with a loop: turn for level, click to mute, push and turn for the filter, double-click to hear it alone. Hold one and the other seven shape its sound.",
    "label": "Eight tracks"
+  },
+  {
+   "name": "Clips",
+   "value": "hold a knob",
+   "parts": [
+    "knobs[2]",
+    "tabs"
+   ],
+   "note": "Hold a knob and the eight are that track's eight clips. A lit key holds a loop, and the bright one is playing. Press a lit key and it takes over on the next bar. Press a dark key and the next loop you keep goes there. Press the bright one again to take the last layer off.",
+   "zoom": true
   },
   {
    "name": "Rings",
@@ -91,7 +101,7 @@
     "ring_line_gone",
     "ring_line_left"
    ],
-   "note": "A ring is the whole loop, clockwise from the top. Bars gone are bright, bars to come are dim. A thin ring hugging the knob marks the sound in your hands. A muted track keeps its thin ring and its windows go very dim.",
+   "note": "A ring is the whole loop, clockwise from the top. Bars gone are bright, bars to come are dim. It blinks while something waits for the bar line. A thin ring hugging the knob marks the sound in your hands. A muted track keeps its thin ring and its windows go very dim.",
    "zoom": true,
    "look": [
     0,
@@ -122,7 +132,7 @@
     "beat_lights",
     "beat_now"
    ],
-   "note": "Sixteen groups of four: a group is a bar and a light is a beat, so 16 bars fit on one line.",
+   "note": "80 lights in an even row. A light is a beat, and a light left dark is the bar line, so the row forms any time signature. In 4/4 that's 16 groups of four. The bars a click will keep glow red.",
    "label": "Bar and beat",
    "zoom": true,
    "look": [
@@ -133,12 +143,13 @@
   },
   {
    "name": "Keep a loop",
-   "value": "click the red knob",
+   "value": "click the knob",
    "parts": [
     "knobs[2]",
-    "halo_chords"
+    "halo_chords",
+    "beat_lights"
    ],
-   "note": "Play first. A red ring means a click keeps the pass you just played, and it loops there. Click up to a beat late and it still has all of it. If that knob was sounding, the new pass goes on top. If it was muted, it replaces it, so a bad pass needs no undo.",
+   "note": "Play it round until it sits. Then click the knob, any time in the next round: it keeps the last full round, and the strip shows those bars in red first. The length is the one you set, so nothing is guessed. If that knob was sounding, the new pass goes on top. If it was muted, it replaces it.",
    "zoom": true,
    "look": [
     0,
@@ -154,7 +165,7 @@
     "tabs[1]",
     "wheel"
    ],
-   "note": "The first loop you keep sets the key. To change it, hold Maj and Min with one finger and roll the wheel round the circle of fifths. The band moves on the next bar. Push the wheel to flip major and minor.",
+   "note": "Hold Maj and Min with one finger and roll the wheel round the circle of fifths. The band moves on the next bar. Push the wheel to flip major and minor.",
    "zoom": true
   },
   {
@@ -165,17 +176,18 @@
     "tabs[3]",
     "wheel"
    ],
-   "note": "The first loop sets the tempo too. To change it, press Sus and Dim with one finger: tap four times, or hold and roll. While they're held, the other six pick straight, swung and the click.",
+   "note": "Press Sus and Dim with one finger: tap four times, or hold and roll. Push the wheel in and roll to choose the time signature, and the strip re-forms. While they're held, the other six pick straight, swung and the click.",
    "zoom": true
   },
   {
-   "name": "New section",
-   "value": "copy, then take away",
+   "name": "Sections",
+   "value": "hold the wheel in",
    "parts": [
-    "knobs[3]",
+    "wheel",
     "tabs"
    ],
-   "note": "A section is a copy of what's playing with parts muted, or one played again. Move to another section and any track with nothing new there plays on. This part is decided. Reaching a section is still a proposal: hold the wheel in, and the eight are eight sections."
+   "note": "Push the wheel in and hold: the eight are eight sections. Press a lit one and the whole band goes there on the next bar; a track with nothing new there plays on. Press a dark one and everything playing is copied there. Then mute parts, or play one again: that's a new section.",
+   "zoom": true
   },
   {
    "name": "Voice, guitar",
@@ -194,7 +206,7 @@
    "parts": [
     "large_sockets[1]"
    ],
-   "note": "A common two-switch pedal. The first switch keeps what you just played. The second goes to the next section. Your hands stay on the guitar.",
+   "note": "A common two-switch pedal. The first switch keeps what you just played. The second would go to the next section, which isn't settled yet. Your hands stay on the guitar.",
    "look": "back",
    "zoom": true
   }

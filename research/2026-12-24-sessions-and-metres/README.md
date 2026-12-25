@@ -8,7 +8,7 @@ Claude did this reading itself on 2026-12-24, with no agents: makers' manuals an
 
 Marks: **[page]** read on a fetched page or manual; **[search]** seen only in a search result; **[audit]** from the audit's reports, with their own marks; **[mine]** Claude's reading or sums. Prices in US dollars.
 
-See `session-and-metres.png` for the two proposals this led to (D-093, D-094). Neither is decided.
+See `session-and-metres.png` for the two proposals this led to (D-093, D-094). Neither was decided when this was written. **On 2026-12-25 the owner said yes to both** (R-41), after D-093 had been amended from what artists say (`../2026-12-25-artists-from-loop-to-song.md`). The picture is as drawn on 2026-12-24.
 
 ## 1. What the owner ruled out
 

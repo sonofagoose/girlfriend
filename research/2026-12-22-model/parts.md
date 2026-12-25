@@ -1,6 +1,6 @@
 # The parts list of the instrument as modelled
 
-Rendered by `tools/parts.py` from `parts.toml`, built on 2026-12-22 from the 3D model of 2026-12-22 (D-079 to D-092, all proposed). Never edited by hand: change `parts.toml` and render again.
+Rendered by `tools/parts.py` from `parts.toml`, built on 2026-12-22 from the 3D model of 2026-12-22 (D-079 to D-092, proposed), with the owner's strip of 80 lights (D-094). Never edited by hand: change `parts.toml` and render again.
 
 Prices are in US dollars. **Nothing here is a quote.** Each price is Claude's estimate, or was read on a page for the audit of 2026-12-19, and its line says which. The sums are Claude's sums. The lines follow the 3D model part by part, so what is in the model is what is priced; the flat cables and the glue are priced and not drawn.
 
@@ -9,7 +9,7 @@ Prices are in US dollars. **Nothing here is a quote.** Each price is Claude's es
 |  | At 1,000 | At 10,000 |
 |---|---|---|
 | Keys (32) and the eight | 29.84 | 17.38 |
-| Lights (192 colour, 32 in the keys, 64 white) | 8.94 | 6.68 |
+| Lights (192 colour, 32 in the keys, 80 on the crest) | 9.32 | 6.97 |
 | Knobs (8) | 11.20 | 6.88 |
 | Wheel | 5.70 | 3.08 |
 | Screen | 9.11 | 6.85 |
@@ -18,14 +18,14 @@ Prices are in US dollars. **Nothing here is a quote.** Each price is Claude's es
 | Sockets | 11.70 | 9.68 |
 | Boards under the keys and the hood | 13.45 | 9.27 |
 | Body | 14.10 | 10.04 |
-| **Parts** | **177.22** | **124.28** |
-| Parts lost in building, 3% (Claude's estimate) | 5.32 | 3.73 |
+| **Parts** | **177.60** | **124.57** |
+| Parts lost in building, 3% (Claude's estimate) | 5.33 | 3.74 |
 | Building, packing and shipping | 17.50 | 10.00 |
-| United States duty, 25.4% of the factory price | 50.05 | 34.93 |
-| **Each instrument, landed** | **250.08** | **172.94** |
+| United States duty, 25.4% of the factory price | 50.15 | 35.00 |
+| **Each instrument, landed** | **250.58** | **173.31** |
 | Paid once (tools, fixtures, design, testing) | 87,800 to 199,000 | 87,800 to 199,000 |
-| **Each instrument with its share of what is paid once** | **338 to 449** | **182 to 193** |
-| A usual direct price, 2.5 times landed (a rule of thumb, not a finding) | 625 | 432 |
+| **Each instrument with its share of what is paid once** | **338 to 450** | **182 to 193** |
+| A usual direct price, 2.5 times landed (a rule of thumb, not a finding) | 626 | 433 |
 
 For comparison, the audit's leanest build that still feels right came to 178.65 and 126.86 dollars of parts, and 251.93 and 176.26 landed.
 
@@ -51,18 +51,19 @@ Not costed: the firmware and the work on Sonido, the free plugin (D-026), market
 | Putting the two key trays together | 40 |  | by hand, in a jig | 0.03 | 0.015 | 1.20 | 0.60 | (Claude's estimate) as the audit's line |
 | **Sum** |  |  |  |  |  | **29.84** | **17.38** |  |
 
-### Lights (192 colour, 32 in the keys, 64 white)
+### Lights (192 colour, 32 in the keys, 80 on the crest)
 
 | Part | Number | Made of | How | Each at 1,000 | Each at 10,000 | An instrument at 1,000 | An instrument at 10,000 | Where the price comes from |
 |---|---|---|---|---|---|---|---|---|
 | Plain colour light, 1 x 1 mm: rings, halos, wheel, the eight | 192 |  | bought, on the boards | 0.0128 | 0.009 | 2.46 | 1.73 | (Claude's estimate) as the audit's line (D-055): 128 in the rings, 32 under the knobs' rims, 24 in the wheel, 8 in the eight |
 | Plain colour light, brighter package: the keys | 32 |  | bought, on the key boards | 0.028 | 0.02 | 0.90 | 0.64 | (Claude's estimate) as the audit's line (D-055) |
-| White light: the 64 bar lights | 64 |  | bought, on the light board | 0.004 | 0.003 | 0.26 | 0.19 | (Claude's estimate) as the audit's line |
+| White light: the 80 bar lights (D-094) | 80 |  | bought, on the light board | 0.004 | 0.003 | 0.32 | 0.24 | (Claude's estimate) as the audit's line |
+| Red light beside each bar light, for the bars a click will keep (D-093) | 80 |  | bought, on the light board | 0.004 | 0.003 | 0.32 | 0.24 | (Claude's estimate) as the white one |
 | Driver for 351 lights (IS31FL3741A) | 2 |  | bought | 1.75 | 1.40 | 3.50 | 2.80 | as the audit's line, S-43 |
 | Driver for 198 lights (IS31FL3743B) | 1 |  | bought | 1.18 | 0.95 | 1.18 | 0.95 | as the audit's line, S-43 |
 | Sensor for the room's light | 1 |  | bought | 0.30 | 0.22 | 0.30 | 0.22 | (Claude's estimate) as the audit's line |
 | Light mask: a window for every light | 1 | ABS, black, 1.2 mm | moulded | 0.35 | 0.15 | 0.35 | 0.15 | (Claude's estimate) not read |
-| **Sum** |  |  |  |  |  | **8.94** | **6.68** |  |
+| **Sum** |  |  |  |  |  | **9.32** | **6.97** |  |
 
 ### Knobs (8)
 

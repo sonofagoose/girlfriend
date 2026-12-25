@@ -1,8 +1,19 @@
 # The 3D model and full spec, 2026-12-22
 
-The owner asked for a 3D model and a full product spec, once the parts, the design and the way it is played were worked out (R-34). This is the design worked out, drawn whole, priced and tested on paper. It is what D-079 to D-092 describe. **Nothing here is canon.** All fourteen are proposed, and at revision 15 of the spec the owner had not yet seen them.
+The owner asked for a 3D model and a full product spec, once the parts, the design and the way it is played were worked out (R-34). This is the design worked out, drawn whole, priced and tested on paper. It is what D-079 to D-092 describe. When it was drawn none of that was canon: all fourteen were proposals the owner had not yet seen.
 
 It is also the answer proposed to the open problem of the face (Q-23).
+
+## Since 2026-12-25
+
+The owner has decided three things since (R-40, R-41): a section is a copy with parts taken away (D-095), Session View is folded onto the eight knobs and the eight (D-093), and the crest's strip is 80 lights in one even row that forms any metre (D-094). The model follows them:
+
+- The light mask has 80 windows along the crest, 3 mm apart, and the light board a white light and a red one behind each.
+- Its pages on controls, spec and cost say the same. The parts list counts the lights: about 38 cents more an instrument at 1,000 (Claude's estimate).
+- The strength test that leans on the hood was run again, since the light board changed: the same answer. The exact check for overlaps passes again.
+- `how-it-plays.png` is as drawn on 2026-12-22. Two of its lines no longer hold: new chords taking a knob for each section, and the first loop setting the key and the tempo (refused in R-38). For sessions and the strip see `../2026-12-24-sessions-and-metres/session-and-metres.png`.
+
+Everything else here is still a proposal: D-079 to D-084 and D-086 to D-092.
 
 ## What is here
 
@@ -10,7 +21,7 @@ It is also the answer proposed to the open problem of the face (Q-23).
 |---|---|
 | `how-it-plays.png` | The idea on one page: both hands on the face, and where sound, key, tempo, volume and loops live. Start here. |
 | `from-above.png`, `outside.png`, `pulled-apart.png` | Rough renders of the 3D model. In `from-above.png` the smoked face is hidden, to show the lights, the gold and the screen; in `outside.png` it is on, and hides them. |
-| `parts.md`, `parts.toml` | The parts list, 79 lines at 1,000 and at 10,000, beside the leanest build of the audit. Change `parts.toml` and run `python3 tools/parts.py`. |
+| `parts.md`, `parts.toml` | The parts list, 80 lines at 1,000 and at 10,000, beside the leanest build of the audit. Change `parts.toml` and run `python3 tools/parts.py`. |
 | `instrument.step.gz` | The whole model in STEP, which any CAD program reads. Unzip it first. |
 | `source/` | The model as text: `main.asm.txt` puts it together, each `.part.txt` is one part with its sizes and the reasons for them, each `.test.txt` a strength test's set-up, each `.tab.txt` a page of the model. The solved meshes are left out: they are large and the tool makes them again. |
 | `picture/` | The scripts behind `how-it-plays.png`: `node page.js`, with Node, Playwright, and Python with `shapely`. |
@@ -24,14 +35,14 @@ You play the outside of the chord; it plays the inside. One left hand gives the 
 | Job | Where it went | Decision |
 |---|---|---|
 | Voicing | The back row picks the top note | D-079 |
-| Keeping a loop | Red on a knob's ring means a click keeps what was just played | D-081 |
-| Undo and takes | None needed: a pass kept on a muted loop replaces it. Old takes light on the eight while the knob is held | D-081 |
+| Keeping a loop | A click keeps the last full round at the length chosen, shown in red on the strip first | D-093 (the owner's), D-081 |
+| Undo and takes | Hold a knob: the eight are its eight clips, and a second press on the bright one takes the last layer off | D-093 (the owner's) |
 | The sound for the next part | Turn any empty knob | D-082 |
-| Key | The first loop sets it. One finger across Maj and Min, and roll the wheel | D-083 |
-| Tempo | The first loop sets it. One finger across Sus and Dim: tap, or roll | D-083 |
+| Key | One finger across Maj and Min, and roll the wheel | D-083 |
+| Tempo and metre | One finger across Sus and Dim: tap, or roll; push the wheel in and roll for the metre | D-083, D-094 (the owner's) |
 | Volume | Push the wheel in and turn | D-084 |
 | Stop and start | Push the wheel and let go | D-084 |
-| Sections | Play new chords and keep them; one click on either set moves the band | D-085 |
+| Sections | Hold the wheel in: the eight are eight sections. A section is a copy with parts taken away | D-093, D-095 (the owner's) |
 
 Least sure of these: a hand leaning on the wheel could stop the band.
 
@@ -44,11 +55,11 @@ Least sure of these: a hand leaning on the wheel could stop the band.
 | Body | one aluminium extrusion, 252 mm; three trays slide in from the right; two 5 mm ends; eight screws |
 | Keys | 40 low-profile magnetic switches in two black steel plates that float in silicone; a wire under each white key keeps it level |
 | Controls | eight solid brass knobs, a 40 mm clear wheel that turns and presses, the eight |
-| Lights | 288 |
+| Lights | 304 places: 192 in the rings, the wheel and the eight, 32 in the keys, and 80 along the crest, each of those white and red |
 | Boards | four, and no wire from any board to a socket |
 | Battery | two flat cells, about 25 Wh, in a steel tin that slides out at the left; about 6.5 hours (Claude's sums) |
-| Parts | about 177 dollars at 1,000 and 124 at 10,000 (Claude's estimates; no quote) |
-| Landed in the United States | about 250 and 173 with scrap, assembly, box, freight and duty (Claude's estimates) |
+| Parts | about 178 dollars at 1,000 and 125 at 10,000 (Claude's estimates; no quote) |
+| Landed in the United States | about 251 and 173 with scrap, assembly, box, freight and duty (Claude's estimates) |
 
 343 bodies. No two overlap, by exact shape. Every key, knob and the wheel was moved through its travel, one at a time, and touched nothing.
 

@@ -7,7 +7,7 @@
   "many": "max(1000, min(10000, run))",
   "step": "log10(many / 1000)",
   "keys": "29.84 * (0.5824) ^ step",
-  "lights": "8.94 * (0.7472) ^ step",
+  "lights": "9.32 * (0.7474) ^ step",
   "knobs_": "11.20 * (0.6143) ^ step",
   "wheel_": "5.70 * (0.5404) ^ step",
   "screen_": "9.11 * (0.7519) ^ step",
@@ -137,16 +137,6 @@
    "color": "yellow"
   },
   {
-   "name": "Screen",
-   "value": "${screen_:2}",
-   "parts": [
-    "screen",
-    "picture"
-   ],
-   "note": "A stock panel. The smoked face is its glass.",
-   "bar": "screen_ / brain"
-  },
-  {
    "name": "Lights",
    "value": "${lights:2}",
    "parts": [
@@ -166,6 +156,16 @@
    ],
    "note": "Plain lights on three driver chips, in place of lights with a chip in each.",
    "bar": "lights / brain"
+  },
+  {
+   "name": "Screen",
+   "value": "${screen_:2}",
+   "parts": [
+    "screen",
+    "picture"
+   ],
+   "note": "A stock panel. The smoked face is its glass.",
+   "bar": "screen_ / brain"
   },
   {
    "name": "Wheel",

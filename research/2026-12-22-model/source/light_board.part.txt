@@ -12,8 +12,7 @@ part "Light board" {
 
   let top = -5.4
   let knobs = [[-113.45, 23.7], [-88.35, 23.7], [-63.25, 23.7], [-38.15, 23.7], [38.15, 23.7], [63.25, 23.7], [88.35, 23.7], [113.45, 23.7]]
-  let bars = row(from: [-114.375, 43.4], to: [114.375, 43.4], count: 16)
-  let beats = row(from: [-5.1, 0], to: [5.1, 0], count: 4)
+  let crest_lights = row(from: [-119.475, 43.4], to: [119.475, 43.4], count: 80)
   sketch plan on xy(top - thick) {
     edge = rect(length, 45.4, center: [0, 23.8])
     screen_window = rect(49.4, 37, center: [0, 23.7])
@@ -21,11 +20,13 @@ part "Light board" {
   }
   board = extrude(plan, thick)
 
-  // Sixteen colour lights round each knob, and four more under its rim.
+  // Sixteen colour lights round each knob, four more under its rim, and the crest's row.
   sketch lights_plan on xy(top) {
     ring = spin(turn(rect(1, 1, center: [11.15, 0]), 11.25 deg), count: 16)
     rim = spin(turn(rect(1, 1, center: [8.25, 0]), 45 deg), count: 4)
-    crest = repeat(repeat(rect(1, 0.6), at: beats), at: bars)
+    // A white light and a red one at each of the eighty places on the crest: white for the beat, red for the bars a click will keep.
+    pair = rect(0.5, 1, center: [-0.4, 0]) + rect(0.5, 1, center: [0.4, 0])
+    crest = repeat(pair, at: crest_lights)
     outline = repeat(ring + rim, at: knobs) + crest
   }
   lights = extrude(lights_plan, 0.55)

@@ -98,7 +98,7 @@
    "parts": [
     "tabs"
    ],
-   "note": "The near row is the kind of chord, the far row what is added. Tap to keep a kind on, hold to use it only while held. The caps sit so close that one finger on a seam presses two, and one where four meet presses four. Maj + M7: major seventh; Min + 7: minor seventh; Sus + 9: suspended ninth; Dim + 6: diminished seventh; Maj + 7: dominant seventh, with two fingers; Min + Sus + 7 + 9: minor eleventh, one finger where the four meet; Maj + 7 + 9 + 6: thirteenth.",
+   "note": "The near row is the kind of chord, the far row what is added. Tap to keep a kind on, tap again to let it go, or hold to use it only while held. The caps sit so close that one finger on a seam presses two, and one where four meet presses four. Maj + M7: major seventh; Min + 7: minor seventh; Sus + 9: suspended ninth; Dim + 6: diminished seventh; Maj + 7: dominant seventh, with two fingers; Min + Sus + 7 + 9: minor eleventh, one finger where the four meet; Maj + 7 + 9 + 6: thirteenth.",
    "label": "Kind of chord",
    "zoom": true
   },

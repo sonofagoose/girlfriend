@@ -319,7 +319,7 @@
    "parts": [
     "body"
    ],
-   "note": "The two key trays, the main board and the hood are joined on a cradle and tested while open. The hood's two cables are unplugged again, and the metal is pushed over the trays and the main board, which is held a little forward and then pushed back until its sockets meet the wall. The hood slides in from the right and is plugged in through the open end. The battery goes in from the left; two ends and eight screws close it."
+   "note": "The three trays (front keys, back keys and hood) and the main board are joined on a cradle and tested while open. The hood's two cables are unplugged again, and the metal is pushed over the key trays and the main board, which is held a little forward and then pushed back until its sockets meet the wall. The hood slides in from the right and is plugged in through the open end. The battery goes in from the left; two ends and eight screws close it."
   },
   {
    "name": "Front tray",

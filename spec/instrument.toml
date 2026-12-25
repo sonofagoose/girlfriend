@@ -10,7 +10,7 @@
 # "(Claude's sums)" marks arithmetic, "(Claude's estimate)" an unpriced or unmeasured guess. Sizes in millimetres, weights in grams.
 
 schema = 3
-revision = 25
+revision = 26
 updated = "2026-12-25"
 name = ""                         # the owner has not named it yet (Q-13)
 summary = "A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person builds a looping band live, plays over it, and can walk away to play guitar while it runs. It runs Sonido, the owner's own audio engine in Rust, and shows the harmony as it is played."
@@ -47,7 +47,7 @@ hood_slope_degrees = 18.5
 hood_front_edge = [104.2, 29.2]   # from the front of the metal, and up from its underside
 feet = 2.5
 material = "one extrusion of aluminium: floor, front lip, key step, hood and back wall in one piece (D-054, owner)"
-closing = "the two key trays, the main board and the hood are joined on a cradle and tested while open. The hood's two cables are unplugged again, and the metal is pushed over the trays and the main board, which is held a little forward and then pushed back until its sockets meet the wall. The hood slides in from the right and is plugged in through the open end. The battery goes in from the left; two ends and eight screws close it"
+closing = "the three trays (front keys, back keys and hood) and the main board are joined on a cradle and tested while open. The hood's two cables are unplugged again, and the metal is pushed over the key trays and the main board, which is held a little forward and then pushed back until its sockets meet the wall. The hood slides in from the right and is plugged in through the open end. The battery goes in from the left; two ends and eight screws close it"
 main_board_forward = 6.4          # while the metal goes on, so the sockets clear the back wall
 heat = "the processor presses a soft pad on the metal floor; no fan"
 
@@ -137,7 +137,7 @@ reading = "a magnetic sensor under every switch: speed, release and pressure. A 
 
 [eight]
 decisions = ["D-080", "D-039"]
-what = "The near row is the kind of chord, the far row what is added. Tap to keep a kind on, hold to use it only while held."
+what = "The near row is the kind of chord, the far row what is added. Tap to keep a kind on, tap again to let it go, or hold to use it only while held."
 acts_on = "the chord keys and chords in the key act on whichever sound a key plays, except drums"
 one_finger = "the caps sit so close that one finger on a seam presses two, and one where four meet presses four"
 seams = [
@@ -157,7 +157,7 @@ seams = [
 [knobs]
 decisions = ["D-060", "D-091"]
 turned = "lead-free brass, one piece, finely grooved, with stiff grease in a milky bearing; turns for ever and clicks 0.3 mm"
-read_by = "a ring magnet on the knob's foot and two sensors under the light board; nothing touches, so nothing wears"
+read_by = "a ring magnet on the knob's foot and two sensors under the light board: the angle from their ratio, the click from their strength, and no contact to wear out"
 ring = "sixteen windows in four groups of four, and one thin ring hugging the knob"
 ring_from_centre = [10, 12.3]
 lights_each = 20                  # 16 in the ring, 4 under the rim
@@ -242,7 +242,7 @@ vi = "#fcbaa2"
 
 [colours]
 decisions = ["D-041", "D-081"]
-rule = "A light in a key, a ring or the wheel wears the colour of the kind of sound it belongs to. White is now: a key pressed, the chord sounding, the beat. Red is what a click will keep, and nothing else. Dark is empty, or outside the key."
+rule = "A light in a key, a ring or the wheel wears the colour of the kind of sound it belongs to. White is now: a key pressed, the chord sounding, the beat, a value the wheel is changing. Red is what a click will keep, and nothing else. Dark is empty, or outside the key."
 drums = "#ff8c42"
 bass = "#ffd23f"
 chords = "#7bd88f"
@@ -390,7 +390,7 @@ a_muted_loop = "keeps going round silently, so it comes back where it would have
 finish = "playing the sections through is the song, kept as a stereo take and its parts; or the session opens in Ableton with tracks, clips and scenes"
 kept = "every clip, section, sound and setting is written to storage as it is made, and is there after sleep, a flat battery and the next day"
 tempo_change = "recorded sound stretches to follow, at the same pitch"
-on_waking = "as it slept; the first time, a chord sound in your hands, in C, with nothing looping"
+on_waking = "as it slept, but stopped, and with the headphones turned low; the first time, a chord sound in your hands, in C, with nothing looping"
 in_a_minor_key = "the chord on the fifth is minor, as in the owner's own app"
 
 [sound]
@@ -411,7 +411,7 @@ gain = "for a microphone or a guitar, Drive is the input's gain, set by hand"
 
 [electronics]
 decisions = ["D-057", "D-096", "D-103"]
-what = "Two processors on four boards. The main one runs Sonido, the loops and the screen. The second one reads every key, the knobs and the wheel, and drives every light, so nothing under the hands ever waits for the main one."
+what = "Two processors on four boards. The main one runs Sonido, the loops and the screen. The second one reads every key, the knobs and the wheel, and drives every light, so a key is read on time however busy the main one is."
 made_from = "chips their makers sell today. Each one's shop number, its price and the stock on the day it was read are under Parts. A run of 1,000 is ordered ahead; no shop's shelf holds all of it"
 cable = "flat, 0.5 mm apart, straight, at the right-hand end"
 cable_ways = 20
@@ -729,7 +729,7 @@ microphone = "48 V through two matched 6.81 kilohm resistors, then two quiet tra
 guitar_or_line = "a buffer of 1 megohm, then the converter's right input. Guitar or line is a setting, so there is no switch"
 outputs = "left and right through a quiet driver at line level. With nothing in the right socket, the left carries both, so left alone is mono (R-09, owner)"
 headphones = "from the power chip's own converter, so they can carry the click and nothing else does"
-speakers = "from the main converter's second output through a small amplifier. Off when anything is plugged in, and never the live microphone, so they cannot howl"
+speakers = "from the main converter's second output through a small amplifier. Off while headphones or an output is plugged in, and they never carry the live microphone, so they cannot howl"
 own_microphone = "none (R-38, owner)"
 
 # x from the middle, seen from the front; up from the metal's underside; hole: [across] for a round one, [wide, high] for a slot.
@@ -798,7 +798,7 @@ up = 11.55
 hole = [6.4]
 label = "MIDI IN"
 socket = "3.5 mm"
-does = "clock and notes in"
+does = "clock and notes in, wired the standard way, type A (S-78)"
 
 [[back.sockets]]
 x = 52
@@ -806,7 +806,7 @@ up = 11.55
 hole = [6.4]
 label = "MIDI OUT"
 socket = "3.5 mm"
-does = "clock and notes out"
+does = "clock and notes out, wired the same way"
 
 [[back.sockets]]
 x = 70
@@ -834,11 +834,11 @@ battery = "two flat lithium cells side by side in wiring, end to end in place, 1
 watt_hours = 25
 usable_share = 0.92               # (Claude's estimate)
 place = "a closed steel tin under the back row; four screws take the left end off and an orange ribbon pulls it out"
-power_chip = "RK817-5: every supply the processor needs, the charger, the battery gauge, the clock, and the headphones' converter"
+power_chip = "RK817-5: the processor's supplies but for its cores', the charger, the battery gauge, the clock, and the headphones' converter"
 charging = "USB-C at 5 V and 3 A from any charger; no fast-charge chip. About 2.5 hours asleep, 4 while playing (Claude's sums)"
-sleep = "the power key puts it to sleep, never off, so everything is where it was. Asleep, about three weeks (Claude's sums)"
+sleep = "the power key puts it to sleep, never off, so the session is where it was. Asleep, about three weeks (Claude's sums)"
 heat_rule = "charging stops when the cells reach 45 C; at 60 C it warns, keeps everything and sleeps"
-other_supplies = "four small boosts: 5 V for the lights, 5 V for the speakers, 48 V for the microphone, about 6 V for the screen's own light. Two quiet 5 V supplies, plus and minus, for the sound"
+other_supplies = "four small boosts: 5 V for the lights, 5 V for the speakers, 48 V for the microphone, about 6 V for the screen's own light. One supply for the processor's cores. Two quiet 5 V supplies, plus and minus, for the sound"
 conversion_share = 0.12           # lost in the supplies (Claude's estimate)
 measured = "every load below is Claude's estimate from datasheets; T-7 measures them"
 
@@ -889,7 +889,7 @@ flat_out = 0.6
 [firmware]
 decisions = ["D-098"]
 split = "the second processor turns magnets into notes with a speed and a time, and lights what it is told. The main one turns notes into sound, keeps the loops, and draws the screen"
-clock = "one sample clock, the converter's. Every loop, light and MIDI tick is counted from it, so nothing drifts apart"
+clock = "one sample clock, the converter's. Every loop, light and MIDI tick is counted from it, so nothing drifts apart. When another machine's clock comes in, the tempo follows it (R-08, owner)"
 saving = "a clip is written to storage while it is being played, and the session's state on every change. Pulling the battery loses at most the last second"
 updates = "from the web editor over USB. Two copies of the system are kept, so a failed update starts the old one"
 rescue = "hold the power key for ten seconds to restart; hold it with C and B on the front row to start the old copy"
@@ -926,7 +926,7 @@ rules = [
   "The cells have 1 mm to swell in their tin, and the pack is bought with its own shipping test reports.",
   "A steel wall stands between the battery's plug and the acrylic end, and a clip closes the notch its lead comes through.",
   "The acrylic ends burn slowly and can splinter: nothing hot touches them, and their edges are rounded.",
-  "When the cells grow hot, charging stops, and then the instrument sleeps (the temperatures are under Power), so a hot car does no harm.",
+  "When the cells grow hot, charging stops, and then the instrument sleeps (the temperatures are under Power). A hot car can still harm them, and the manual says so.",
   "Nothing outside is live above 5 V but the microphone socket, whose 48 V is limited to 14 mA.",
   "Headphone level starts low after every sleep.",
   "Edges a hand can reach are broken by at least 0.3 mm; no gap between keys can trap a finger.",
@@ -1036,7 +1036,7 @@ runs = [
 note = "The plates and the back wall pass with little to spare. A palm on the eight goes mostly into the switches' feet, which stand on the mat; the plate is checked with 80 N of a 200 N hit."
 
 [model]
-what = "The whole instrument in 3D, every part to size: model/source, and model/instrument.step.gz for any other program. tools/check.py holds the face above to it."
+what = "The whole instrument in 3D, to size: model/source, and model/instrument.step.gz for any other program. tools/check.py holds the face above to it."
 bodies = 345
 only_light_or_print = 52
 not_drawn = ["glue", "grease", "resistors, capacitors and other small electronic parts", "the wires from the main board to the speakers"]
@@ -2721,7 +2721,7 @@ status = "decided"
 title = "What is on the back"
 why = "A singer, a guitar, a room's speakers, headphones and another machine's clock, each with a full-size socket where a stage needs one."
 considered = ["3.5 mm outputs, as the Orchid has: they fail on stage.", "Two microphone sockets: no room, and one person sings.", "A microphone socket with a latch: it stands taller than its hole, and every socket goes through the wall in one push."]
-sources = ["S-49", "S-50"]
+sources = ["S-49", "S-50", "S-78"]
 
 [[decisions]]
 id = "D-055"
@@ -2737,7 +2737,7 @@ id = "D-057"
 date = "2026-12-25"
 status = "decided"
 title = "A processor that sleeps and never switches off"
-why = "Everything is where it was, in two seconds. A bought computer module costs more, stands taller and cannot sleep."
+why = "The session is where it was, in two seconds. A bought computer module costs more, stands taller and cannot sleep."
 considered = ["Raspberry Pi's Compute Module 5: from 67.50 dollars, no sleep.", "RK3576: faster, dearer; the answer if T-1 fails.", "DDR3L memory in two chips: no cheaper today."]
 sources = ["S-44", "S-75", "S-76"]
 
@@ -2745,8 +2745,8 @@ sources = ["S-44", "S-75", "S-76"]
 id = "D-086"
 date = "2026-12-25"
 status = "decided"
-title = "Every key on a bought magnetic switch, with a wire that keeps it level"
-why = "One bought switch under all 40 gives travel, spring, speed and pressure, and its maker rates it for 100 million presses (S-42). The wire lets a finger press anywhere along the key."
+title = "Every key on a bought magnetic switch, and a wire that keeps each white key level"
+why = "One bought switch under all 40 gives travel, spring, speed and pressure, and its maker rates it for 100 million presses (S-42). The wire lets a finger press anywhere along a white key."
 considered = ["A key on its own steel arms: about twice the cost in key parts, and an unproven hinge.", "A key that pivots, as a mini keyboard's does: heavy near the back.", "Leaf springs, as under Hammond's organ keys: level, and one more mechanism to make and prove."]
 sources = ["S-01", "S-42", "S-73"]
 
@@ -2764,7 +2764,7 @@ id = "D-088"
 date = "2026-12-25"
 status = "decided"
 title = "Quiet, black steel under the keys"
-why = "Silicone along every edge and a mat under the front row: no metal touches metal, and a palm on the eight goes into the floor."
+why = "Silicone along both long edges and a mat under the front row: the steel touches no other metal, and a palm on the eight goes into the floor."
 considered = ["Mild steel: cheaper, and it dents.", "Posts under the eight: not needed once the switches' own feet stand on the mat."]
 sources = ["S-52"]
 
@@ -2790,8 +2790,8 @@ sources = ["S-53"]
 id = "D-091"
 date = "2026-12-25"
 status = "decided"
-title = "Solid brass knobs in a hood made of flat sheets"
-why = "The knob is what the hand judges. Magnets read it, so nothing wears. Flat sheets need no mould for the face."
+title = "Solid brass knobs, in a face made of flat sheets"
+why = "The knob is what the hand judges. Magnets read it, so there is no contact to wear out. Flat sheets need no mould for the face."
 considered = ["Aluminium knobs: a little cheaper, a third of the weight.", "Encoders with contacts: worn out at 30,000 turns."]
 sources = ["S-08", "S-57"]
 
@@ -2818,7 +2818,7 @@ id = "D-098"
 date = "2026-12-25"
 status = "decided"
 title = "What each processor does, and how nothing is lost"
-why = "Hands are read by a chip that does nothing else. Clips are saved as they are played, so there is no save button to forget."
+why = "Reading the hands must never wait for the screen. Clips are saved as they are played, so there is no save button to forget."
 considered = ["One processor for everything: a late screen could make a late note."]
 
 [[decisions]]
@@ -2843,7 +2843,7 @@ id = "D-103"
 date = "2026-12-25"
 status = "decided"
 title = "One kind of flat cable, and the second processor under the back row"
-why = "Four cables alike, straight, all at the right-hand end, so the hood's two can be plugged in there before the end goes on. The second processor sits in the middle of them, so no wire crosses two boards to reach it."
+why = "Four straight cables, all at the right-hand end, so the hood's two can be plugged in there before the end goes on. The second processor sits in the middle of them, so no wire crosses two boards to reach it."
 considered = ["Two cables of 40 ways: too wide for the gap beside the battery.", "The second processor under the front row: its lines would run through two cables, and each would need twice the ways."]
 sources = ["S-75"]
 
@@ -2869,8 +2869,8 @@ considered = ["Each hand on its own staff: the instrument cannot see hands, and 
 id = "D-039"
 date = "2026-12-18"
 status = "proposed"
-title = "Each of the eight adds the same interval every time, and keys pressed together stack"
-why = "Each key adds the same interval on every note, in a key or out of one, so the hand learns one thing."
+title = "Each of the eight does one thing on every note, and keys pressed together stack"
+why = "The near row gives the same chord and the far row adds the same interval on every note, in a key or out of one, so the hand learns one thing."
 costs = "nothing: it is software"
 considered = ["A label for every chord: a menu."]
 sources = ["S-22", "S-40"]
@@ -2906,7 +2906,7 @@ costs = "nothing: the socket is there, and any two-switch pedal works"
 id = "D-059"
 date = "2026-12-19"
 status = "proposed"
-title = "It wakes as it slept; the first time, with a chord sound in your hands, in C"
+title = "It wakes as it slept, but stopped; the first time, with a chord sound in your hands, in C"
 why = "You can play at once, and nothing starts by itself."
 costs = "nothing: it is software"
 
@@ -2974,7 +2974,7 @@ id = "D-081"
 date = "2026-12-22"
 status = "proposed"
 title = "A knob turns for level and clicks for mute, and its ring is the whole loop"
-why = "The most common acts, level and mute, take one finger and no look."
+why = "The most common acts, level and mute, take one hand and no look."
 costs = "nothing: the rings are there"
 sources = ["S-06", "S-61"]
 
@@ -2985,7 +2985,7 @@ status = "proposed"
 title = "An empty knob finds the next sound: turn to try, click to keep"
 why = "The empty knob is already where the part will go."
 costs = "nothing: it is software"
-note = "The eight show its clips while it is held (D-093), so kinds of sound moved to the wheel."
+note = "The eight show its clips while it is held (D-093), so the wheel chooses the kind of sound."
 
 [[decisions]]
 id = "D-083"
@@ -3522,4 +3522,11 @@ id = "S-77"
 what = "Makers' datasheets behind the sensing, the lights and the sound: MT9102 magnetic sensor (6 mA, 1.6 mV a gauss at 3.3 V), RP2354B (48 pins, 8 analogue inputs, 500,000 readings a second), AW20216S light driver (216 lights, 62.5 kHz), TLV320AIC3204 converter"
 url = "https://datasheet.lcsc.com/datasheet/pdf/3a897f9f66d876d56c2ebb9a52ad15b9.pdf?productCode=C5447698"
 also = ["https://datasheet.lcsc.com/datasheet/pdf/c13e6657e7f2e877b2e431a557e4b6e4.pdf?productCode=C39843328", "https://datasheet.lcsc.com/datasheet/pdf/11f84be1637b505b32bfbf6bd1059627.pdf?productCode=C7385556", "https://datasheet.lcsc.com/datasheet/pdf/18ad87cb85754408a8db8ef0b15e6a42.pdf?productCode=C24109"]
+note = "Read on 2026-12-25."
+
+[[sources]]
+id = "S-78"
+what = "Small MIDI sockets: type A, with the tip on pin 5 and the ring on pin 4, has been the MIDI standard since 2018"
+url = "https://minimidi.world/"
+also = ["https://midi.org/updated-how-to-make-your-own-3-5mm-mini-stereo-trs-to-midi-5-pin-din-cables"]
 note = "Read on 2026-12-25."

@@ -150,7 +150,7 @@
    "parts": [
     "knobs"
    ],
-   "note": "Lead-free brass, one piece, finely grooved, with stiff grease in a milky bearing; turns for ever and clicks 0.3 mm. A ring magnet on the knob's foot and two sensors under the light board; nothing touches, so nothing wears. {knob_one:0} g each.",
+   "note": "Lead-free brass, one piece, finely grooved, with stiff grease in a milky bearing; turns for ever and clicks 0.3 mm. A ring magnet on the knob's foot and two sensors under the light board: the angle from their ratio, the click from their strength, and no contact to wear out. {knob_one:0} g each.",
    "zoom": true,
    "look": [
     0,
@@ -244,7 +244,7 @@
    "parts": [
     "back_board"
    ],
-   "note": "Raspberry Pi RP2354B, two Cortex-M33 cores at 150 MHz, 2 MB of flash inside. The second one reads every key, the knobs and the wheel, and drives every light, so nothing under the hands ever waits for the main one. It reads every key 8,000 times a second.",
+   "note": "Raspberry Pi RP2354B, two Cortex-M33 cores at 150 MHz, 2 MB of flash inside. The second one reads every key, the knobs and the wheel, and drives every light, so a key is read on time however busy the main one is. It reads every key 8,000 times a second.",
    "hide": [
     "back_plate",
     "gaskets[2]",
@@ -389,7 +389,7 @@
     "small_sockets[1]",
     "small_sockets[2]"
    ],
-   "note": "MIDI IN: clock and notes in. MIDI OUT: clock and notes out.",
+   "note": "MIDI IN: clock and notes in, wired the standard way, type A. MIDI OUT: clock and notes out, wired the same way.",
    "look": "back",
    "zoom": true
   },
@@ -421,7 +421,7 @@
     "cheek_right",
     "cheek_left"
    ],
-   "note": "From the main converter's second output through a small amplifier. Off when anything is plugged in, and never the live microphone, so they cannot howl.",
+   "note": "From the main converter's second output through a small amplifier. Off while headphones or an output is plugged in, and they never carry the live microphone, so they cannot howl.",
    "look": "right",
    "zoom": true
   },
@@ -434,7 +434,7 @@
     "battery_lid",
     "battery_film"
    ],
-   "note": "With everything flat out, 2.6 hours. These are sums, not a test. A closed steel tin under the back row; four screws take the left end off and an orange ribbon pulls it out. USB-C at 5 V and 3 A from any charger; no fast-charge chip. About 2.5 hours asleep, 4 while playing. The power key puts it to sleep, never off, so everything is where it was. Asleep, about three weeks.",
+   "note": "With everything flat out, 2.6 hours. These are sums, not a test. A closed steel tin under the back row; four screws take the left end off and an orange ribbon pulls it out. USB-C at 5 V and 3 A from any charger; no fast-charge chip. About 2.5 hours asleep, 4 while playing. The power key puts it to sleep, never off, so the session is where it was. Asleep, about three weeks.",
    "hide": [
     "back_plate",
     "gaskets[2]",
@@ -557,7 +557,7 @@
   {
    "name": "Waiting for your yes",
    "value": "21",
-   "note": "The screen's picture; Each note stands on the staff of its own pitch; Each of the eight adds the same interval every time, and keys pressed together stack; One colour for each kind of sound; white is now, red is what a click will keep; A click on an empty knob, with nothing played, starts the sound's own part; The pedal; It wakes as it slept; the first time, with a chord sound in your hands, in C; Loops move with new chords; The room; A recorded sound can be cut up across the keys; A muted loop goes on in silence, so it comes back where it would have been; One patch holds the whole sound; Finish a song on it, or open the session in Ableton; You play the outside of the chord; it plays the inside; A knob turns for level and clicks for mute, and its ring is the whole loop; An empty knob finds the next sound: turn to try, click to keep; KEY is one finger across Maj and Min, TEMPO across Sus and Dim; then roll the wheel; Push the wheel: volume, stop and start; The look; 799 dollars, sold direct; A bass, chords and a solo, each on its own keys."
+   "note": "The screen's picture; Each note stands on the staff of its own pitch; Each of the eight does one thing on every note, and keys pressed together stack; One colour for each kind of sound; white is now, red is what a click will keep; A click on an empty knob, with nothing played, starts the sound's own part; The pedal; It wakes as it slept, but stopped; the first time, with a chord sound in your hands, in C; Loops move with new chords; The room; A recorded sound can be cut up across the keys; A muted loop goes on in silence, so it comes back where it would have been; One patch holds the whole sound; Finish a song on it, or open the session in Ableton; You play the outside of the chord; it plays the inside; A knob turns for level and clicks for mute, and its ring is the whole loop; An empty knob finds the next sound: turn to try, click to keep; KEY is one finger across Maj and Min, TEMPO across Sus and Dim; then roll the wheel; Push the wheel: volume, stop and start; The look; 799 dollars, sold direct; A bass, chords and a solo, each on its own keys."
   },
   {
    "name": "Prove first",

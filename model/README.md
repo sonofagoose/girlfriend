@@ -2,7 +2,7 @@
 
 ![The instrument, from the 3D model](outside.png)
 
-The instrument in three dimensions, every part to size. The design is `spec/instrument.toml`; this is its shape. `tools/model.py` reads the sizes, places, materials and printed words that both of them state, and `tools/check.py` fails if one differs.
+The instrument in three dimensions, to size. The design is `spec/instrument.toml`; this is its shape. `tools/model.py` reads the sizes, places, materials and printed words that both of them state, and `tools/check.py` fails if one differs.
 
 | Path | What it is | Made by |
 |---|---|---|

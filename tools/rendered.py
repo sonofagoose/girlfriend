@@ -25,10 +25,12 @@ def made():
     out = {}
     for js in files("drawings/*.js"):
         out[f"drawings/{js.stem}.png"] = spec + [js] + shared
-    out["spec/spec.pdf"] = spec + files("tools/render.py", "tools/pdf.js", "drawings/*.png")
-    for p in files("model/*"):
-        if p.suffix in PICTURES | SHAPES:
-            out[f"model/{p.name}"] = measured.source()
+    out["spec/spec.pdf"] = spec + files("tools/render.py", "tools/pdf.js", "drawings/*.png", "model/*.png")
+    # the 3D model's: its shape for other programs, and its pictures, whose numbers and names are the parts list's
+    names = json.dumps([[p["id"], p["part"], p.get("model")] for p in I.load()["parts"]])
+    out["model/instrument.step.gz"] = measured.source()
+    for name in ("outside", "apart", "cut"):
+        out[f"model/{name}.png"] = measured.source() + files("tools/model_pictures.js", "tools/spec.js") + [names]
     return out
 
 
@@ -43,9 +45,9 @@ def stamp(which):
 
 
 def problems():
-    kept, out = json.loads(LIST.read_text()) if LIST.exists() else {}, []
+    kept, out, all_made = json.loads(LIST.read_text()) if LIST.exists() else {}, [], made()
     how = lambda n: "make it again as model/README.md says" if n.startswith("model/") else "run tools/build.sh"
-    for name, src in made().items():
+    for name, src in all_made.items():
         path = ROOT / name
         if not path.exists():
             out.append(f"{name} has not been made: {how(name)}")
@@ -55,11 +57,11 @@ def problems():
             out.append(f"{name} was changed by hand: {how(name)}")
         elif kept[name]["from"] != I.sha(*src):
             out.append(f"{name} shows an older design: {how(name)}")
-    out += [f"tools/rendered.json lists {n}, which is not there" for n in kept if n not in made()]
+    out += [f"tools/rendered.json lists {n}, which is not there" for n in kept if n not in all_made]
     for p in ROOT.rglob("*"):
         if p.is_file() and not SKIP & set(p.relative_to(ROOT).parts) and p.suffix.lower() in PICTURES | SHAPES:
             name = str(p.relative_to(ROOT))
-            if name not in made():
+            if name not in all_made:
                 out.append(f"{name} is a picture or a shape that no tool makes: delete it")
     return out
 

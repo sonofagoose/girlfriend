@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 from itertools import combinations
+from pathlib import Path
 
 import instrument as I
 import model
@@ -300,8 +301,9 @@ def readable(p):
 
 
 def live():
-    """The files that speak for the design, but for the spec itself, which is read text by text, and the pages made from it."""
-    made = {ROOT / "spec" / "SPEC.md", ROOT / "spec" / "parts.csv", I.SPEC, rendered.LIST}
+    """The files that speak for the design, but for the spec itself, which is read text by text, and the pages made from it. tools/prove.py
+    is left out too: it breaks the design on purpose, to see that this check notices."""
+    made = {ROOT / "spec" / "SPEC.md", ROOT / "spec" / "parts.csv", I.SPEC, rendered.LIST, ROOT / "tools" / "prove.py"}
     return [p for p in tracked() if readable(p) and p not in made and "research" not in p.relative_to(ROOT).parts[:1]]
 
 
@@ -350,14 +352,14 @@ def pages(s):
                 out.append(f"{'/'.join(parts)} is not in research/README.md")
         if parts[0] == "spec" and p.name not in ("instrument.toml", "SPEC.md", "spec.pdf", "parts.csv"):
             out.append(f"{'/'.join(parts)}: spec/ holds the design and what is rendered from it, and nothing else")
-    # a page that names a file names one that is there
-    for p in tracked():
-        if p.suffix == ".md" and p.name in ("README.md", "CLAUDE.md"):
-            t = p.read_text(encoding="utf-8")
-            for name in re.findall(r"\]\(([^)#:]+)\)|`((?:spec|tools|drawings|model|research)/[\w./-]+)`", t):
-                path = (p.parent / name[0]) if name[0] else ROOT / name[1]
-                if not path.exists():
-                    out.append(f"{p.relative_to(ROOT)} points to {name[0] or name[1]}, which is not there")
+    # whatever names a file here names one that is there: the spec, a page, a tool
+    for where, t in [*strings(s), *((str(p.relative_to(ROOT)), p.read_text(encoding="utf-8")) for p in [*live(), ROOT / "spec" / "SPEC.md"])]:
+        named = [("", x) for x in re.findall(r"(?<![\w./{-])((?:spec|tools|drawings|model|research)/[\w.*-][\w./*-]*[\w*])(?![\w{])", t)]
+        if where.endswith(".md"):
+            named += [(str(Path(where).parent), x) for x in re.findall(r"\]\(([^)#:]+)\)|^\| `((?!spec|tools|drawings|model|research)[\w./*-]+\.\w+)`", t, re.M) for x in x if x]
+        for folder, name in named:
+            if not any(True for _ in ROOT.glob(str(Path(folder) / name) if not name.startswith("../") else str((ROOT / folder / name).resolve().relative_to(ROOT)))):
+                out.append(f"{where} points to {name}, which is not there")
     return out
 
 

@@ -20,6 +20,12 @@ def usd(x, cents=True):
     return f"${x:,.2f}" if cents else f"${x:,.0f}"
 
 
+def money(x):
+    """A price for one part: cents, and under a dollar as fine as it was read."""
+    t = f"{x:,.{4 if x < 1 else 2}f}".rstrip("0")
+    return t + "0" * (2 - len(t.split(".")[1]))
+
+
 def show(v, unit=""):
     if isinstance(v, list):
         if v and all(isinstance(x, (int, float)) for x in v):
@@ -50,13 +56,16 @@ class Doc:
     def ul(self, items):
         self.blocks.append(("ul", [TIMES.sub(" × ", x) for x in items]))
 
-    def table(self, head, rows, kind=""):
+    def table(self, head, rows, kind="", widths=()):
+        """Widths are each column's share of the paper, in percent; without them the text decides."""
         rows = [[TIMES.sub(" × ", str(c)) for c in r] for r in rows]
         assert all(len(r) == len(head) for r in rows), (head, rows[0] if rows else "")
-        self.blocks.append(("t", head, rows, kind))
+        assert not widths or (len(widths) == len(head) and sum(widths) == 100), (head, widths)
+        self.blocks.append(("t", head, rows, kind, widths))
 
-    def img(self, path, alt):
-        self.blocks.append(("i", path, alt))
+    def img(self, path, alt, tall=0, panels=0):
+        """On paper: tall is the most it may stand, in mm; panels is how many of its panels are shown, where a table beside it says the rest."""
+        self.blocks.append(("i", path, alt, tall, panels))
 
     def md(self):
         out = []
@@ -79,6 +88,7 @@ class Doc:
             t = html.escape(t, quote=False)
             t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
             t = re.sub(r"`(.+?)`", r"<code>\1</code>", t)
+            t = re.sub(r"(?<![\w/.-])((?:D|R|S|T|Q|P|HP)-\d+|\d{4}-\d\d-\d\d)(?![\w/-])", r'<span class="id">\1</span>', t)
             return re.sub(r"(?<![\"=>])(https?://[^\s<;,)]+)", lambda m: f'<a href="{m[1]}">{m[1]}</a>', t)
         out = []
         for b in self.blocks:
@@ -89,10 +99,11 @@ class Doc:
             elif b[0] == "ul":
                 out.append("<ul>" + "".join(f"<li>{inline(x)}</li>" for x in b[1]) + "</ul>")
             elif b[0] == "t":
-                out.append(f'<table class="{b[3]}"><thead><tr>' + "".join(f"<th>{inline(x)}</th>" for x in b[1]) + "</tr></thead><tbody>"
+                widths = "<colgroup>" + "".join(f'<col style="width:{w}%">' for w in b[4]) + "</colgroup>" if b[4] else ""
+                out.append(f'<table class="{b[3]}{" fixed" if widths else ""}{" short" if len(b[2]) <= 8 else ""}">{widths}<thead><tr>' + "".join(f"<th>{inline(x)}</th>" for x in b[1]) + "</tr></thead><tbody>"
                            + "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in b[2]) + "</tbody></table>")
             elif b[0] == "i":
-                out.append(f'<img src="{b[1]}" alt="{html.escape(b[2])}">')
+                out.append(f'<img src="{b[1]}" alt="{html.escape(b[2])}" data-tall="{b[3]}" data-panels="{b[4]}">')
         return "\n".join(out)
 
 
@@ -135,6 +146,7 @@ def build(s):
     d.p(f"Revision {s['revision']}, {s['updated']}. {'Called ' + s['name'] + '.' if s['name'] else 'It has no name yet (Q-13).'} "
         "Rendered from `spec/instrument.toml`; do not edit this page. " + s["record"]["rule"])
     d.p(s["summary"])
+    d.img("../model/outside.png", "The instrument, from the 3D model")
     d.p(f"**Where the production power is.** {s['production_power']}")
     d.table(["Mark", "What it means", "How many"], [(STATUS[x], s["record"]["statuses"][x], len(by(x))) for x in ("owner", "decided", "proposed")])
     d.titles[id(s["record"])] = "The top of this page"
@@ -158,18 +170,18 @@ def build(s):
         ("Cost, landed in the United States", f"{usd(c['landed'][0], False)} each from a run of 1,000; {usd(c['landed'][1], False)} from 10,000 (Claude's sums)"),
         ("Price", f"{usd(c['price'], False)}, sold {s['cost']['price']['sold']} ({STATUS[s['cost']['price']['status']].lower()}, {', '.join(s['cost']['price']['decisions'])})"),
     ], "facts")
-    d.img("../drawings/face.png", "The face from above, to scale")
+    d.img("../drawings/face.png", "The face from above, to scale", tall=205)
 
     d.h(2, "Waiting for the owner's yes")
     d.p("How it plays and looks, where the owner has not decided yet. The drawings and the 3D model show these as proposed.")
-    d.table(["", "What", "Why", "What it costs to make", "Also weighed"], [(x["id"], x["title"], x.get("why", "") + (" " + x["note"] if x.get("note") else ""), x["costs"], " ".join(x.get("considered", []))) for x in by("proposed")], "small")
+    d.table(["", "What", "Why", "What it costs to make", "Also weighed"], [(x["id"], x["title"], x.get("why", "") + (" " + x["note"] if x.get("note") else ""), x["costs"], " ".join(x.get("considered", []))) for x in by("proposed")], "small", (7, 22, 34, 17, 20))
 
     d.h(2, "How it compares")
     me = dict(name="**This**", dollars=c["price"], size=[b["width"], b["depth"], b["height"]], weight=b["weight"], battery=f"about {pw['normal_hours']:.1f} hours",
               tracks=str(t["count"]), played_on=f"{n['keys']} keys, {n['eight']} chord keys", microphone_48v="one", guitar="yes", sections=f"{t['sections']['count']}, copied live", metre="any, shown in light", sources=[])
     d.table(["", "Price", "Size, mm", "Weight, g", "Battery", "Tracks", "Played on", "48 V microphone", "Guitar", "Sections", "Metre", "Source"],
             [(r["name"], usd(r["dollars"], False) if r.get("dollars") else "not read", show(r["size"], "mm")[:-3] if r.get("size") else "not read", num(r["weight"]) if r.get("weight") else "not read",
-              r["battery"], r["tracks"], r["played_on"], r["microphone_48v"], r["guitar"], r["sections"], r["metre"], ", ".join(r["sources"])) for r in [me] + s["rivals"]], "small")
+              r["battery"], r["tracks"], r["played_on"], r["microphone_48v"], r["guitar"], r["sections"], r["metre"], ", ".join(r["sources"])) for r in [me] + s["rivals"]], "small wrap", (10, 6, 13, 7, 9, 6, 10, 9, 7, 8, 9, 6))
 
     # ---- the thing itself
     section(d, b, "The body", [
@@ -177,8 +189,6 @@ def build(s):
         ("weight", "Weight", "g"), ("metal_width", "Metal, width", "mm"), ("metal_depth", "Metal, depth", "mm"), ("end_thickness", "Each end", "mm thick"), ("ends_reach", "Each end reaches in front of the metal, and behind it", "each mm"), ("floor", "Floor", "mm"), ("back_wall", "Back wall", "mm"),
         ("front_lip_height", "Front lip, above the metal's underside", "mm"), ("hood_slope_degrees", "Hood lies back", "degrees"), ("hood_front_edge", "Hood's front edge: from the front of the metal, and up from its underside", "each mm"), ("feet", "Feet", "mm"),
         ("material", "Metal"), ("closing", "How it closes"), ("main_board_forward", "The main board sits forward while the metal goes on", "mm"), ("heat", "Heat")])
-    d.img("../drawings/sizes.png", "From above, from behind and from the right, to scale, with every size that matters")
-
     section(d, s["look"], "The look", [("metal", "The metal"), ("ends", "The ends"), ("hood", "The hood's face"), ("keys", "The keys and the eight"), ("wheel", "The wheel and its deck")])
 
     section(d, f, "The face", [("rule", "The rule"), ("exact_places", "The places"), ("sharps_switch_further_back", "A sharp's switch, behind the white keys' in its row", "mm")])
@@ -192,7 +202,7 @@ def build(s):
         (f"The eight, near row: {', '.join(e8['near_row'])}", row(e8["columns_x"]), num(e8["rows_y"][0])), (f"The eight, far row: {', '.join(e8['far_row'])}", row(e8["columns_x"]), num(e8["rows_y"][1])),
         (f"Each of the eight, {show(e8['cap'], 'mm')}; marked on the front lip: {', '.join(e8['printed_on_the_lip'])}", "", ""),
         (f"Knobs 1 to 8, {kn['diameter']} mm across", row(kn["x"]), f"{num(kn['up_the_slope'])} up the hood"), (f"Screen's window, {show(scr['window'], 'mm')}", num(scr["centre_x"]), f"{num(scr['up_the_slope'])} up the hood"),
-        (f"Strip, {st['lights']} lights in one even row", f"{num(st['first_x'])} to {num(st['last_x'])}", f"{num(st['up_the_slope'])} up the hood")], "small")
+        (f"Strip, {st['lights']} lights in one even row", f"{num(st['first_x'])} to {num(st['last_x'])}", f"{num(st['up_the_slope'])} up the hood")], "small wrap", (42, 38, 20))
     d.h(3, "Heights, above the metal's underside, keys up")
     d.table(["", "mm"], [(x.replace("_", " ").capitalize(), num(v)) for x, v in f["heights"].items()] + [("Hood's front edge", num(b["hood_front_edge"][1]))], "facts")
 
@@ -209,14 +219,18 @@ def build(s):
     section(d, s["strip"], "The strip", [("what", "What it shows"), ("now", "Now"), ("if_the_metre_changes", "If the metre changes")], tables=("metres",))
     d.table(["Metre", "The strip shows"], [(x["metre"], x["shows"]) for x in s["strip"]["metres"]])
     section(d, sc, "The screen", [("picture", "The picture"), ("only_shows", "Only shows")])
+    d.img("../drawings/screen.png", "The screen at rest and while things are held")
     section(d, sc["panel"], "The screen's panel", [("make", "Panel"), ("picture_size", "Picture", "mm"), ("pixel", "Pixel", "mm"), ("glass", "Glass", "mm"), ("place", "Where")], level=3)
     section(d, sc["middle"], "The middle of the screen", [("at_rest", "At rest"), ("while_something_is_held", "While something is held"), ("naming", "Naming a chord")], level=3)
     lay = sc["layout"]
     section(d, lay, "The picture's sizes", [("cells_per_side", "Keys on each side"), ("order", "Clockwise from the top left"), ("band_top", "Outer and inner ring, top and bottom", "each mm"), ("side_ratio", "At the sides, thicker by"), ("line", "Line between two keys", "mm"),
                                             ("pad", "Room round a name", "mm"), ("minor_m", "The m of a minor, against its letter"), ("staff_space", "Between two lines of the staff", "mm")], level=3)
-    d.table(["Lettering, mm", ""], [(x.replace("_", " ").capitalize(), num(v)) for x, v in lay["fonts"].items()])
+    d.table(["", ""], [("Lettering", "; ".join(f"{x.replace('_', ' ')} {num(v)}" for x, v in lay["fonts"].items()) + " mm")], "facts")
     d.table(["Colour on the screen", ""], [(x.replace("_", " ").capitalize(), f"`{v}`") for x, v in lay["colours"].items()] + [(f"The chord {x} of the key", f"`{v}`") for x, v in lay["function_colours"].items()])
-    d.img("../drawings/screen.png", "The screen at rest and while things are held")
+    d.h(2, "Drawings")
+    d.p("Cut through in two places. The colours only tell the pieces apart, and the numbers are those of the parts list.")
+    d.img("../model/cut.png", "The 3D model cut through a key of each row, a knob and the battery, and through the wheel, a sharp and the screen")
+    d.img("../drawings/sizes.png", "From above, from behind and from the right, to scale, with every size that matters", tall=258)
     cols = s["colours"]
     hexes = {x: v for x, v in cols.items() if isinstance(v, str) and v.startswith("#")}
     section(d, cols, "What the lights mean", [("rule", "The rule"), ("in_the_key", "Keys"), ("the_wheel", "The wheel"), ("a_ring_playing", "A ring while its loop plays"), ("a_ring_muted", "A ring that is muted"), ("a_ring_waiting", "A ring that waits"),
@@ -226,12 +240,12 @@ def build(s):
     # ---- how it plays
     pl = s["play"]
     section(d, pl, "How it plays", [("rule", "The rule"), ("click_or_hold", "Click or hold")])
-    d.img("../drawings/how-it-plays.png", "Both hands on the face, and what each thing does")
     d.titles[id(pl["chords"])], d.titles[id(pl["controls"])] = "Chords and notes", "The controls"
     d.h(3, "Chords and notes")
-    d.table(["Do this", "It gives", "", ""], [(x["do"], x["gives"], STATUS[x["status"]], ", ".join(x["decisions"])) for x in pl["chords"]])
+    d.table(["Do this", "It gives", ""], [(x["do"], x["gives"], f"{STATUS[x['status']]}, {', '.join(x['decisions'])}") for x in pl["chords"]], widths=(29, 54, 17))
+    d.img("../drawings/how-it-plays.png", "Both hands on the face, and what each thing does")
     d.h(3, "The controls")
-    d.table(["", "Turn", "Push in and turn", "Click", "Hold", ""], [(f"**{x['control']}**", x["turn"], x["push_and_turn"], x["click"], x["hold"] + (f". Double click: {x['double_click']}" if x.get("double_click") else ""), f"{STATUS[x['status']]}, {', '.join(x['decisions'])}") for x in pl["controls"]], "small")
+    d.table(["", "Turn", "Push in and turn", "Click", "Hold", ""], [(f"**{x['control']}**", x["turn"], x["push_and_turn"], x["click"], x["hold"] + (f". Double click: {x['double_click']}" if x.get("double_click") else ""), f"{STATUS[x['status']]}, {', '.join(x['decisions'])}") for x in pl["controls"]], "small wrap", (14, 15, 13, 21, 27, 10))
     section(d, t, "Tracks, clips and sections", [("count", "Tracks"), ("what", "What a track is"), ("lengths", "A loop's length", "bars"), ("default_bars", "It starts from", "bars")])
     d.img("../drawings/sections-and-metres.png", "Clips under a knob, sections under the wheel, and the strip in five metres")
     section(d, t["clips"], "Clips", [("each_track", "Each track"), ("reach", "How to reach them"), ("lit", "A lit key"), ("dark", "A dark key"), ("bright_again", "The bright key again"), ("on_the_screen", "On the screen")], level=3)
@@ -244,10 +258,11 @@ def build(s):
 
     # ---- the works
     section(d, el, "The electronics", [("what", "What"), ("made_from", "Made from"), ("cable", "The cables between the boards"), ("cable_ways", "Ways in each cable")])
-    d.img("../drawings/system.png", "Every chip and board, and what passes between them")
     names = {x["id"]: x["name"] for x in el["blocks"]}
     d.table(["What is inside", "Chip", "On", "Does"], [(x["name"], x["chip"], x["board"], x["does"]) for x in el["blocks"]])
-    d.table(["From", "To", "By", "Carries"], [(names[x["from"]], names[x["to"]], x["kind"], x["carries"]) for x in el["links"]])
+    d.table(["", "From", "To", "By", "Carries"], [(i, names[x["from"]], names[x["to"]], x["kind"], x["carries"]) for i, x in enumerate(el["links"], 1)])
+    d.p("The same numbers stand on the lines of the picture.")
+    d.img("../drawings/system.png", "Every chip and board, and what passes between them", tall=175, panels=1)
     section(d, el["main"], "Main processor", [("chip", "Chip"), ("memory", "Memory"), ("storage", "Storage"), ("runs", "Runs"), ("why", "Why this one"), ("gate", "Proved by"), ("if_the_gate_fails", "If it fails")], level=3)
     sec = el["second"]
     section(d, sec, "Second processor", [("chip", "Chip"), ("runs", "Runs"), ("lights_after_the_power_key", "After the power key"), ("pins_there", "Pins it has")], level=3, tables=("pins",))
@@ -307,7 +322,7 @@ def build(s):
     d.p(f"Of the parts' cost, {share[0]:.0%} at 1,000 and {share[1]:.0%} at 10,000 rests on prices read on a shop's page. The rest is Claude's estimate, with no quote behind it. A price counts as read when it is {co['what_read_means']}. Quotes for {co['quotes_wanted']} would move the total most.")
     d.p(f"**Watch:** {co['memory_warning']}. **Not counted:** {co['not_costed']}.")
     d.h(3, "Paid once")
-    d.table(["", "Dollars", "Basis"], [(x["what"], f"{x['range'][0]:,} to {x['range'][1]:,}", x["basis"]) for x in s["paid_once"]] + [("**All of it**", f"**{c['once'][0]:,} to {c['once'][1]:,}**", "(Claude's sums)")])
+    d.table(["", "Dollars", "Basis"], [(x["what"], f"{x['range'][0]:,} to {x['range'][1]:,}", x["basis"]) for x in s["paid_once"]] + [("**All of it**", f"**{c['once'][0]:,} to {c['once'][1]:,}**", "(Claude's sums)")], widths=(45, 21, 34))
     d.h(3, "Price, and what is kept")
     pr = co["price"]
     d.titles[id(pr)] = "Price, and what is kept"
@@ -323,12 +338,14 @@ def build(s):
         raise SystemExit(f"tools/render.py does not know these keys of [cost]: {set(co) - known}")
 
     d.h(2, "Parts")
-    d.p(f"All {len(s['parts'])} lines. The same list for a spreadsheet is `spec/parts.csv`. \"Read\" is a price read on the shop's page; \"estimate\" is Claude's.")
+    d.p(f"All {len(s['parts'])} lines. The same list for a spreadsheet is `spec/parts.csv`. Each price is for one, in dollars, in a run of 1,000 and of 10,000. \"Read\" is a price read on the shop's page; \"estimate\" is Claude's. The numbers in the picture are those of the list.")
+    d.img("../model/apart.png", "The 3D model pulled apart, each piece with its number and name in the parts list")
+    first = lambda t: t[:1].upper() + t[1:]
     for g in c["groups"]:
         d.h(3, g)
-        d.table(["", "Part", "What exactly", "No.", "Each, at 1,000", "at 10,000", "Price", "If it runs out"], [
-            (p["id"], p["part"], ". ".join(x for x in ("; ".join(y for y in (p.get("maker"), p.get("shop")) if y), p.get("made_of", ""), p.get("made", ""), p.get("does", "")) if x), num(p["number"]), num(p["each"][0], 4 if p["each"][0] < 0.1 else 2), num(p["each"][1], 4 if p["each"][1] < 0.1 else 2),
-             f"{p['price']}: {p['basis']}", p.get("second", "")) for p in s["parts"] if p["group"] == g], "small parts")
+        d.table(["", "Part", "What exactly", "No.", "At 1,000", "At 10,000", "Price", "If it runs out"], [
+            (p["id"], p["part"], ". ".join(x for x in ("; ".join(y for y in (p.get("maker"), p.get("shop")) if y), *(first(p.get(k, "")) for k in ("made_of", "made", "does"))) if x), num(p["number"]), money(p["each"][0]), money(p["each"][1]),
+             p["basis"] if p["basis"].startswith(p["price"]) else f"{p['price']}: {p['basis']}", p.get("second", "")) for p in s["parts"] if p["group"] == g], "small", (6, 17, 24, 4, 6, 6, 21, 16))
 
     # ---- the record
     ca = s["campaign"]
@@ -336,18 +353,18 @@ def build(s):
     d.h(2, "Decisions")
     d.p("What each one says is under the heading it names. Here is who decided it, why, and what else was weighed. The proposed ones are near the top of this page.")
     d.h(3, "The owner's")
-    d.table(["", "What", "The owner's words", "Where"], [(x["id"], x["title"] + (f". {x['note']}" if x.get("note") else ""), f"\"{x['quote']}\"" if x.get("quote") else "", where(x)) for x in by("owner")], "small")
+    d.table(["", "What", "The owner's words", "Where"], [(x["id"], x["title"] + (f". {x['note']}" if x.get("note") else ""), f"\"{x['quote']}\"" if x.get("quote") else "", where(x)) for x in by("owner")], "small", (7, 28, 49, 16))
     d.h(3, "Decided by Claude, on the owner's order")
-    d.table(["", "What", "Why", "Also weighed", "Where"], [(x["id"], x["title"], x.get("why", "") + (" " + x["note"] if x.get("note") else ""), " ".join(x.get("considered", [])), where(x)) for x in by("decided")], "small")
+    d.table(["", "What", "Why", "Also weighed", "Where"], [(x["id"], x["title"], x.get("why", "") + (" " + x["note"] if x.get("note") else ""), " ".join(x.get("considered", [])), where(x)) for x in by("decided")], "small", (7, 19, 31, 28, 15))
     d.h(3, "Turned down, and not coming back")
-    d.table(["What", "By", "When", "Why", "Instead"], [(x["what"], x["by"], x["date"], x["why"], x["instead"]) for x in s["turned_down"]], "small")
+    d.table(["What", "By", "When", "Why", "Instead"], [(x["what"], x["by"], x["date"], x["why"], x["instead"]) for x in s["turned_down"]], "small wrap", (30, 12, 10, 24, 24))
     d.h(2, "Open questions")
     d.table(["", "Question", "It decides"], [(x["id"], x["question"], x["decides"]) for x in s["questions"]])
     d.h(2, "The owner's requirements")
     d.p("In their own words, exactly as dictated. Newer words win over older ones.")
-    d.table(["", "When", "Their words", "What it asks for"], [(x["id"], x["date"], f"\"{x['quote']}\"" if x.get("quote") else "", x["text"] + (f" {x['note']}" if x.get("note") else "")) for x in s["requirements"]], "small")
+    d.table(["", "When", "Their words", "What it asks for"], [(x["id"], x["date"], f"\"{x['quote']}\"" if x.get("quote") else "", x["text"] + (f" {x['note']}" if x.get("note") else "")) for x in s["requirements"]], "small", (6, 9, 45, 40))
     d.h(2, "Sources")
-    d.table(["", "What", "Where", "Note"], [(x["id"], x["what"], " ; ".join(([x["url"]] if x.get("url") else []) + x.get("also", [])) or "not a page", x.get("note", "")) for x in s["sources"]], "small")
+    d.table(["", "What", "Where", "Note"], [(x["id"], x["what"], " ; ".join(([x["url"]] if x.get("url") else []) + x.get("also", [])) or "not a page", x.get("note", "")) for x in s["sources"]], "small", (6, 34, 38, 22))
     top = {"schema", "revision", "updated", "name", "summary", "production_power", "record", "body", "look", "face", "keys", "eight", "knobs", "wheel", "strip", "screen", "colours", "play", "tracks", "sound", "electronics", "sound_path", "back",
            "power", "firmware", "safety", "compliance", "hard_problems", "tests", "strength", "model", "campaign", "rivals", "cost", "parts", "paid_once", "requirements", "decisions", "turned_down", "questions", "sources"}
     if set(s) - top:
@@ -366,14 +383,16 @@ def parts_csv(s):
 
 CSS = """@page { size: A4; margin: 14mm 13mm 15mm; } * { box-sizing: border-box; } body { font: 9.2pt/1.42 Inter, sans-serif; color: #17171b; margin: 0; }
 h1 { font: 700 23pt/1.1 'Inter Display', Inter, sans-serif; letter-spacing: -0.4pt; margin: 0 0 6pt; } h2 { font: 700 14.5pt/1.15 'Inter Display', Inter, sans-serif; margin: 20pt 0 5pt; break-after: avoid; border-top: 1.4pt solid #17171b; padding-top: 6pt; }
-h3 { font: 700 10.5pt/1.2 Inter, sans-serif; margin: 12pt 0 3pt; break-after: avoid; } p { margin: 4pt 0; } p.status { color: #6b6257; font-size: 8pt; margin-top: 0; } img { display: block; width: 100%; margin: 8pt 0; break-inside: avoid; border-radius: 4pt; }
-table { border-collapse: collapse; width: 100%; margin: 5pt 0 9pt; font-size: 8.4pt; } th { text-align: left; font-weight: 700; border-bottom: 0.8pt solid #17171b; } td, th { padding: 2.4pt 7pt 2.4pt 0; vertical-align: top; } td { border-bottom: 0.3pt solid #d8d3ca; } tr { break-inside: avoid; }
-table.facts td:first-child { width: 29%; font-weight: 600; } table.facts thead { display: none; } table.small { font-size: 7.2pt; line-height: 1.34; } table.small td:first-child { white-space: nowrap; } code { font: 0.94em ui-monospace, 'DejaVu Sans Mono', monospace; }
-table.parts td:first-child { width: 28pt; } a { color: #17171b; text-decoration-color: #b9b2a6; overflow-wrap: anywhere; } ul { margin: 4pt 0; padding-left: 13pt; }"""
+h3 { font: 700 10.5pt/1.2 Inter, sans-serif; margin: 12pt 0 3pt; break-after: avoid; } p { margin: 4pt 0; } p.status { color: #6b6257; font-size: 8pt; margin-top: 0; break-after: avoid; } p:has(+ table), p:has(+ .picture) { break-after: avoid; }
+.picture { display: flex; gap: 4mm; align-items: flex-start; justify-content: center; margin: 8pt 0; break-inside: avoid; } .slice { position: relative; overflow: hidden; border-radius: 4pt; } .slice img { position: absolute; left: 0; width: 100%; }
+table { border-collapse: collapse; width: 100%; margin: 5pt 0 9pt; font-size: 8.4pt; } table.short { break-inside: avoid; } th { text-align: left; font-weight: 700; border-bottom: 0.8pt solid #17171b; } td, th { padding: 2.4pt 7pt 2.4pt 0; vertical-align: top; } td { border-bottom: 0.3pt solid #d8d3ca; } tr { break-inside: avoid; }
+table.facts td:first-child { width: 29%; font-weight: 600; } table.facts thead { display: none; } table.small { font-size: 7.2pt; line-height: 1.34; } table.small td:first-child { white-space: nowrap; } code { font: 0.94em ui-monospace, 'DejaVu Sans Mono', monospace; } .id { white-space: nowrap; }
+table.fixed { table-layout: fixed; } table.wrap td:first-child { white-space: normal; }
+a { color: #17171b; text-decoration-color: #b9b2a6; overflow-wrap: anywhere; } ul { margin: 4pt 0; padding-left: 13pt; }"""
 
 
 def page(d, s):
-    body = d.html().replace('src="../drawings/', f'src="file://{ROOT}/drawings/')
+    body = d.html().replace('src="../', f'src="file://{ROOT}/')
     return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>The instrument, specification, revision {s["revision"]}</title><style>{CSS}</style></head><body>{body}</body></html>'
 
 

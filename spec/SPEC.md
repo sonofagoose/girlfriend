@@ -4,6 +4,8 @@ Revision 24, 2026-12-25. It has no name yet (Q-13). Rendered from `spec/instrume
 
 A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person builds a looping band live, plays over it, and can walk away to play guitar while it runs. It runs Sonido, the owner's own audio engine in Rust, and shows the harmony as it is played.
 
+![The instrument, from the 3D model](../model/outside.png)
+
 **Where the production power is.** Arrangement, sampling and sound: eight tracks that hold anything, 64 clips in eight sections built and launched live, any track the sound engine or a sampler, and loops that move with new chords.
 
 | Mark | What it means | How many |
@@ -100,8 +102,6 @@ How it plays and looks, where the owner has not decided yet. The drawings and th
 | How it closes | the two key trays, the main board and the hood are joined on a cradle and tested while open. The hood's two cables are unplugged again, and the metal is pushed over the trays and the main board, which is held a little forward and then pushed back until its sockets meet the wall. The hood slides in from the right and is plugged in through the open end. The battery goes in from the left; two ends and eight screws close it |
 | The main board sits forward while the metal goes on | 6.4 mm |
 | Heat | the processor presses a soft pad on the metal floor; no fan |
-
-![From above, from behind and from the right, to scale, with every size that matters](../drawings/sizes.png)
 
 ## The look
 
@@ -250,6 +250,8 @@ Two rows alike: 12 keys in front, C3 to B3, and 20 behind, C4 to G5.
 | The picture | One view, never two. The circle of fifths, squared off, fills the border in two rings of equal thickness: the twelve major keys outside, their relative minors inside. The key's six chords are lit in colour, and the chord sounding is white. |
 | Only shows | nobody touches it, and nothing needs it in full sun |
 
+![The screen at rest and while things are held](../drawings/screen.png)
+
 ### The screen's panel
 
 *Decided: D-096*
@@ -287,15 +289,9 @@ Two rows alike: 12 keys in front, C3 to B3, and 20 behind, C4 to G5.
 | The m of a minor, against its letter | 0.7 |
 | Between two lines of the staff | 1.53 mm |
 
-| Lettering, mm |  |
+|  |  |
 |---|---|
-| Major | 3 |
-| Minor | 2.4 |
-| Name | 4.2 |
-| Numeral | 3.4 |
-| Held | 4.2 |
-| Held number | 6 |
-| Small | 2 |
+| Lettering | major 3; minor 2.4; name 4.2; numeral 3.4; held 4.2; held number 6; small 2 mm |
 
 | Colour on the screen |  |
 |---|---|
@@ -315,7 +311,13 @@ Two rows alike: 12 keys in front, C3 to B3, and 20 behind, C4 to G5.
 | The chord vi of the key | `#fcbaa2` |
 | The chord vii° of the key | `#fcd2c6` |
 
-![The screen at rest and while things are held](../drawings/screen.png)
+## Drawings
+
+Cut through in two places. The colours only tell the pieces apart, and the numbers are those of the parts list.
+
+![The 3D model cut through a key of each row, a knob and the battery, and through the wheel, a sharp and the screen](../model/cut.png)
+
+![From above, from behind and from the right, to scale, with every size that matters](../drawings/sizes.png)
 
 ## What the lights mean
 
@@ -353,17 +355,17 @@ Two rows alike: 12 keys in front, C3 to B3, and 20 behind, C4 to G5.
 | The rule | Hold a thing, pick with the eight, turn the wheel (D-071, owner). Nothing guesses, nothing plays by itself, and what is asked lands on the next bar line (R-38, owner). |
 | Click or hold | a press is a click when it is shorter than a third of a second, turns less than ten degrees and nothing else is touched during it. Any other press is a hold, and never a click, so a hold can never mute or stop (Claude's starting values) |
 
-![Both hands on the face, and what each thing does](../drawings/how-it-plays.png)
-
 ### Chords and notes
 
-| Do this | It gives |  |  |
-|---|---|---|---|
-| Front row, with a kind of chord on | the root | Proposed | D-079 |
-| Back row, same hand | the top note; the instrument fills the notes between, close under the top so they hardly move, and lights them | Proposed | D-079 |
-| Play the third, the fifth or a tune yourself | exactly what you play; every note held on the chord's keys goes into the chord | Proposed | D-079 |
-| Hold a knob and touch a key | that sound takes the row from that key up, so a bass, chords and a solo each have keys of their own | Proposed | D-102 |
-| No kind of chord on | both rows are a plain keyboard (R-05, owner) | The owner's | D-001 |
+| Do this | It gives |  |
+|---|---|---|
+| Front row, with a kind of chord on | the root | Proposed, D-079 |
+| Back row, same hand | the top note; the instrument fills the notes between, close under the top so they hardly move, and lights them | Proposed, D-079 |
+| Play the third, the fifth or a tune yourself | exactly what you play; every note held on the chord's keys goes into the chord | Proposed, D-079 |
+| Hold a knob and touch a key | that sound takes the row from that key up, so a bass, chords and a solo each have keys of their own | Proposed, D-102 |
+| No kind of chord on | both rows are a plain keyboard (R-05, owner) | The owner's, D-001 |
+
+![Both hands on the face, and what each thing does](../drawings/how-it-plays.png)
 
 ### The controls
 
@@ -483,8 +485,6 @@ Two rows alike: 12 keys in front, C3 to B3, and 20 behind, C4 to G5.
 | The cables between the boards | flat, 0.5 mm apart, straight, at the right-hand end |
 | Ways in each cable | 20 |
 
-![Every chip and board, and what passes between them](../drawings/system.png)
-
 | What is inside | Chip | On | Does |
 |---|---|---|---|
 | Main processor | Rockchip RK3566 | Main board | Sonido, the loops, the screen |
@@ -501,22 +501,26 @@ Two rows alike: 12 keys in front, C3 to B3, and 20 behind, C4 to G5.
 | Screen | 2.4 inches, 320 × 240 | Light board | the circle and the staff |
 | Battery | two flat lithium cells | Under the back row | in a steel tin, and comes out |
 
-| From | To | By | Carries |
-|---|---|---|---|
-| Second processor | Main processor | SPI | keys, knobs, wheel; what to light |
-| Main processor | Screen | SPI | the picture |
-| Main processor | Sound converter | I2S | sound in and out |
-| Sound converter | Back sockets | analogue | microphone, guitar, left, right, speakers |
-| Main processor | Power chip | I2S, I2C | headphone mix, battery state |
-| Power chip | Back sockets | analogue | headphones |
-| Main processor | Memory | LPDDR4, 32 bits | everything running |
-| Main processor | Storage | eMMC, 8 bits | everything kept |
-| Main processor | USB-C and MIDI | USB 2, serial | patches, sessions, sound, MIDI |
-| USB-C and MIDI | Power chip | 5 V, 3 A | charging |
-| Battery | Power chip | 3.7 V | power |
-| Back row | Second processor | analogue, SPI | key heights in, lights out |
-| Front row, wheel, the eight | Second processor | analogue, SPI, I2C | key heights in, lights and ticks out |
-| Knobs, rings, strip | Second processor | analogue, SPI, I2C | knob angles in, lights out |
+|  | From | To | By | Carries |
+|---|---|---|---|---|
+| 1 | Second processor | Main processor | SPI | keys, knobs, wheel; what to light |
+| 2 | Main processor | Screen | SPI | the picture |
+| 3 | Main processor | Sound converter | I2S | sound in and out |
+| 4 | Sound converter | Back sockets | analogue | microphone, guitar, left, right, speakers |
+| 5 | Main processor | Power chip | I2S, I2C | headphone mix, battery state |
+| 6 | Power chip | Back sockets | analogue | headphones |
+| 7 | Main processor | Memory | LPDDR4, 32 bits | everything running |
+| 8 | Main processor | Storage | eMMC, 8 bits | everything kept |
+| 9 | Main processor | USB-C and MIDI | USB 2, serial | patches, sessions, sound, MIDI |
+| 10 | USB-C and MIDI | Power chip | 5 V, 3 A | charging |
+| 11 | Battery | Power chip | 3.7 V | power |
+| 12 | Back row | Second processor | analogue, SPI | key heights in, lights out |
+| 13 | Front row, wheel, the eight | Second processor | analogue, SPI, I2C | key heights in, lights and ticks out |
+| 14 | Knobs, rings, strip | Second processor | analogue, SPI, I2C | knob angles in, lights out |
+
+The same numbers stand on the lines of the picture.
+
+![Every chip and board, and what passes between them](../drawings/system.png)
 
 ### Main processor
 
@@ -821,157 +825,159 @@ Of the parts' cost, 44% at 1,000 and 54% at 10,000 rests on prices read on a sho
 
 ## Parts
 
-All 88 lines. The same list for a spreadsheet is `spec/parts.csv`. "Read" is a price read on the shop's page; "estimate" is Claude's.
+All 88 lines. The same list for a spreadsheet is `spec/parts.csv`. Each price is for one, in dollars, in a run of 1,000 and of 10,000. "Read" is a price read on the shop's page; "estimate" is Claude's. The numbers in the picture are those of the list.
+
+![The 3D model pulled apart, each piece with its number and name in the parts list](../model/apart.png)
 
 ### Keys and the eight
 
-|  | Part | What exactly | No. | Each, at 1,000 | at 10,000 | Price | If it runs out |
+|  | Part | What exactly | No. | At 1,000 | At 10,000 | Price | If it runs out |
 |---|---|---|---|---|---|---|---|
-| P-01 | White key, eight shapes from one mould | ABS, charcoal, satin. moulded | 19 | 0.12 | 0.0500 | estimate: from moulded keycap prices |  |
-| P-02 | Line of light, pressed into each white key | milky polycarbonate. moulded | 19 | 0.0500 | 0.0250 | estimate: a small moulding |  |
-| P-03 | Pale sharp, glows whole | milky polycarbonate. moulded | 13 | 0.12 | 0.0500 | estimate: as a key cap |  |
-| P-04 | Chord key with its word | milky polycarbonate. moulded, word printed | 8 | 0.16 | 0.0800 | estimate: a key cap and a print |  |
+| P-01 | White key, eight shapes from one mould | ABS, charcoal, satin. Moulded | 19 | 0.12 | 0.05 | estimate: from moulded keycap prices |  |
+| P-02 | Line of light, pressed into each white key | Milky polycarbonate. Moulded | 19 | 0.05 | 0.025 | estimate: a small moulding |  |
+| P-03 | Pale sharp, glows whole | Milky polycarbonate. Moulded | 13 | 0.12 | 0.05 | estimate: as a key cap |  |
+| P-04 | Chord key with its word | Milky polycarbonate. Moulded, word printed | 8 | 0.16 | 0.08 | estimate: a key cap and a print |  |
 | P-05 | Low-profile magnetic key switch | Gateron KS-33CF10B030NW-D272 | 40 | 0.35 | 0.22 | estimate: from the retail price of its packs; the maker must quote | any maker's low-profile magnetic switch in the KS-33 footprint |
-| P-06 | Leveller under each white key: wire and rail, greased | spring steel, 1.5 mm; acetal, black. wire bent and blacked; rail moulded | 19 | 0.0700 | 0.0400 | estimate: as a keyboard's wire stabiliser |  |
-| P-07 | Key plate, front and back | 301 stainless steel, half hard, 1.2 mm. laser-cut at 1,000, stamped at 10,000; coated black | 2 | 1.10 | 0.75 | estimate: about 0.12 kg of steel each, its cutting and its coat |  |
-| P-08 | Silicone strip along each plate's long edges | silicone, 50 Shore A, black. extruded, cut | 4 | 0.15 | 0.0900 | estimate: extruded strip, cut |  |
-| P-09 | Quiet mat under the front row | silicone, 40 Shore A, 1 mm. die-cut | 1 | 0.30 | 0.17 | estimate: die-cut sheet, no holes |  |
+| P-06 | Leveller under each white key: wire and rail, greased | Spring steel, 1.5 mm; acetal, black. Wire bent and blacked; rail moulded | 19 | 0.07 | 0.04 | estimate: as a keyboard's wire stabiliser |  |
+| P-07 | Key plate, front and back | 301 stainless steel, half hard, 1.2 mm. Laser-cut at 1,000, stamped at 10,000; coated black | 2 | 1.10 | 0.75 | estimate: about 0.12 kg of steel each, its cutting and its coat |  |
+| P-08 | Silicone strip along each plate's long edges | Silicone, 50 Shore A, black. Extruded, cut | 4 | 0.15 | 0.09 | estimate: extruded strip, cut |  |
+| P-09 | Quiet mat under the front row | Silicone, 40 Shore A, 1 mm. Die-cut | 1 | 0.30 | 0.17 | estimate: die-cut sheet, no holes |  |
 
 ### Reading the hands
 
-|  | Part | What exactly | No. | Each, at 1,000 | at 10,000 | Price | If it runs out |
+|  | Part | What exactly | No. | At 1,000 | At 10,000 | Price | If it runs out |
 |---|---|---|---|---|---|---|---|
-| P-10 | Second processor | Raspberry Pi RP2354B; LCSC C39843328 | 1 | 1.34 | 1.34 | read: read at 1,000 and more; 3,779 in stock | RP2350B (C42415655) with 2 MB of flash beside it |
-| P-11 | Magnetic sensor | NOVOSENSE MT9102ET; LCSC C5447698. turns the height of a magnet into a voltage | 58 | 0.17 | 0.17 | read: read at 6,000 and more; 0 in stock | JSMSEMI JSM602 (C2900635), 0.135 at 6,000 |
-| P-12 | Sixteen-way switch | TI CD74HC4067SM96; LCSC C98457. hands the sensors to the processor in turn | 5 | 0.25 | 0.25 | read: read at 1,000 and more; 6,647 in stock | the same type from Nexperia or HGSEMI |
-| P-13 | Power switch for a group of sensors | AOS AO3401A; LCSC C15127. lets still keys rest, to save the battery | 5 | 0.0445 | 0.0428 | read: read at 3,000 and more; at 6,000 and more for 10,000 instruments; 1,077,015 in stock | any P-channel transistor in the same case |
-| P-14 | Crystal, 12 MHz | YXC Crystal Oscillators X322512MSB4SI; LCSC C9002. the second processor's clock | 1 | 0.0574 | 0.0468 | read: read at 500 and more; at 6,000 and more for 10,000 instruments; 274,060 in stock |  |
-| P-15 | Tapper's driver | TI DRV2605LDGSR; LCSC C527464. one tick a step under the wheel | 1 | 0.77 | 0.77 | read: read at 1,000 and more; 8,529 in stock |  |
+| P-10 | Second processor | Raspberry Pi RP2354B; LCSC C39843328 | 1 | 1.34 | 1.34 | read at 1,000 and more; 3,779 in stock | RP2350B (C42415655) with 2 MB of flash beside it |
+| P-11 | Magnetic sensor | NOVOSENSE MT9102ET; LCSC C5447698. Turns the height of a magnet into a voltage | 58 | 0.1657 | 0.1657 | read at 6,000 and more; 0 in stock | JSMSEMI JSM602 (C2900635), 0.135 at 6,000 |
+| P-12 | Sixteen-way switch | TI CD74HC4067SM96; LCSC C98457. Hands the sensors to the processor in turn | 5 | 0.2515 | 0.2515 | read at 1,000 and more; 6,647 in stock | the same type from Nexperia or HGSEMI |
+| P-13 | Power switch for a group of sensors | AOS AO3401A; LCSC C15127. Lets still keys rest, to save the battery | 5 | 0.0445 | 0.0428 | read at 3,000 and more; at 6,000 and more for 10,000 instruments; 1,077,015 in stock | any P-channel transistor in the same case |
+| P-14 | Crystal, 12 MHz | YXC Crystal Oscillators X322512MSB4SI; LCSC C9002. The second processor's clock | 1 | 0.0574 | 0.0468 | read at 500 and more; at 6,000 and more for 10,000 instruments; 274,060 in stock |  |
+| P-15 | Tapper's driver | TI DRV2605LDGSR; LCSC C527464. One tick a step under the wheel | 1 | 0.7651 | 0.7651 | read at 1,000 and more; 8,529 in stock |  |
 
 ### Lights
 
-|  | Part | What exactly | No. | Each, at 1,000 | at 10,000 | Price | If it runs out |
+|  | Part | What exactly | No. | At 1,000 | At 10,000 | Price | If it runs out |
 |---|---|---|---|---|---|---|---|
-| P-16 | Colour light, 1 × 1 mm: rings, rims, wheel, the eight | XINGLIGHT XL-B1010RGBT-HF; LCSC C22464515 | 192 | 0.0040 | 0.0040 | read: read at 100,000 and more; 85,100 in stock | any 1010 colour light with four legs |
-| P-17 | Colour light, brighter: under the keys | EVERLIGHT 19-337/R6GHBHC-A01/2T; LCSC C264519 | 32 | 0.0352 | 0.0352 | read: read at 10,000 and more; 5,010 in stock | any 1.6 mm colour light with six legs |
-| P-18 | White light: the strip | XINGLIGHT XL-1608UWC-04; LCSC C965808 | 80 | 0.0029 | 0.0029 | read: read at 48,000 and more; 5,196,600 in stock | any 0603 white |
-| P-19 | Red light beside each white one: the bars a click will keep | XINGLIGHT XL-1608SURC-06; LCSC C965799 | 80 | 0.0022 | 0.0022 | read: read at 48,000 and more; 5,405,000 in stock | any 0603 red |
-| P-20 | Light driver | AWINIC(Shanghai Awinic Tech) AW20216SQNR; LCSC C7385556 | 6 | 0.66 | 0.66 | read: read at 1,000 and more; 280 in stock | Lumissil IS31FL3743B, 198 lights each, seven of them |
-| P-21 | Room light sensor | LITEON LTR-303ALS-01; LCSC C364577 | 1 | 0.26 | 0.26 | read: read at 1,000 and more; 7,925 in stock |  |
-| P-22 | Light mask: a window for every light | ABS, black, 1.2 mm. moulded | 1 | 0.35 | 0.15 | estimate: one flat moulding |  |
+| P-16 | Colour light, 1 × 1 mm: rings, rims, wheel, the eight | XINGLIGHT XL-B1010RGBT-HF; LCSC C22464515 | 192 | 0.004 | 0.004 | read at 100,000 and more; 85,100 in stock | any 1010 colour light with four legs |
+| P-17 | Colour light, brighter: under the keys | EVERLIGHT 19-337/R6GHBHC-A01/2T; LCSC C264519 | 32 | 0.0352 | 0.0352 | read at 10,000 and more; 5,010 in stock | any 1.6 mm colour light with six legs |
+| P-18 | White light: the strip | XINGLIGHT XL-1608UWC-04; LCSC C965808 | 80 | 0.0029 | 0.0029 | read at 48,000 and more; 5,196,600 in stock | any 0603 white |
+| P-19 | Red light beside each white one: the bars a click will keep | XINGLIGHT XL-1608SURC-06; LCSC C965799 | 80 | 0.0022 | 0.0022 | read at 48,000 and more; 5,405,000 in stock | any 0603 red |
+| P-20 | Light driver | AWINIC(Shanghai Awinic Tech) AW20216SQNR; LCSC C7385556 | 6 | 0.6612 | 0.6612 | read at 1,000 and more; 280 in stock | Lumissil IS31FL3743B, 198 lights each, seven of them |
+| P-21 | Room light sensor | LITEON LTR-303ALS-01; LCSC C364577 | 1 | 0.2606 | 0.2606 | read at 1,000 and more; 7,925 in stock |  |
+| P-22 | Light mask: a window for every light | ABS, black, 1.2 mm. Moulded | 1 | 0.35 | 0.15 | estimate: one flat moulding |  |
 
 ### Knobs
 
-|  | Part | What exactly | No. | Each, at 1,000 | at 10,000 | Price | If it runs out |
+|  | Part | What exactly | No. | At 1,000 | At 10,000 | Price | If it runs out |
 |---|---|---|---|---|---|---|---|
-| P-23 | Knob, cap and shaft in one piece | lead-free brass C69300, about 9 g. turned, 60 grooves, lacquered | 8 | 0.95 | 0.60 | estimate: a little over turned aluminium |  |
-| P-24 | Knob's bearing, whose rim is the thin ring of light | milky polycarbonate. moulded | 8 | 0.10 | 0.0500 | estimate: a small moulding |  |
-| P-25 | Snap washer | acetal. moulded | 8 | 0.0200 | 0.0100 | estimate: a small moulding |  |
-| P-26 | Ring magnet, 7 × 4 × 2 mm | ferrite | 8 | 0.0800 | 0.0500 | estimate: bought |  |
-| P-27 | Click dome, 4 mm | 304 stainless steel | 8 | 0.0500 | 0.0300 | estimate: bought |  |
+| P-23 | Knob, cap and shaft in one piece | Lead-free brass C69300, about 9 g. Turned, 60 grooves, lacquered | 8 | 0.95 | 0.60 | estimate: a little over turned aluminium |  |
+| P-24 | Knob's bearing, whose rim is the thin ring of light | Milky polycarbonate. Moulded | 8 | 0.10 | 0.05 | estimate: a small moulding |  |
+| P-25 | Snap washer | Acetal. Moulded | 8 | 0.02 | 0.01 | estimate: a small moulding |  |
+| P-26 | Ring magnet, 7 × 4 × 2 mm | Ferrite | 8 | 0.08 | 0.05 | estimate: bought |  |
+| P-27 | Click dome, 4 mm | 304 stainless steel | 8 | 0.05 | 0.03 | estimate: bought |  |
 
 ### Wheel
 
-|  | Part | What exactly | No. | Each, at 1,000 | at 10,000 | Price | If it runs out |
+|  | Part | What exactly | No. | At 1,000 | At 10,000 | Price | If it runs out |
 |---|---|---|---|---|---|---|---|
-| P-28 | Clear wheel, gold lines printed under it | clear acrylic. moulded, printed | 1 | 0.90 | 0.46 | estimate: a clear moulding and a print |  |
-| P-29 | Hub | lead-free brass C69300. turned | 1 | 0.35 | 0.20 | estimate: a small turned part |  |
-| P-30 | Bearing | oil-filled acetal. moulded | 1 | 0.0600 | 0.0300 | estimate: a small moulding |  |
-| P-31 | Wave washer and clip | spring steel | 1 | 0.0800 | 0.0500 | estimate: bought |  |
-| P-32 | Magnet | neodymium | 1 | 0.0600 | 0.0400 | estimate: bought |  |
-| P-33 | Smoked deck round the wheel, gold lines printed on it | smoked acrylic. moulded, printed | 1 | 0.35 | 0.18 | estimate: a moulding and a print |  |
-| P-34 | Tapper, 8 mm, the kind in phones | LEADER LD0832AA-0099F; LCSC C2682305 | 1 | 0.65 | 0.65 | read: read at 1,000 and more; 671 in stock | any 8 × 3.2 mm linear motor for 1.8 V |
+| P-28 | Clear wheel, gold lines printed under it | Clear acrylic. Moulded, printed | 1 | 0.90 | 0.46 | estimate: a clear moulding and a print |  |
+| P-29 | Hub | Lead-free brass C69300. Turned | 1 | 0.35 | 0.20 | estimate: a small turned part |  |
+| P-30 | Bearing | Oil-filled acetal. Moulded | 1 | 0.06 | 0.03 | estimate: a small moulding |  |
+| P-31 | Wave washer and clip | Spring steel | 1 | 0.08 | 0.05 | estimate: bought |  |
+| P-32 | Magnet | Neodymium | 1 | 0.06 | 0.04 | estimate: bought |  |
+| P-33 | Smoked deck round the wheel, gold lines printed on it | Smoked acrylic. Moulded, printed | 1 | 0.35 | 0.18 | estimate: a moulding and a print |  |
+| P-34 | Tapper, 8 mm, the kind in phones | LEADER LD0832AA-0099F; LCSC C2682305 | 1 | 0.6533 | 0.6533 | read at 1,000 and more; 671 in stock | any 8 × 3.2 mm linear motor for 1.8 V |
 
 ### Screen
 
-|  | Part | What exactly | No. | Each, at 1,000 | at 10,000 | Price | If it runs out |
+|  | Part | What exactly | No. | At 1,000 | At 10,000 | Price | If it runs out |
 |---|---|---|---|---|---|---|---|
 | P-35 | Screen panel | Orient Display AFY240320B0-2.4 | 1 | 8.61 | 6.50 | estimate: a distributor's price at 1,000; a guess at 10,000 | any 2.4-inch panel with a picture of the same size, dimmer |
 | P-36 | Coat against reflections, on the face over it |  | 1 | 0.50 | 0.35 | estimate: by area |  |
 
 ### Processor, memory and storage
 
-|  | Part | What exactly | No. | Each, at 1,000 | at 10,000 | Price | If it runs out |
+|  | Part | What exactly | No. | At 1,000 | At 10,000 | Price | If it runs out |
 |---|---|---|---|---|---|---|---|
-| P-37 | Processor | Rockchip RK3566; LCSC C2943786 | 1 | 9.09 | 9.09 | read: read at 102 and more; 1,260 in stock | none with the same legs; RK3576 is the next chip up |
-| P-38 | Memory, 1 GB LPDDR4 | SAMSUNG K4F8E3S4HD-MGCL; LCSC C2920231 | 1 | 27.17 | 27.17 | read: read at 30 and more; 456 in stock | Micron MT53E256M32D1KS-046, same footprint; a 512 MB chip also fits it |
-| P-39 | Storage, 8 GB eMMC | SAMSUNG KLM8G1GETF-B041; LCSC C499918 | 1 | 14.04 | 14.04 | read: read at 112 and more; 208 in stock | any 153-ball eMMC of 8 GB or more |
-| P-40 | Crystal, 24 MHz | YXC Crystal Oscillators X322524MOB4SI; LCSC C70590. the main processor's clock | 1 | 0.0565 | 0.0468 | read: read at 500 and more; at 6,000 and more for 10,000 instruments; 134,860 in stock | any 24 MHz crystal of the same size and load |
-| P-41 | Crystal, 32.768 kHz | EPSON Q13FC13500004; LCSC C32346. keeps time while asleep | 1 | 0.0812 | 0.0744 | read: read at 500 and more; at 6,000 and more for 10,000 instruments; 270,985 in stock |  |
-| P-42 | Supply for the processor's cores | Silergy SYR827PKC; LCSC C111839 | 1 | 0.23 | 0.23 | read: read at 1,000 and more; 3,237 in stock | TCS TCS4525, driven by the same Linux driver |
-| P-43 | Heat pad to the metal floor | silicone, 0.5 mm | 1 | 0.10 | 0.0600 | estimate: die-cut |  |
+| P-37 | Processor | Rockchip RK3566; LCSC C2943786 | 1 | 9.09 | 9.09 | read at 102 and more; 1,260 in stock | none with the same legs; RK3576 is the next chip up |
+| P-38 | Memory, 1 GB LPDDR4 | SAMSUNG K4F8E3S4HD-MGCL; LCSC C2920231 | 1 | 27.17 | 27.17 | read at 30 and more; 456 in stock | Micron MT53E256M32D1KS-046, same footprint; a 512 MB chip also fits it |
+| P-39 | Storage, 8 GB eMMC | SAMSUNG KLM8G1GETF-B041; LCSC C499918 | 1 | 14.04 | 14.04 | read at 112 and more; 208 in stock | any 153-ball eMMC of 8 GB or more |
+| P-40 | Crystal, 24 MHz | YXC Crystal Oscillators X322524MOB4SI; LCSC C70590. The main processor's clock | 1 | 0.0565 | 0.0468 | read at 500 and more; at 6,000 and more for 10,000 instruments; 134,860 in stock | any 24 MHz crystal of the same size and load |
+| P-41 | Crystal, 32.768 kHz | EPSON Q13FC13500004; LCSC C32346. Keeps time while asleep | 1 | 0.0812 | 0.0744 | read at 500 and more; at 6,000 and more for 10,000 instruments; 270,985 in stock |  |
+| P-42 | Supply for the processor's cores | Silergy SYR827PKC; LCSC C111839 | 1 | 0.2342 | 0.2342 | read at 1,000 and more; 3,237 in stock | TCS TCS4525, driven by the same Linux driver |
+| P-43 | Heat pad to the metal floor | Silicone, 0.5 mm | 1 | 0.10 | 0.06 | estimate: die-cut |  |
 
 ### Power
 
-|  | Part | What exactly | No. | Each, at 1,000 | at 10,000 | Price | If it runs out |
+|  | Part | What exactly | No. | At 1,000 | At 10,000 | Price | If it runs out |
 |---|---|---|---|---|---|---|---|
-| P-44 | Power chip | Rockchip RK817-5; LCSC C5179490 | 1 | 1.57 | 1.54 | read: read at 1,000 and more; at 4,000 and more for 10,000 instruments; 130 in stock | none; it belongs with the processor |
-| P-45 | Boost supply | XI'AN Aerosemi Tech MT3608; LCSC C84817 | 4 | 0.0466 | 0.0466 | read: read at 300 and more; 136,820 in stock | many makers sell the same type |
-| P-46 | Quiet plus and minus 5 V for the sound | TI TPS65133DPDR; LCSC C134100 | 1 | 0.60 | 0.60 | read: read at 1,000 and more; 7,142 in stock | two small supplies in its place |
+| P-44 | Power chip | Rockchip RK817-5; LCSC C5179490 | 1 | 1.57 | 1.54 | read at 1,000 and more; at 4,000 and more for 10,000 instruments; 130 in stock | none; it belongs with the processor |
+| P-45 | Boost supply | XI'AN Aerosemi Tech MT3608; LCSC C84817 | 4 | 0.0466 | 0.0466 | read at 300 and more; 136,820 in stock | many makers sell the same type |
+| P-46 | Quiet plus and minus 5 V for the sound | TI TPS65133DPDR; LCSC C134100 | 1 | 0.6019 | 0.6019 | read at 1,000 and more; 7,142 in stock | two small supplies in its place |
 | P-47 | Rest of the 48 V supply: coil, doubler, filter, matched resistors |  | 1 | 0.55 | 0.40 | estimate: by its parts |  |
-| P-48 | Battery pack, with its shipping reports | two cells of size 6240110, lithium polymer, 3.7 V; safety board, heat sensor and plug. joined and fitted by a pack house | 1 | 15.00 | 11.00 | estimate: a pack house must quote |  |
-| P-49 | Battery's steel tin: tray, lid, label, foam, the clip over its lead | 304 stainless steel, 0.4 and 0.3 mm; polyimide film; soft polyurethane foam; acetal, black. laser-cut and bent, or stamped | 1 | 1.15 | 0.63 | estimate: small sheet-metal parts |  |
+| P-48 | Battery pack, with its shipping reports | Two cells of size 6240110, lithium polymer, 3.7 V; safety board, heat sensor and plug. Joined and fitted by a pack house | 1 | 15.00 | 11.00 | estimate: a pack house must quote |  |
+| P-49 | Battery's steel tin: tray, lid, label, foam, the clip over its lead | 304 stainless steel, 0.4 and 0.3 mm; polyimide film; soft polyurethane foam; acetal, black. Laser-cut and bent, or stamped | 1 | 1.15 | 0.63 | estimate: small sheet-metal parts |  |
 
 ### Sound
 
-|  | Part | What exactly | No. | Each, at 1,000 | at 10,000 | Price | If it runs out |
+|  | Part | What exactly | No. | At 1,000 | At 10,000 | Price | If it runs out |
 |---|---|---|---|---|---|---|---|
-| P-50 | Main sound converter, two in and four out | TI TLV320AIC3204IRHBR; LCSC C24109 | 1 | 1.10 | 1.10 | read: read at 1,000 and more; 45 in stock | TI TLV320AIC3254, same legs |
-| P-51 | Quiet op-amp: microphone and guitar | TI OPA1678IDR; LCSC C192421 | 1 | 0.65 | 0.65 | read: read at 1,000 and more; 140 in stock | TI OPA1642 |
-| P-52 | Quiet transistor for the microphone | Nexperia BC807-40,215; LCSC C57316 | 2 | 0.0143 | 0.0117 | read: read at 600 and more; at 9,000 and more for 10,000 instruments; 102,540 in stock | onsemi BC807-40LT1G (C82369) |
-| P-53 | Output driver | TI NE5532DR; LCSC C7426 | 2 | 0.0622 | 0.0568 | read: read at 500 and more; at 5,000 and more for 10,000 instruments; 83,390 in stock | many makers sell the same type |
-| P-54 | Speaker amplifier | DIODES PAM8403DR-H; LCSC C17337 | 1 | 0.26 | 0.26 | read: read at 1,000 and more; 1,341 in stock | many makers sell the same type |
-| P-55 | Speaker, 28 mm across, 5.2 mm thick, 8 ohm, 1.5 W | Dragonstate HDK-280852-1C; LCSC C36499313 | 2 | 0.66 | 0.66 | read: read at 1,000 and more; 109 in stock | Same Sky CMS-28528N-L152, the same size, about 2.41 (S-53) |
-| P-56 | Speaker's holder and foam seal | ABS, black; closed-cell foam. holder moulded | 2 | 0.12 | 0.0700 | estimate: a small moulding and foam |  |
+| P-50 | Main sound converter, two in and four out | TI TLV320AIC3204IRHBR; LCSC C24109 | 1 | 1.10 | 1.10 | read at 1,000 and more; 45 in stock | TI TLV320AIC3254, same legs |
+| P-51 | Quiet op-amp: microphone and guitar | TI OPA1678IDR; LCSC C192421 | 1 | 0.6453 | 0.6453 | read at 1,000 and more; 140 in stock | TI OPA1642 |
+| P-52 | Quiet transistor for the microphone | Nexperia BC807-40,215; LCSC C57316 | 2 | 0.0143 | 0.0117 | read at 600 and more; at 9,000 and more for 10,000 instruments; 102,540 in stock | onsemi BC807-40LT1G (C82369) |
+| P-53 | Output driver | TI NE5532DR; LCSC C7426 | 2 | 0.0622 | 0.0568 | read at 500 and more; at 5,000 and more for 10,000 instruments; 83,390 in stock | many makers sell the same type |
+| P-54 | Speaker amplifier | DIODES PAM8403DR-H; LCSC C17337 | 1 | 0.2634 | 0.2634 | read at 1,000 and more; 1,341 in stock | many makers sell the same type |
+| P-55 | Speaker, 28 mm across, 5.2 mm thick, 8 ohm, 1.5 W | Dragonstate HDK-280852-1C; LCSC C36499313 | 2 | 0.6585 | 0.6585 | read at 1,000 and more; 109 in stock | Same Sky CMS-28528N-L152, the same size, about 2.41 (S-53) |
+| P-56 | Speaker's holder and foam seal | ABS, black; closed-cell foam. Holder moulded | 2 | 0.12 | 0.07 | estimate: a small moulding and foam |  |
 
 ### Sockets
 
-|  | Part | What exactly | No. | Each, at 1,000 | at 10,000 | Price | If it runs out |
+|  | Part | What exactly | No. | At 1,000 | At 10,000 | Price | If it runs out |
 |---|---|---|---|---|---|---|---|
 | P-57 | Microphone socket, XLR and 6.35 mm in one, held by a spring | Neutrik NCJ6FA-H-0 | 1 | 1.91 | 1.91 | estimate: as its twin with a latch, read at 1,000 and more (LCSC C368458) | REAN RCJ6FA-H-0 |
-| P-58 | 6.35 mm socket, metal nose and nut | Neutrik NMJ6HCD2; LCSC C368502 | 4 | 1.76 | 1.76 | read: read at 1,000 and more; 726 in stock | REAN's like one |
-| P-59 | 3.5 mm socket, lying flat | XKB Connection PJ-325C5-B; LCSC C2884945 | 3 | 0.21 | 0.20 | read: read at 2,500 and more; at 5,000 and more for 10,000 instruments; 780 in stock | the same socket in another colour (C692438), 14,465 in stock |
-| P-60 | USB-C socket | Korean Hroparts Elec TYPE-C-31-M-12; LCSC C165948 | 1 | 0.11 | 0.0975 | read: read at 1,000 and more; at 5,000 and more for 10,000 instruments; 167,140 in stock | many makers sell the same footprint |
-| P-61 | Guard against static on USB | ST USBLC6-2SC6; LCSC C7519 | 1 | 0.0964 | 0.0897 | read: read at 500 and more; at 6,000 and more for 10,000 instruments; 31,915 in stock | many makers sell the same type |
-| P-62 | MIDI input isolator | onsemi H11L1SR2M; LCSC C20082 | 1 | 0.30 | 0.30 | read: read at 1,000 and more; 17,726 in stock | 6N138 class |
-| P-63 | 48 V switch | hanxia HX SK12D07VG4; LCSC C5149833 | 1 | 0.0237 | 0.0180 | read: read at 600 and more; at 10,000 and more for 10,000 instruments; 3,600 in stock | many makers sell the SK12D07 |
-| P-64 | Switch behind the power key | SHOU HAN TS665ZJ; LCSC C557599 | 1 | 0.0227 | 0.0182 | read: read at 1,000 and more; at 10,000 and more for 10,000 instruments; 84,040 in stock | many makers sell the same type |
-| P-65 | Power key and its light | milky polycarbonate. moulded | 1 | 0.20 | 0.12 | estimate: a small moulding and a light |  |
+| P-58 | 6.35 mm socket, metal nose and nut | Neutrik NMJ6HCD2; LCSC C368502 | 4 | 1.76 | 1.76 | read at 1,000 and more; 726 in stock | REAN's like one |
+| P-59 | 3.5 mm socket, lying flat | XKB Connection PJ-325C5-B; LCSC C2884945 | 3 | 0.2063 | 0.1956 | read at 2,500 and more; at 5,000 and more for 10,000 instruments; 780 in stock | the same socket in another colour (C692438), 14,465 in stock |
+| P-60 | USB-C socket | Korean Hroparts Elec TYPE-C-31-M-12; LCSC C165948 | 1 | 0.1051 | 0.0975 | read at 1,000 and more; at 5,000 and more for 10,000 instruments; 167,140 in stock | many makers sell the same footprint |
+| P-61 | Guard against static on USB | ST USBLC6-2SC6; LCSC C7519 | 1 | 0.0964 | 0.0897 | read at 500 and more; at 6,000 and more for 10,000 instruments; 31,915 in stock | many makers sell the same type |
+| P-62 | MIDI input isolator | onsemi H11L1SR2M; LCSC C20082 | 1 | 0.2993 | 0.2993 | read at 1,000 and more; 17,726 in stock | 6N138 class |
+| P-63 | 48 V switch | hanxia HX SK12D07VG4; LCSC C5149833 | 1 | 0.0237 | 0.018 | read at 600 and more; at 10,000 and more for 10,000 instruments; 3,600 in stock | many makers sell the SK12D07 |
+| P-64 | Switch behind the power key | SHOU HAN TS665ZJ; LCSC C557599 | 1 | 0.0227 | 0.0182 | read at 1,000 and more; at 10,000 and more for 10,000 instruments; 84,040 in stock | many makers sell the same type |
+| P-65 | Power key and its light | Milky polycarbonate. Moulded | 1 | 0.20 | 0.12 | estimate: a small moulding and a light |  |
 
 ### Boards and cables
 
-|  | Part | What exactly | No. | Each, at 1,000 | at 10,000 | Price | If it runs out |
+|  | Part | What exactly | No. | At 1,000 | At 10,000 | Price | If it runs out |
 |---|---|---|---|---|---|---|---|
-| P-66 | Main board | 6 layers, 220 × 38 mm and an ear; FR4, black, 1.2 mm. made by a board house | 1 | 7.50 | 4.90 | estimate: by area |  |
-| P-67 | Light board | 4 layers, 251.2 × 45.4 mm; FR4, black, 1.6 mm. made by a board house | 1 | 3.20 | 2.20 | estimate: by area |  |
-| P-68 | Front key board | 4 layers, 251.2 × 46.8 mm; FR4, black, 1.2 mm. made by a board house | 1 | 3.30 | 2.20 | estimate: by area |  |
-| P-69 | Back key board | 4 layers, 251.2 × 39.4 mm; FR4, black, 1.2 mm. made by a board house | 1 | 2.80 | 1.90 | estimate: by area |  |
+| P-66 | Main board | 6 layers, 220 × 38 mm and an ear; FR4, black, 1.2 mm. Made by a board house | 1 | 7.50 | 4.90 | estimate: by area |  |
+| P-67 | Light board | 4 layers, 251.2 × 45.4 mm; FR4, black, 1.6 mm. Made by a board house | 1 | 3.20 | 2.20 | estimate: by area |  |
+| P-68 | Front key board | 4 layers, 251.2 × 46.8 mm; FR4, black, 1.2 mm. Made by a board house | 1 | 3.30 | 2.20 | estimate: by area |  |
+| P-69 | Back key board | 4 layers, 251.2 × 39.4 mm; FR4, black, 1.2 mm. Made by a board house | 1 | 2.80 | 1.90 | estimate: by area |  |
 | P-70 | Small parts: resistors, capacitors, coils, diodes |  | 1 | 3.00 | 2.00 | estimate: about 400 of them |  |
 | P-71 | Soldering the main board and its sockets |  | 1 | 6.60 | 4.40 | estimate: by joints, with X-ray under the processor |  |
 | P-72 | Soldering the other three boards, about 1,950 joints |  | 1 | 3.90 | 2.87 | estimate: 0.2 and 0.147 of a cent a joint |  |
-| P-73 | Plug for a flat cable | XUNPU FPC-05F-20PH20; LCSC C2856803 | 8 | 0.0562 | 0.0554 | read: read at 4,000 and more; at 10,000 and more for 10,000 instruments; 65,570 in stock | many makers sell the same type |
-| P-74 | Plug for the screen's own ribbon, 24 ways | XUNPU FPC-05F-24PH20; LCSC C2856805 | 1 | 0.0692 | 0.0538 | read: read at 500 and more; at 4,000 and more for 10,000 instruments; 47,780 in stock | many makers sell the same type |
-| P-75 | Flat cable | 20 ways, 36, 36, 42 and 50 mm long; polyester and copper | 4 | 0.15 | 0.0900 | estimate: bought, cut to length |  |
-| P-76 | Leads to the two speakers |  | 1 | 0.15 | 0.0900 | estimate: bought |  |
+| P-73 | Plug for a flat cable | XUNPU FPC-05F-20PH20; LCSC C2856803 | 8 | 0.0562 | 0.0554 | read at 4,000 and more; at 10,000 and more for 10,000 instruments; 65,570 in stock | many makers sell the same type |
+| P-74 | Plug for the screen's own ribbon, 24 ways | XUNPU FPC-05F-24PH20; LCSC C2856805 | 1 | 0.0692 | 0.0538 | read at 500 and more; at 4,000 and more for 10,000 instruments; 47,780 in stock | many makers sell the same type |
+| P-75 | Flat cable | 20 ways, 36, 36, 42 and 50 mm long; polyester and copper | 4 | 0.15 | 0.09 | estimate: bought, cut to length |  |
+| P-76 | Leads to the two speakers |  | 1 | 0.15 | 0.09 | estimate: bought |  |
 
 ### Body
 
-|  | Part | What exactly | No. | Each, at 1,000 | at 10,000 | Price | If it runs out |
+|  | Part | What exactly | No. | At 1,000 | At 10,000 | Price | If it runs out |
 |---|---|---|---|---|---|---|---|
-| P-77 | Body: one extrusion, cut, back wall and floor machined | 6063-T5 aluminium, about 366 g. extruded, sawn, milled, anodised black | 1 | 8.50 | 6.50 | estimate: metal by weight, and machining only on the back wall and floor |  |
-| P-78 | Hood face: gold and black printed on its back | extruded acrylic, clear, dark tint, 3 mm. laser-cut, printed | 1 | 3.00 | 1.80 | estimate: about 40 g of sheet |  |
-| P-79 | Soft strip under the hood's metal lips | polyurethane foam, self-adhesive | 2 | 0.0500 | 0.0300 | estimate: bought |  |
-| P-80 | End, left and right | cast acrylic, fluorescent orange, 5 mm. laser-cut, drilled, edges rounded | 2 | 0.75 | 0.55 | estimate: by area |  |
+| P-77 | Body: one extrusion, cut, back wall and floor machined | 6063-T5 aluminium, about 366 g. Extruded, sawn, milled, anodised black | 1 | 8.50 | 6.50 | estimate: metal by weight, and machining only on the back wall and floor |  |
+| P-78 | Hood face: gold and black printed on its back | Extruded acrylic, clear, dark tint, 3 mm. Laser-cut, printed | 1 | 3.00 | 1.80 | estimate: about 40 g of sheet |  |
+| P-79 | Soft strip under the hood's metal lips | Polyurethane foam, self-adhesive | 2 | 0.05 | 0.03 | estimate: bought |  |
+| P-80 | End, left and right | Cast acrylic, fluorescent orange, 5 mm. Laser-cut, drilled, edges rounded | 2 | 0.75 | 0.55 | estimate: by area |  |
 | P-81 | Words marked by laser, back wall and front lip |  | 1 | 0.30 | 0.15 | estimate: by time |  |
-| P-82 | End screw, M3 × 12, thread-forming | steel, black | 8 | 0.0300 | 0.0200 | estimate: bought |  |
-| P-83 | Small screw: main board, microphone socket | steel, black | 5 | 0.0200 | 0.0120 | estimate: bought |  |
-| P-84 | Foot strip, 240 × 6 × 2.5 mm | silicone, self-adhesive | 3 | 0.12 | 0.0700 | estimate: bought |  |
+| P-82 | End screw, M3 × 12, thread-forming | Steel, black | 8 | 0.03 | 0.02 | estimate: bought |  |
+| P-83 | Small screw: main board, microphone socket | Steel, black | 5 | 0.02 | 0.012 | estimate: bought |  |
+| P-84 | Foot strip, 240 × 6 × 2.5 mm | Silicone, self-adhesive | 3 | 0.12 | 0.07 | estimate: bought |  |
 
 ### Building, packing and shipping
 
-|  | Part | What exactly | No. | Each, at 1,000 | at 10,000 | Price | If it runs out |
+|  | Part | What exactly | No. | At 1,000 | At 10,000 | Price | If it runs out |
 |---|---|---|---|---|---|---|---|
-| P-85 | Putting the key trays together |  | 40 | 0.0300 | 0.0150 | estimate: by hand, in a jig, for each switch |  |
+| P-85 | Putting the key trays together |  | 40 | 0.03 | 0.015 | estimate: by hand, in a jig, for each switch |  |
 | P-86 | Final assembly and test |  | 1 | 8.00 | 6.00 | estimate: by hand, about 70 minutes at 1,000 |  |
 | P-87 | Printed box, insert, cable, card |  | 1 | 6.50 | 3.50 | estimate: bought |  |
 | P-88 | Sea freight to the United States |  | 1 | 3.00 | 0.50 | estimate: by volume |  |

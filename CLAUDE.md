@@ -21,6 +21,7 @@ Start with `spec/SPEC.md`. Edit only `spec/instrument.toml`.
 ```sh
 tools/build.sh             # renders every page and picture from the spec, then checks
 python3 tools/check.py     # the check alone; it also runs on every push
+python3 tools/prove.py     # breaks a copy in every way we know, and fails if the check misses one; also on every push
 ```
 
 After changing the spec, raise `revision` and `updated`, run `tools/build.sh`, and commit the spec with everything rendered from it. After changing the 3D model, copy its source into `model/source/` and render its pictures again, as `model/README.md` says.

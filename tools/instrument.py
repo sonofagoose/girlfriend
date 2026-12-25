@@ -90,10 +90,11 @@ def counts(s):
                 fast=(front + back + eight) * se["a_key"] + se["the_wheel"])
 
 
-def sha(*paths):
+def sha(*things):
+    """One fingerprint of files, and of any words given with them."""
     h = hashlib.sha256()
-    for p in paths:
-        h.update(str(p.relative_to(ROOT)).encode() + b"\0" + p.read_bytes() + b"\0")
+    for x in things:
+        h.update(x.encode() + b"\0" if isinstance(x, str) else str(x.relative_to(ROOT)).encode() + b"\0" + x.read_bytes() + b"\0")
     return h.hexdigest()[:16]
 
 

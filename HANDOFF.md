@@ -1,6 +1,6 @@
 # Hand-off
 
-For a session that has seen none of the work so far. Rewritten on 2026-12-22 at revision 14 of the spec, when the owner moved the work to a new session, and brought up to date at revision 15 that day and at revisions 16 to 18 on 2026-12-24. Wherever this page and the spec differ, the spec is right.
+For a session that has seen none of the work so far. Rewritten on 2026-12-22 at revision 14 of the spec, when the owner moved the work to a new session, and brought up to date at revision 15 that day, at revisions 16 to 18 on 2026-12-24 and at revision 19 on 2026-12-25. Wherever this page and the spec differ, the spec is right.
 
 ## Start here
 
@@ -15,6 +15,8 @@ So D-079 and D-080 describe one way of playing, and the owner has several, with 
 The owner did not answer either. They asked next for the whole possibility space of the experience across five roles: jamming alone or with others, the songwriter's tool, the music teacher, the standalone production tool, and the most fun little magical thing (R-37). The map written in answer is `research/2026-12-24-ux-possibility-space.md`: eight seats, and four things the instrument can do for each (cover, show, keep, share). Q-26 went with it: when they jam with other people, who is there and what are they playing?
 
 **The owner's reply cut that map down (R-38).** No microphone of its own. No part that carries on by itself. No surprises and no AI. Look at how Ableton's Session View does it; ask whether the rings as pie timers and the 64-light strip are the best way, and what happens outside 4/4; research the rivals; stay very profitable. Claude read the manuals itself. The reading, a comparison with nine rivals, the options and the profit sums are in `research/2026-12-24-sessions-and-metres/README.md`, with a picture. Two proposals came of it and **wait for the owner's reaction**: Session View folded onto the eight knobs and the eight (D-093), and a strip of 80 even lights that forms any metre (D-094, which would change the owner's D-021). Q-26 is still open.
+
+**Then (2026-12-25).** Asked what their hands do in Session View between the first loop and the second section, the owner said they did not know, and to see what artists say (R-39, Q-27). Claude read it: `research/2026-12-25-artists-from-loop-to-song.md`. Most make the loop into a long block and take parts away; song people keep a loop for each section and switch; improvisers start from nothing and keep adding. D-093 was amended to match: a track with nothing of its own in a section plays on, a section can be made by mutes alone, and the last layer can be taken off. **D-093 and D-094 still wait for the owner's yes or no.**
 
 **What was proposed on 2026-12-22.** You play the outside of the chord; it plays the inside. One left hand gives the root on the front row and the top note on the back row, and the instrument fills in the notes between (D-079). The right hand has one home: thumb on the wheel, fingers on the eight (D-080). Red on a knob's ring means a click keeps what was just played (D-081). The sound is found on an empty knob (D-082). The first loop sets the key and the tempo, and one finger across two chord keys changes them (D-083). Push the wheel for volume, stop and start (D-084). A new section is new chords (D-085). D-086 to D-092 are the hardware.
 
@@ -35,6 +37,7 @@ Begin with two hands and a whole session, from finding a sound to walking off wi
 - **Talk before writing.** Propose a direction in a few short paragraphs, let the owner react, argue it once and well, then take their verdict. No full design until they say a direction makes their stomach flip. No idea has had those words yet; the best so far were "I totally agree with you" (D-062) and "Sounds good to me" (D-071).
 - **Say two things up front** about any direction: where the production power is (sampling, arrangement, sound), and how many hard problems it has. If the power is only accompaniment, it is the wrong direction. Count hardware only (R-28). The count today is three.
 - **The whole, not the part** (R-30). Show the whole face and both hands for every change.
+- **When the owner does not know, read what artists do** (R-39), as with harmony. Do not press them for a habit they do not have.
 - **No surprises, no AI** (R-38). Nothing guesses what was meant, and nothing plays by itself. Ableton's Session View is the owner's model for managing loops.
 - **Design for a player.** All ten fingers on the keys is the owner's normal state (D-002, R-36). A design that parks a hand on the controls is too small.
 - **Ambition first.** Never shrink or steer the design because something is slow or hard to build. Keep figures honest and marked as estimates.
@@ -55,7 +58,7 @@ The plan is the owner's (D-026): a free plugin with the same interface first, th
 
 ## Read in this order
 
-1. This page, then `research/2026-12-24-sessions-and-metres/README.md`, `research/2026-12-24-ux-possibility-space.md` and `research/2026-12-24-hands/README.md`, then `research/2026-12-22-model/README.md` and `how-it-plays.png` beside it, then `research/2026-12-22-face/README.md`.
+1. This page, then `research/2026-12-25-artists-from-loop-to-song.md`, `research/2026-12-24-sessions-and-metres/README.md`, `research/2026-12-24-ux-possibility-space.md` and `research/2026-12-24-hands/README.md`, then `research/2026-12-22-model/README.md` and `how-it-plays.png` beside it, then `research/2026-12-22-face/README.md`.
 2. `spec/SHEET.md`, or `spec/sheet.pdf` to print: the whole design, every line marked as the owner's, proposed, open or refused.
 3. `spec/instrument.toml`: the source of truth. Read the requirements closely: they are in the owner's own words.
 4. `drawings/*.png`. The face and the hood's states still show the refused hold keys (D-072), marked as refused. The other drawings still show seven named tracks and Master on knob 8.
@@ -77,7 +80,7 @@ Of the spec's 94 decisions the owner has made 19; 69 are proposed, 4 superseded 
 - patches made in Sonido's web editor and loaded onto it (D-068);
 - one rule for every control: hold a thing, pick with the eight, turn the wheel (D-071; the grammar only).
 
-The requirements, R-01 to R-38, are the owner's too.
+The requirements, R-01 to R-39, are the owner's too.
 
 ## What is not
 
@@ -94,7 +97,7 @@ Everything else is Claude's proposal, waiting on the owner, or open. The newest,
 - **The key lights** (D-012, D-013), the screen's layout and holds (D-028, D-029, D-033, D-034, D-036, D-037, D-040), rich chords (D-039), the colours (D-041).
 - **The electronics:** an RK3566 that sleeps and never switches off (D-057), two cells in the hood (D-058) or a flat battery under the back row (D-089), the back panel (D-053).
 
-Of the spec's 26 questions, 6 are answered and 20 are open. The ones that change the design most: who is there when the owner jams with others (Q-26), how often a melody runs past one octave (Q-05, asked twice), and whether it plays aloud or into headphones (Q-01). Q-21, Q-22 and Q-23 have proposed answers.
+Of the spec's 27 questions, 7 are answered and 20 are open. The ones that change the design most: who is there when the owner jams with others (Q-26), how often a melody runs past one octave (Q-05, asked twice), and whether it plays aloud or into headphones (Q-01). Q-21, Q-22 and Q-23 have proposed answers.
 
 **Three hard problems, all hardware:** the key's motion (HP-1), its feel (HP-2), and lights readable under the hands in daylight (HP-3). HP-4 to HP-7 count only if an option that causes them is taken. HP-8 to HP-12 are software: judged by ear and hand, not counted (R-28).
 
@@ -125,7 +128,7 @@ The 14 proposals: what Capture takes (D-046); a click on an empty track fills it
 
 - **Three tests would settle more than any further paper**: a tray of real magnetic key switches (D-051); Sonido's worst case timed on a cheap RK3566 board (D-057); and keeping a part by clicking a knob, tried in the plugin (D-046, D-064, D-026). For the face, a print at real size costs a sheet of paper (`research/2026-12-22-face/real-size-print.pdf`).
 - **The parts lists are data.** Change `parts.toml` in `research/2026-12-22-model/` (the instrument as modelled) or `research/2026-12-19-audit/` (the audit's three builds) and run `python3 tools/parts.py`; it works out every sum. `python3 tools/parts.py --check` fails if either `parts.md` is stale.
-- **Rendering.** Revisions 15 to 18 were rendered with Playwright and its Chromium, and every label fitted its room. The sessions from 2026-12-19 up to revision 14 had no browser, so their pictures were checked only by eye.
+- **Rendering.** Revisions 15 to 19 were rendered with Playwright and its Chromium, and every label fitted its room. The sessions from 2026-12-19 up to revision 14 had no browser, so their pictures were checked only by eye.
 - **No subagents.** On 2026-12-22 the owner asked for no more of them on this work. It holds until they ask for them again, whatever `CLAUDE.md` says about research.
 - **The eight slots in the drawings** come from `drawings/slots.js`: what each slot holds, its loop length, and the pie each ring shows at a given bar. The spec's `[tracks]` list still names seven fixed tracks; its `redraw` row says so.
 - **What the audit could not do**: get a single quote; read a price for the processor; find a page on Negative's Rotation Station; time Sonido on any chip; feel a key.

@@ -22,8 +22,8 @@
 #   ("cord" is chord, "base" is bass).
 
 schema = "instrument-spec/1"
-revision = 18
-updated = "2026-12-24"
+revision = 19
+updated = "2026-12-25"
 name = "untitled"
 summary = """A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person \
 builds a looping band live, layer by layer, plays over it, and can walk away to play guitar while it loops. \
@@ -317,6 +317,15 @@ status = "owner"
 text = "No microphone of its own. A part never carries on by itself when the hands stop. No surprises and no AI. Look at how Ableton's Session View does it, and ask whether the rings as pie timers and the 64-light strip are the best way, and what happens outside 4/4. Research other hardware against this spec, so the design leads in playing, songwriting, teaching theory, production and performance, is fun, and stays very profitable."
 quote = "No need for it's own mic. The whole \"stop playing a part and it carries on\" is bullshit. No surprises, no AI, look at how Ableton handles session view - remember how pie timers are built in to the knob rings? Remember the 64 beat light strip across the top? Is that all really the best way to manage this? B what if somebody wanted a different time signature then 4/4? Explore the possibility space and research other hardware in this realm and how it compares to our specs and let's truly ensure we are pioneering the playability and songwriting and music-theory teaching and production and performance of all hardware like this in the truly ultimate and fun design... And let's remain extremely profitable."
 note = "Said in answer to the map of 2026-12-24 (R-37). The research and the options are in research/2026-12-24-sessions-and-metres/, and D-093 and D-094 are proposed from them."
+
+[[requirements]]
+id = "R-39"
+date = "2026-12-25"
+status = "owner"
+text = "How a loop grows into a song is to be taken from what artists say, not from the owner's own habit in Session View."
+quote = "Idk do a web search to see what artists say about that..."
+asked = "When you build a song in Session View, what do your hands do between the first loop and the second section?"
+note = "The reading is research/2026-12-25-artists-from-loop-to-song.md. As with harmony, the method comes from people who do it."
 
 # --------------------------------------------------------------------------------------
 # The design. Each table names the decision(s) it rests on.
@@ -637,7 +646,7 @@ engineering_spec = "started: the design sections of this file; most of it propos
 decision_log = "started: [[decisions]] in this file"
 drawings = "started: drawings/, rendered from this file"
 spec_sheet = "started: spec/SHEET.md and spec/sheet.pdf, rendered from this file by tools/sheet.py"
-research_records = "started: research/, with the audit of 2026-12-19 in research/2026-12-19-audit/ and the 3D model in research/2026-12-22-model/, and the owner's hands and the direction proposed in answer in research/2026-12-24-hands/, with a map of the experience across five roles in research/2026-12-24-ux-possibility-space.md, and the reading of other hardware on sessions and metres in research/2026-12-24-sessions-and-metres/"
+research_records = "started: research/, with the audit of 2026-12-19 in research/2026-12-19-audit/ and the 3D model in research/2026-12-22-model/, and the owner's hands and the direction proposed in answer in research/2026-12-24-hands/, with a map of the experience across five roles in research/2026-12-24-ux-possibility-space.md, and the reading of other hardware on sessions and metres in research/2026-12-24-sessions-and-metres/, and what artists say about getting from a loop to a song in research/2026-12-25-artists-from-loop-to-song.md"
 parts_list_with_costs = "started, twice: research/2026-12-19-audit/parts.md, three builds of revision 8; and research/2026-12-22-model/parts.md, the instrument as modelled, 79 lines at 1,000 and at 10,000. Both rendered by tools/parts.py. Most prices are Claude's estimates and none is a quote"
 cad = "started: a 3D model of the whole instrument, 343 bodies, in research/2026-12-22-model/ as source files and STEP. It follows D-079 to D-092, all proposed. Switches, sockets, cells and speakers are drawn from family drawings or from memory"
 electronics = "not started: a processor (D-057), a battery (D-058 or D-089) and the sockets (D-053) are proposed, with a power budget in Claude's sums; the boards' outlines are modelled (D-089); no schematic"
@@ -900,6 +909,14 @@ id = "Q-26"
 asked = "2026-12-24"
 question = "When you jam with other people, who is there and what are they playing?"
 decides = "how far the instrument reaches: sockets for friends, a second instrument, a microphone built in, a radio (research/2026-12-24-ux-possibility-space.md)"
+
+[[open_questions]]
+id = "Q-27"
+asked = "2026-12-24"
+question = "When you build a song in Session View, what do your hands do between the first loop and the second section?"
+decides = "D-093: how a section is made, and what a track does when the section changes"
+answer = "The owner does not know, and sent the question to what artists say (R-39, 2026-12-25)"
+found = "Read on 2026-12-25 (research/2026-12-25-artists-from-loop-to-song.md): most make the loop into a long block and then take parts away; song people keep a loop for each section and switch, with the rhythm carrying on; improvisers start from nothing and keep adding. D-093 was amended to match."
 
 # --------------------------------------------------------------------------------------
 # Decision log. Newest decisions may supersede older ones; nothing is deleted.
@@ -2423,12 +2440,13 @@ title = "Session View, folded onto eight knobs and eight keys"
 would_replace = ["D-085"]
 amends = ["D-046", "D-064", "D-073", "D-081", "D-083", "D-084"]
 found = "The owner refused a part that carries on by itself, and any surprise or guess (R-38), and pointed at Ableton's Session View. Its manuals were read (S-61, S-62, S-63): a pie for each track, clips that start on the bar, scenes that move every track at once, and a new scene made by copying what is playing. Its Capture guesses the phrase and the tempo, but its Fixed Length keeps the last bars with no guess. D-085 spent a knob on every section."
-what = "A knob is a track and its ring is that track's pie (D-060, D-081). Nothing happens unless a hand asks, and what is asked lands on the next bar line, with the ring blinking until it does. Clips: hold a knob and the eight are its eight clips, read like a page, far row first. A lit key holds a loop and the bright one is playing. Press a lit key and it takes over on the next bar. Press a dark key and the next loop kept on that knob goes there. Sections: push the wheel in and hold, and the eight are eight sections, as Ableton's scenes are. Press a lit one and every track goes there on the next bar. Press a dark one and everything playing is copied there, with its mutes, and the band is in it with no change to the ear; then one part is played again, which is how a verse becomes a chorus. While either is held, the screen's middle shows the same two rows of four: a clip's length in bars, or the tracks a section holds. Keeping: an empty knob is turned to choose the sound (D-082), pushed and turned to choose the length, 1, 2, 4, 8 or 16 bars, and clicked to keep. A click keeps the last whole phrase of that length, counted from the top of the clock, and the strip shows those bars in red before the click (D-094). So the click may come at any time in the round after the good one, and the loop joins in step. On a clip that is sounding the pass goes on top; on a muted one it takes its place (D-081). The tempo is tapped, rolled or clocked (R-08) and the key is set by hand (D-083)."
-human = "Play it round until it sits (R-23), then click, any time in the next round. Sections are built the way Push builds them: copy what is playing to a dark key, then change one part."
+what = "A knob is a track and its ring is that track's pie (D-060, D-081). Nothing happens unless a hand asks, and what is asked lands on the next bar line, with the ring blinking until it does. Clips: hold a knob and the eight are its eight clips, read like a page, far row first. A lit key holds a loop and the bright one is playing. Press a lit key and it takes over on the next bar. Press a dark key and the next loop kept on that knob goes there. Sections: push the wheel in and hold, and the eight are eight sections, as Ableton's scenes are. Press a lit one and every track goes there on the next bar; a track with nothing of its own in that section plays on, so a beat carries over a change of chords. Press a dark one and everything playing is copied there, with its mutes, and the band is in it with no change to the ear; then parts are muted, or one is played again, which is how a verse becomes a chorus. While either is held, the screen's middle shows the same two rows of four: a clip's length in bars, or the tracks a section holds. Keeping: an empty knob is turned to choose the sound (D-082), pushed and turned to choose the length, 1, 2, 4, 8 or 16 bars, and clicked to keep. A click keeps the last whole phrase of that length, counted from the top of the clock, and the strip shows those bars in red before the click (D-094). So the click may come at any time in the round after the good one, and the loop joins in step. On a clip that is sounding the pass goes on top; on a muted one it takes its place (D-081). While a knob is held, a second press on its bright key takes the last layer off, and another puts it back. The tempo is tapped, rolled or clocked (R-08) and the key is set by hand (D-083)."
+human = "Play it round until it sits (R-23), then click, any time in the next round. Sections are built the way artists say they build them: copy what is playing to a dark key, then take parts away, or change one."
+amended = "2026-12-25, revision 19, after reading what artists say (S-68 to S-72): a track with nothing of its own in a section plays on, where Ableton would stop it; a section can be made by mutes alone; the last layer can be taken off."
 production_power = "Arrangement: 64 clips in eight sections, built and launched live, with no arranger to fill in (R-06)."
 cost = "Nothing in parts. The red on the strip is in D-094."
 elegance = "The owner's one rule does all of it: hold a thing, pick with the eight (D-071). The rings are Ableton's row of pies, and the eight are its rows of clips."
-note = "What it drops, by R-38: D-046's finding of a length by listening, D-083's first loop setting the key and the tempo, and a border that follows the hands. Not settled: whether a track with no clip in a section stops, as in Ableton, or plays on; how a loop is doubled (R-24); whether a section carries its own tempo and metre, as Ableton's can; one step of undo for a clip. The length starts at the owner's 16 bars (D-014) and stays where it was last put. Chord kinds cannot be chosen while a knob or the wheel is held. Nothing here has been tried."
+note = "What it drops, by R-38: D-046's finding of a length by listening, D-083's first loop setting the key and the tempo, and a border that follows the hands. Not settled: how a loop is doubled (R-24); whether a section carries its own tempo and metre, as Ableton's can; whether a loop may be 32 bars, as one performer's are (S-70). The length starts at the owner's 16 bars (D-014) and stays where it was last put. Chord kinds cannot be chosen while a knob or the wheel is held. Nothing here has been tried."
 alternatives = ["D-085: each set of chords takes a knob, so eight knobs fill.", "Arm, then record, as every looper does (S-49): the take must be chosen before it is played, which is not how the owner plays (R-23).", "Ableton's Capture (S-61): it keeps after playing, but guesses which bars were meant.", "A grid of pads, as Push and the MPC have: a second surface and a larger instrument."]
 
 [[decisions]]
@@ -2848,4 +2866,39 @@ what = "What music shops keep: about 30 to 40% of the price, by a shop-software 
 url = "https://musicshop360.com/blog/gross-margin-by-product"
 also = ["https://jt30.com/usenet-articles/qanda/what-dealers-pay.html"]
 note = "Seen in search results on 2026-12-24, not opened. Anecdotal: no maker's accounts were found."
+
+[[sources]]
+id = "S-68"
+what = "Ableton's book Making Music, by Dennis DeSantis, \"Arranging as a Subtractive Process\": fill the whole arrangement at once, then take away; and Ableton's note on Danny J Lewis, who turns every clip off and brings them back one by one"
+url = "https://makingmusic.ableton.com/arranging-as-a-subtractive-process"
+also = ["https://www.ableton.com/en/blog/subtractive-arranging-novel-production-method-danny-j-lewis/"]
+note = "Read on 2026-12-25. Lewis's own account is a video, and was not watched."
+
+[[sources]]
+id = "S-69"
+what = "MusicRadar: eight producers on breaking out of the loop (Danny Byrd, Eats Everything, Lawrence Hart: copy the loop out into a block, then bring parts in and out); and thirteen artists on Ableton Live (Kayla Painter on blank scenes with the stop buttons taken out and a locked tempo; Blond:ish on scenes)"
+url = "https://www.musicradar.com/music-tech/8-pro-producers-show-how-to-break-out-of-the-loop-and-turn-basic-ideas-into-finished-tracks"
+also = ["https://www.musicradar.com/news/13-artists-on-how-they-use-ableton-live"]
+note = "Read on 2026-12-25."
+
+[[sources]]
+id = "S-70"
+what = "Boss's interviews with loop-station performers: ARIatHOME (the whole song made on the looper, 32-bar loops built by adding for an hour, hands not a screen in the sun) and Martin Benati (the first loop is already the music; transitions sung between recordings)"
+url = "https://articles.boss.info/over-and-over-ariathome-and-the-rc-505mkii-loop-station/"
+also = ["https://articles.boss.info/over-and-over-beatbox-champion-martin-benati/"]
+note = "Read on 2026-12-25. Published by the maker of their loop station."
+
+[[sources]]
+id = "S-71"
+what = "Loopers who play songs: Johnny A in Guitar Player (a loop for the theme and a loop for the verse, switched between); Premier Guitar's three ways to loop a verse and a chorus; accounts of Ed Sheeran's rig and how he mutes for a verse"
+url = "https://guitarplayer.com/guitarists/johnny-a-demonstrates-his-live-looping-rig"
+also = ["https://www.premierguitar.com/state-of-the-stomp-looping-tips-and-techniques", "https://www.musicianwave.com/ed-sheeran-looper-pedals/"]
+note = "The first two were read on 2026-12-25. The accounts of Ed Sheeran were seen in search results, and disagree about his rig."
+
+[[sources]]
+id = "S-72"
+what = "Improvisers on stage: Rachel K Collier in Melodics (eight empty channels, a whole track from scratch, big breakdowns); Beardyman in DJ TechTools (Ableton is built for build-ups and drops, but not from nothing; loops of several lengths that stay in time); Marc Rebillet in Revue; Caribou in Tape Op (what happens if we mute this)"
+url = "https://melodics.com/blog/rachel-k-colliers-secret-sauce-to-her-live-performances"
+also = ["https://djtechtools.com/2012/12/12/the-beardytron-5000-mkii-building-beardymans-ultimate-live-production-system", "https://revuewm.com/music/accidental-genius-marc-rebillet-on-life-loops-improv", "https://tapeop.com/interviews/105/caribou", "https://shure.com/en-us/insights/signal-path-podcast-rachel-k-collier"]
+note = "The first three were read on 2026-12-25. Caribou's line and Rachel K Collier's on scenes (Shure) were seen in search results."
 

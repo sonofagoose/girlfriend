@@ -2,7 +2,7 @@
 
 What was read on the way: other instruments, parts, making, hands and players. It is evidence, never the design. The design is only in [`../spec/`](../spec/SPEC.md), and its sources are the citations of record.
 
-**These reports are dated.** Several describe parts of an earlier design that has since been changed or turned down, and price them. Each opens with a line that says so. Take facts about the world from here, never the shape of this instrument.
+These reports are dated. Several describe parts of an earlier design that has since been changed or turned down, and price them. Each opens with a line that says so. Take facts about the world from here, never the shape of this instrument.
 
 | File | What it covers |
 |---|---|
@@ -25,11 +25,13 @@ What was read on the way: other instruments, parts, making, hands and players. I
 
 ## Reading the tags
 
-- **[page]**, or confidence **read**: wording returned for a page that was fetched. Pages were read through a summarising page reader, so wording can drift.
-- **[WF]**: a quote seen only through that page reader, because a direct fetch was refused.
-- **[search]**: seen only in a search result, often a paraphrase.
+- [page], or confidence **read**: wording returned for a page that was fetched. Pages were read through a summarising page reader, so wording can drift.
+- [WF]: a quote seen only through that page reader, because a direct fetch was refused.
+- [search]: seen only in a search result, often a paraphrase.
 - Confidence **inferred**: not read straight off a page.
-- **[mine]** or **[MINE]**: the writer's own arithmetic or reading. No source states it.
-- **[memory]**: unverified recall, not read anywhere.
+- [mine] or **[MINE]**: the writer's own arithmetic or reading. No source states it.
+- [memory]: unverified recall, not read anywhere.
 
 Each report lists the pages it could not read. Sites that refused automated reading were left alone.
+
+On 2026-12-26 the punctuation, the headings and a few stock words of all of them were tidied by rule. No finding, number, quotation or link was changed.

@@ -156,8 +156,6 @@ def make(cad, folder):
             wrong.append(f"{t}: the test gave no answer")
             continue
         m["tests"][t] = {"times_the_load": float(times[1]), "bends_mm": round(float(bends[1]), 2)}
-        for end in ("test", "stress"):
-            shutil.copy(runs / t / "project" / f"{t}.{end}.txt", project)
     m["sizes"] = {what: side(all_boxes, names, which) for what, _, names, which in sizes(s)}
     print(f"{m['bodies']} bodies, {m['grams']} g; " + ", ".join(f"{t} {x['times_the_load']} times, {x['bends_mm']} mm" for t, x in m["tests"].items()))
     kept = I.MEASURED.read_text(encoding="utf-8")
@@ -169,6 +167,9 @@ def make(cad, folder):
     with open(I.ROOT / "model" / "instrument.step.gz", "wb") as to, gzip.GzipFile(filename="", mode="wb", fileobj=to, compresslevel=9, mtime=0) as z:
         z.write((runs / "step" / "instrument.step").read_bytes())
     H.write(project)                                                                # its words name weights, which may be new
+    for t in tests:                                                                 # each test as the tool finished it, with its answer
+        for end in ("test", "stress"):
+            shutil.copy(runs / t / "project" / f"{t}.{end}.txt", project)
     with ThreadPoolExecutor(3) as three:
         for done in three.map(lambda view: subprocess.run(["node", str(I.ROOT / "tools" / "model_pictures.js"), str(runs / "built" / "built.json"), view], capture_output=True, text=True), ("outside", "apart", "cut")):
             if done.returncode:

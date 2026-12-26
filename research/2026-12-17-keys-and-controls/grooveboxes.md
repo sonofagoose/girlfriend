@@ -2,7 +2,7 @@
 
 > **Evidence, not the design.** What was read on the day it was written. Where it speaks of this instrument, it means a design that has changed since. The design is only in `spec/instrument.toml`.
 
-*Research agent, 2026-12-17, one of six run together. Read pages, manuals, datasheets and patents. Kept as the report was handed back; only local file paths were removed. Check a figure at its source before relying on it.*
+*Research agent, 2026-12-17, one of six run together. Read pages, manuals, datasheets and patents. Kept as the report was handed back, less local file paths, with its punctuation and a few words tidied on 2026-12-26. Check a figure at its source before relying on it.*
 
 ---
 
@@ -14,7 +14,7 @@ Tags: [page] = read on the fetched page or manual. [search] = seen only in a sea
 Sources: static.roland.com/assets/media/pdf/MC-707_eng02_W.pdf, MC-101_eng02_W.pdf, MC-707_Reference_eng02_W.pdf
 
 **MC-707 top level [page]**
-- Each of the 8 tracks has a strip: a Level fader; FILTER, MOD and FX knobs ("adjust the assigned parameters"); a SEL button; and 4 playback-position LEDs ("One indicator means 25%").
+- Each of the 8 tracks has a strip: a Level fader. FILTER, MOD and FX knobs ("adjust the assigned parameters"). A SEL button. And 4 playback-position LEDs ("One indicator means 25%").
 - 16 pads and 16 step buttons.
 - PAD MODE buttons: MUTE, CLIP, NOTE, CHORD, SCATTER.
 - SCENE 1–4. SHIFT gives scenes 5–8. A long press stores a scene.
@@ -40,7 +40,7 @@ Sources: static.roland.com/assets/media/pdf/MC-707_eng02_W.pdf, MC-101_eng02_W.p
 - STEP LEN is 1–128 and SCALE is 1/8, 1/16, 1/32 or triplets. So at 1/16 a clip tops out at 8 bars, and 16 bars needs 1/8 resolution [mine: 128/16].
 - Looper samples run from 1 to 60 seconds [page].
 
-**MC-707 Scatter [page]:** "exchanging individual steps within the loop playback and also by… changing the playback direction or gate length". Effects are set per pad and played from the pads, or held on the SCATTER button.
+MC-707 Scatter [page]: "exchanging individual steps within the loop playback and also by… changing the playback direction or gate length". Effects are set per pad and played from the pads, or held on the SCATTER button.
 
 **MC-101 [page]**
 - 4 tracks, TRACK SEL 1–4, one Level fader per track.
@@ -49,7 +49,7 @@ Sources: static.roland.com/assets/media/pdf/MC-707_eng02_W.pdf, MC-101_eng02_W.p
 
 **Verdicts**
 - MusicRadar [page], musicradar.com/reviews/roland-mc-707. Pros: "Very well thought-out workflow". Cons: "Lots of menu-diving", "Roland have crammed a lot of under-the-hood parameters into a relatively small display… a fair amount of shift-pressing and scrolling through sub-menus". Looper tracks are "the least developed element".
-- Recordcase and Gemtracks reviews [search]: praise clip workflow and direct mixer access; deep synthesis, sampling and arrangement need the small screen plus button combinations.
+- Recordcase and Gemtracks reviews [search]: praise clip workflow and direct mixer access. Deep synthesis, sampling and arrangement need the small screen plus button combinations.
 - No forum thread naming specific menu-dive tasks was found. The tasks the manual sends to a screen are above [mine].
 
 ## 2. Ableton Push 3 and Move (manuals at ableton.com/en/push/manual and /en/move/manual, read in two parts each)
@@ -61,19 +61,19 @@ Sources: static.roland.com/assets/media/pdf/MC-707_eng02_W.pdf, MC-101_eng02_W.p
 
 **Push 3: Device and Clip [page]**
 - Device: parameter tabs come from display buttons, and Racks have banks.
-- Clip View: encoder 1 zooms; loop position and length are set from display buttons.
+- Clip View: encoder 1 zooms. Loop position and length are set from display buttons.
 - "if you see a parameter or option in the display, the encoder above it will affect it."
 - Push itself has 8 touch-sensitive encoders plus Volume and Swing/Tempo encoders [memory: counts]. The manual mentions tapping Volume or Swing/Tempo to see their mode [page].
 
 **Push 3: tracks, mute and launching [page]**
 - A lower display button selects a track.
-- Mute: pressing Mute mutes the selected track; hold Mute + another track's display button mutes that one. Solo works the same way.
+- Mute: pressing Mute mutes the selected track. Hold Mute + another track's display button mutes that one. Solo works the same way.
 - "Hold the Lock button, then press Stop Clip, Mute, or Solo" latches that action onto the display buttons.
 - In Session Pad Mode, arming is by double-tap or Record+display button. MIDI tracks arm on selection in Note mode.
 - Capture: "press the Capture button to save the notes you've just played on an armed track."
-- Launch quantisation is called "global" in the manual; no detail was found.
+- Launch quantisation is called "global" in the manual. No detail was found.
 
-**Push 3 standalone gripes (Tape Op) [search]:** early freezes, no third-party plug-ins, about 2 h battery, and not the full desktop Live.
+Push 3 standalone gripes (Tape Op) [search]: early freezes, no third-party plug-ins, about 2 h battery, and not the full desktop Live.
 
 **Move [page]**
 - 32 velocity- and pressure-sensitive pads.
@@ -105,13 +105,13 @@ The full manual URL redirected to a 404, and the encoder article returned 403. W
 
 | Device | Knobs / faders / pads | Screen | Modifier scheme | Source |
 |---|---|---|---|---|
-| Circuit Tracks | 8 endless macros, each with an RGB LED; 32 velocity pads; master volume knob | none | Shift + button gives "secondary views" | [page], fullcompass PDF |
+| Circuit Tracks | 8 endless macros, each with an RGB LED. 32 velocity pads. Master volume knob | none | Shift + button gives "secondary views" | [page], fullcompass PDF |
 | OP-Z | 4 knobs ×4 colour pages | none (app) | track key + knobs | [memory] |
-| EP-133 | 3 controls in the guide index (x knob, y knob, fader), 12 pads | segment LCD | shift; groups A–D | [page index only]; the rest [memory] |
+| EP-133 | 3 controls in the guide index (x knob, y knob, fader), 12 pads | segment LCD | shift. Groups A–D | [page index only]. The rest [memory] |
 | Deluge | 2 gold knobs, 128 grid pads, 2 clickable encoders | 4-digit numeric, OLED in later units | shift + hotkey grid of 128 labels | [page] critique |
-| Digitakt | 8 data knobs + level; 16 trigs | small OLED | parameter pages, hold-trig + turn ("p-lock") | [memory] |
+| Digitakt | 8 data knobs + level. 16 trigs | small OLED | parameter pages, hold-trig + turn ("p-lock") | [memory] |
 | Model:Samples / Cycles | knob per function, 6 tracks | small OLED | shift | [memory] |
-| Polyend Play, M8, SP-404MKII, J-6, E-4, Blackbox, MPC One/Force, Maschine+ | not researched | — | — | — |
+| Polyend Play, M8, SP-404MKII, J-6, E-4, Blackbox, MPC One/Force, Maschine+ | not researched | - | - | - |
 
 Circuit Tracks details [page]:
 - Macros: "The rotary controls are 'endless'; the LEDs therefore provide an indication of the parameter value, with the LEDs' brightness indicating the current value".
@@ -124,8 +124,8 @@ Deluge critique [page], people.cs.gmu.edu/~sean/projects/synth/deluge.html:
 - "128 hotkeys… in a microscopic font".
 - "completely different procedures to do nearly the same thing depending on what mode you're in".
 - "It's just a four-digit numeric display".
-- His principles: "Interfaces should be consistent across modes"; "All operations should be possible to do without memorization"; "Support for rare tasks must not make common tasks hard to do."
-- Owners on forums [search]: "Once I learned the shortcuts on the front panel… there really weren't any menus"; one printed the shortcuts onto their unit.
+- His principles: "Interfaces should be consistent across modes", "All operations should be possible to do without memorization", "Support for rare tasks must not make common tasks hard to do."
+- Owners on forums [search]: "Once I learned the shortcuts on the front panel… there really weren't any menus". One printed the shortcuts onto their unit.
 
 ## 5. Patterns and human factors
 - Sellen, Kurtenbach & Buxton 1992, HCI 7(2), at billbuxton.com/ModeErrors.html [page]:
@@ -133,7 +133,7 @@ Deluge critique [page], people.cs.gmu.edu/~sean/projects/synth/deluge.html:
   - A sustained (held) pedal gave fewer mode errors than a keyboard or a latching pedal (p<.0001) and was faster.
   - But synchronisation errors were 18 with the sustained pedal against 2 with the latching one.
   - Kinesthetic feedback beat visual feedback.
-- Established hold-to-target examples: Push "Hold Mute while pressing…"; Move hold track + Volume encoder; MC-707 hold SEL + pad; Push hold Note/Session for a momentary view (see the earlier file).
+- Established hold-to-target examples: Push "Hold Mute while pressing…". Move hold track + Volume encoder. MC-707 hold SEL + pad. Push hold Note/Session for a momentary view (see the earlier file).
 - Touch-to-name: Move and Push show the parameter name when an encoder is touched [page].
 - Fixed macro names across engines: Circuit prints them, but the effect varies by patch [page].
 
@@ -149,7 +149,7 @@ Deluge critique [page], people.cs.gmu.edu/~sean/projects/synth/deluge.html:
 
 ## Not found
 - Orchid full manual: 404 after a redirect.
-- Orchid encoder article: 403 refused; not worked around.
+- Orchid encoder article: 403 refused. Not worked around.
 - EP-133 fader page: 404.
 - No forum threads naming specific MC-707 menu-dive tasks.
 - No Push 3 launch-quantisation text, no encoder count from the manual, and no Move dimensions.
@@ -157,11 +157,11 @@ Deluge critique [page], people.cs.gmu.edu/~sean/projects/synth/deluge.html:
 - No touch strip or touchscreen comparisons and no published fader-vs-knob performance studies.
 
 ## Strongest evidence against the working assumption
-1. **Menu diving on the MC-707 is not in mixing.** It already has a fader and three knobs per track. Its menu diving is in sound editing, clip length, looper setup (source and time) and saving [page]. Eight track encoders do not address where the owner's complaint actually comes from [mine].
-2. **Tap-to-mute on the level knob fuses two actions.** Every device read puts mute on a separate pad or button (Circuit row 1, MC-707 pads 9–16) or a held Mute button (Push, Move) [page]. A press on a knob risks nudging the level [mine].
-3. **Endless encoders show level only through light.** Circuit's brightness and the 707's 4-LED position bars show state, but nothing gives a glance or feel of absolute level the way a fader cap does [page/mine]. Faders, though, have shipping-breakage reports [search].
-4. **"Hold one track knob" fits Sellen's held-mode advantage** [page], with a caveat. It needs a free hand while both hands are on the keys, and held modes produced more timing (synchronisation) errors [page].
-5. **The Deluge shows how small a display can get before it hurts.** Its 4-digit numeric display drew harsh criticism, while Move's 128×64 OLED names the touched parameter [page]. A display that only names things depends on the knobs themselves showing values [mine].
-6. **Next-bar mute is not standard behaviour.** In what was read, only clip play/stop and launch are quantised (MC-707 "timing of the master clock", Move "next bar"). Mutes are described as immediate [page].
+1. Menu diving on the MC-707 is not in mixing. It already has a fader and three knobs per track. Its menu diving is in sound editing, clip length, looper setup (source and time) and saving [page]. Eight track encoders do not address where the owner's complaint actually comes from [mine].
+2. Tap-to-mute on the level knob fuses two actions. Every device read puts mute on a separate pad or button (Circuit row 1, MC-707 pads 9–16) or a held Mute button (Push, Move) [page]. A press on a knob risks nudging the level [mine].
+3. Endless encoders show level only through light. Circuit's brightness and the 707's 4-LED position bars show state, but nothing gives a glance or feel of absolute level the way a fader cap does [page/mine]. Faders, though, have shipping-breakage reports [search].
+4. "Hold one track knob" fits Sellen's held-mode advantage [page], with a caveat. It needs a free hand while both hands are on the keys, and held modes produced more timing (synchronisation) errors [page].
+5. The Deluge shows how small a display can get before it hurts. Its 4-digit numeric display drew harsh criticism, while Move's 128×64 OLED names the touched parameter [page]. A display that only names things depends on the knobs themselves showing values [mine].
+6. Next-bar mute is not standard behaviour. In what was read, only clip play/stop and launch are quantised (MC-707 "timing of the master clock", Move "next bar"). Mutes are described as immediate [page].
 
 No memory facts were used.

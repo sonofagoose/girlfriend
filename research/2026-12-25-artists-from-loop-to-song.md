@@ -2,17 +2,17 @@
 
 > **Evidence, not the design.** What was read on the day it was written. Where it speaks of this instrument, it means a design that has changed since. The design is only in `spec/instrument.toml`.
 
-What producers, loop-station performers and Session View players say they do between the first loop and the second section. Read by Claude itself; pages only. Several of the best-known accounts are videos, and were not watched.
+What producers, loop-station performers and Session View players say they do between the first loop and the second section. Read by Claude itself. Pages only. Several of the best-known accounts are videos, and were not watched.
 
-Marks: **[page]** read on the fetched page; **[search]** seen only in a search result.
+Marks: **[page]** read on the fetched page. **[search]** seen only in a search result.
 
 ## The short answer
 
-1. **Most do not write a second section next. They make the loop into a long block, then take things away.** The second section is the first one with parts missing.
-2. **Song people keep a loop for each section and switch between them,** with the rhythm carrying on underneath.
-3. **Improvisers start from nothing and keep adding.** The first sound is already the show, and there is no setting up.
+1. Most do not write a second section next. They make the loop into a long block, then take things away. The second section is the first one with parts missing.
+2. Song people keep a loop for each section and switch between them, with the rhythm carrying on underneath.
+3. Improvisers start from nothing and keep adding. The first sound is already the show, and there is no setting up.
 4. **They want the clock locked, and their hands on things, not their eyes on a screen.**
-5. **Players of Session View split:** some launch whole scenes, some bring clips in one at a time.
+5. Players of Session View split: some launch whole scenes, some bring clips in one at a time.
 
 ## In their words
 
@@ -34,7 +34,7 @@ Marks: **[page]** read on the fetched page; **[search]** seen only in a search r
 |---|---|---|
 | Johnny A, guitarist | "Many looping artists set up a groove and then sing and jam to it, bringing parts in and out. That's all well and good, but it's usually based around a I chord, not a song structure going back and forth between a verse, chorus and bridge. I've always been a song guy." His way: "I establish the verse on loop two ... When I get to the end and finish that loop, I switch back to loop one, which brings me back to the theme for a pass." | [page] S-71 |
 | Premier Guitar, three exercises | Loop only the chorus and play the verse live. Or record "your verse chords on loop 1, and then switch to loop 2 to record the chorus chords". Or keep a rhythm on track 1, and "when you get to your B section, turn off track 2 and overdub a new part on track 3 while your track 1 rhythm continues to play". | [page] S-71 |
-| Ed Sheeran, as others describe him | He switches the looper off for a verse, builds again through the bridge, and brings everything in for the chorus; his later rig lets him mute tracks. | [search] S-71 |
+| Ed Sheeran, as others describe him | He switches the looper off for a verse, builds again through the bridge, and brings everything in for the chorus. His later rig lets him mute tracks. | [search] S-71 |
 | Kayla Painter | "using a blank scene (where you take out the stop buttons) and then editing the launch tempo of that scene ... helps seamlessly blend one idea (or track) into another when you are playing in front of an audience." | [page] S-69 |
 
 ### Start from nothing, and keep adding
@@ -64,8 +64,8 @@ Marks: **[page]** read on the fetched page; **[search]** seen only in a search r
 
 ## Not read, and unsure
 
-- **Videos were not watched.** Binkbeats, Four Tet, Danny J Lewis and Reggie Watts explain their methods in videos; only the words round them were read.
-- **Marc Rebillet's and KiNK's own accounts of how they build a piece were not found in writing.** Rebillet credits Reggie Watts for the looper (S-72). KiNK says "there shouldn't be a formula to playing live" [page, Mixmag].
-- **Ed Sheeran's method is second-hand,** from gear pages, and the sources disagree about his rig.
-- Tape Op's interview with Caribou did not give its full text; the line quoted is from a search result.
+- Videos were not watched. Binkbeats, Four Tet, Danny J Lewis and Reggie Watts explain their methods in videos. Only the words round them were read.
+- Marc Rebillet's and KiNK's own accounts of how they build a piece were not found in writing. Rebillet credits Reggie Watts for the looper (S-72). KiNK says "there shouldn't be a formula to playing live" [page, Mixmag].
+- Ed Sheeran's method is second-hand, from gear pages, and the sources disagree about his rig.
+- Tape Op's interview with Caribou did not give its full text. The line quoted is from a search result.
 - These are mostly producers of dance music and loop-station performers. Songwriters at a piano are thin here.

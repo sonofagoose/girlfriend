@@ -2,18 +2,18 @@
 
 > **Evidence, not the design.** What was read on the day it was written. Where it speaks of this instrument, it means a design that has changed since. The design is only in `spec/instrument.toml`.
 
-The owner asked (R-44) for an audit of "all the places we can save space/material without losing good-feeling and functional controls/display". Done by Claude itself, on the design as it stood at revision 28; "today" means that. The gaps, weights and strengths come from a separate copy of the 3D model. The owner said yes to the lower hood the same day (R-45, D-105), and it was drawn on 2026-12-26 in revision 34.
+The owner asked (R-44) for an audit of "all the places we can save space/material without losing good-feeling and functional controls/display". Done by Claude itself, on the design as it stood at revision 28. "today" means that. The gaps, weights and strengths come from a separate copy of the 3D model. The owner said yes to the lower hood the same day (R-45, D-105), and it was drawn on 2026-12-26 in revision 34.
 
-Marks: **[page]** read on the fetched page or drawing; **[search]** seen only in a search result. Arithmetic is marked "(Claude's sums)", unpriced or unmeasured guesses "(Claude's estimate)".
+Marks: **[page]** read on the fetched page or drawing. **[search]** seen only in a search result. Arithmetic is marked "(Claude's sums)", unpriced or unmeasured guesses "(Claude's estimate)".
 
 ## The short answer
 
-1. **It is already nearly all keys and screen.** Its width has nothing loose. Its depth has a millimetre at most.
-2. **One thing is loose: the hood stands higher than anything inside it needs.** All of it can come down 3.8 mm at the same slope. The instrument goes from 47.8 to 44.0 mm high and takes 8% less room (Claude's sums). Every key, knob, light and socket stays, and so does the screen.
-3. **It should play a little better for it.** The wall behind the back keys shrinks from 4.3 mm to 0.5, and the knobs stand 3.8 mm nearer the keys.
-4. **It saves 29 g of 1,264, and no money.** It costs from 30 cents to 2.60 dollars more each (Claude's estimate).
-5. **The audit found a mistake of Claude's.** The model drew the microphone socket too small. At its true size the hood would hit it on the way in. The trim cures that. Without the trim it still has to be cured.
-6. **And one warning.** The metal floor is thinner than a makers' guide advises for a shape this wide. Ask the extruder before a die is paid for.
+1. It is already nearly all keys and screen. Its width has nothing loose. Its depth has a millimetre at most.
+2. One thing is loose: the hood stands higher than anything inside it needs. All of it can come down 3.8 mm at the same slope. The instrument goes from 47.8 to 44.0 mm high and takes 8% less room (Claude's sums). Every key, knob, light and socket stays, and so does the screen.
+3. It should play a little better for it. The wall behind the back keys shrinks from 4.3 mm to 0.5, and the knobs stand 3.8 mm nearer the keys.
+4. It saves 29 g of 1,264, and no money. It costs from 30 cents to 2.60 dollars more each (Claude's estimate).
+5. The audit found a mistake of Claude's. The model drew the microphone socket too small. At its true size the hood would hit it on the way in. The trim cures that. Without the trim it still has to be cured.
+6. And one warning. The metal floor is thinner than a makers' guide advises for a shape this wide. Ask the extruder before a die is paid for.
 
 ## What sets each size
 
@@ -21,7 +21,7 @@ Marks: **[page]** read on the fetched page or drawing; **[search]** seen only in
 |---|---|---|---|
 | Width | 262 mm | twelve white keys at 21, and two ends of 5 | nothing |
 | Depth | 156.5 mm | the front lip 4.5, the front keys 49, a gap of 1, the back keys 49, a gap of 0.7, the hood 47.2, the back wall 2.6, and 2.5 of the ends | 1 mm at most |
-| Height | 47.8 mm | the front keys, as low as their switches allow; a step of 8 with the battery under it; then the hood | 3.8 mm, all of it in the hood |
+| Height | 47.8 mm | the front keys, as low as their switches allow. A step of 8 with the battery under it. Then the hood | 3.8 mm, all of it in the hood |
 
 The hood's depth is the screen's. Its glass is 42.7 mm from top to bottom and lies on the slope, between two metal lips.
 
@@ -38,13 +38,13 @@ The hood's depth is the screen's. Its glass is 42.7 mm from top to bottom and li
 
 Three things change to make room:
 
-- **The microphone socket** becomes its upright twin from the same maker, on a small board of its own, 23 x 19 mm, turned a quarter. It takes the same plugs and a spring holds them, as before. [page] [Neutrik NCJ6FA-V-0](https://www.neutrik.com/en/product/ncj6fa-v-0) Its hole in the back wall is 2.6 mm lower.
-- **The two speakers** become ovals of 30 x 20 mm in place of 28 mm rounds. They are as thick, 5.2 mm, and take as much, 1.5 W. One was found that is as loud to the ear and starts a little lower: 85 dB against 86, and about 500 Hz against 600. [page] [Soberton SP-3020](https://datasheet.sic-components.com/SP-3020-17jan2019.pdf), [today's speaker](https://www.lcsc.com/product-detail/C36499313.html)
-- **One screw at the back of each end,** and the word MIC, move down.
+- The microphone socket becomes its upright twin from the same maker, on a small board of its own, 23 x 19 mm, turned a quarter. It takes the same plugs and a spring holds them, as before. [page] [Neutrik NCJ6FA-V-0](https://www.neutrik.com/en/product/ncj6fa-v-0) Its hole in the back wall is 2.6 mm lower.
+- The two speakers become ovals of 30 x 20 mm in place of 28 mm rounds. They are as thick, 5.2 mm, and take as much, 1.5 W. One was found that is as loud to the ear and starts a little lower: 85 dB against 86, and about 500 Hz against 600. [page] [Soberton SP-3020](https://datasheet.sic-components.com/SP-3020-17jan2019.pdf), [today's speaker](https://www.lcsc.com/product-detail/C36499313.html)
+- One screw at the back of each end, and the word MIC, move down.
 
-**What was checked on the copy.** No two parts share any room. Every part goes in by the same steps as today, and the hood slides in with 1.5 mm to spare at its tightest. The four strength tests still pass:
+What was checked on the copy. No two parts share any room. Every part goes in by the same steps as today, and the hood slides in with 1.5 mm to spare at its tightest. The four strength tests still pass:
 
-| Times the load it takes; 2 is the least allowed | Today | Trimmed |
+| Times the load it takes. 2 is the least allowed | Today | Trimmed |
 |---|---|---|
 | A hard hit on the back keys | 2.01 | 2.01 |
 | A hard press on the eight | 2.16 | 2.16 |
@@ -53,7 +53,7 @@ Three things change to make room:
 
 They are estimates on the model, one part at a time. Someone qualified should check them before anything is made.
 
-**What it costs, at 1,000** (Claude's estimate): 30 to 50 cents for the small board and its pins. For two speakers, from nothing to 2.10 dollars: the oval that was read is 1.73 dollars in a shop at 1,000 [search] ([DigiKey](https://www.digikey.com/en/products/detail/soberton-inc/SP-3020/9924421)) against 0.66 for today's, and a speaker maker should come close to that. A few cents of metal come back.
+What it costs, at 1,000 (Claude's estimate): 30 to 50 cents for the small board and its pins. For two speakers, from nothing to 2.10 dollars: the oval that was read is 1.73 dollars in a shop at 1,000 [search] ([DigiKey](https://www.digikey.com/en/products/detail/soberton-inc/SP-3020/9924421)) against 0.66 for today's, and a speaker maker should come close to that. A few cents of metal come back.
 
 ## Why the hood should not be flatter as well
 
@@ -71,8 +71,8 @@ Standing, all of it is seen at 18.5 degrees. The rings are how a player knows wh
 
 | Place | What would go | Why it stays |
 |---|---|---|
-| The XLR half of the microphone socket | 1 to 2 mm of height; then the 6.35 mm sockets are in the way (Claude's sums) | a singer's own microphone, and its 48 V, would not plug in |
-| The ends, from 5 mm to 3 | 4 mm of width, 19 g | 0.8 mm would be left under each screw's head; it cracks sooner; the glowing edge is thinner |
+| The XLR half of the microphone socket | 1 to 2 mm of height. Then the 6.35 mm sockets are in the way (Claude's sums) | a singer's own microphone, and its 48 V, would not plug in |
+| The ends, from 5 mm to 3 | 4 mm of width, 19 g | 0.8 mm would be left under each screw's head. It cracks sooner. The glowing edge is thinner |
 | The feet, and how far the ends stand proud | half a millimetre each | the ends would scrape the table |
 | The front lip | 1 mm of depth at most | it holds the key plate's edge, and carries the words KEY and TEMPO |
 | The step between the rows | nothing | the battery is under it. The front sharps already stand half a millimetre above a back key that is pressed down |
@@ -112,11 +112,11 @@ If the owner turns the trim down, the upright socket goes in all the same, at to
 
 ## The warning: a metal floor of 1.6 mm
 
-The body is one extrusion, 154 mm wide, that fits a circle of about 160 mm. A guide from Australia's aluminium makers draws the least thickness for that circle, in our alloy: about 2.4 mm for a flat shape and 3 for a hollow one. [page 13, [Australian Aluminium Council](https://aluminium.org.au/wp-content/uploads/2024/01/Aluminium-Extrusion-Manual-Dec23.pdf)] An American article says a wall of 0.062 inch, 1.6 mm, is possible in a shape 3 inches wide and not in one 10 inches wide. [page, [Machine Design](https://www.machinedesign.com/archive/article/21833488/smart-ways-to-design-with-aluminum-extrusions)] Ours is 6. It may be possible; only an extruder can say. So it is now a test of its own (T-10). A floor of 2 mm would add about 42 g (Claude's sums).
+The body is one extrusion, 154 mm wide, that fits a circle of about 160 mm. A guide from Australia's aluminium makers draws the least thickness for that circle, in our alloy: about 2.4 mm for a flat shape and 3 for a hollow one. [page 13, [Australian Aluminium Council](https://aluminium.org.au/wp-content/uploads/2024/01/Aluminium-Extrusion-Manual-Dec23.pdf)] An American article says a wall of 0.062 inch, 1.6 mm, is possible in a shape 3 inches wide and not in one 10 inches wide. [page, [Machine Design](https://www.machinedesign.com/archive/article/21833488/smart-ways-to-design-with-aluminum-extrusions)] Ours is 6. It may be possible, only an extruder can say. So it is now a test of its own (T-10). A floor of 2 mm would add about 42 g (Claude's sums).
 
 ## If it is a yes: the exact places
 
-So that the copy need not be worked out again. Millimetres. The first number is from the middle, to the right as the player sees it, or from the front of the metal; the last is up from the underside of the floor.
+So that the copy need not be worked out again. Millimetres. The first number is from the middle, to the right as the player sees it, or from the front of the metal. The last is up from the underside of the floor.
 
 | | Today | Trimmed |
 |---|---|---|
@@ -131,6 +131,6 @@ So that the copy need not be worked out again. Millimetres. The first number is 
 
 ## Not read, and unsure
 
-- **What a speaker maker would ask** for an oval of 30 x 20 mm in thousands. Its weight, 6 g, is a guess too (Claude's estimate).
-- **How the small upright board stands up to years of plugs.** The socket is held to the metal by its own two screws, so the board should carry nothing.
-- **Refused automated reading, and left alone:** DigiKey, Engineers Edge, Xometry, Accu, and a PDF of the American extruders' council.
+- What a speaker maker would ask for an oval of 30 x 20 mm in thousands. Its weight, 6 g, is a guess too (Claude's estimate).
+- How the small upright board stands up to years of plugs. The socket is held to the metal by its own two screws, so the board should carry nothing.
+- Refused automated reading, and left alone: DigiKey, Engineers Edge, Xometry, Accu, and a PDF of the American extruders' council.

@@ -10,7 +10,7 @@
 # "(Claude's sums)" marks arithmetic, "(Claude's estimate)" an unpriced or unmeasured guess. Sizes in millimetres, weights in grams.
 
 schema = 3
-revision = 31
+revision = 32
 updated = "2026-12-26"
 name = ""                         # the owner has not named it yet (Q-13)
 summary = "A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person builds a looping band live, plays over it, and can walk away to play guitar while it runs. It runs Sonido, the owner's own audio engine in Rust, and shows the harmony as it is played."
@@ -52,7 +52,7 @@ main_board_forward = 6.4          # while the metal goes on, so the sockets clea
 heat = "the processor presses a soft pad on the metal floor; no fan"
 
 [look]
-decisions = ["D-092"]
+decisions = ["D-092", "D-107"]
 metal = "black, anodised, with its words marked by laser"
 ends = "fluorescent orange acrylic, whose edges gather the light and glow"
 hood = "smoked, so a light shows only when it is lit; gold rays printed behind it spread from the screen"
@@ -119,7 +119,7 @@ up_the_slope = 43.4
 # ======================================================================================
 
 [keys]
-decisions = ["D-001", "D-005", "D-006", "D-104", "D-007", "D-008", "D-009", "D-086", "D-088"]
+decisions = ["D-001", "D-005", "D-006", "D-104", "D-007", "D-008", "D-009", "D-086", "D-088", "D-108"]
 row_pitch = 50                    # the owner's 50 mm key (D-006): a 49 mm cap and a 1 mm gap
 white_pitch = 21
 white_front_width = 20.3
@@ -947,19 +947,25 @@ what = "UN 38.3 for the battery, IEC 62133-2 for the cells, IEC 62368-1 for the 
 [[hard_problems]]
 id = "HP-1"
 title = "The key's motion"
-problem = "Level, quiet and unchanged through years of drumming, on a bought switch with a greased wire beside it. Unproven in this size."
+problem = "Level, quiet and unchanged through years of drumming. Our white key is 49 mm long and stands on one switch. Pressed near an end it wants to tip, and the wire that stops it has to be a little loose, so it can rattle."
+solved = "Every computer keyboard levels its long keys with such a wire, and one that uses our switch's family is praised for being quiet (S-88)."
+left = "Nobody has shown it on a key this long that is drummed on for years. A thicker wire and a soft strip come first (D-108)."
 test = "T-3"
 
 [[hard_problems]]
 id = "HP-2"
 title = "The key's feel"
-problem = "The switch's force has to feel like an instrument to a keyboard player and still drum well. No number settles it; the owner's hands do."
+problem = "It has to feel like an instrument to a keyboard player and still drum well. A piano key throws a weight; ours pushes a spring, so it can feel like typing."
+solved = "A magnet reads the whole press. People already drum on mechanical keys that read pressure, and like them (S-89)."
+left = "Whether this spring, on this key, is an instrument. No number settles it; the owner's hands do. The spring can be changed without a new mould."
 test = "T-3"
 
 [[hard_problems]]
 id = "HP-3"
 title = "Lights readable under the hands, in daylight"
-problem = "On paper a full white line reads at 10,000 lux behind the smoke and a dim colour does not (S-46). Nobody has measured it."
+problem = "Daylight lights up the plastic itself, so a lit key has to beat its own brightness in the sun."
+solved = "Cockpit buttons are made to be read in full sun: black until lit, a small lit area, a dark filter, a strong light (S-85). A hobbyist cured a DJ controller with stronger lights (S-86)."
+left = "On paper our rings and the strip read in open shade, and a pale key that glows whole does not (D-107). Nobody has measured it."
 test = "T-4"
 
 [[tests]]
@@ -979,14 +985,14 @@ before = "any board is laid out"
 [[tests]]
 id = "T-3"
 what = "A three-key sample on a bench: switch, rail and wire, plate, board"
-how = "press each at its front edge and its back; drum on them; run one ten million times; the owner plays them"
+how = "with wires of 1.5 and 1.8 mm, a loose fit and a close one, and with and without a soft strip under the ends: press each at its front edge and its back; drum on them; run one ten million times, about 12 days; the owner plays them"
 pass = "both ends within 0.3 mm of level; no rattle at arm's length; the owner's yes to the feel"
 before = "any mould is cut"
 
 [[tests]]
 id = "T-4"
 what = "Lights outdoors: a key, a ring and a length of strip behind the smoked face"
-how = "in open shade and in sun, about 10,000 and 50,000 lux, from playing distance; with aqua beside yellow for the bass (D-041)"
+how = "a pale cap that glows whole beside one with a line that is black until it lights, with today's light and a stronger one; in open shade and in sun, about 10,000 and 50,000 lux, from playing distance; with aqua beside yellow for the bass (D-041)"
 pass = "bright states read at 10,000 lux; what does not is written down and the brightness raised"
 before = "the light board is laid out"
 
@@ -2531,15 +2537,22 @@ asked = "Do you want the black keys lowered to 5 mm throughout the design?"
 id = "R-45"
 date = "2026-12-26"
 quote = "Yeah lower the whole hood 3.8 mm throughout the design and also audit the I/O design of the device and let's weigh whether or not we really even need a battery and built-in speakers and the pros and cons... Before actually drawing anything, let's settle the ideal.."
-text = "The whole hood comes down 3.8 mm (D-105). Then an audit of every socket, and the case for and against the battery and the speakers: research/2026-12-26-sockets-battery-speakers.md. Nothing is drawn until the ideal is settled (Q-29)."
+text = "The whole hood comes down 3.8 mm (D-105). Then an audit of every socket, and the case for and against the battery and the speakers: research/2026-12-26-sockets-battery-speakers.md. Nothing is drawn until the ideal is settled."
 asked = "Do you want the whole hood lowered by 3.8 mm throughout the design?"
 
 [[requirements]]
 id = "R-46"
 date = "2026-12-26"
 quote = "Hmm... What about shipping hassles with the battery? Should we make the debut product with no battery/speakers and then if it takes off so one with? How does Orchid work? Does that have battery/speakers?"
-text = "Whether shipping is a reason to leave the battery out, whether the debut should come without battery and speakers and a later one with them, and how the Orchid does it: research/2026-12-26-sockets-battery-speakers.md. Claude's answers are D-089, D-090 and D-106. Nothing is decided by it (Q-29)."
+text = "Whether shipping is a reason to leave the battery out, whether the debut should come without battery and speakers and a later one with them, and how the Orchid does it: research/2026-12-26-sockets-battery-speakers.md. The owner decided it with the next words (R-47)."
 asked = "Do you want me to draw it that way: the hood 3.8 mm lower, the battery kept, the speakers gone, six sockets doing more, and the socket names on top too?"
+
+[[requirements]]
+id = "R-47"
+date = "2026-12-26"
+quote = "Yes that sounds like the move but before the new drawing - what are the hard problems you speak of and why are they hard? Have they secretly already been solved? Here? Elsewhere? Web search if necessary."
+text = "Yes to the debut, all five parts of it: the hood 3.8 mm lower (D-105), the battery in (D-089), the speakers out (D-090), six of the things on the back doing more and their names on top too (D-053), and the first run sold in the United States only (D-106). Before it is drawn: what the hard problems are, why, and who has already solved them (research/2026-12-26-hard-problems.md)."
+asked = "Do you want me to draw the debut that way: hood 3.8 mm lower, battery in, speakers out, six sockets doing more with their names on top too, and the first run sold in the US only?"
 
 # ======================================================================================
 # The decisions that stand. What each one says is in the section it names; here is who decided it, why, and what else was weighed.
@@ -2641,6 +2654,20 @@ title = "The two rings are equally thick"
 quote = "the cells on the circle of fifths, or the rectangle of fifths that goes around, I think they should be equally thick. Like the inner ring shouldn't be bigger. There's no need for that. It also frees up a little bit of screen real estate."
 
 [[decisions]]
+id = "D-053"
+date = "2026-12-26"
+status = "owner"
+waits_for = "Q-30"
+title = "Eleven things on the back, six of them doing more, and their names on top too"
+quote = "Yes that sounds like the move"
+asked = "Do you want me to draw the debut that way: hood 3.8 mm lower, battery in, speakers out, six sockets doing more with their names on top too, and the first run sold in the US only?"
+note = "The table of the back and the pictures here still show what each did before. What the six do is in research/2026-12-26-sockets-battery-speakers.md"
+why = "A singer, a guitar, a room's speakers, headphones and another machine's clock, each with a full-size socket where a stage needs one."
+costs = "about 10 dollars in parts, 7 of them for the four large sockets; what the six add is about 80 cents (Claude's estimate)"
+considered = ["3.5 mm outputs, as the Orchid has: they fail on stage.", "Two microphone sockets: no room, and one person sings.", "A microphone socket with a latch: it stands taller than its hole, and every socket goes through the wall in one push."]
+sources = ["S-49", "S-50", "S-78"]
+
+[[decisions]]
 id = "D-054"
 date = "2026-12-19"
 status = "owner"
@@ -2688,6 +2715,32 @@ why = "The right thumb rests on the wheel and four fingers on the eight. Every o
 note = "Claude's reading of R-42 as a yes: this is the face the owner had just been asked about."
 
 [[decisions]]
+id = "D-089"
+date = "2026-12-26"
+status = "owner"
+title = "A battery from the first run on, flat in a steel tin, and one main board with every socket"
+quote = "Yes that sounds like the move"
+asked = "Do you want me to draw the debut that way: hood 3.8 mm lower, battery in, speakers out, six sockets doing more with their names on top too, and the first run sold in the US only?"
+why = "A hammock has no mains, and a kicked cable must not stop the band. The sockets take the back wall, so the battery lies flat under the back row. Anyone can take it out with a screwdriver."
+costs = "about 16 dollars in parts for the battery and its tin"
+considered = ["Two round cells in the hood: 32 Wh, and no room beside the sockets.", "A debut without it, and a second version with one: a battery inside its instrument is the easy kind to ship (S-82), so that saves little, and pays for much of the testing twice."]
+sources = ["S-54", "S-58", "S-82", "S-83"]
+
+[[decisions]]
+id = "D-090"
+date = "2026-12-26"
+status = "owner"
+waits_for = "Q-30"
+title = "The debut has no speakers of its own"
+quote = "Yes that sounds like the move"
+asked = "Do you want me to draw the debut that way: hood 3.8 mm lower, battery in, speakers out, six sockets doing more with their names on top too, and the first run sold in the US only?"
+note = "The sound path, the power, the parts and their prices, the ends and the pictures here still show two small ones"
+why = "Speakers this small begin above the bass line and the kick, and this instrument has a bass hand. A bigger second model would have room for real ones."
+costs = "about 2 dollars in parts come off each one"
+considered = ["Two small ones behind the ends: a hammock would need no cable, but they are thin and have no bass."]
+sources = ["S-53", "S-83"]
+
+[[decisions]]
 id = "D-093"
 date = "2026-12-24"
 status = "owner"
@@ -2729,13 +2782,25 @@ sources = ["S-80"]
 id = "D-105"
 date = "2026-12-26"
 status = "owner"
-waits_for = "Q-29"
+waits_for = "Q-30"
 title = "The whole hood 3.8 mm lower, at the same slope"
 quote = "Yeah lower the whole hood 3.8 mm throughout the design"
 asked = "Do you want the whole hood lowered by 3.8 mm throughout the design?"
 note = "Every number, picture and shape here still shows it as it was, 47.8 mm high. Drawn, it is 44.0, by the places in research/2026-12-26-space-and-material.md"
 why = "It stands higher than anything inside it needs. Lower, the knobs are easier to reach over the back keys, and every control and the screen stay."
 considered = ["A flatter hood as well: 2 to 4 mm lower still, but each knob would hide the far lights of its ring."]
+
+[[decisions]]
+id = "D-106"
+date = "2026-12-26"
+status = "owner"
+title = "The first run is sold in the United States only"
+quote = "Yes that sounds like the move"
+asked = "Do you want me to draw the debut that way: hood 3.8 mm lower, battery in, speakers out, six sockets doing more with their names on top too, and the first run sold in the US only?"
+why = "If it takes off, the other countries follow. Europe's tests and registrations, and every other country's customs, wait until then. The Orchid began so (S-83)."
+costs = "nothing to make; Europe's tests are paid for later"
+considered = ["Every country from the first day: more buyers at once, and all the paperwork before one is sold.", "A first run without a battery, for every country: electronics need Europe's registrations all the same, and the hammock is lost."]
+sources = ["S-82", "S-83"]
 
 [[decisions]]
 id = "D-007"
@@ -2879,6 +2944,18 @@ considered = ["Two cables of 40 ways: too wide for the gap beside the battery.",
 sources = ["S-75"]
 
 [[decisions]]
+id = "D-108"
+date = "2026-12-26"
+status = "decided"
+waits_for = "Q-30"
+title = "A thicker wire in closer holes, and a soft strip under both ends of every white key"
+note = "The 3D model still shows a 1.5 mm wire with 0.1 mm of play in its rail, and bare steel under the ends"
+why = "Pressed softly at its back edge, a white key as drawn sits 0.37 mm below level there, and its test allows 0.3 (T-3). A 1.8 mm wire with half the play sits at 0.18 (Claude's sums). And pressed at an end the key lands plastic on steel, which is what makes a folding piano rattle (S-87)."
+costs = "about 30 cents in parts (Claude's estimate)"
+considered = ["Grease alone: it quiets the wire and does not make it stiffer.", "Hammond's level leaf springs (S-01): the way back if the wire fails its test."]
+sources = ["S-01", "S-87", "S-88"]
+
+[[decisions]]
 id = "D-033"
 date = "2026-12-17"
 status = "proposed"
@@ -2932,18 +3009,6 @@ status = "proposed"
 title = "The pedal: its first switch keeps, its second goes to the next section"
 why = "The two things a guitarist needs with both hands on a guitar."
 costs = "nothing: the socket is there, and any two-switch pedal works"
-
-[[decisions]]
-id = "D-053"
-date = "2026-12-25"
-status = "proposed"
-waits_for = "Q-29"
-title = "What is on the back"
-why = "A singer, a guitar, a room's speakers, headphones and another machine's clock, each with a full-size socket where a stage needs one."
-note = "The owner has asked for an audit of it (R-45). Claude would keep all eleven, have six do more, and put their names on top too."
-costs = "about 10 dollars in parts, 7 of them for the four large sockets"
-considered = ["3.5 mm outputs, as the Orchid has: they fail on stage.", "Two microphone sockets: no room, and one person sings.", "A microphone socket with a latch: it stands taller than its hole, and every socket goes through the wall in one push."]
-sources = ["S-49", "S-50", "S-78"]
 
 [[decisions]]
 id = "D-059"
@@ -3048,30 +3113,6 @@ why = "Volume and stop are always under the thumb."
 costs = "nothing: the wheel presses already"
 
 [[decisions]]
-id = "D-089"
-date = "2026-12-25"
-status = "proposed"
-waits_for = "Q-29"
-title = "One main board with every socket, and a flat battery in a steel tin"
-why = "The sockets take the back wall, so the battery lies flat under the back row. Anyone can take it out with a screwdriver."
-note = "The owner asks whether it needs one (R-45), and whether the debut could go without (R-46). Claude would keep it, from the first run on."
-costs = "about 16 dollars in parts for the battery and its tin"
-considered = ["Two round cells in the hood: 32 Wh, and no room beside the sockets.", "A debut without it, and a second version with one: a battery inside its instrument is the easy kind to ship (S-82), so that saves little, and pays for much of the testing twice."]
-sources = ["S-54", "S-58", "S-82", "S-83"]
-
-[[decisions]]
-id = "D-090"
-date = "2026-12-25"
-status = "proposed"
-waits_for = "Q-29"
-title = "Two small speakers behind the ends"
-why = "A hammock needs no cable, and they take no room from anything else."
-note = "The owner asks whether it needs them (R-45, R-46). Claude would now leave them out: a bigger second model would have room for real ones."
-costs = "about 2 dollars in parts"
-considered = ["None: headphones, or any speaker by a cable."]
-sources = ["S-53", "S-83"]
-
-[[decisions]]
 id = "D-092"
 date = "2026-12-22"
 status = "proposed"
@@ -3101,15 +3142,16 @@ costs = "nothing: it is software"
 considered = ["A split point in a menu.", "One sound under every key: the bass and the solo would have to share it."]
 
 [[decisions]]
-id = "D-106"
+id = "D-107"
 date = "2026-12-26"
 status = "proposed"
-waits_for = "Q-29"
-title = "The first run is sold in the United States only"
-why = "If it takes off, the other countries follow. Europe's tests and registrations, and every other country's customs, wait until then. The Orchid began so (S-83)."
-costs = "nothing to make; Europe's tests are paid for later"
-considered = ["Every country from the first day: more buyers at once, and all the paperwork before one is sold.", "A first run without a battery, for every country: electronics need Europe's registrations all the same, and the hammock is lost."]
-sources = ["S-82", "S-83"]
+waits_for = "Q-30"
+title = "Every key and each of the eight shows its light in a thin line that is black until it lights"
+why = "Daylight lights up pale plastic. In open shade a pale key that glows whole looks at most 1.1 times as bright lit as unlit, and an eye is sure of 1.4 (S-46). A line that is black until it lights, with a stronger light behind it, looks 3 to 5 times as bright in white, and about twice in the weakest colour (Claude's sums). Cockpits have done it so for decades (S-85). The sharps and the eight stay pale around the line."
+note = "The stronger light (S-84) needs a small hole of its own in the steel plate, so the plate's strength run has to pass again."
+costs = "21 more small mouldings, less a cheaper light: about 70 cents each at 1,000, and 20 at 10,000 (Claude's estimate)"
+considered = ["Pale keys that glow whole: lovely in the dark, lost by a bright window.", "Dark sharps with a pale line: the pale-on-dark look that tells the rows apart goes.", "Only a stronger light: a pale sharp in the front row comes to 1.4 in white, and to less in any colour."]
+sources = ["S-46", "S-84", "S-85", "S-86"]
 
 # ======================================================================================
 # Turned down or replaced, so that nobody brings it back. Never drawn, never kept with a label.
@@ -3275,9 +3317,9 @@ question = "When you jam with other people, who is there and what are they playi
 decides = "whether another player needs a way in: a second pedal, a key colour of their own, or only the clock"
 
 [[questions]]
-id = "Q-29"
-question = "Shall the debut keep the battery and leave out the two speakers, with six of the eleven things on the back doing more and their names on top too, and its first run sold in the United States only?"
-decides = "the parts, the ends, the sound path and what the sockets do, as research/2026-12-26-sockets-battery-speakers.md lays out, and where it is sold first. The lower hood (D-105) is drawn together with it, because the speakers shape the same parts"
+id = "Q-30"
+question = "Shall the debut be drawn now, with every key and each of the eight showing its light in a thin line that is black until it lights?"
+decides = "how the keys look (D-107), and when all that is decided and not drawn yet is drawn, in one go: the lower hood (D-105), no speakers (D-090), the back (D-053) and the wire under the keys (D-108)"
 
 # ======================================================================================
 # Sources: only what the text above cites
@@ -3655,3 +3697,42 @@ what = "How others began. The Orchid was announced with a battery and speakers, 
 url = "https://musicradar.com/music-tech/synths/we-anticipate-that-the-first-1000-will-sell-out-very-quickly-heres-how-to-get-your-hands-on-orchid-tame-impalas-ultra-hyped-chord-generating-synthesizer"
 also = ["https://www.jambase.com/article/tame-impala-kevin-parker-orchid-synth", "https://www.musicradar.com/music-tech/the-first-1000-units-sold-out-in-mere-seconds-tame-impalas-ultra-hyped-chord-generating-synth-is-back-for-a-second-drop-and-this-time-its-international", "https://www.soundonsound.com/reviews/polyend-tracker-mini", "https://www.musicradar.com/music-tech/1010music-updates-its-blackbox-sampling-workstation-with-a-better-screen-onboard-battery-and-usb-audio-streaming", "https://www.musictech.com/reviews/hardware-instruments/novation-circuit-tracks-review/"]
 note = "Read on 2026-12-26; research/2026-12-26-sockets-battery-speakers.md."
+
+[[sources]]
+id = "S-84"
+what = "A stronger colour light, XINGLIGHT XL-3528RGBW-HM: red 150 to 200, green 400 to 600, blue 120 to 180 mcd at 20 mA, two to three times today's; 3.5 x 2.8 x 1.9 mm; 0.0207 dollars at 10,000 and more, 314,400 in stock"
+url = "https://www.lcsc.com/product-detail/C2843813.html"
+note = "Read on 2026-12-26; research/2026-12-26-hard-problems.md."
+
+[[sources]]
+id = "S-85"
+what = "Lit buttons for aircraft: they must be read at 10,000 footcandles, about 107,600 lux, and must not show when dark. A thesis of 2004 measured four makers' LED buttons, and one maker's passed everything"
+url = "https://digital.library.unt.edu/ark:/67531/metadc4520/m2/1/high_res_d/thesis.pdf"
+note = "Read on 2026-12-26; research/2026-12-26-hard-problems.md."
+
+[[sources]]
+id = "S-86"
+what = "A Pioneer DDJ-400, whose lights were barely visible in strong daylight, given stronger lights in the same places: they stay very well visible in sunlight"
+url = "https://hackaday.io/project/183348-ddj-400-high-brightness-mod"
+also = ["https://hackaday.io/project/183348/log/202095-right-deck-mixer"]
+note = "Read on 2026-12-26; research/2026-12-26-hard-problems.md."
+
+[[sources]]
+id = "S-87"
+what = "A test of Blackstar's folding piano, December 2025: plastic meets plastic when a key is pressed, with nothing soft between, and it rattles worse than an office keyboard"
+url = "https://www.galaxus.ch/en/page/works-well-rattles-horribly-folding-piano-disappoints-in-the-test-40969"
+note = "Read on 2026-12-26; research/2026-12-26-hard-problems.md."
+
+[[sources]]
+id = "S-88"
+what = "The wire under a computer keyboard's long keys: it keeps them level wherever they are pressed, and can make them stiffer and mushier; and a low keyboard with greased ones that keep every rattle away"
+url = "https://deskthority.net/wiki/Stabiliser"
+also = ["https://www.tomshardware.com/reviews/nuphy-air75-v2", "https://www.pcgamer.com/uk/hardware/gaming-keyboards/nuphy-air60-he-review/"]
+note = "Read on 2026-12-26; research/2026-12-26-hard-problems.md."
+
+[[sources]]
+id = "S-89"
+what = "Mechanical keys that read pressure, played as drums: Teenage Engineering's EP-133, clicky and fairly robust; and its OP-XY, whose keys feel like a computer keyboard's and read how fast they are pressed"
+url = "https://www.musicradar.com/reviews/teenage-engineering-ep-133-ko-ii-review"
+also = ["https://www.soundonsound.com/reviews/teenage-engineering-op-xy?amp"]
+note = "Read on 2026-12-26; research/2026-12-26-hard-problems.md."

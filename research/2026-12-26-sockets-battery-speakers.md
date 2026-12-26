@@ -2,7 +2,7 @@
 
 > **Evidence, not the design.** What was read on the day it was written. Where it speaks of this instrument, it means a design that has changed since. The design is only in `spec/instrument.toml`.
 
-The owner asked (R-45): "audit the I/O design of the device and let's weigh whether or not we really even need a battery and built-in speakers and the pros and cons... Before actually drawing anything, let's settle the ideal.." Done by Claude itself, on the design as it stood at revision 29; "today" means that. **Nothing below is in the design until the owner says yes (Q-29), and nothing has been drawn.**
+The owner asked (R-45): "audit the I/O design of the device and let's weigh whether or not we really even need a battery and built-in speakers and the pros and cons... Before actually drawing anything, let's settle the ideal.." Done by Claude itself, on the design as it stood at revision 29; "today" means that. **The owner said yes to all of it the same day (R-47): the battery in, the speakers out, six things doing more, the United States first. Nothing below has been drawn yet.**
 
 Marks: **[page]** read on the fetched page or datasheet; **[search]** seen only in a search result. Arithmetic is marked "(Claude's sums)", unpriced or unmeasured guesses "(Claude's estimate)".
 

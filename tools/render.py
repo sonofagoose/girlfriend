@@ -191,7 +191,7 @@ def build(s):
     d.img("../drawings/face.png", "The face from above, to scale", tall=205)
 
     d.h(2, "Waiting for the owner's yes")
-    d.p("How it plays and looks, where the owner has not decided yet. The drawings and the 3D model show these as proposed.")
+    d.p("How it plays and looks, where the owner has not decided yet. The drawings and the 3D model show these as proposed." + (" One that sends you to a question below is not drawn yet." if any("waits_for" in x for x in by("proposed")) else ""))
     d.table(["", "What", "Why", "What it costs to make", "Also weighed"], [(x["id"], x["title"], x.get("why", "") + (" " + x["note"] if x.get("note") else "") + (f" See {x['waits_for']}." if "waits_for" in x else ""), x["costs"], " ".join(x.get("considered", []))) for x in by("proposed")], "small", (7, 22, 34, 17, 20))
 
     d.h(2, "How it compares")
@@ -317,7 +317,8 @@ def build(s):
     d.ul(sa["rules"])
     d.table(["Where", "What it must pass"], [(x["where"], x["what"]) for x in s["compliance"]])
     d.h(2, "Hard problems and tests")
-    d.table(["", "Problem", "Settled by"], [(x["id"], f"**{x['title']}.** {x['problem']}", x["test"]) for x in s["hard_problems"]])
+    d.p("Each is something in the metal and plastic that no page, sum or drawing can settle. It has to be built and touched.")
+    d.table(["", "Problem", "Solved already", "Left", "Settled by"], [(x["id"], f"**{x['title']}.** {x['problem']}", x["solved"], x["left"], x["test"]) for x in s["hard_problems"]], "small", (6, 33, 27, 26, 8))
     d.table(["", "Test", "How", "Passes when", "Before"], [(x["id"], x["what"], x["how"], x["pass"], x["before"]) for x in s["tests"]], "small")
     d.h(3, "Strength, on the computer")
     d.p(f"Each part must take at least {num(s['strength']['pass_mark'])} times its load. Estimates on the 3D model, not tests of a real part.")

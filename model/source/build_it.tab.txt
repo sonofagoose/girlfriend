@@ -89,11 +89,11 @@
   },
   {
    "title": "A three-key sample on a bench: switch, rail and wire, plate, board",
-   "note": "Press each at its front edge and its back; drum on them; run one ten million times; the owner plays them. It passes with both ends within 0.3 mm of level; no rattle at arm's length; the owner's yes to the feel."
+   "note": "With wires of 1.5 and 1.8 mm, a loose fit and a close one, and with and without a soft strip under the ends: press each at its front edge and its back; drum on them; run one ten million times, about 12 days; the owner plays them. It passes with both ends within 0.3 mm of level; no rattle at arm's length; the owner's yes to the feel."
   },
   {
    "title": "Lights outdoors: a key, a ring and a length of strip behind the smoked face",
-   "note": "In open shade and in sun, about 10,000 and 50,000 lux, from playing distance; with aqua beside yellow for the bass. It passes with bright states read at 10,000 lux; what does not is written down and the brightness raised."
+   "note": "A pale cap that glows whole beside one with a line that is black until it lights, with today's light and a stronger one; in open shade and in sun, about 10,000 and 50,000 lux, from playing distance; with aqua beside yellow for the bass. It passes with bright states read at 10,000 lux; what does not is written down and the brightness raised."
   },
   {
    "title": "The face at full size, printed and with moving keys",

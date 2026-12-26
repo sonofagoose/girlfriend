@@ -1,6 +1,6 @@
 # The instrument: specification
 
-Revision 31, 2026-12-26. It has no name yet (Q-13). Rendered from `spec/instrument.toml`; do not edit this page. One file holds the design, its parts and its prices. Every page and picture is made from it, and a check fails when anything disagrees with it.
+Revision 32, 2026-12-26. It has no name yet (Q-13). Rendered from `spec/instrument.toml`; do not edit this page. One file holds the design, its parts and its prices. Every page and picture is made from it, and a check fails when anything disagrees with it.
 
 A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person builds a looping band live, plays over it, and can walk away to play guitar while it runs. It runs Sonido, the owner's own audio engine in Rust, and shows the harmony as it is played.
 
@@ -10,9 +10,9 @@ A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on w
 
 | Mark | What it means | How many |
 |---|---|---|
-| The owner's | decided by the owner, in their own words | 24 |
-| Decided | decided by Claude on the owner's order (R-42); the owner can overturn it | 16 |
-| Proposed | Claude's proposal for how it plays or looks; waits for the owner's yes | 25 |
+| The owner's | decided by the owner, in their own words | 28 |
+| Decided | decided by Claude on the owner's order (R-42); the owner can overturn it | 17 |
+| Proposed | Claude's proposal for how it plays or looks; waits for the owner's yes | 22 |
 
 "(Claude's sums)" marks arithmetic, and "(Claude's estimate)" a guess with no price or measurement behind it. Sizes in millimetres, weights in grams, money in US dollars.
 
@@ -32,15 +32,21 @@ A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on w
 | Key to sound | 3.4 ms (Claude's sums) |
 | Battery | 25 Wh, about 5.6 hours of playing, 2.6 flat out (Claude's sums) |
 | Cost, landed in the United States | $275 each from a run of 1,000; $218 from 10,000 (Claude's sums) |
-| Price | $799, sold direct, on its own page, in the United States first. Proposed: D-101, D-106 |
+| Price | $799, sold direct, on its own page, in the United States first. The owner's: D-106. Proposed: D-101 |
 
-**Decided, and not drawn yet: the whole hood 3.8 mm lower, at the same slope** (D-105, owner). Every number, picture and shape here still shows it as it was, 47.8 mm high. Drawn, it is 44.0, by the places in research/2026-12-26-space-and-material.md. It waits for Q-29, below.
+**Decided, and not drawn yet: eleven things on the back, six of them doing more, and their names on top too** (D-053, owner). The table of the back and the pictures here still show what each did before. What the six do is in research/2026-12-26-sockets-battery-speakers.md. It waits for Q-30, below.
+
+**Decided, and not drawn yet: the debut has no speakers of its own** (D-090, owner). The sound path, the power, the parts and their prices, the ends and the pictures here still show two small ones. It waits for Q-30, below.
+
+**Decided, and not drawn yet: the whole hood 3.8 mm lower, at the same slope** (D-105, owner). Every number, picture and shape here still shows it as it was, 47.8 mm high. Drawn, it is 44.0, by the places in research/2026-12-26-space-and-material.md. It waits for Q-30, below.
+
+**Decided, and not drawn yet: a thicker wire in closer holes, and a soft strip under both ends of every white key** (D-108, decided). The 3D model still shows a 1.5 mm wire with 0.1 mm of play in its rail, and bare steel under the ends. It waits for Q-30, below.
 
 ![The face from above, to scale](../drawings/face.png)
 
 ## Waiting for the owner's yes
 
-How it plays and looks, where the owner has not decided yet. The drawings and the 3D model show these as proposed.
+How it plays and looks, where the owner has not decided yet. The drawings and the 3D model show these as proposed. One that sends you to a question below is not drawn yet.
 
 |  | What | Why | What it costs to make | Also weighed |
 |---|---|---|---|---|
@@ -50,7 +56,6 @@ How it plays and looks, where the owner has not decided yet. The drawings and th
 | D-041 | One colour for each kind of sound; white is now, red is what a click will keep | One meaning for each colour across the face. Bass's yellow is close to the screen's yellow for the fifth chord (2.6 in CIEDE2000, where under 5 reads as one at a glance). T-4 tries aqua for bass beside it. | nothing: the lights are there |  |
 | D-047 | A click on an empty knob, with nothing played, starts the sound's own part | A beat in one click, for a singer or a guitarist who wants to start now. It is asked for by name, so it is no surprise. | nothing in parts; beats and bass lines have to be made for the sounds | A row of drum buttons: wasted face. A list of patterns: a menu. |
 | D-048 | The pedal: its first switch keeps, its second goes to the next section | The two things a guitarist needs with both hands on a guitar. | nothing: the socket is there, and any two-switch pedal works |  |
-| D-053 | What is on the back | A singer, a guitar, a room's speakers, headphones and another machine's clock, each with a full-size socket where a stage needs one. The owner has asked for an audit of it (R-45). Claude would keep all eleven, have six do more, and put their names on top too. See Q-29. | about 10 dollars in parts, 7 of them for the four large sockets | 3.5 mm outputs, as the Orchid has: they fail on stage. Two microphone sockets: no room, and one person sings. A microphone socket with a latch: it stands taller than its hole, and every socket goes through the wall in one push. |
 | D-059 | It wakes as it slept, but stopped; the first time, with a chord sound in your hands, in C | You can play at once, and nothing starts by itself. | nothing: it is software |  |
 | D-062 | Loops move with new chords | 16 bars built once become a verse and a chorus. The owner agreed to the direction ("I totally agree with you"), and has not heard it. | nothing: it is software |  |
 | D-063 | The room: an effect that rings in the chord being played | Drums, voice and guitar sound as if they belong to the song. A knob holds it like any other sound. | nothing: it is software |  |
@@ -63,12 +68,10 @@ How it plays and looks, where the owner has not decided yet. The drawings and th
 | D-082 | An empty knob finds the next sound: turn to try, click to keep | The empty knob is already where the part will go. The eight show its clips while it is held (D-093), so the wheel chooses the kind of sound. | nothing: it is software |  |
 | D-083 | KEY is one finger across Maj and Min, TEMPO across Sus and Dim; then roll the wheel | Neither earns a button (R-33). The two must go down within a fiftieth of a second of each other (Claude's starting value), so sliding from one to the other changes nothing. | two words marked by laser on the front lip |  |
 | D-084 | Push the wheel: volume, stop and start | Volume and stop are always under the thumb. | nothing: the wheel presses already |  |
-| D-089 | One main board with every socket, and a flat battery in a steel tin | The sockets take the back wall, so the battery lies flat under the back row. Anyone can take it out with a screwdriver. The owner asks whether it needs one (R-45), and whether the debut could go without (R-46). Claude would keep it, from the first run on. See Q-29. | about 16 dollars in parts for the battery and its tin | Two round cells in the hood: 32 Wh, and no room beside the sockets. A debut without it, and a second version with one: a battery inside its instrument is the easy kind to ship (S-82), so that saves little, and pays for much of the testing twice. |
-| D-090 | Two small speakers behind the ends | A hammock needs no cable, and they take no room from anything else. The owner asks whether it needs them (R-45, R-46). Claude would now leave them out: a bigger second model would have room for real ones. See Q-29. | about 2 dollars in parts | None: headphones, or any speaker by a cable. |
 | D-092 | The look: orange ends that glow, gold behind the smoke, pale sharps | High-quality and classy, and a little groovy, a little rock-n-roll and a little psychedelic (R-22). | about 3 dollars for the orange ends, the gold print and the smoked deck (Claude's estimate) | Walnut ends. The metal in one deep colour. A strip of amplifier cloth across the back. |
 | D-101 | 799 dollars, sold direct | The Orchid, twelve keys and no inputs, sells out at 649. A shop would keep 30 to 40%. | none | 699: about 100 dollars less kept on each. 899: near the Digitakt's 1,099, and a harder first yes. |
 | D-102 | A bass, chords and a solo, each on its own keys | R-36: a root under the little finger, a third and a fifth above it, and a solo in the right hand, at once. Hold a knob, touch a key, and that sound takes the row from there up. | nothing: it is software | A split point in a menu. One sound under every key: the bass and the solo would have to share it. |
-| D-106 | The first run is sold in the United States only | If it takes off, the other countries follow. Europe's tests and registrations, and every other country's customs, wait until then. The Orchid began so (S-83). See Q-29. | nothing to make; Europe's tests are paid for later | Every country from the first day: more buyers at once, and all the paperwork before one is sold. A first run without a battery, for every country: electronics need Europe's registrations all the same, and the hammock is lost. |
+| D-107 | Every key and each of the eight shows its light in a thin line that is black until it lights | Daylight lights up pale plastic. In open shade a pale key that glows whole looks at most 1.1 times as bright lit as unlit, and an eye is sure of 1.4 (S-46). A line that is black until it lights, with a stronger light behind it, looks 3 to 5 times as bright in white, and about twice in the weakest colour (Claude's sums). Cockpits have done it so for decades (S-85). The sharps and the eight stay pale around the line. The stronger light (S-84) needs a small hole of its own in the steel plate, so the plate's strength run has to pass again. See Q-30. | 21 more small mouldings, less a cheaper light: about 70 cents each at 1,000, and 20 at 10,000 (Claude's estimate) | Pale keys that glow whole: lovely in the dark, lost by a bright window. Dark sharps with a pale line: the pale-on-dark look that tells the rows apart goes. Only a stronger light: a pale sharp in the front row comes to 1.4 in white, and to less in any colour. |
 
 ## How it compares
 
@@ -111,7 +114,7 @@ How it plays and looks, where the owner has not decided yet. The drawings and th
 
 ## The look
 
-*Proposed: D-092*
+*Proposed: D-092, D-107*
 
 |  |  |
 |---|---|
@@ -161,7 +164,7 @@ Marked on the front lip: KEY under Maj and Min, TEMPO under Sus and Dim.
 
 ## The keys
 
-*The owner's: D-001, D-005, D-006, D-104. Decided: D-007, D-008, D-009, D-086, D-088*
+*The owner's: D-001, D-005, D-006, D-104. Decided: D-007, D-008, D-009, D-086, D-088, D-108*
 
 |  |  |
 |---|---|
@@ -623,7 +626,7 @@ The same numbers stand on the lines of the picture.
 
 ## Sound in and out
 
-*Decided: D-055. Proposed: D-053, D-090*
+*The owner's: D-053, D-090. Decided: D-055*
 
 |  |  |
 |---|---|
@@ -637,7 +640,7 @@ The same numbers stand on the lines of the picture.
 
 ## The back, from the left as seen from the front
 
-*Proposed: D-053*
+*The owner's: D-053*
 
 x is measured from the middle, and up from the metal's underside.
 
@@ -657,7 +660,7 @@ x is measured from the middle, and up from the metal's underside.
 
 ## Power
 
-*Decided: D-097. Proposed: D-089*
+*The owner's: D-089. Decided: D-097*
 
 |  |  |
 |---|---|
@@ -734,18 +737,20 @@ x is measured from the middle, and up from the metal's underside.
 
 ## Hard problems and tests
 
-|  | Problem | Settled by |
-|---|---|---|
-| HP-1 | **The key's motion.** Level, quiet and unchanged through years of drumming, on a bought switch with a greased wire beside it. Unproven in this size. | T-3 |
-| HP-2 | **The key's feel.** The switch's force has to feel like an instrument to a keyboard player and still drum well. No number settles it; the owner's hands do. | T-3 |
-| HP-3 | **Lights readable under the hands, in daylight.** On paper a full white line reads at 10,000 lux behind the smoke and a dim colour does not (S-46). Nobody has measured it. | T-4 |
+Each is something in the metal and plastic that no page, sum or drawing can settle. It has to be built and touched.
+
+|  | Problem | Solved already | Left | Settled by |
+|---|---|---|---|---|
+| HP-1 | **The key's motion.** Level, quiet and unchanged through years of drumming. Our white key is 49 mm long and stands on one switch. Pressed near an end it wants to tip, and the wire that stops it has to be a little loose, so it can rattle. | Every computer keyboard levels its long keys with such a wire, and one that uses our switch's family is praised for being quiet (S-88). | Nobody has shown it on a key this long that is drummed on for years. A thicker wire and a soft strip come first (D-108). | T-3 |
+| HP-2 | **The key's feel.** It has to feel like an instrument to a keyboard player and still drum well. A piano key throws a weight; ours pushes a spring, so it can feel like typing. | A magnet reads the whole press. People already drum on mechanical keys that read pressure, and like them (S-89). | Whether this spring, on this key, is an instrument. No number settles it; the owner's hands do. The spring can be changed without a new mould. | T-3 |
+| HP-3 | **Lights readable under the hands, in daylight.** Daylight lights up the plastic itself, so a lit key has to beat its own brightness in the sun. | Cockpit buttons are made to be read in full sun: black until lit, a small lit area, a dark filter, a strong light (S-85). A hobbyist cured a DJ controller with stronger lights (S-86). | On paper our rings and the strip read in open shade, and a pale key that glows whole does not (D-107). Nobody has measured it. | T-4 |
 
 |  | Test | How | Passes when | Before |
 |---|---|---|---|---|
 | T-1 | Sonido on a bought RK3566 board | eight tracks, effects on each, a morph, the screen running, buffers of 64 samples, for an hour | no dropout; two of the four cores left mostly free; memory used written down | any board is laid out |
 | T-2 | Sleep and wake | wake it a thousand times with sound, screen and USB in use | keys lit in 0.05 s, sound in 2 s, nothing lost | any board is laid out |
-| T-3 | A three-key sample on a bench: switch, rail and wire, plate, board | press each at its front edge and its back; drum on them; run one ten million times; the owner plays them | both ends within 0.3 mm of level; no rattle at arm's length; the owner's yes to the feel | any mould is cut |
-| T-4 | Lights outdoors: a key, a ring and a length of strip behind the smoked face | in open shade and in sun, about 10,000 and 50,000 lux, from playing distance; with aqua beside yellow for the bass (D-041) | bright states read at 10,000 lux; what does not is written down and the brightness raised | the light board is laid out |
+| T-3 | A three-key sample on a bench: switch, rail and wire, plate, board | with wires of 1.5 and 1.8 mm, a loose fit and a close one, and with and without a soft strip under the ends: press each at its front edge and its back; drum on them; run one ten million times, about 12 days; the owner plays them | both ends within 0.3 mm of level; no rattle at arm's length; the owner's yes to the feel | any mould is cut |
+| T-4 | Lights outdoors: a key, a ring and a length of strip behind the smoked face | a pale cap that glows whole beside one with a line that is black until it lights, with today's light and a stronger one; in open shade and in sun, about 10,000 and 50,000 lux, from playing distance; with aqua beside yellow for the bass (D-041) | bright states read at 10,000 lux; what does not is written down and the brightness raised | the light board is laid out |
 | T-5 | The face at full size, printed and with moving keys | the owner plays it: fast on the sharps, one finger on the seams of the eight, thumb on the wheel | no slip off a sharp; one finger presses two of the eight nine times in ten | any mould is cut |
 | T-6 | The microphone's stage | 150 ohm source, 48 V on, lights running, 40 dB of gain | input noise at or under -125 dBu, no whine from the lights | the second set of boards |
 | T-7 | Power and heat | measure every load; play to empty; charge at 40 C; leave it in the sun | five hours of normal play; no surface over 48 C; it stops charging, and sleeps, at the temperatures under Power | the second set of boards |
@@ -819,7 +824,7 @@ Of the parts' cost, 44% at 1,000 and 54% at 10,000 rests on prices read on a sho
 
 ### Price, and what is kept
 
-*Proposed: D-101, D-106*
+*The owner's: D-106. Proposed: D-101*
 
 |  | Run of 1,000 | Run of 10,000 |
 |---|---|---|
@@ -1017,17 +1022,21 @@ What each one says is under the heading it names. Here is who decided it, why, a
 | D-031 | The circle of fifths has two rings | "notice how in the app screenshots that I sent, there's like the outer ring of the major keys and then the inner ring of the minors. Like, that's the circle of fifths I'm familiar with, and I think we should go with." | The screen |
 | D-032 | One view: the circle of fifths is the screen's border | "between the two views of option D that you're showing me, like, can't they essentially be combined into one thing? Where, like, you know, and also ditch the, like, bubble lettering and the bubble cells around it, like the highlighted, like, keys that are bubbles. That's ugly. Like, embrace the, you know, rectangular nature of the thing and have each key split up evenly and aesthetically pleasing in a way around the, you know, to make the border of the display just, like, you know, like with straight lines going from the outside of the ring pointing towards the center of the, like, rectangular screen. So it's like the cells are all, you know, taking up as much space as possible with just like a white line between them or like a black line between them. You see what I'm saying? That way it's like there doesn't have to be two different views." | The screen |
 | D-038 | The two rings are equally thick | "the cells on the circle of fifths, or the rectangle of fifths that goes around, I think they should be equally thick. Like the inner ring shouldn't be bigger. There's no need for that. It also frees up a little bit of screen real estate." | The screen |
+| D-053 | Eleven things on the back, six of them doing more, and their names on top too. The table of the back and the pictures here still show what each did before. What the six do is in research/2026-12-26-sockets-battery-speakers.md | "Yes that sounds like the move" | Sound in and out. The back, from the left as seen from the front |
 | D-054 | A body of metal and smoked glass, with a character. The yes covers the metal, the smoked face and the coloured ends as parts. Each touch of the look waits in D-092. | "sounds like it would look cool as hell" | The body |
 | D-060 | Eight tracks that hold anything, under eight knobs | "the 8 hood knobs should be 8 tracks that can be whatever the user wants them to be" | The face. The knobs. Tracks, clips and sections |
 | D-061 | Any track is the sound engine or a sampler | "yeah I should be able to have a track either play from the sound engine or be a sampler... Maybe one day I wake up and want to have a session that's all just sampling/looping/creative effecting..." | Tracks, clips and sections |
 | D-068 | Patches are made in Sonido's web editor and loaded onto it | "Should be able to create synth/sound/effect patches/rigs in the sonido web editor and load them up into the device." | Sound |
 | D-071 | Hold a thing, pick with the eight, turn the wheel | "Sounds good to me" | How it plays |
 | D-080 | The face: beside the front row, the wheel, then the eight in two rows of four, and nothing else. Claude's reading of R-42 as a yes: this is the face the owner had just been asked about. | "Bro if I ever see this (wrong placement of controls) ever again I'm going to be so disappointed." | The face. The eight |
+| D-089 | A battery from the first run on, flat in a steel tin, and one main board with every socket | "Yes that sounds like the move" | Power |
+| D-090 | The debut has no speakers of its own. The sound path, the power, the parts and their prices, the ends and the pictures here still show two small ones | "Yes that sounds like the move" | Sound in and out |
 | D-093 | Session View, folded onto eight knobs and eight keys | "Yeah go with both" | Clips. Sections. Keeping what was played |
 | D-094 | A strip of 80 even lights along the hood's crest that forms any metre | "Yeah go with both" | The strip |
 | D-095 | A section is a copy with parts taken away, and a track plays on unless it is changed | "Yeah that sits right, go with it" | Sections |
 | D-104 | Sharps 5 mm above the naturals | "Yes" | The keys |
 | D-105 | The whole hood 3.8 mm lower, at the same slope. Every number, picture and shape here still shows it as it was, 47.8 mm high. Drawn, it is 44.0, by the places in research/2026-12-26-space-and-material.md | "Yeah lower the whole hood 3.8 mm throughout the design" | The body |
+| D-106 | The first run is sold in the United States only | "Yes that sounds like the move" | Price, and what is kept |
 
 ### Decided by Claude, on the owner's order
 
@@ -1049,6 +1058,7 @@ What each one says is under the heading it names. Here is who decided it, why, a
 | D-099 | The safety rules | A lithium battery, 48 volts and acrylic ends each need one. |  | Safety and rules |
 | D-100 | One parts list, inside the spec | A second list went stale within a week. | A spreadsheet beside the spec: one more place to disagree. | The top of this page. What it costs |
 | D-103 | One kind of flat cable, and the second processor under the back row | Four straight cables, all at the right-hand end, so the hood's two can be plugged in there before the end goes on. The second processor sits in the middle of them, so no wire crosses two boards to reach it. | Two cables of 40 ways: too wide for the gap beside the battery. The second processor under the front row: its lines would run through two cables, and each would need twice the ways. | The electronics |
+| D-108 | A thicker wire in closer holes, and a soft strip under both ends of every white key | Pressed softly at its back edge, a white key as drawn sits 0.37 mm below level there, and its test allows 0.3 (T-3). A 1.8 mm wire with half the play sits at 0.18 (Claude's sums). And pressed at an end the key lands plastic on steel, which is what makes a folding piano rattle (S-87). The 3D model still shows a 1.5 mm wire with 0.1 mm of play in its rail, and bare steel under the ends | Grease alone: it quiets the wire and does not make it stiffer. Hammond's level leaf springs (S-01): the way back if the wire fails its test. | The keys |
 
 ### Turned down, and not coming back
 
@@ -1079,7 +1089,7 @@ What each one says is under the heading it names. Here is who decided it, why, a
 |---|---|---|
 | Q-13 | What is it called? | the name on the back, the plugin and the campaign |
 | Q-26 | When you jam with other people, who is there and what are they playing? | whether another player needs a way in: a second pedal, a key colour of their own, or only the clock |
-| Q-29 | Shall the debut keep the battery and leave out the two speakers, with six of the eleven things on the back doing more and their names on top too, and its first run sold in the United States only? | the parts, the ends, the sound path and what the sockets do, as research/2026-12-26-sockets-battery-speakers.md lays out, and where it is sold first. The lower hood (D-105) is drawn together with it, because the speakers shape the same parts |
+| Q-30 | Shall the debut be drawn now, with every key and each of the eight showing its light in a thin line that is black until it lights? | how the keys look (D-107), and when all that is decided and not drawn yet is drawn, in one go: the lower hood (D-105), no speakers (D-090), the back (D-053) and the wire under the keys (D-108) |
 
 ## The owner's requirements
 
@@ -1131,8 +1141,9 @@ In their own words, exactly as dictated. Newer words win over older ones.
 | R-42 | 2026-12-25 | "Bro if I ever see this (wrong placement of controls) ever again I'm going to be so disappointed. Consolidate the source of truth for the design/s of this product throughout the repo and make sure this never happens again... Make sure that you've properly specced everything in a professional manner and that the parts and chips and processors are decided upon and that the whole thing is priced and all that. Let's ensure we've no contradictions or redundancies anywhere" | The refused face is never shown again. One source of truth for the design, with checks that keep it so. A professional spec in which every part, chip and processor is decided and the whole is priced, with no contradictions and no repeats. Claude reads it as a yes to the face (D-080), which the owner had just been asked about, and as an order to decide the parts and the engineering. Both readings are told to the owner, who can overturn them. |
 | R-43 | 2026-12-25 | "I notice in the model (might just be me) The "black keys" (sharps/flats) seem like they're taller than the whole vertical travel of the "white keys"... How does the ratio compare to what's typically used in piano keys / mini keys and what players would prefer? Also the mechanism under the keys... Should we just stick with standard mini keys? Our own design? I'm looking for the simplicity that still feels great to play and is durable and cheap to manufacturer/assemble... Web search" | The sharps look too tall for their travel. What is under the keys is to be simple, feel great, last, and be cheap to make and to put together. The reading is research/2026-12-25-black-keys-and-mini-keys.md. The sharps are D-104. |
 | R-44 | 2026-12-25 | "Yes and audit all the places we can save space/material without losing good-feeling and functional controls/display" | The sharps come down to 5 mm (D-104). Then an audit of every place that can lose size or material, with the feel, the controls and the screen kept: research/2026-12-26-space-and-material.md. What it changes is D-105. |
-| R-45 | 2026-12-26 | "Yeah lower the whole hood 3.8 mm throughout the design and also audit the I/O design of the device and let's weigh whether or not we really even need a battery and built-in speakers and the pros and cons... Before actually drawing anything, let's settle the ideal.." | The whole hood comes down 3.8 mm (D-105). Then an audit of every socket, and the case for and against the battery and the speakers: research/2026-12-26-sockets-battery-speakers.md. Nothing is drawn until the ideal is settled (Q-29). |
-| R-46 | 2026-12-26 | "Hmm... What about shipping hassles with the battery? Should we make the debut product with no battery/speakers and then if it takes off so one with? How does Orchid work? Does that have battery/speakers?" | Whether shipping is a reason to leave the battery out, whether the debut should come without battery and speakers and a later one with them, and how the Orchid does it: research/2026-12-26-sockets-battery-speakers.md. Claude's answers are D-089, D-090 and D-106. Nothing is decided by it (Q-29). |
+| R-45 | 2026-12-26 | "Yeah lower the whole hood 3.8 mm throughout the design and also audit the I/O design of the device and let's weigh whether or not we really even need a battery and built-in speakers and the pros and cons... Before actually drawing anything, let's settle the ideal.." | The whole hood comes down 3.8 mm (D-105). Then an audit of every socket, and the case for and against the battery and the speakers: research/2026-12-26-sockets-battery-speakers.md. Nothing is drawn until the ideal is settled. |
+| R-46 | 2026-12-26 | "Hmm... What about shipping hassles with the battery? Should we make the debut product with no battery/speakers and then if it takes off so one with? How does Orchid work? Does that have battery/speakers?" | Whether shipping is a reason to leave the battery out, whether the debut should come without battery and speakers and a later one with them, and how the Orchid does it: research/2026-12-26-sockets-battery-speakers.md. The owner decided it with the next words (R-47). |
+| R-47 | 2026-12-26 | "Yes that sounds like the move but before the new drawing - what are the hard problems you speak of and why are they hard? Have they secretly already been solved? Here? Elsewhere? Web search if necessary." | Yes to the debut, all five parts of it: the hood 3.8 mm lower (D-105), the battery in (D-089), the speakers out (D-090), six of the things on the back doing more and their names on top too (D-053), and the first run sold in the United States only (D-106). Before it is drawn: what the hard problems are, why, and who has already solved them (research/2026-12-26-hard-problems.md). |
 
 ## Sources
 
@@ -1196,3 +1207,9 @@ In their own words, exactly as dictated. Newer words win over older ones.
 | S-81 | How thin an extrusion can be: the Australian Aluminium Council's manual draws, for a circle of 160 mm, about 2.4 mm for flat shapes and 3 for hollow ones; Machine Design says a wall of 0.062 inch is possible in a shape 3 inches wide and not in one 10 inches wide | https://aluminium.org.au/wp-content/uploads/2024/01/Aluminium-Extrusion-Manual-Dec23.pdf ; https://www.machinedesign.com/archive/article/21833488/smart-ways-to-design-with-aluminum-extrusions | Read on 2026-12-25; research/2026-12-26-space-and-material.md. |
 | S-82 | Shipping a lithium battery inside the machine it runs, by the 2026 guides of IATA, the FAA, FedEx, DHL Express and the United States post, and by the US rule: up to 100 Wh, and 20 a cell, one or two boxes need no battery mark and no dangerous-goods papers; more boxes need the mark; a damaged battery may not fly; one by itself flies on cargo planes only | https://www.iata.org/contentassets/05e6d8742b0047259bf3a700bc9d42b9/lithium-battery-guidance-document.pdf ; https://www.faa.gov/sites/faa.gov/files/Lithium-Battery-Shipping-Guide_508_2026.pdf ; https://www.fedex.com/content/dam/fedex/us-united-states/services/Battery_Overview_2026.pdf ; https://www.dhl.com/discover/content/dam/taiwan/shipping-with-dhl/start-shipping-with-dhl/general/2026_DHL_Express_Lithium_Sodium_Battery_Guidance_v2.1_2026.pdf ; https://pe.usps.com/text/pub52/pub52c3_028.htm ; https://www.law.cornell.edu/cfr/text/49/173.185 | Read on 2026-12-26; research/2026-12-26-sockets-battery-speakers.md. |
 | S-83 | How others began. The Orchid was announced with a battery and speakers, and sold 1,000 in December 2024 to buyers in the United States only, then 3,000 more in May 2025, to the rest of the world as well. Polyend's Tracker and 1010music's blackbox had no battery at first, and their second versions have one. Novation's second Circuit has a lithium battery built in, and no speaker | https://musicradar.com/music-tech/synths/we-anticipate-that-the-first-1000-will-sell-out-very-quickly-heres-how-to-get-your-hands-on-orchid-tame-impalas-ultra-hyped-chord-generating-synthesizer ; https://www.jambase.com/article/tame-impala-kevin-parker-orchid-synth ; https://www.musicradar.com/music-tech/the-first-1000-units-sold-out-in-mere-seconds-tame-impalas-ultra-hyped-chord-generating-synth-is-back-for-a-second-drop-and-this-time-its-international ; https://www.soundonsound.com/reviews/polyend-tracker-mini ; https://www.musicradar.com/music-tech/1010music-updates-its-blackbox-sampling-workstation-with-a-better-screen-onboard-battery-and-usb-audio-streaming ; https://www.musictech.com/reviews/hardware-instruments/novation-circuit-tracks-review/ | Read on 2026-12-26; research/2026-12-26-sockets-battery-speakers.md. |
+| S-84 | A stronger colour light, XINGLIGHT XL-3528RGBW-HM: red 150 to 200, green 400 to 600, blue 120 to 180 mcd at 20 mA, two to three times today's; 3.5 × 2.8 × 1.9 mm; 0.0207 dollars at 10,000 and more, 314,400 in stock | https://www.lcsc.com/product-detail/C2843813.html | Read on 2026-12-26; research/2026-12-26-hard-problems.md. |
+| S-85 | Lit buttons for aircraft: they must be read at 10,000 footcandles, about 107,600 lux, and must not show when dark. A thesis of 2004 measured four makers' LED buttons, and one maker's passed everything | https://digital.library.unt.edu/ark:/67531/metadc4520/m2/1/high_res_d/thesis.pdf | Read on 2026-12-26; research/2026-12-26-hard-problems.md. |
+| S-86 | A Pioneer DDJ-400, whose lights were barely visible in strong daylight, given stronger lights in the same places: they stay very well visible in sunlight | https://hackaday.io/project/183348-ddj-400-high-brightness-mod ; https://hackaday.io/project/183348/log/202095-right-deck-mixer | Read on 2026-12-26; research/2026-12-26-hard-problems.md. |
+| S-87 | A test of Blackstar's folding piano, December 2025: plastic meets plastic when a key is pressed, with nothing soft between, and it rattles worse than an office keyboard | https://www.galaxus.ch/en/page/works-well-rattles-horribly-folding-piano-disappoints-in-the-test-40969 | Read on 2026-12-26; research/2026-12-26-hard-problems.md. |
+| S-88 | The wire under a computer keyboard's long keys: it keeps them level wherever they are pressed, and can make them stiffer and mushier; and a low keyboard with greased ones that keep every rattle away | https://deskthority.net/wiki/Stabiliser ; https://www.tomshardware.com/reviews/nuphy-air75-v2 ; https://www.pcgamer.com/uk/hardware/gaming-keyboards/nuphy-air60-he-review/ | Read on 2026-12-26; research/2026-12-26-hard-problems.md. |
+| S-89 | Mechanical keys that read pressure, played as drums: Teenage Engineering's EP-133, clicky and fairly robust; and its OP-XY, whose keys feel like a computer keyboard's and read how fast they are pressed | https://www.musicradar.com/reviews/teenage-engineering-ep-133-ko-ii-review ; https://www.soundonsound.com/reviews/teenage-engineering-op-xy?amp | Read on 2026-12-26; research/2026-12-26-hard-problems.md. |

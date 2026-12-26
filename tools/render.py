@@ -363,7 +363,7 @@ def the_spec(s, titles):
     for g in c["groups"]:
         d.h(3, g)
         d.table(["", "Part", "What exactly", "No.", "At 1,000", "At 10,000", "Price", "If it runs out"], [
-            (p["id"], p["part"], sentences(", ".join(y for y in (p.get("maker"), p.get("shop")) if y), p.get("made_of", "").replace("; ", ". "), p.get("made"), p.get("does")), num(p["number"]), money(p["each"][0]), money(p["each"][1]),
+            (p["id"], p["part"], sentences(", ".join(y for y in (p.get("maker"), p.get("shop")) if y), *p.get("made_of", "").split("; "), p.get("made"), p.get("does")), num(p["number"]), money(p["each"][0]), money(p["each"][1]),
              p["basis"] if p["basis"].startswith(p["price"]) else f"{p['price']}: {p['basis']}", p.get("second", "")) for p in s["parts"] if p["group"] == g], "small", (6, 17, 24, 4, 6, 6, 21, 16))
     return d
 

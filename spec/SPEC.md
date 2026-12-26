@@ -879,7 +879,7 @@ All 91 lines. The same list for a spreadsheet is `spec/parts.csv`. Each price is
 | P-05 | Line of light for the sharps and the eight | Dark smoked polycarbonate. Moulded, two shapes. Black until it lights. | 21 | 0.05 | 0.025 | estimate: a small moulding |  |
 | P-06 | Magnet pressed into each key, 3 × 2 mm | Neodymium, nickel plated. Tells the sensor below it how far down the key is. | 40 | 0.03 | 0.02 | estimate: bought by the ten thousand |  |
 | P-07 | Low-profile silent key switch | Gateron KS-33GJH10B045NW-X5B. The spring and the soft landings. Its contacts aren't used. | 40 | 0.175 | 0.11 | estimate: from the retail price of its packs, 14 dollars for 35 (S-90). The maker must quote | any low-profile switch in the KS-33 footprint, 3.2 mm of travel |
-| P-08 | Leveller under each white key: wire and rail, greased | Spring steel, 1.8 mm. acetal, black. Wire bent and blackened, rail moulded. | 19 | 0.07 | 0.04 | estimate: as a keyboard's wire stabiliser |  |
+| P-08 | Leveller under each white key: wire and rail, greased | Spring steel, 1.8 mm. Acetal, black. Wire bent and blackened, rail moulded. | 19 | 0.07 | 0.04 | estimate: as a keyboard's wire stabiliser |  |
 | P-09 | Soft strip on the steel, under the ends of the white keys | Soft polyurethane foam, self-adhesive, 0.6 mm. Die-cut. | 4 | 0.07 | 0.04 | estimate: die-cut strip, self-adhesive |  |
 | P-10 | Key plate, front and back | 301 stainless steel, half hard, 1.2 mm. Laser-cut at 1,000, stamped at 10,000, then coated black. | 2 | 1.10 | 0.75 | estimate: about 0.12 kg of steel each, its cutting and its coat |  |
 | P-11 | Silicone strip along each plate's long edges | Silicone, 50 Shore A, black. Extruded, cut. | 4 | 0.15 | 0.09 | estimate: extruded strip, cut |  |
@@ -957,8 +957,8 @@ All 91 lines. The same list for a spreadsheet is `spec/parts.csv`. Each price is
 | P-48 | Boost supply | XI'AN Aerosemi Tech MT3608, LCSC C84817. | 3 | 0.0466 | 0.0466 | read at 300 and more, 136,820 in stock | many makers sell the same type |
 | P-49 | Quiet plus and minus 5 V for the sound | TI TPS65133DPDR, LCSC C134100. | 1 | 0.6019 | 0.6019 | read at 1,000 and more, 7,142 in stock | two small supplies in its place |
 | P-50 | Rest of the 48 V supply: coil, doubler, filter, matched resistors |  | 1 | 0.55 | 0.40 | estimate: by its parts |  |
-| P-51 | Battery pack, with its shipping reports | Two cells of size 6240110, lithium polymer, 3.7 V. safety board, heat sensor and plug. film round the cells' edges and the board. Joined and fitted by a pack house. | 1 | 15.00 | 11.00 | estimate: a pack house must quote |  |
-| P-52 | Battery's steel tin: tray, lid, label, foam, the clip over its lead | 304 stainless steel, 0.4 and 0.3 mm. polyimide film. soft polyurethane foam. acetal, black. Laser-cut and bent, or stamped. | 1 | 1.15 | 0.63 | estimate: small sheet-metal parts |  |
+| P-51 | Battery pack, with its shipping reports | Two cells of size 6240110, lithium polymer, 3.7 V. Safety board, heat sensor and plug. Film round the cells' edges and the board. Joined and fitted by a pack house. | 1 | 15.00 | 11.00 | estimate: a pack house must quote |  |
+| P-52 | Battery's steel tin: tray, lid, label, foam, the clip over its lead | 304 stainless steel, 0.4 and 0.3 mm. Polyimide film. Soft polyurethane foam. Acetal, black. Laser-cut and bent, or stamped. | 1 | 1.15 | 0.63 | estimate: small sheet-metal parts |  |
 
 ### Sound
 
@@ -1000,7 +1000,7 @@ All 91 lines. The same list for a spreadsheet is `spec/parts.csv`. Each price is
 | P-76 | Soldering the boards of keys and lights, about 1,890 joints |  | 1 | 3.78 | 2.78 | estimate: 0.2 and 0.147 of a cent a joint |  |
 | P-77 | Plug for a flat cable | XUNPU FPC-05F-20PH20, LCSC C2856803. | 8 | 0.0562 | 0.0554 | read at 4,000 and more, at 10,000 and more for 10,000 instruments, 65,570 in stock | many makers sell the same type |
 | P-78 | Plug for the screen's own ribbon, 24 ways | XUNPU FPC-05F-24PH20, LCSC C2856805. | 1 | 0.0692 | 0.0538 | read at 500 and more, at 4,000 and more for 10,000 instruments, 47,780 in stock | many makers sell the same type |
-| P-79 | Flat cable | 20 ways, 36, 36, 42 and 50 mm long. polyester and copper. | 4 | 0.15 | 0.09 | estimate: bought, cut to length |  |
+| P-79 | Flat cable | 20 ways, 36, 36, 42 and 50 mm long. Polyester and copper. | 4 | 0.15 | 0.09 | estimate: bought, cut to length |  |
 
 ### Body
 

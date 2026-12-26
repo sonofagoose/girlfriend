@@ -10,7 +10,7 @@
 # "(Claude's sums)" marks arithmetic, "(Claude's estimate)" an unpriced or unmeasured guess. Sizes in millimetres, weights in grams.
 
 schema = 3
-revision = 29
+revision = 30
 updated = "2026-12-26"
 name = ""                         # the owner has not named it yet (Q-13)
 summary = "A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person builds a looping band live, plays over it, and can walk away to play guitar while it runs. It runs Sonido, the owner's own audio engine in Rust, and shows the harmony as it is played."
@@ -30,7 +30,7 @@ proposed = "Claude's proposal for how it plays or looks; waits for the owner's y
 # ======================================================================================
 
 [body]
-decisions = ["D-003", "D-054", "D-087"]
+decisions = ["D-003", "D-054", "D-105", "D-087"]
 width = 262                       # over the two ends
 depth = 156.5
 height = 47.8                     # from the table to the top of the ends, feet included
@@ -2524,8 +2524,15 @@ note = "The reading is research/2026-12-25-black-keys-and-mini-keys.md. The shar
 id = "R-44"
 date = "2026-12-25"
 quote = "Yes and audit all the places we can save space/material without losing good-feeling and functional controls/display"
-text = "The sharps come down to 5 mm (D-104). Then an audit of every place that can lose size or material, with the feel, the controls and the screen kept: research/2026-12-26-space-and-material.md. What it would change is Q-28."
+text = "The sharps come down to 5 mm (D-104). Then an audit of every place that can lose size or material, with the feel, the controls and the screen kept: research/2026-12-26-space-and-material.md. What it changes is D-105."
 asked = "Do you want the black keys lowered to 5 mm throughout the design?"
+
+[[requirements]]
+id = "R-45"
+date = "2026-12-26"
+quote = "Yeah lower the whole hood 3.8 mm throughout the design and also audit the I/O design of the device and let's weigh whether or not we really even need a battery and built-in speakers and the pros and cons... Before actually drawing anything, let's settle the ideal.."
+text = "The whole hood comes down 3.8 mm (D-105). Then an audit of every socket, and the case for and against the battery and the speakers: research/2026-12-26-sockets-battery-speakers.md. Nothing is drawn until the ideal is settled (Q-29)."
+asked = "Do you want the whole hood lowered by 3.8 mm throughout the design?"
 
 # ======================================================================================
 # The decisions that stand. What each one says is in the section it names; here is who decided it, why, and what else was weighed.
@@ -2712,6 +2719,18 @@ considered = ["4.3 mm, a piano's height against its travel: pressed, it is all b
 sources = ["S-80"]
 
 [[decisions]]
+id = "D-105"
+date = "2026-12-26"
+status = "owner"
+waits_for = "Q-29"
+title = "The whole hood 3.8 mm lower, at the same slope"
+quote = "Yeah lower the whole hood 3.8 mm throughout the design"
+asked = "Do you want the whole hood lowered by 3.8 mm throughout the design?"
+note = "Every number, picture and shape here still shows it as it was, 47.8 mm high. Drawn, it is 44.0, by the places in research/2026-12-26-space-and-material.md"
+why = "It stands higher than anything inside it needs. Lower, the knobs are easier to reach over the back keys, and every control and the screen stay."
+considered = ["A flatter hood as well: 2 to 4 mm lower still, but each knob would hide the far lights of its ring."]
+
+[[decisions]]
 id = "D-007"
 date = "2026-12-25"
 status = "decided"
@@ -2745,15 +2764,6 @@ title = "A wheel with ticks and no motor"
 why = "A motor and its drive would cost about 10 dollars (Claude's estimate) and bring a hard problem of their own, to do what a tapper and its driver do for 1.42 dollars."
 considered = ["A small motor inside the wheel.", "A clicking encoder: it could never be smooth for morphing."]
 sources = ["S-29", "S-51"]
-
-[[decisions]]
-id = "D-053"
-date = "2026-12-25"
-status = "decided"
-title = "What is on the back"
-why = "A singer, a guitar, a room's speakers, headphones and another machine's clock, each with a full-size socket where a stage needs one."
-considered = ["3.5 mm outputs, as the Orchid has: they fail on stage.", "Two microphone sockets: no room, and one person sings.", "A microphone socket with a latch: it stands taller than its hole, and every socket goes through the wall in one push."]
-sources = ["S-49", "S-50", "S-78"]
 
 [[decisions]]
 id = "D-055"
@@ -2799,24 +2809,6 @@ title = "Quiet, black steel under the keys"
 why = "Silicone along both long edges and a mat under the front row: the steel touches no other metal, and a palm on the eight goes into the floor."
 considered = ["Mild steel: cheaper, and it dents.", "Posts under the eight: not needed once the switches' own feet stand on the mat."]
 sources = ["S-52"]
-
-[[decisions]]
-id = "D-089"
-date = "2026-12-25"
-status = "decided"
-title = "One main board with every socket, and a flat battery in a steel tin"
-why = "The sockets take the back wall, so the battery lies flat under the back row. Anyone can take it out with a screwdriver."
-considered = ["Two round cells in the hood: 32 Wh, and no room beside the sockets."]
-sources = ["S-54", "S-58"]
-
-[[decisions]]
-id = "D-090"
-date = "2026-12-25"
-status = "decided"
-title = "Two small speakers behind the ends"
-why = "A hammock needs no cable. They cost about 2 dollars and take no room from anything else."
-considered = ["No speakers: headphones only in the hammock."]
-sources = ["S-53"]
 
 [[decisions]]
 id = "D-091"
@@ -2935,6 +2927,18 @@ why = "The two things a guitarist needs with both hands on a guitar."
 costs = "nothing: the socket is there, and any two-switch pedal works"
 
 [[decisions]]
+id = "D-053"
+date = "2026-12-25"
+status = "proposed"
+waits_for = "Q-29"
+title = "What is on the back"
+why = "A singer, a guitar, a room's speakers, headphones and another machine's clock, each with a full-size socket where a stage needs one."
+note = "The owner has asked for an audit of it (R-45). Claude would keep all eleven, have six do more, and put their names on top too."
+costs = "about 10 dollars in parts, 7 of them for the four large sockets"
+considered = ["3.5 mm outputs, as the Orchid has: they fail on stage.", "Two microphone sockets: no room, and one person sings.", "A microphone socket with a latch: it stands taller than its hole, and every socket goes through the wall in one push."]
+sources = ["S-49", "S-50", "S-78"]
+
+[[decisions]]
 id = "D-059"
 date = "2026-12-19"
 status = "proposed"
@@ -3035,6 +3039,30 @@ status = "proposed"
 title = "Push the wheel: volume, stop and start"
 why = "Volume and stop are always under the thumb."
 costs = "nothing: the wheel presses already"
+
+[[decisions]]
+id = "D-089"
+date = "2026-12-25"
+status = "proposed"
+waits_for = "Q-29"
+title = "One main board with every socket, and a flat battery in a steel tin"
+why = "The sockets take the back wall, so the battery lies flat under the back row. Anyone can take it out with a screwdriver."
+note = "The owner asks whether it needs one (R-45). Claude would keep it."
+costs = "about 16 dollars in parts for the battery and its tin"
+considered = ["Two round cells in the hood: 32 Wh, and no room beside the sockets."]
+sources = ["S-54", "S-58"]
+
+[[decisions]]
+id = "D-090"
+date = "2026-12-25"
+status = "proposed"
+waits_for = "Q-29"
+title = "Two small speakers behind the ends"
+why = "A hammock needs no cable, and they take no room from anything else."
+note = "The owner asks whether it needs them (R-45). Claude would now leave them out."
+costs = "about 2 dollars in parts"
+considered = ["None: headphones, or any speaker by a cable."]
+sources = ["S-53"]
 
 [[decisions]]
 id = "D-092"
@@ -3229,9 +3257,9 @@ question = "When you jam with other people, who is there and what are they playi
 decides = "whether another player needs a way in: a second pedal, a key colour of their own, or only the clock"
 
 [[questions]]
-id = "Q-28"
-question = "Shall the whole hood come down 3.8 mm, with every key, knob, light and socket kept, and the screen?"
-decides = "the height, 47.8 mm now and 44.0 then; an upright microphone socket and oval speakers to make the room (research/2026-12-26-space-and-material.md). The microphone socket changes either way: the model draws it too small, and at its true size the hood would hit it on the way in"
+id = "Q-29"
+question = "Shall the battery stay, the two speakers go, and six of the eleven things on the back do more, with their names on top too?"
+decides = "the parts, the ends, the sound path and what the sockets do, as research/2026-12-26-sockets-battery-speakers.md lays out. The lower hood (D-105) is drawn together with it, because the speakers shape the same parts"
 
 # ======================================================================================
 # Sources: only what the text above cites

@@ -38,6 +38,8 @@ SPEC = {
     "a proposal passed off as the owner's": lambda s: s["play"].update(rule=f"As {next(d['id'] for d in s['decisions'] if d['status'] == 'proposed')}, owner, says"),
     "one of the owner's decisions listed among the proposals": lambda s: s["play"].update(rule="{}: {}, {}".format("Proposed", *(next(d["id"] for d in s["decisions"] if d["status"] == st) for st in ("proposed", "owner")))),
     "a proposal with no cost": lambda s: next(d for d in s["decisions"] if d["status"] == "proposed").pop("costs"),
+    "a decision that waits for something that is no question": lambda s: decision(s, "D-105").update(waits_for="D-087"),
+    "a decision that waits for a question long answered": lambda s: s["questions"].remove(next(q for q in s["questions"] if q["id"] == decision(s, "D-105")["waits_for"])),
     "a source nobody needs": lambda s: s["sources"].append({"id": "S-99", "what": "x", "url": "y"}),
     "width": lambda s: s["body"].update(width=265),
     "width in words": lambda s: decision(s, "D-008").update(why="It fits in 265 mm."),

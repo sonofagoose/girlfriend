@@ -125,6 +125,7 @@ def spec(s):
     other, sockets = s["rivals"][0], {x["label"]: x for x in s["back"]["sockets"]}
     chips = {x["part"]: x.get("maker", "") for x in s["parts"]}
     open_ = [d for d in s["decisions"] if d["status"] == "proposed"]
+    undrawn = [d for d in s["decisions"] if d["status"] != "proposed" and "waits_for" in d]
     does = lambda *labels: say(*(f"{x}: {sockets[x]['does']}" if len(labels) > 1 else sockets[x]["does"] for x in labels))
     back = lambda name, value, labels, parts: row(name, value, does(*labels), parts, look="back", zoom=True)
     corner = lambda x, y, z: [x, y, z]
@@ -165,6 +166,7 @@ def spec(s):
         row("Hood", "smoked, gold behind", say(s["look"]["hood"]), ["hood_face", "sunburst"], look=UP, zoom=True),
         row("Tests", f"{len(s['strength']['runs'])}, in their own tabs", say("; ".join(x["name"] for x in s["strength"]["runs"]), "They are estimates on the model, one part at a time. Drops, wear, heat and years of playing are not in them")),
         row("Waiting for your yes", f"{len(open_)}", say("; ".join(d["title"].split(":")[0] if d["title"].startswith(("The look", "The room", "The pedal", "The screen")) else d["title"] for d in open_))),
+        *([row("Decided, not drawn", f"{len(undrawn)}", say(*(f"{d['title']}. {d['note'].split(', by the places')[0]}" for d in undrawn)))] if undrawn else []),
         row("Prove first", "key, feel, daylight", say(*(f"{x['title']}: {x['problem']}" for x in s["hard_problems"]))),
         row("Check first", "someone qualified", say(s["safety"]["checked_by"].split(". ", 1)[1], f"Guessed in the model: {' and '.join(s['model']['guessed'])}")),
     ])

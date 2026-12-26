@@ -32,6 +32,6 @@ The CAD tool is 3D Builds, which Claude drives; the source is its text files. Th
 ## What to distrust
 
 - The key switch, the sockets, the battery cells, the speakers and the tapper are drawn from family drawings or from memory. Get each maker's own drawing first.
-- The microphone socket is drawn too small. At its true size the hood would hit it on the way in (Q-28).
+- The microphone socket is drawn too small. At its true size the hood would hit it on the way in. The lower hood (D-105) has room for it, and is not drawn yet.
 - The strength tests are estimates, one part at a time. Drops, wear, heat and years of playing are not tested.
 - Someone qualified should check it before anything is made.

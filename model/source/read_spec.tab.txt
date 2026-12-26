@@ -556,8 +556,13 @@
   },
   {
    "name": "Waiting for your yes",
-   "value": "21",
-   "note": "The screen's picture; Each note stands on the staff of its own pitch; Each of the eight does one thing on every note, and keys pressed together stack; One colour for each kind of sound; white is now, red is what a click will keep; A click on an empty knob, with nothing played, starts the sound's own part; The pedal; It wakes as it slept, but stopped; the first time, with a chord sound in your hands, in C; Loops move with new chords; The room; A recorded sound can be cut up across the keys; A muted loop goes on in silence, so it comes back where it would have been; One patch holds the whole sound; Finish a song on it, or open the session in Ableton; You play the outside of the chord; it plays the inside; A knob turns for level and clicks for mute, and its ring is the whole loop; An empty knob finds the next sound: turn to try, click to keep; KEY is one finger across Maj and Min, TEMPO across Sus and Dim; then roll the wheel; Push the wheel: volume, stop and start; The look; 799 dollars, sold direct; A bass, chords and a solo, each on its own keys."
+   "value": "24",
+   "note": "The screen's picture; Each note stands on the staff of its own pitch; Each of the eight does one thing on every note, and keys pressed together stack; One colour for each kind of sound; white is now, red is what a click will keep; A click on an empty knob, with nothing played, starts the sound's own part; The pedal; What is on the back; It wakes as it slept, but stopped; the first time, with a chord sound in your hands, in C; Loops move with new chords; The room; A recorded sound can be cut up across the keys; A muted loop goes on in silence, so it comes back where it would have been; One patch holds the whole sound; Finish a song on it, or open the session in Ableton; You play the outside of the chord; it plays the inside; A knob turns for level and clicks for mute, and its ring is the whole loop; An empty knob finds the next sound: turn to try, click to keep; KEY is one finger across Maj and Min, TEMPO across Sus and Dim; then roll the wheel; Push the wheel: volume, stop and start; One main board with every socket, and a flat battery in a steel tin; Two small speakers behind the ends; The look; 799 dollars, sold direct; A bass, chords and a solo, each on its own keys."
+  },
+  {
+   "name": "Decided, not drawn",
+   "value": "1",
+   "note": "The whole hood 3.8 mm lower, at the same slope. Every number, picture and shape here still shows it as it was, 47.8 mm high. Drawn, it is 44.0."
   },
   {
    "name": "Prove first",

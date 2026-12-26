@@ -185,11 +185,14 @@ def build(s):
         ("Cost, landed in the United States", f"{usd(c['landed'][0], False)} each from a run of 1,000; {usd(c['landed'][1], False)} from 10,000 (Claude's sums)"),
         ("Price", f"{usd(c['price'], False)}, sold {s['cost']['price']['sold']}. {d.who(s['cost']['price']['decisions'])}"),
     ], "facts")
+    for x in s["decisions"]:
+        if x["status"] != "proposed" and "waits_for" in x:
+            d.p(f"**Decided, and not drawn yet: {x['title'][0].lower() + x['title'][1:]}** ({x['id']}, {x['status']}). {x['note']}. It waits for {x['waits_for']}, below.")
     d.img("../drawings/face.png", "The face from above, to scale", tall=205)
 
     d.h(2, "Waiting for the owner's yes")
     d.p("How it plays and looks, where the owner has not decided yet. The drawings and the 3D model show these as proposed.")
-    d.table(["", "What", "Why", "What it costs to make", "Also weighed"], [(x["id"], x["title"], x.get("why", "") + (" " + x["note"] if x.get("note") else ""), x["costs"], " ".join(x.get("considered", []))) for x in by("proposed")], "small", (7, 22, 34, 17, 20))
+    d.table(["", "What", "Why", "What it costs to make", "Also weighed"], [(x["id"], x["title"], x.get("why", "") + (" " + x["note"] if x.get("note") else "") + (f" See {x['waits_for']}." if "waits_for" in x else ""), x["costs"], " ".join(x.get("considered", []))) for x in by("proposed")], "small", (7, 22, 34, 17, 20))
 
     d.h(2, "How it compares")
     me = dict(name="**This**", dollars=c["price"], size=[b["width"], b["depth"], b["height"]], weight=b["weight"], battery=f"about {pw['normal_hours']:.1f} hours",

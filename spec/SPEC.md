@@ -1,6 +1,6 @@
 # The instrument: specification
 
-Revision 29, 2026-12-26. It has no name yet (Q-13). Rendered from `spec/instrument.toml`; do not edit this page. One file holds the design, its parts and its prices. Every page and picture is made from it, and a check fails when anything disagrees with it.
+Revision 30, 2026-12-26. It has no name yet (Q-13). Rendered from `spec/instrument.toml`; do not edit this page. One file holds the design, its parts and its prices. Every page and picture is made from it, and a check fails when anything disagrees with it.
 
 A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person builds a looping band live, plays over it, and can walk away to play guitar while it runs. It runs Sonido, the owner's own audio engine in Rust, and shows the harmony as it is played.
 
@@ -10,9 +10,9 @@ A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on w
 
 | Mark | What it means | How many |
 |---|---|---|
-| The owner's | decided by the owner, in their own words | 23 |
-| Decided | decided by Claude on the owner's order (R-42); the owner can overturn it | 19 |
-| Proposed | Claude's proposal for how it plays or looks; waits for the owner's yes | 21 |
+| The owner's | decided by the owner, in their own words | 24 |
+| Decided | decided by Claude on the owner's order (R-42); the owner can overturn it | 16 |
+| Proposed | Claude's proposal for how it plays or looks; waits for the owner's yes | 24 |
 
 "(Claude's sums)" marks arithmetic, and "(Claude's estimate)" a guess with no price or measurement behind it. Sizes in millimetres, weights in grams, money in US dollars.
 
@@ -34,6 +34,8 @@ A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on w
 | Cost, landed in the United States | $275 each from a run of 1,000; $218 from 10,000 (Claude's sums) |
 | Price | $799, sold direct, on its own page. Proposed: D-101 |
 
+**Decided, and not drawn yet: the whole hood 3.8 mm lower, at the same slope** (D-105, owner). Every number, picture and shape here still shows it as it was, 47.8 mm high. Drawn, it is 44.0, by the places in research/2026-12-26-space-and-material.md. It waits for Q-29, below.
+
 ![The face from above, to scale](../drawings/face.png)
 
 ## Waiting for the owner's yes
@@ -48,6 +50,7 @@ How it plays and looks, where the owner has not decided yet. The drawings and th
 | D-041 | One colour for each kind of sound; white is now, red is what a click will keep | One meaning for each colour across the face. Bass's yellow is close to the screen's yellow for the fifth chord (2.6 in CIEDE2000, where under 5 reads as one at a glance). T-4 tries aqua for bass beside it. | nothing: the lights are there |  |
 | D-047 | A click on an empty knob, with nothing played, starts the sound's own part | A beat in one click, for a singer or a guitarist who wants to start now. It is asked for by name, so it is no surprise. | nothing in parts; beats and bass lines have to be made for the sounds | A row of drum buttons: wasted face. A list of patterns: a menu. |
 | D-048 | The pedal: its first switch keeps, its second goes to the next section | The two things a guitarist needs with both hands on a guitar. | nothing: the socket is there, and any two-switch pedal works |  |
+| D-053 | What is on the back | A singer, a guitar, a room's speakers, headphones and another machine's clock, each with a full-size socket where a stage needs one. The owner has asked for an audit of it (R-45). Claude would keep all eleven, have six do more, and put their names on top too. See Q-29. | about 10 dollars in parts, 7 of them for the four large sockets | 3.5 mm outputs, as the Orchid has: they fail on stage. Two microphone sockets: no room, and one person sings. A microphone socket with a latch: it stands taller than its hole, and every socket goes through the wall in one push. |
 | D-059 | It wakes as it slept, but stopped; the first time, with a chord sound in your hands, in C | You can play at once, and nothing starts by itself. | nothing: it is software |  |
 | D-062 | Loops move with new chords | 16 bars built once become a verse and a chorus. The owner agreed to the direction ("I totally agree with you"), and has not heard it. | nothing: it is software |  |
 | D-063 | The room: an effect that rings in the chord being played | Drums, voice and guitar sound as if they belong to the song. A knob holds it like any other sound. | nothing: it is software |  |
@@ -60,6 +63,8 @@ How it plays and looks, where the owner has not decided yet. The drawings and th
 | D-082 | An empty knob finds the next sound: turn to try, click to keep | The empty knob is already where the part will go. The eight show its clips while it is held (D-093), so the wheel chooses the kind of sound. | nothing: it is software |  |
 | D-083 | KEY is one finger across Maj and Min, TEMPO across Sus and Dim; then roll the wheel | Neither earns a button (R-33). The two must go down within a fiftieth of a second of each other (Claude's starting value), so sliding from one to the other changes nothing. | two words marked by laser on the front lip |  |
 | D-084 | Push the wheel: volume, stop and start | Volume and stop are always under the thumb. | nothing: the wheel presses already |  |
+| D-089 | One main board with every socket, and a flat battery in a steel tin | The sockets take the back wall, so the battery lies flat under the back row. Anyone can take it out with a screwdriver. The owner asks whether it needs one (R-45). Claude would keep it. See Q-29. | about 16 dollars in parts for the battery and its tin | Two round cells in the hood: 32 Wh, and no room beside the sockets. |
+| D-090 | Two small speakers behind the ends | A hammock needs no cable, and they take no room from anything else. The owner asks whether it needs them (R-45). Claude would now leave them out. See Q-29. | about 2 dollars in parts | None: headphones, or any speaker by a cable. |
 | D-092 | The look: orange ends that glow, gold behind the smoke, pale sharps | High-quality and classy, and a little groovy, a little rock-n-roll and a little psychedelic (R-22). | about 3 dollars for the orange ends, the gold print and the smoked deck (Claude's estimate) | Walnut ends. The metal in one deep colour. A strip of amplifier cloth across the back. |
 | D-101 | 799 dollars, sold direct | The Orchid, twelve keys and no inputs, sells out at 649. A shop would keep 30 to 40%. | none | 699: about 100 dollars less kept on each. 899: near the Digitakt's 1,099, and a harder first yes. |
 | D-102 | A bass, chords and a solo, each on its own keys | R-36: a root under the little finger, a third and a fifth above it, and a solo in the right hand, at once. Hold a knob, touch a key, and that sound takes the row from there up. | nothing: it is software | A split point in a menu. One sound under every key: the bass and the solo would have to share it. |
@@ -79,7 +84,7 @@ How it plays and looks, where the owner has not decided yet. The drawings and th
 
 ## The body
 
-*The owner's: D-003, D-054. Decided: D-087*
+*The owner's: D-003, D-054, D-105. Decided: D-087*
 
 |  |  |
 |---|---|
@@ -617,7 +622,7 @@ The same numbers stand on the lines of the picture.
 
 ## Sound in and out
 
-*Decided: D-053, D-055, D-090*
+*Decided: D-055. Proposed: D-053, D-090*
 
 |  |  |
 |---|---|
@@ -631,7 +636,7 @@ The same numbers stand on the lines of the picture.
 
 ## The back, from the left as seen from the front
 
-*Decided: D-053*
+*Proposed: D-053*
 
 x is measured from the middle, and up from the metal's underside.
 
@@ -651,7 +656,7 @@ x is measured from the middle, and up from the metal's underside.
 
 ## Power
 
-*Decided: D-089, D-097*
+*Decided: D-097. Proposed: D-089*
 
 |  |  |
 |---|---|
@@ -1021,6 +1026,7 @@ What each one says is under the heading it names. Here is who decided it, why, a
 | D-094 | A strip of 80 even lights along the hood's crest that forms any metre | "Yeah go with both" | The strip |
 | D-095 | A section is a copy with parts taken away, and a track plays on unless it is changed | "Yeah that sits right, go with it" | Sections |
 | D-104 | Sharps 5 mm above the naturals | "Yes" | The keys |
+| D-105 | The whole hood 3.8 mm lower, at the same slope. Every number, picture and shape here still shows it as it was, 47.8 mm high. Drawn, it is 44.0, by the places in research/2026-12-26-space-and-material.md | "Yeah lower the whole hood 3.8 mm throughout the design" | The body |
 
 ### Decided by Claude, on the owner's order
 
@@ -1030,14 +1036,11 @@ What each one says is under the heading it names. Here is who decided it, why, a
 | D-008 | White keys 21 mm apart | Between the two reduced sizes adult pianists already play. It is what lets two rows and the wheel fit in 262 mm. | 23.5 mm, a piano's: 290 mm wide, near the Orchid. 18 mm: cramps a big hand. | The keys |
 | D-009 | The back row stands 8 mm higher | It clears the front row's sharps by 3 mm, so one hand spans both rows, and the flat battery lies in the step. | Organ manuals, 60 mm apart: two hands' work. | The keys |
 | D-052 | A wheel with ticks and no motor | A motor and its drive would cost about 10 dollars (Claude's estimate) and bring a hard problem of their own, to do what a tapper and its driver do for 1.42 dollars. | A small motor inside the wheel. A clicking encoder: it could never be smooth for morphing. | The wheel |
-| D-053 | What is on the back | A singer, a guitar, a room's speakers, headphones and another machine's clock, each with a full-size socket where a stage needs one. | 3.5 mm outputs, as the Orchid has: they fail on stage. Two microphone sockets: no room, and one person sings. A microphone socket with a latch: it stands taller than its hole, and every socket goes through the wall in one push. | Sound in and out. The back, from the left as seen from the front |
 | D-055 | Plain parts where the player never meets them | Lights with no chip in them, magnets in place of worn contacts, two transistors in place of a preamp chip. Each is as good to the hand and ear, and cheaper. | Lights with a chip in each: dearer, and they draw power while dark. | Reading the hands. Lights. Sound in and out |
 | D-057 | A processor that sleeps and never switches off | The session is where it was, in two seconds. A bought computer module costs more, stands taller and cannot sleep. | Raspberry Pi's Compute Module 5: from 67.50 dollars, no sleep. RK3576: faster, dearer; the answer if T-1 fails. DDR3L memory in two chips: no cheaper today. | The electronics |
 | D-086 | Every key on a bought magnetic switch, and a wire that keeps each white key level | One bought switch under all 40 gives travel, spring, speed and pressure, and its maker rates it for 100 million presses (S-42). The wire lets a finger press anywhere along a white key. | A key on its own steel arms: about twice the cost in key parts, and an unproven hinge. Standard mini keys, bought by the octave: about 13 dollars less an instrument at 1,000 (Claude's estimate), and far fewer pieces to fit. They turn on a hinge, so they are 80 to 88 mm long, and two rows would be at least 60 mm deeper (S-79). A hinged key of our own: at 50 mm it is heavy near the back. Leaf springs, as under Hammond's organ keys: level, and one more mechanism to make and prove. | The keys |
 | D-087 | One extrusion, three trays, two ends, eight screws | One die makes the whole shape, and its tools cost less than one mould. | Moulded plastic: 12,000 to 50,000 dollars of tools (Claude's estimate), and the Orchid's weak point. Milled from solid: 70 to 150 dollars each (Claude's estimate). | The body |
 | D-088 | Quiet, black steel under the keys | Silicone along both long edges and a mat under the front row: the steel touches no other metal, and a palm on the eight goes into the floor. | Mild steel: cheaper, and it dents. Posts under the eight: not needed once the switches' own feet stand on the mat. | The keys |
-| D-089 | One main board with every socket, and a flat battery in a steel tin | The sockets take the back wall, so the battery lies flat under the back row. Anyone can take it out with a screwdriver. | Two round cells in the hood: 32 Wh, and no room beside the sockets. | Power |
-| D-090 | Two small speakers behind the ends | A hammock needs no cable. They cost about 2 dollars and take no room from anything else. | No speakers: headphones only in the hammock. | Sound in and out |
 | D-091 | Solid brass knobs, in a face made of flat sheets | The knob is what the hand judges. Magnets read it, so there is no contact to wear out. Flat sheets need no mould for the face. | Aluminium knobs: a little cheaper, a third of the weight. Encoders with contacts: worn out at 30,000 turns. | The knobs |
 | D-096 | The chips, each one bought, priced and with a second source where one exists | Chosen from chips on sale today, by what the instrument needs: the counts, the speeds and the pins are under The electronics. | Light drivers from Lumissil: twice the price for fewer lights each. A separate charger chip: the power chip already has one. An angle chip under the wheel: the two plain sensors that read its press read its angle too. The smaller RP2354A: 30 pins where 34 are needed. | The screen's panel. The electronics |
 | D-097 | Keys at rest let their sensors rest | All 58 sensors at full speed draw 1.15 W, about a quarter of what playing takes. Resting the still ones costs five small transistors. | Sensors that draw a third as much: about 5 dollars more an instrument (Claude's estimate). A bigger battery: no room for one. | Reading the hands. Power |
@@ -1075,7 +1078,7 @@ What each one says is under the heading it names. Here is who decided it, why, a
 |---|---|---|
 | Q-13 | What is it called? | the name on the back, the plugin and the campaign |
 | Q-26 | When you jam with other people, who is there and what are they playing? | whether another player needs a way in: a second pedal, a key colour of their own, or only the clock |
-| Q-28 | Shall the whole hood come down 3.8 mm, with every key, knob, light and socket kept, and the screen? | the height, 47.8 mm now and 44.0 then; an upright microphone socket and oval speakers to make the room (research/2026-12-26-space-and-material.md). The microphone socket changes either way: the model draws it too small, and at its true size the hood would hit it on the way in |
+| Q-29 | Shall the battery stay, the two speakers go, and six of the eleven things on the back do more, with their names on top too? | the parts, the ends, the sound path and what the sockets do, as research/2026-12-26-sockets-battery-speakers.md lays out. The lower hood (D-105) is drawn together with it, because the speakers shape the same parts |
 
 ## The owner's requirements
 
@@ -1126,7 +1129,8 @@ In their own words, exactly as dictated. Newer words win over older ones.
 | R-41 | 2026-12-25 | "Yeah go with both" | The session layout on the knobs and the eight, and the strip of 80 lights, are the owner's. |
 | R-42 | 2026-12-25 | "Bro if I ever see this (wrong placement of controls) ever again I'm going to be so disappointed. Consolidate the source of truth for the design/s of this product throughout the repo and make sure this never happens again... Make sure that you've properly specced everything in a professional manner and that the parts and chips and processors are decided upon and that the whole thing is priced and all that. Let's ensure we've no contradictions or redundancies anywhere" | The refused face is never shown again. One source of truth for the design, with checks that keep it so. A professional spec in which every part, chip and processor is decided and the whole is priced, with no contradictions and no repeats. Claude reads it as a yes to the face (D-080), which the owner had just been asked about, and as an order to decide the parts and the engineering. Both readings are told to the owner, who can overturn them. |
 | R-43 | 2026-12-25 | "I notice in the model (might just be me) The "black keys" (sharps/flats) seem like they're taller than the whole vertical travel of the "white keys"... How does the ratio compare to what's typically used in piano keys / mini keys and what players would prefer? Also the mechanism under the keys... Should we just stick with standard mini keys? Our own design? I'm looking for the simplicity that still feels great to play and is durable and cheap to manufacturer/assemble... Web search" | The sharps look too tall for their travel. What is under the keys is to be simple, feel great, last, and be cheap to make and to put together. The reading is research/2026-12-25-black-keys-and-mini-keys.md. The sharps are D-104. |
-| R-44 | 2026-12-25 | "Yes and audit all the places we can save space/material without losing good-feeling and functional controls/display" | The sharps come down to 5 mm (D-104). Then an audit of every place that can lose size or material, with the feel, the controls and the screen kept: research/2026-12-26-space-and-material.md. What it would change is Q-28. |
+| R-44 | 2026-12-25 | "Yes and audit all the places we can save space/material without losing good-feeling and functional controls/display" | The sharps come down to 5 mm (D-104). Then an audit of every place that can lose size or material, with the feel, the controls and the screen kept: research/2026-12-26-space-and-material.md. What it changes is D-105. |
+| R-45 | 2026-12-26 | "Yeah lower the whole hood 3.8 mm throughout the design and also audit the I/O design of the device and let's weigh whether or not we really even need a battery and built-in speakers and the pros and cons... Before actually drawing anything, let's settle the ideal.." | The whole hood comes down 3.8 mm (D-105). Then an audit of every socket, and the case for and against the battery and the speakers: research/2026-12-26-sockets-battery-speakers.md. Nothing is drawn until the ideal is settled (Q-29). |
 
 ## Sources
 

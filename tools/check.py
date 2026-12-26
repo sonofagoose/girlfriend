@@ -68,6 +68,8 @@ def record(s):
         out += [f"{d['id']} is {d['status']} and has no {k}" for k in need + ("title", "date") if not d.get(k)]
         if not d["where"]:
             out.append(f"{d['id']} is cited by no section: the design does not carry it out")
+        if "waits_for" in d and ids.get(d["waits_for"]) != "questions":
+            out.append(f"{d['id']} waits for {d['waits_for']}, which is not an open question: draw it, or name what it waits for")
     # every D-, R-, S-, T-, Q- number mentioned anywhere has to exist, here and in the pages people read
     texts = list(strings(s)) + [(str(p.relative_to(ROOT)), p.read_text(encoding="utf-8")) for p in live()]
     page, cited = "spec/SPEC.md", set()           # the page made from the spec is read too: a tool can write something false about a true spec
@@ -235,7 +237,10 @@ def said(s):
         (f"decisions[{D['D-014']}].title", r"(\d+) bars", [t["default_bars"]]),
         (f"decisions[{D['D-052']}].why", r"for ([\d.]+) dollars", [round(line("Tapper, ", "Tapper's driver"), 2)]),
         (f"decisions[{D['D-086']}].why", r"under all (\d+)", [n["switches"]]),
-        (f"decisions[{D['D-090']}].why", r"cost about (\d+) dollars", [round(line("Speaker amplifier", "Speaker, ", "Speaker's holder", "Leads to the two speakers"))]),
+        (f"decisions[{D['D-053']}].costs", r"about (\d+) dollars in parts, (\d+) of them", [round(sum(x["number"] * x["each"][0] for x in s["parts"] if x["group"] == "Sockets")), round(line("6.35 mm socket"))]),
+        (f"decisions[{D['D-089']}].costs", r"about (\d+) dollars", [round(line("Battery pack", "Battery's steel tin"))]),
+        (f"decisions[{D['D-090']}].costs", r"about (\d+) dollars", [round(line("Speaker amplifier", "Speaker, ", "Speaker's holder", "Leads to the two speakers"))]),
+        (f"decisions[{D['D-105']}].note", r"as it was, ([\d.]+) mm high\. Drawn, it is ([\d.]+)", [s["body"]["height"], round(s["body"]["height"] - 3.8, 3)]),
         (f"decisions[{D['D-094']}].title", r"(\d+) even lights", [n["strip"]]),
         (f"decisions[{D['D-096']}].considered[3]", r"(\d+) pins where (\d+) are needed", [30, pins]),
         (f"decisions[{D['D-097']}].why", r"All (\d+) sensors at full speed draw ([\d.]+) W", [n["all_sensors"], watts]),

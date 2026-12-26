@@ -2,7 +2,7 @@
 
 > **Evidence, not the design.** What was read on the day it was written. Where it speaks of this instrument, it means a design that has changed since. The design is only in `spec/instrument.toml`.
 
-The owner asked (R-48): "I say do deep dive on written accounts on what musicians and key players actually say and tailor to the player! Settle the key design and man oh man it would be nice if the best-feeling design could also be cheap and easy to make and test.." Done by Claude itself, from some sixty pages: players' forums, owners' comments, reviews and makers' data sheets. "As drawn" means the design at revision 32. **Nothing below has been drawn.**
+The owner asked (R-48): "I say do deep dive on written accounts on what musicians and key players actually say and tailor to the player! Settle the key design and man oh man it would be nice if the best-feeling design could also be cheap and easy to make and test.." Done by Claude itself, from about a hundred pages, 45 of them linked here: players' forums, owners' comments, reviews and makers' data sheets. "As drawn" means the design at revision 32. **Nothing below has been drawn.**
 
 Marks: **[page]** read on the fetched page or data sheet; **[search]** seen only in a search result. Arithmetic is marked "(Claude's sums)", unpriced or unmeasured guesses "(Claude's estimate)". Writers on forums are not named.
 

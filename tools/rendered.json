@@ -1,26 +1,26 @@
 {
  "drawings/face.png": {
-  "from": "43a530e2d7252a8a",
+  "from": "d00c2a1a2d399904",
   "is": "309c9016516b3296"
  },
  "drawings/how-it-plays.png": {
-  "from": "9103cd59c06786f1",
+  "from": "8fa1a13ca9b0c5b0",
   "is": "601c096fdc2b8929"
  },
  "drawings/screen.png": {
-  "from": "d7def0cee747de63",
+  "from": "c3274511965232a3",
   "is": "5ddc893207abfa41"
  },
  "drawings/sections-and-metres.png": {
-  "from": "4d36443068200646",
+  "from": "c6407b838811d267",
   "is": "3c8c49be34b2b7aa"
  },
  "drawings/sizes.png": {
-  "from": "2d42229b91df5fc7",
+  "from": "9a420dcc8aa5012f",
   "is": "4db4e29fd5416fa5"
  },
  "drawings/system.png": {
-  "from": "6001da294bf21fd6",
+  "from": "f995c006ce382b05",
   "is": "18a1c94592c23d12"
  },
  "model/apart.png": {
@@ -40,7 +40,7 @@
   "is": "62fc47cad8013840"
  },
  "spec/spec.pdf": {
-  "from": "69bef67398132609",
-  "is": "48139b46f8dfaeef"
+  "from": "a5eb97833f7b716b",
+  "is": "bf29a1a7348b6c15"
  }
 }

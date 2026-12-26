@@ -88,8 +88,8 @@
    "note": "Wake it a thousand times with sound, screen and USB in use. It passes with keys lit in 0.05 s, sound in 2 s, nothing lost."
   },
   {
-   "title": "A three-key sample on a bench: switch, rail and wire, plate, board",
-   "note": "With wires of 1.5 and 1.8 mm, a loose fit and a close one, and with and without a soft strip under the ends: press each at its front edge and its back; drum on them; run one ten million times, about 12 days; the owner plays them. It passes with both ends within 0.3 mm of level; no rattle at arm's length; the owner's yes to the feel."
+   "title": "One octave on a bench, its twelve keys each built a little differently: bought switches, printed caps, wires bent by hand, a cut plate, a small board",
+   "note": "Silent switches in three weights with a magnet in the cap, and the magnetic switch beside them; wires of 1.5 and 1.8 mm, a loose fit and a close one; with and without a soft strip under the ends: press each at its front edge and its back; drum on them; run one ten million times, about 12 days; the owner plays them. It passes with both ends within 0.3 mm of level; no rattle at arm's length; pressing one key moves no other key's reading by 0.1 mm; the owner's yes to the feel."
   },
   {
    "title": "Lights outdoors: a key, a ring and a length of strip behind the smoked face",

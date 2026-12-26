@@ -49,7 +49,7 @@ So the key as drawn would fail its own test on paper, and a thicker wire in clos
 
 **What it is.** The key has to feel like an instrument to someone who plays keyboards, and like a pad to someone who drums.
 
-**Why it is hard.** A piano key throws a weight, and the finger feels that weight. Ours pushes a spring, 30 g at the top and 50 at the bottom, for 3.5 mm. The danger has a name in every review below: it can feel like typing.
+**Why it is hard.** A piano key throws a weight, and the finger feels that weight. Ours pushes a spring, 30 g at the top and 50 at the bottom, for 3.5 mm. The danger has a name in several reviews below: it can feel like typing.
 
 **For it**
 

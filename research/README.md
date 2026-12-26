@@ -21,6 +21,7 @@ What was read on the way: other instruments, parts, making, hands and players. I
 | `2026-12-26-space-and-material.md` | An audit of every place this instrument could lose size or material: what to take, what to leave, and why |
 | `2026-12-26-sockets-battery-speakers.md` | Whether it needs a battery and speakers of its own, and an audit of every socket: what to keep, what to leave out, what should do more |
 | `2026-12-26-hard-problems.md` | The three hard problems: why each is hard, who has already solved it, what our own drawing had wrong, and the one bench sample that settles them |
+| `2026-12-26-what-players-say-about-keys.md` | What key players, organists, accordionists and finger drummers write about keys they love and hate, seven ways to build ours weighed against it, and a cheap way to test the one that wins |
 
 ## Reading the tags
 

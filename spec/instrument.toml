@@ -10,8 +10,8 @@
 # "(Claude's sums)" marks arithmetic, "(Claude's estimate)" an unpriced or unmeasured guess. Sizes in millimetres, weights in grams.
 
 schema = 3
-revision = 28
-updated = "2026-12-25"
+revision = 29
+updated = "2026-12-26"
 name = ""                         # the owner has not named it yet (Q-13)
 summary = "A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person builds a looping band live, plays over it, and can walk away to play guitar while it runs. It runs Sonido, the owner's own audio engine in Rust, and shows the harmony as it is played."
 production_power = "Arrangement, sampling and sound: eight tracks that hold anything, 64 clips in eight sections built and launched live, any track the sound engine or a sampler, and loops that move with new chords."
@@ -1024,6 +1024,13 @@ what = "A real session"
 how = "the owner builds a song with a second section, sings over it, and walks off to play guitar"
 pass = "their yes"
 before = "the campaign"
+
+[[tests]]
+id = "T-10"
+what = "The extruder's word on the thin metal"
+how = "send the body's section to two extruders: a floor 1.6 mm thick, 154 mm wide, 6063-T5. Ask whether they can push it, and how flat they hold it. A makers' guide advises about 2.4 mm for a shape this wide (S-81)"
+pass = "a written yes; if not, a floor of 2 mm, which adds about 42 g (Claude's sums)"
+before = "a die is paid for"
 
 [strength]                        # estimates on the 3D model, one part at a time; none is a test of a real part
 pass_mark = 2.0
@@ -2517,7 +2524,7 @@ note = "The reading is research/2026-12-25-black-keys-and-mini-keys.md. The shar
 id = "R-44"
 date = "2026-12-25"
 quote = "Yes and audit all the places we can save space/material without losing good-feeling and functional controls/display"
-text = "The sharps come down to 5 mm. Then an audit of every place that can lose size or material, with the feel, the controls and the screen kept."
+text = "The sharps come down to 5 mm (D-104). Then an audit of every place that can lose size or material, with the feel, the controls and the screen kept: research/2026-12-26-space-and-material.md. What it would change is Q-28."
 asked = "Do you want the black keys lowered to 5 mm throughout the design?"
 
 # ======================================================================================
@@ -3221,6 +3228,11 @@ id = "Q-26"
 question = "When you jam with other people, who is there and what are they playing?"
 decides = "whether another player needs a way in: a second pedal, a key colour of their own, or only the clock"
 
+[[questions]]
+id = "Q-28"
+question = "Shall the whole hood come down 3.8 mm, with every key, knob, light and socket kept, and the screen?"
+decides = "the height, 47.8 mm now and 44.0 then; an upright microphone socket and oval speakers to make the room (research/2026-12-26-space-and-material.md). The microphone socket changes either way: the model draws it too small, and at its true size the hood would hit it on the way in"
+
 # ======================================================================================
 # Sources: only what the text above cites
 # ======================================================================================
@@ -3576,3 +3588,10 @@ id = "S-80"
 what = "Kawai's manual for regulating a grand: black keys 12.5 mm above the white, 10.1 mm of travel, and about 2 mm of a black key left above the white when it is pressed down"
 url = "https://ericjohnsonpianos.com/wp-content/uploads/2016/08/kawaigrandregulation.pdf"
 note = "Read on 2026-12-25; research/2026-12-25-black-keys-and-mini-keys.md."
+
+[[sources]]
+id = "S-81"
+what = "How thin an extrusion can be: the Australian Aluminium Council's manual draws, for a circle of 160 mm, about 2.4 mm for flat shapes and 3 for hollow ones; Machine Design says a wall of 0.062 inch is possible in a shape 3 inches wide and not in one 10 inches wide"
+url = "https://aluminium.org.au/wp-content/uploads/2024/01/Aluminium-Extrusion-Manual-Dec23.pdf"
+also = ["https://www.machinedesign.com/archive/article/21833488/smart-ways-to-design-with-aluminum-extrusions"]
+note = "Read on 2026-12-25; research/2026-12-26-space-and-material.md."

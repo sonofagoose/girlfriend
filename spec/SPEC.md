@@ -1,6 +1,6 @@
 # The instrument: specification
 
-Revision 28, 2026-12-25. It has no name yet (Q-13). Rendered from `spec/instrument.toml`; do not edit this page. One file holds the design, its parts and its prices. Every page and picture is made from it, and a check fails when anything disagrees with it.
+Revision 29, 2026-12-26. It has no name yet (Q-13). Rendered from `spec/instrument.toml`; do not edit this page. One file holds the design, its parts and its prices. Every page and picture is made from it, and a check fails when anything disagrees with it.
 
 A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person builds a looping band live, plays over it, and can walk away to play guitar while it runs. It runs Sonido, the owner's own audio engine in Rust, and shows the harmony as it is played.
 
@@ -745,6 +745,7 @@ x is measured from the middle, and up from the metal's underside.
 | T-7 | Power and heat | measure every load; play to empty; charge at 40 C; leave it in the sun | five hours of normal play; no surface over 48 C; it stops charging, and sleeps, at the temperatures under Power | the second set of boards |
 | T-8 | Drops | 0.75 m onto wood, on each corner and face, with the battery in | it plays on; the tin is shut; nothing sharp | any mould is cut |
 | T-9 | A real session | the owner builds a song with a second section, sings over it, and walks off to play guitar | their yes | the campaign |
+| T-10 | The extruder's word on the thin metal | send the body's section to two extruders: a floor 1.6 mm thick, 154 mm wide, 6063-T5. Ask whether they can push it, and how flat they hold it. A makers' guide advises about 2.4 mm for a shape this wide (S-81) | a written yes; if not, a floor of 2 mm, which adds about 42 g (Claude's sums) | a die is paid for |
 
 ### Strength, on the computer
 
@@ -1074,6 +1075,7 @@ What each one says is under the heading it names. Here is who decided it, why, a
 |---|---|---|
 | Q-13 | What is it called? | the name on the back, the plugin and the campaign |
 | Q-26 | When you jam with other people, who is there and what are they playing? | whether another player needs a way in: a second pedal, a key colour of their own, or only the clock |
+| Q-28 | Shall the whole hood come down 3.8 mm, with every key, knob, light and socket kept, and the screen? | the height, 47.8 mm now and 44.0 then; an upright microphone socket and oval speakers to make the room (research/2026-12-26-space-and-material.md). The microphone socket changes either way: the model draws it too small, and at its true size the hood would hit it on the way in |
 
 ## The owner's requirements
 
@@ -1124,7 +1126,7 @@ In their own words, exactly as dictated. Newer words win over older ones.
 | R-41 | 2026-12-25 | "Yeah go with both" | The session layout on the knobs and the eight, and the strip of 80 lights, are the owner's. |
 | R-42 | 2026-12-25 | "Bro if I ever see this (wrong placement of controls) ever again I'm going to be so disappointed. Consolidate the source of truth for the design/s of this product throughout the repo and make sure this never happens again... Make sure that you've properly specced everything in a professional manner and that the parts and chips and processors are decided upon and that the whole thing is priced and all that. Let's ensure we've no contradictions or redundancies anywhere" | The refused face is never shown again. One source of truth for the design, with checks that keep it so. A professional spec in which every part, chip and processor is decided and the whole is priced, with no contradictions and no repeats. Claude reads it as a yes to the face (D-080), which the owner had just been asked about, and as an order to decide the parts and the engineering. Both readings are told to the owner, who can overturn them. |
 | R-43 | 2026-12-25 | "I notice in the model (might just be me) The "black keys" (sharps/flats) seem like they're taller than the whole vertical travel of the "white keys"... How does the ratio compare to what's typically used in piano keys / mini keys and what players would prefer? Also the mechanism under the keys... Should we just stick with standard mini keys? Our own design? I'm looking for the simplicity that still feels great to play and is durable and cheap to manufacturer/assemble... Web search" | The sharps look too tall for their travel. What is under the keys is to be simple, feel great, last, and be cheap to make and to put together. The reading is research/2026-12-25-black-keys-and-mini-keys.md. The sharps are D-104. |
-| R-44 | 2026-12-25 | "Yes and audit all the places we can save space/material without losing good-feeling and functional controls/display" | The sharps come down to 5 mm. Then an audit of every place that can lose size or material, with the feel, the controls and the screen kept. |
+| R-44 | 2026-12-25 | "Yes and audit all the places we can save space/material without losing good-feeling and functional controls/display" | The sharps come down to 5 mm (D-104). Then an audit of every place that can lose size or material, with the feel, the controls and the screen kept: research/2026-12-26-space-and-material.md. What it would change is Q-28. |
 
 ## Sources
 
@@ -1185,3 +1187,4 @@ In their own words, exactly as dictated. Newer words win over older ones.
 | S-78 | Small MIDI sockets: type A, with the tip on pin 5 and the ring on pin 4, has been the MIDI standard since 2018 | https://minimidi.world/ ; https://midi.org/updated-how-to-make-your-own-3-5mm-mini-stereo-trs-to-midi-5-pin-din-cables | Read on 2026-12-25. |
 | S-79 | Mini keys: a Yamaha Reface's white keys are 88 mm long and Korg's Natural Touch 80; a patent on such keyboards says few parts make them cheap and that their thin hinge may break | http://sandsoftwaresound.net/category/reface/ ; https://patents.google.com/patent/US6156963 | Read on 2026-12-25; research/2026-12-25-black-keys-and-mini-keys.md. |
 | S-80 | Kawai's manual for regulating a grand: black keys 12.5 mm above the white, 10.1 mm of travel, and about 2 mm of a black key left above the white when it is pressed down | https://ericjohnsonpianos.com/wp-content/uploads/2016/08/kawaigrandregulation.pdf | Read on 2026-12-25; research/2026-12-25-black-keys-and-mini-keys.md. |
+| S-81 | How thin an extrusion can be: the Australian Aluminium Council's manual draws, for a circle of 160 mm, about 2.4 mm for flat shapes and 3 for hollow ones; Machine Design says a wall of 0.062 inch is possible in a shape 3 inches wide and not in one 10 inches wide | https://aluminium.org.au/wp-content/uploads/2024/01/Aluminium-Extrusion-Manual-Dec23.pdf ; https://www.machinedesign.com/archive/article/21833488/smart-ways-to-design-with-aluminum-extrusions | Read on 2026-12-25; research/2026-12-26-space-and-material.md. |

@@ -1,6 +1,6 @@
 # The instrument: specification
 
-Revision 30, 2026-12-26. It has no name yet (Q-13). Rendered from `spec/instrument.toml`; do not edit this page. One file holds the design, its parts and its prices. Every page and picture is made from it, and a check fails when anything disagrees with it.
+Revision 31, 2026-12-26. It has no name yet (Q-13). Rendered from `spec/instrument.toml`; do not edit this page. One file holds the design, its parts and its prices. Every page and picture is made from it, and a check fails when anything disagrees with it.
 
 A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person builds a looping band live, plays over it, and can walk away to play guitar while it runs. It runs Sonido, the owner's own audio engine in Rust, and shows the harmony as it is played.
 
@@ -12,7 +12,7 @@ A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on w
 |---|---|---|
 | The owner's | decided by the owner, in their own words | 24 |
 | Decided | decided by Claude on the owner's order (R-42); the owner can overturn it | 16 |
-| Proposed | Claude's proposal for how it plays or looks; waits for the owner's yes | 24 |
+| Proposed | Claude's proposal for how it plays or looks; waits for the owner's yes | 25 |
 
 "(Claude's sums)" marks arithmetic, and "(Claude's estimate)" a guess with no price or measurement behind it. Sizes in millimetres, weights in grams, money in US dollars.
 
@@ -32,7 +32,7 @@ A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on w
 | Key to sound | 3.4 ms (Claude's sums) |
 | Battery | 25 Wh, about 5.6 hours of playing, 2.6 flat out (Claude's sums) |
 | Cost, landed in the United States | $275 each from a run of 1,000; $218 from 10,000 (Claude's sums) |
-| Price | $799, sold direct, on its own page. Proposed: D-101 |
+| Price | $799, sold direct, on its own page, in the United States first. Proposed: D-101, D-106 |
 
 **Decided, and not drawn yet: the whole hood 3.8 mm lower, at the same slope** (D-105, owner). Every number, picture and shape here still shows it as it was, 47.8 mm high. Drawn, it is 44.0, by the places in research/2026-12-26-space-and-material.md. It waits for Q-29, below.
 
@@ -63,11 +63,12 @@ How it plays and looks, where the owner has not decided yet. The drawings and th
 | D-082 | An empty knob finds the next sound: turn to try, click to keep | The empty knob is already where the part will go. The eight show its clips while it is held (D-093), so the wheel chooses the kind of sound. | nothing: it is software |  |
 | D-083 | KEY is one finger across Maj and Min, TEMPO across Sus and Dim; then roll the wheel | Neither earns a button (R-33). The two must go down within a fiftieth of a second of each other (Claude's starting value), so sliding from one to the other changes nothing. | two words marked by laser on the front lip |  |
 | D-084 | Push the wheel: volume, stop and start | Volume and stop are always under the thumb. | nothing: the wheel presses already |  |
-| D-089 | One main board with every socket, and a flat battery in a steel tin | The sockets take the back wall, so the battery lies flat under the back row. Anyone can take it out with a screwdriver. The owner asks whether it needs one (R-45). Claude would keep it. See Q-29. | about 16 dollars in parts for the battery and its tin | Two round cells in the hood: 32 Wh, and no room beside the sockets. |
-| D-090 | Two small speakers behind the ends | A hammock needs no cable, and they take no room from anything else. The owner asks whether it needs them (R-45). Claude would now leave them out. See Q-29. | about 2 dollars in parts | None: headphones, or any speaker by a cable. |
+| D-089 | One main board with every socket, and a flat battery in a steel tin | The sockets take the back wall, so the battery lies flat under the back row. Anyone can take it out with a screwdriver. The owner asks whether it needs one (R-45), and whether the debut could go without (R-46). Claude would keep it, from the first run on. See Q-29. | about 16 dollars in parts for the battery and its tin | Two round cells in the hood: 32 Wh, and no room beside the sockets. A debut without it, and a second version with one: a battery inside its instrument is the easy kind to ship (S-82), so that saves little, and pays for much of the testing twice. |
+| D-090 | Two small speakers behind the ends | A hammock needs no cable, and they take no room from anything else. The owner asks whether it needs them (R-45, R-46). Claude would now leave them out: a bigger second model would have room for real ones. See Q-29. | about 2 dollars in parts | None: headphones, or any speaker by a cable. |
 | D-092 | The look: orange ends that glow, gold behind the smoke, pale sharps | High-quality and classy, and a little groovy, a little rock-n-roll and a little psychedelic (R-22). | about 3 dollars for the orange ends, the gold print and the smoked deck (Claude's estimate) | Walnut ends. The metal in one deep colour. A strip of amplifier cloth across the back. |
 | D-101 | 799 dollars, sold direct | The Orchid, twelve keys and no inputs, sells out at 649. A shop would keep 30 to 40%. | none | 699: about 100 dollars less kept on each. 899: near the Digitakt's 1,099, and a harder first yes. |
 | D-102 | A bass, chords and a solo, each on its own keys | R-36: a root under the little finger, a third and a fifth above it, and a solo in the right hand, at once. Hold a knob, touch a key, and that sound takes the row from there up. | nothing: it is software | A split point in a menu. One sound under every key: the bass and the solo would have to share it. |
+| D-106 | The first run is sold in the United States only | If it takes off, the other countries follow. Europe's tests and registrations, and every other country's customs, wait until then. The Orchid began so (S-83). See Q-29. | nothing to make; Europe's tests are paid for later | Every country from the first day: more buyers at once, and all the paperwork before one is sold. A first run without a battery, for every country: electronics need Europe's registrations all the same, and the hammock is lost. |
 
 ## How it compares
 
@@ -818,11 +819,11 @@ Of the parts' cost, 44% at 1,000 and 54% at 10,000 rests on prices read on a sho
 
 ### Price, and what is kept
 
-*Proposed: D-101*
+*Proposed: D-101, D-106*
 
 |  | Run of 1,000 | Run of 10,000 |
 |---|---|---|
-| Sold at $799, direct, on its own page | $799 | $799 |
+| Sold at $799, direct, on its own page, in the United States first | $799 | $799 |
 | Landed | $275 | $218 |
 | Its share of what is paid once | $88 to $199 | $9 to $20 |
 | **Kept from each sale** | **$325 to $436, 41% to 55%** | **$561 to $572, 70% to 72%** |
@@ -1078,7 +1079,7 @@ What each one says is under the heading it names. Here is who decided it, why, a
 |---|---|---|
 | Q-13 | What is it called? | the name on the back, the plugin and the campaign |
 | Q-26 | When you jam with other people, who is there and what are they playing? | whether another player needs a way in: a second pedal, a key colour of their own, or only the clock |
-| Q-29 | Shall the battery stay, the two speakers go, and six of the eleven things on the back do more, with their names on top too? | the parts, the ends, the sound path and what the sockets do, as research/2026-12-26-sockets-battery-speakers.md lays out. The lower hood (D-105) is drawn together with it, because the speakers shape the same parts |
+| Q-29 | Shall the debut keep the battery and leave out the two speakers, with six of the eleven things on the back doing more and their names on top too, and its first run sold in the United States only? | the parts, the ends, the sound path and what the sockets do, as research/2026-12-26-sockets-battery-speakers.md lays out, and where it is sold first. The lower hood (D-105) is drawn together with it, because the speakers shape the same parts |
 
 ## The owner's requirements
 
@@ -1131,6 +1132,7 @@ In their own words, exactly as dictated. Newer words win over older ones.
 | R-43 | 2026-12-25 | "I notice in the model (might just be me) The "black keys" (sharps/flats) seem like they're taller than the whole vertical travel of the "white keys"... How does the ratio compare to what's typically used in piano keys / mini keys and what players would prefer? Also the mechanism under the keys... Should we just stick with standard mini keys? Our own design? I'm looking for the simplicity that still feels great to play and is durable and cheap to manufacturer/assemble... Web search" | The sharps look too tall for their travel. What is under the keys is to be simple, feel great, last, and be cheap to make and to put together. The reading is research/2026-12-25-black-keys-and-mini-keys.md. The sharps are D-104. |
 | R-44 | 2026-12-25 | "Yes and audit all the places we can save space/material without losing good-feeling and functional controls/display" | The sharps come down to 5 mm (D-104). Then an audit of every place that can lose size or material, with the feel, the controls and the screen kept: research/2026-12-26-space-and-material.md. What it changes is D-105. |
 | R-45 | 2026-12-26 | "Yeah lower the whole hood 3.8 mm throughout the design and also audit the I/O design of the device and let's weigh whether or not we really even need a battery and built-in speakers and the pros and cons... Before actually drawing anything, let's settle the ideal.." | The whole hood comes down 3.8 mm (D-105). Then an audit of every socket, and the case for and against the battery and the speakers: research/2026-12-26-sockets-battery-speakers.md. Nothing is drawn until the ideal is settled (Q-29). |
+| R-46 | 2026-12-26 | "Hmm... What about shipping hassles with the battery? Should we make the debut product with no battery/speakers and then if it takes off so one with? How does Orchid work? Does that have battery/speakers?" | Whether shipping is a reason to leave the battery out, whether the debut should come without battery and speakers and a later one with them, and how the Orchid does it: research/2026-12-26-sockets-battery-speakers.md. Claude's answers are D-089, D-090 and D-106. Nothing is decided by it (Q-29). |
 
 ## Sources
 
@@ -1192,3 +1194,5 @@ In their own words, exactly as dictated. Newer words win over older ones.
 | S-79 | Mini keys: a Yamaha Reface's white keys are 88 mm long and Korg's Natural Touch 80; a patent on such keyboards says few parts make them cheap and that their thin hinge may break | http://sandsoftwaresound.net/category/reface/ ; https://patents.google.com/patent/US6156963 | Read on 2026-12-25; research/2026-12-25-black-keys-and-mini-keys.md. |
 | S-80 | Kawai's manual for regulating a grand: black keys 12.5 mm above the white, 10.1 mm of travel, and about 2 mm of a black key left above the white when it is pressed down | https://ericjohnsonpianos.com/wp-content/uploads/2016/08/kawaigrandregulation.pdf | Read on 2026-12-25; research/2026-12-25-black-keys-and-mini-keys.md. |
 | S-81 | How thin an extrusion can be: the Australian Aluminium Council's manual draws, for a circle of 160 mm, about 2.4 mm for flat shapes and 3 for hollow ones; Machine Design says a wall of 0.062 inch is possible in a shape 3 inches wide and not in one 10 inches wide | https://aluminium.org.au/wp-content/uploads/2024/01/Aluminium-Extrusion-Manual-Dec23.pdf ; https://www.machinedesign.com/archive/article/21833488/smart-ways-to-design-with-aluminum-extrusions | Read on 2026-12-25; research/2026-12-26-space-and-material.md. |
+| S-82 | Shipping a lithium battery inside the machine it runs, by the 2026 guides of IATA, the FAA, FedEx, DHL Express and the United States post, and by the US rule: up to 100 Wh, and 20 a cell, one or two boxes need no battery mark and no dangerous-goods papers; more boxes need the mark; a damaged battery may not fly; one by itself flies on cargo planes only | https://www.iata.org/contentassets/05e6d8742b0047259bf3a700bc9d42b9/lithium-battery-guidance-document.pdf ; https://www.faa.gov/sites/faa.gov/files/Lithium-Battery-Shipping-Guide_508_2026.pdf ; https://www.fedex.com/content/dam/fedex/us-united-states/services/Battery_Overview_2026.pdf ; https://www.dhl.com/discover/content/dam/taiwan/shipping-with-dhl/start-shipping-with-dhl/general/2026_DHL_Express_Lithium_Sodium_Battery_Guidance_v2.1_2026.pdf ; https://pe.usps.com/text/pub52/pub52c3_028.htm ; https://www.law.cornell.edu/cfr/text/49/173.185 | Read on 2026-12-26; research/2026-12-26-sockets-battery-speakers.md. |
+| S-83 | How others began. The Orchid was announced with a battery and speakers, and sold 1,000 in December 2024 to buyers in the United States only, then 3,000 more in May 2025, to the rest of the world as well. Polyend's Tracker and 1010music's blackbox had no battery at first, and their second versions have one. Novation's second Circuit has a lithium battery built in, and no speaker | https://musicradar.com/music-tech/synths/we-anticipate-that-the-first-1000-will-sell-out-very-quickly-heres-how-to-get-your-hands-on-orchid-tame-impalas-ultra-hyped-chord-generating-synthesizer ; https://www.jambase.com/article/tame-impala-kevin-parker-orchid-synth ; https://www.musicradar.com/music-tech/the-first-1000-units-sold-out-in-mere-seconds-tame-impalas-ultra-hyped-chord-generating-synth-is-back-for-a-second-drop-and-this-time-its-international ; https://www.soundonsound.com/reviews/polyend-tracker-mini ; https://www.musicradar.com/music-tech/1010music-updates-its-blackbox-sampling-workstation-with-a-better-screen-onboard-battery-and-usb-audio-streaming ; https://www.musictech.com/reviews/hardware-instruments/novation-circuit-tracks-review/ | Read on 2026-12-26; research/2026-12-26-sockets-battery-speakers.md. |

@@ -11,8 +11,9 @@ Marks: **[page]** read on the fetched page or datasheet; **[search]** seen only 
 1. **Keep the battery.** A hammock has no mains, and on a stage a kicked cable would stop the band. It is also why one USB-C socket is enough. It adds about 21 dollars to the cost of each instrument, and 193 g.
 2. **Leave the speakers out. This is the close one.** They add under 3 dollars, so money is not the reason. Speakers this small begin above the bass line and the kick, and this instrument has a bass hand. Leaving them out costs something real: with nothing plugged in, it is silent.
 3. **Keep all eleven things on the back and add none.** Five stay as they are. Six do more, for about 80 cents in parts (Claude's estimate). Their names also go on top, where the player can read them.
+4. **Shipping is no reason to leave the battery out of the debut, and the speakers can wait for a bigger model.** Added the same day, for the owner's next question (R-46): "Shipping it, and a debut without it", below.
 
-All three together make each one about 1.60 dollars cheaper than today, and it plays for as long (Claude's sums).
+The first three together make each one about 1.60 dollars cheaper than today, and it plays for as long (Claude's sums).
 
 ## The battery
 
@@ -31,7 +32,7 @@ All three together make each one about 1.60 dollars cheaper than today, and it p
 - **Money.** With its tin, 16.15 dollars in parts at 1,000 and 11.63 at 10,000. Landed, 20.86 and 15.02 (Claude's sums). At a price of 799, that is about 21 dollars less kept on each one.
 - **Weight.** 193 g of 1,264.
 - **It ages.** A cell charged to the top lasts 300 to 500 full charges. [page] [Battery University](https://batteryuniversity.com/article/bu-808-how-to-prolong-lithium-based-batteries) At an hour a day that is about five to eight years (Claude's sums). A player: "I don't like internal batteries because they eventually stop taking a charge. I have a few devices that have dead internal batteries and replacements are not available." [page] [Elektronauts](https://www.elektronauts.com/t/digitakt-2-w-battery-pack/216221)
-- **Paperwork.** Shipping tests, bought with the pack. Selling into the European Union also takes a registration in each country, and an authorised representative there for a seller from outside. [search] [HSF Kramer](https://www.hsfkramer.com/de/insights/2025-10/eu-battery-regulation-latest-provisions-relating-to-battery-waste-management) By air, one or two parcels need no battery mark when the battery is inside its machine. [page] [IATA](https://www.iata.org/contentassets/05e6d8742b0047259bf3a700bc9d42b9/lithium-battery-guidance-document.pdf)
+- **Shipping and paperwork.** Real, and smaller than it sounds: "Shipping it, and a debut without it", below.
 - **Heat.** A hot car can harm it.
 
 **Three promises that meet the ageing**
@@ -50,6 +51,47 @@ All three together make each one about 1.60 dollars cheaper than today, and it p
 | A battery that clips on, sold apart | Two products, a door and a connector to make, and dearer for everyone who wants it |
 | One flat cell in place of two | About 7 dollars and 60 g less, and 2.8 hours in place of 5.6 (Claude's sums) |
 | One round cell of a standard size | It needs about 77 mm of the back wall. The sockets need at least 187 of its 252 (Claude's sums) |
+
+## Shipping it, and a debut without it
+
+The owner asked this next (R-46): "What about shipping hassles with the battery? Should we make the debut product with no battery/speakers and then if it takes off so one with?" Read the same day, in the 2026 guides of the carriers and of those who make their rules.
+
+**In short.** Leave the speakers out of the debut, and keep the battery in it. Let "if it takes off" decide the countries, not the instrument: sell the first run in the United States only.
+
+**Ours is the easy kind to ship.** The rules sort batteries by how they travel. Easiest is one inside the machine it runs, of no more than 100 Wh, and 20 a cell. This one is 25 Wh, in two cells of 12.5.
+
+| The journey | What it asks |
+|---|---|
+| One instrument to one buyer, by courier | A strong box. For one or two boxes, no battery mark and no dangerous-goods papers. [page] [FAA](https://www.faa.gov/sites/faa.gov/files/Lithium-Battery-Shipping-Guide_508_2026.pdf), [IATA](https://www.iata.org/contentassets/05e6d8742b0047259bf3a700bc9d42b9/lithium-battery-guidance-document.pdf) FedEx adds no dangerous-goods fee. [page] [FedEx](https://www.fedex.com/content/dam/fedex/us-united-states/services/Battery_Overview_2026.pdf) DHL Express writes "No requirements" for the label, the documents and the service. [page] [DHL](https://www.dhl.com/discover/content/dam/taiwan/shipping-with-dhl/start-shipping-with-dhl/general/2026_DHL_Express_Lithium_Sodium_Battery_Guidance_v2.1_2026.pdf) |
+| By the United States post | No mark either. Abroad, it takes a small lithium battery only inside the equipment it runs, as ours is. [page] [USPS](https://pe.usps.com/text/pub52/pub52c3_028.htm) Which countries accept one was not read |
+| From the factory, many boxes at once | The battery mark on each box, by sea as by air. [page] [the US rule](https://www.law.cornell.edu/cfr/text/49/173.185) By air also a line on the air waybill, and no more than 5 kg of battery in a box. [page] IATA |
+| How full it may be | By air, 30% or less is advised for a battery inside its equipment, and is "not mandatory". [page] IATA |
+| Its test report | The pack's maker has it. It must be there when someone asks. [page] IATA |
+| Back for repair | A battery that is damaged, or unsafe by its maker's word, may not fly, inside a machine or out of it. [page] IATA Four screws take ours out, so the instrument can travel without it |
+| A spare battery by itself | The hard kind. By air it goes on cargo planes only, at 30% or less, with a shipper's declaration and a fee. [page] IATA, FedEx |
+
+**What does take work**
+
+- **Warehouses.** Many turn down anything with a battery. One that does not says that of those a maker asks, "half of them either said no or quietly stopped replying". It takes batteries inside products, by ground, and not loose ones. [page] [Fulfillrite](https://www.fulfillrite.com/blog/lithium-battery-fulfillment-what-fulfillrite-handles/) Another puts the extra for handling at 1 to 3 dollars an order. [page] [Fulfyld](https://www.fulfyld.com/data/lithium-battery-fulfillment-benchmarks/) Both sell this service.
+- **Europe.** A seller from outside registers the battery in each country, through a representative there. [search] [HSF Kramer](https://www.hsfkramer.com/de/insights/2025-10/eu-battery-regulation-latest-provisions-relating-to-battery-waste-management) But any electronics must be registered too, battery or not. Germany's office charges a maker about 16 euros once and 15 a year for the battery, and 60 once and 135 a year for the electronics (Claude's sums, from the office's own examples). [page] [stiftung ear](https://www.stiftung-ear.de/en/guides/costs-and-fees/) What the representative and the take-back scheme charge comes on top, and was not found.
+
+Small makers do ship one. Synthstrom sends its Deluge out with the lithium battery installed, "in almost all cases" in about three business days. [page] [Synthstrom](https://synthstrom.com/frequently-asked-questions/)
+
+**How the Orchid did it.** It has both, and had from the start: "built-in dual stereo speakers and rechargeable battery". [page] [JamBase](https://www.jambase.com/article/tame-impala-kevin-parker-orchid-synth) The first 1,000 went on sale on 18 December 2024 at 549 dollars, and "only US-based customers" could buy. [page] [MusicRadar](https://musicradar.com/music-tech/synths/we-anticipate-that-the-first-1000-will-sell-out-very-quickly-heres-how-to-get-your-hands-on-orchid-tame-impalas-ultra-hyped-chord-generating-synthesizer) They were gone "in mere seconds", by its maker's account, and on 29 May 2025 there were 3,000 more, for the rest of the world as well. [page] [MusicRadar](https://www.musicradar.com/music-tech/the-first-1000-units-sold-out-in-mere-seconds-tame-impalas-ultra-hyped-chord-generating-synth-is-back-for-a-second-drop-and-this-time-its-international) Outside North America, DHL or UPS deliver it. [page] [its maker](https://int.telepathicinstruments.com/products/orchid-orc-1) A famous musician stands behind it, so how fast it sold is no guide.
+
+**First without a battery, then with one**
+
+- **It has been done, and both makers ended by adding it.** Polyend's Tracker and 1010music's blackbox began without, and their second versions have one. [page] [Tracker Mini](https://www.soundonsound.com/reviews/polyend-tracker-mini), [blackbox 2](https://www.musicradar.com/music-tech/1010music-updates-its-blackbox-sampling-workstation-with-a-better-screen-onboard-battery-and-usb-audio-streaming) Sound On Sound on the Tracker Mini: its "battery and portability will undoubtedly be the biggest reason for buying".
+- **Novation's second Circuit is what is proposed here.** The first had six AA batteries and a speaker. The second has a built-in lithium battery and no speaker. [page] [MusicTech](https://www.musictech.com/reviews/hardware-instruments/novation-circuit-tracks-review/)
+- **It saves little.** 12 to 15 dollars in parts, as below, so about 15 to 19 landed (Claude's sums). It loses the hammock, and the net under a kicked cable.
+- **It is paid for twice.** The full set of tests is 8,000 to 15,000 dollars (Claude's estimate), and much of it would be done again. It means a second stock, and the first buyers hold the lesser one.
+- **The debut is the one that is judged,** and the Orchid beside it has a battery.
+
+**Easy to leave out, hard to add.** While the design holds the battery's place, plug and charger, any run can go out without it, by leaving out the pack and its tin. That asks one thing: that it plays from USB-C alone, which T-7 has to prove. Left out of the design, it takes another round of the main board and of the tests to add. A battery sold later as a kit, to be fitted at home, is the hard kind to ship.
+
+**The speakers are the other way round.** Shipping has no quarrel with them. If it takes off, a bigger second model is the place for them, because room for bass is what this one lacks.
+
+**The United States first.** Europe's tests and registrations, and every other country's customs, then wait until it has sold. The price is that buyers abroad wait, and that a campaign for one country raises less.
 
 ## The speakers
 
@@ -193,6 +235,8 @@ So that it need not be worked out again. It is drawn together with the lower hoo
 - **How well the names on top read in the dark.** To be seen on the full-size face (T-5).
 - **How late a USB-C speaker is.** No maker prints it. It has to be measured.
 - **Charging through a hub** is known to be fiddly to program. Rockchip boards do it with this chip, by the kernel's mailing lists. [search]
-- **The European rules on batteries** were seen in search results only.
+- **The European rules on batteries** were seen in search results only, but for Germany's fees.
+- **What an insurer asks** for a product with a lithium battery in it was not looked for.
+- **The shipping rules** are the 2026 guides, read by Claude. They change each January. Whoever ships the first run has to read that year's.
 - **Prices for the new parts** are a shop's. A run of 1,000 is ordered ahead.
-- **Refused automated reading, and left alone:** Gearspace, KVR, the MPC forum, Perfect Circuit, Ableton's help pages, the Orchid maker's help pages, and Baker McKenzie on batteries.
+- **Refused automated reading, and left alone:** Gearspace, KVR, the MPC forum, Perfect Circuit, Ableton's help pages, the Orchid maker's help pages, Baker McKenzie on batteries, Crowd Supply's guide for makers, American Musical Supply and V13.

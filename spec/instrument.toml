@@ -10,7 +10,7 @@
 # "(Claude's sums)" marks arithmetic, "(Claude's estimate)" an unpriced or unmeasured guess. Sizes in millimetres, weights in grams.
 
 schema = 3
-revision = 30
+revision = 31
 updated = "2026-12-26"
 name = ""                         # the owner has not named it yet (Q-13)
 summary = "A two-row keyboard instrument, smaller than Telepathic Instruments' Orchid, on which one person builds a looping band live, plays over it, and can walk away to play guitar while it runs. It runs Sonido, the owner's own audio engine in Rust, and shows the harmony as it is played."
@@ -1177,9 +1177,9 @@ not_costed = "the firmware and the work on Sonido, the free plugin, marketing, r
 memory_warning = "working memory is expected to stay scarce all through 2027, and storage to fall by a fifth to a quarter by its end (S-74); so the memory is the price to watch"
 
 [cost.price]
-decisions = ["D-101"]
+decisions = ["D-101", "D-106"]
 dollars = 799
-sold = "direct, on its own page"
+sold = "direct, on its own page, in the United States first"
 
 [[parts]]
 id = "P-01"
@@ -2534,6 +2534,13 @@ quote = "Yeah lower the whole hood 3.8 mm throughout the design and also audit t
 text = "The whole hood comes down 3.8 mm (D-105). Then an audit of every socket, and the case for and against the battery and the speakers: research/2026-12-26-sockets-battery-speakers.md. Nothing is drawn until the ideal is settled (Q-29)."
 asked = "Do you want the whole hood lowered by 3.8 mm throughout the design?"
 
+[[requirements]]
+id = "R-46"
+date = "2026-12-26"
+quote = "Hmm... What about shipping hassles with the battery? Should we make the debut product with no battery/speakers and then if it takes off so one with? How does Orchid work? Does that have battery/speakers?"
+text = "Whether shipping is a reason to leave the battery out, whether the debut should come without battery and speakers and a later one with them, and how the Orchid does it: research/2026-12-26-sockets-battery-speakers.md. Claude's answers are D-089, D-090 and D-106. Nothing is decided by it (Q-29)."
+asked = "Do you want me to draw it that way: the hood 3.8 mm lower, the battery kept, the speakers gone, six sockets doing more, and the socket names on top too?"
+
 # ======================================================================================
 # The decisions that stand. What each one says is in the section it names; here is who decided it, why, and what else was weighed.
 # ======================================================================================
@@ -3047,10 +3054,10 @@ status = "proposed"
 waits_for = "Q-29"
 title = "One main board with every socket, and a flat battery in a steel tin"
 why = "The sockets take the back wall, so the battery lies flat under the back row. Anyone can take it out with a screwdriver."
-note = "The owner asks whether it needs one (R-45). Claude would keep it."
+note = "The owner asks whether it needs one (R-45), and whether the debut could go without (R-46). Claude would keep it, from the first run on."
 costs = "about 16 dollars in parts for the battery and its tin"
-considered = ["Two round cells in the hood: 32 Wh, and no room beside the sockets."]
-sources = ["S-54", "S-58"]
+considered = ["Two round cells in the hood: 32 Wh, and no room beside the sockets.", "A debut without it, and a second version with one: a battery inside its instrument is the easy kind to ship (S-82), so that saves little, and pays for much of the testing twice."]
+sources = ["S-54", "S-58", "S-82", "S-83"]
 
 [[decisions]]
 id = "D-090"
@@ -3059,10 +3066,10 @@ status = "proposed"
 waits_for = "Q-29"
 title = "Two small speakers behind the ends"
 why = "A hammock needs no cable, and they take no room from anything else."
-note = "The owner asks whether it needs them (R-45). Claude would now leave them out."
+note = "The owner asks whether it needs them (R-45, R-46). Claude would now leave them out: a bigger second model would have room for real ones."
 costs = "about 2 dollars in parts"
 considered = ["None: headphones, or any speaker by a cable."]
-sources = ["S-53"]
+sources = ["S-53", "S-83"]
 
 [[decisions]]
 id = "D-092"
@@ -3092,6 +3099,17 @@ title = "A bass, chords and a solo, each on its own keys"
 why = "R-36: a root under the little finger, a third and a fifth above it, and a solo in the right hand, at once. Hold a knob, touch a key, and that sound takes the row from there up."
 costs = "nothing: it is software"
 considered = ["A split point in a menu.", "One sound under every key: the bass and the solo would have to share it."]
+
+[[decisions]]
+id = "D-106"
+date = "2026-12-26"
+status = "proposed"
+waits_for = "Q-29"
+title = "The first run is sold in the United States only"
+why = "If it takes off, the other countries follow. Europe's tests and registrations, and every other country's customs, wait until then. The Orchid began so (S-83)."
+costs = "nothing to make; Europe's tests are paid for later"
+considered = ["Every country from the first day: more buyers at once, and all the paperwork before one is sold.", "A first run without a battery, for every country: electronics need Europe's registrations all the same, and the hammock is lost."]
+sources = ["S-82", "S-83"]
 
 # ======================================================================================
 # Turned down or replaced, so that nobody brings it back. Never drawn, never kept with a label.
@@ -3258,8 +3276,8 @@ decides = "whether another player needs a way in: a second pedal, a key colour o
 
 [[questions]]
 id = "Q-29"
-question = "Shall the battery stay, the two speakers go, and six of the eleven things on the back do more, with their names on top too?"
-decides = "the parts, the ends, the sound path and what the sockets do, as research/2026-12-26-sockets-battery-speakers.md lays out. The lower hood (D-105) is drawn together with it, because the speakers shape the same parts"
+question = "Shall the debut keep the battery and leave out the two speakers, with six of the eleven things on the back doing more and their names on top too, and its first run sold in the United States only?"
+decides = "the parts, the ends, the sound path and what the sockets do, as research/2026-12-26-sockets-battery-speakers.md lays out, and where it is sold first. The lower hood (D-105) is drawn together with it, because the speakers shape the same parts"
 
 # ======================================================================================
 # Sources: only what the text above cites
@@ -3623,3 +3641,17 @@ what = "How thin an extrusion can be: the Australian Aluminium Council's manual 
 url = "https://aluminium.org.au/wp-content/uploads/2024/01/Aluminium-Extrusion-Manual-Dec23.pdf"
 also = ["https://www.machinedesign.com/archive/article/21833488/smart-ways-to-design-with-aluminum-extrusions"]
 note = "Read on 2026-12-25; research/2026-12-26-space-and-material.md."
+
+[[sources]]
+id = "S-82"
+what = "Shipping a lithium battery inside the machine it runs, by the 2026 guides of IATA, the FAA, FedEx, DHL Express and the United States post, and by the US rule: up to 100 Wh, and 20 a cell, one or two boxes need no battery mark and no dangerous-goods papers; more boxes need the mark; a damaged battery may not fly; one by itself flies on cargo planes only"
+url = "https://www.iata.org/contentassets/05e6d8742b0047259bf3a700bc9d42b9/lithium-battery-guidance-document.pdf"
+also = ["https://www.faa.gov/sites/faa.gov/files/Lithium-Battery-Shipping-Guide_508_2026.pdf", "https://www.fedex.com/content/dam/fedex/us-united-states/services/Battery_Overview_2026.pdf", "https://www.dhl.com/discover/content/dam/taiwan/shipping-with-dhl/start-shipping-with-dhl/general/2026_DHL_Express_Lithium_Sodium_Battery_Guidance_v2.1_2026.pdf", "https://pe.usps.com/text/pub52/pub52c3_028.htm", "https://www.law.cornell.edu/cfr/text/49/173.185"]
+note = "Read on 2026-12-26; research/2026-12-26-sockets-battery-speakers.md."
+
+[[sources]]
+id = "S-83"
+what = "How others began. The Orchid was announced with a battery and speakers, and sold 1,000 in December 2024 to buyers in the United States only, then 3,000 more in May 2025, to the rest of the world as well. Polyend's Tracker and 1010music's blackbox had no battery at first, and their second versions have one. Novation's second Circuit has a lithium battery built in, and no speaker"
+url = "https://musicradar.com/music-tech/synths/we-anticipate-that-the-first-1000-will-sell-out-very-quickly-heres-how-to-get-your-hands-on-orchid-tame-impalas-ultra-hyped-chord-generating-synthesizer"
+also = ["https://www.jambase.com/article/tame-impala-kevin-parker-orchid-synth", "https://www.musicradar.com/music-tech/the-first-1000-units-sold-out-in-mere-seconds-tame-impalas-ultra-hyped-chord-generating-synth-is-back-for-a-second-drop-and-this-time-its-international", "https://www.soundonsound.com/reviews/polyend-tracker-mini", "https://www.musicradar.com/music-tech/1010music-updates-its-blackbox-sampling-workstation-with-a-better-screen-onboard-battery-and-usb-audio-streaming", "https://www.musictech.com/reviews/hardware-instruments/novation-circuit-tracks-review/"]
+note = "Read on 2026-12-26; research/2026-12-26-sockets-battery-speakers.md."

@@ -254,7 +254,7 @@
   {
    "name": "Price",
    "value": "${price:0}",
-   "note": "Proposed, sold direct, on its own page. The makers' rule of thumb, 2.5 times the landed cost, gives ${landed * 2.5:0}."
+   "note": "Proposed, sold direct, on its own page, in the United States first. The makers' rule of thumb, 2.5 times the landed cost, gives ${landed * 2.5:0}."
   },
   {
    "name": "Kept from each",

@@ -2,36 +2,30 @@
 
 ![The instrument, from the 3D model](outside.png)
 
-The instrument in three dimensions, to size. The design is `spec/instrument.toml`; this is its shape. `tools/model.py` reads the sizes, places, materials and printed words that both of them state, and `tools/check.py` fails if one differs.
+The instrument in three dimensions, to size. Its shapes stand at the end of `spec/instrument.toml`, below the sizes they use, so there is nothing to edit here. `tools/model.py` builds it all from that one file.
 
-| Path | What it is | Made by |
-|---|---|---|
-| `source/*.part.txt` | One part each: its sizes, its material, its shape. | Written in the CAD tool |
-| `source/main.asm.txt` | How the parts go together, what moves and how far. | Written in the CAD tool |
-| `source/*.test.txt` | The four strength tests. | Written in the CAD tool |
-| `source/*.tab.txt` | The model's own pages: play it, see inside, see what it costs, build it. | `tools/model_pages.py` and `tools/model_play.py`, from the spec |
-| `measured.json` | What the CAD tool weighed, and how the tests came out. | `tools/measured.py` |
-| `instrument.step.gz` | All of it in one file that any CAD program opens. | The CAD tool |
-| `outside.png`, `apart.png`, `cut.png` | The model whole, pulled apart, and cut through in two places. | `tools/model_pictures.js` |
-
-The CAD tool is 3D Builds, which Claude drives; the source is its text files. The numbers in the pictures are those of the parts list, and the colours of the cut only tell the pieces apart.
+| Path | What it is |
+|---|---|
+| `instrument.step.gz` | The whole instrument in one file that any 3D program opens. |
+| `outside.png`, `apart.png`, `cut.png` | The model whole, pulled apart, and cut through in two places. The numbers are those of the parts list. In the cut, the colours only tell the pieces apart. |
+| `measured.json` | What came out of it: the weight of each body, the outline, and how the strength tests went. The spec quotes these figures, and the check holds them against it. |
 
 ![Pulled apart](apart.png)
 
 ![Cut through](cut.png)
 
-## After a change
+## Building it again
 
-1. Change the part in the CAD tool. Run the whole model, its exact check for clashes, and the four strength tests. Keep what each run prints.
-2. Copy the text files into `source/`, without the meshes, the stress results, `change.json` and `manifest.txt`.
-3. Give what was printed to `tools/measured.py`. If a weight or a result moved, put it in the spec.
-4. Run `tools/build.sh`. It renders the model's pages too, so copy `source/*.tab.txt` back into the CAD tool and save it there.
-5. Export the STEP file and pack it with `gzip -n -9`. Export the shapes with `--built` and give that file to `tools/model_pictures.js`.
-6. Run `python3 tools/rendered.py model`, then `tools/build.sh` once more, since the spec sheet shows these pictures.
+The model is built with 3D Builds, a CAD tool that Claude runs. After a change in the spec, give the build command three things:
 
-## What to distrust
+```sh
+CAD=the-command-of-the-tool MODEL=a-folder-outside-this-one PYTHON=a-python-with-fontTools tools/build.sh
+```
 
-- The key switch, the sockets, the battery cells, the speakers and the tapper are drawn from family drawings or from memory. Get each maker's own drawing first.
-- The microphone socket is drawn too small. At its true size the hood would hit it on the way in. The lower hood (D-105) has room for it, and is not drawn yet.
+It writes every shape, builds the model, looks for clashes at rest and in motion, plays its scenes, runs the strength tests, weighs every body and measures the outline. If anything is wrong, it says what and keeps nothing. If all is well, it keeps the new figures and takes the pictures again. That takes two minutes. The folder then also holds the pages of the live 3D model, ready to be saved there.
+
+## What not to trust yet
+
 - The strength tests are estimates, one part at a time. Drops, wear, heat and years of playing are not tested.
-- Someone qualified should check it before anything is made.
+- Bought parts have their makers' outside sizes and only a suggestion inside. The battery is a stand-in until a pack maker sends a drawing, and the length of the screen's ribbon is a guess. The spec says so beside each of them.
+- Nobody qualified has checked it. Somebody must before anything is made.

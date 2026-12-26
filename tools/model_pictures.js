@@ -5,7 +5,7 @@
 // BUILT.json is what the CAD tool writes with --built. Needs Node with Playwright, and the package three, wherever NODE_PATH looks.
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
-const SPEC = require('./spec.js').loadSpec();
+const { loadSpec, wrap } = require('./spec.js'), SPEC = loadSpec();
 const OUT = process.env.OUT || path.join(__dirname, '..', 'model');
 const INK = '#1a1a1e', LINE = '#b3390a', PAPER = '#fbfaf6', FONT = 'Inter, sans-serif';
 
@@ -14,36 +14,37 @@ const stop = (...words) => { console.error(...words); process.exit(1); };
 if (!file) stop('Say which file the CAD tool wrote with --built.');
 const built = JSON.parse(fs.readFileSync(file, 'utf8'));
 const kin = (name) => name.replace(/\[\d+\]$/, '').split('.')[0];
-const bodies = built.bodies.map((b) => { const name = b.id.split('#')[1]; return { name, kin: kin(name), matrix: b.matrix, color: b.color, material: b.material || '', shape: b.shape }; });
+const bodies = built.bodies.map((b) => { const name = b.id.split('#')[1]; return { name, kin: kin(name), file: b.file.replace(/\.part$/, ''), matrix: b.matrix, color: b.color, material: b.material || '', shape: b.shape }; });
 const LIGHT = /LED light/, PRINT = /\bink\b|Laser mark/i;
-const partOf = {}; for (const p of SPEC.parts) for (const m of p.model || []) partOf[m] = p;
+const lineOf = {}, partOf = {}; for (const p of SPEC.parts) for (const f of p.shapes || []) lineOf[f] = p;   // a shape's file stands in one line of the parts list
+for (const b of bodies) if (lineOf[b.file]) partOf[b.kin] = lineOf[b.file];
 const strays = [...new Set(bodies.filter((b) => !partOf[b.kin] && !LIGHT.test(b.material)).map((b) => b.kin))];
 if (strays.length) stop('In the model, but in no line of the parts list:', strays.join(', '));
 const short = (p) => p.part.split(/[:,]/)[0].replace(/ (with its word|under each white key|along each plate's long edges|and its light)$/, '');
 const number = (p) => p.id.slice(2);
 
 // ---- pulled apart: how far each piece moves from its place, in mm. The hood's pieces also move along the way its face looks.
-const T = SPEC.body.hood_slope_degrees * Math.PI / 180, hood = (d) => [0, -Math.sin(T) * d, Math.cos(T) * d + 354];
+const T = SPEC.hood.slope_degrees * Math.PI / 180, hood = (d) => [0, -Math.sin(T) * d, Math.cos(T) * d + 354];
 const APART = [
   [/^feet$/, [0, 0, -40]], [/^(body|front_mat|\w+_words|board_screws)$/, [0, 0, 0]], [/^lead_clip$/, [-24, 0, 0]],
   [/^cheek_right$/, [36, 0, 0]], [/^cheek_left$/, [-36, 0, 0]],
   [/^battery_tray$/, [0, 0, 74]], [/^battery$/, [0, 0, 92]], [/^battery_(lid|film|strip)$/, [0, 0, 110]],
-  [/^(main_board|mic_socket|large_sockets|small_sockets|usb_socket|volts_switch|power_\w+|heat_pad|cable_main|cable_screen)$/, [0, 34, 92]], [/^socket_(nuts|screws)$/, [0, 58, 92]],
+  [/^(main_board|mic_socket|mic_board|large_sockets|small_sockets|usb_socket|volts_switch|power_\w+|heat_pad|cable_main|cable_screen)$/, [0, 34, 92]], [/^socket_(nuts|screws)$/, [0, 58, 92]],
   [/^(front_board|back_board|cable_front)$/, [0, 0, 230]],
-  [/^((front|back)_plate|gaskets|\w*switches|stems|rails|wires|bearing|wave_spring|clip|tapper|hub|wheel_magnet)$/, [0, 0, 283]],
-  [/^(\w_keys|g_end_keys|lines|(front|back)_sharps|tabs|word_\w+|deck\w*|wheel_(glow|dots)|key_glows\w*|kind_glows)$/, [0, 0, 348]], [/^wheel(_art)?$/, [0, 0, 366]],
+  [/^((front|back)_plate|(front|back)_landings\w*|gaskets|\w*switches|stems|rails|wires|bearing|wave_spring|clip|tapper|hub|wheel_magnet)$/, [0, 0, 283]],
+  [/^magnets$/, [0, 0, 330]], [/^(\w_keys|g_end_keys|(\w+_)?lines|(front|back)_sharps|tabs|word_\w+|deck\w*|wheel_(glow|dots)|\w+_(glow|dim)|kind_glows)$/, [0, 0, 348]], [/^wheel(_art)?$/, [0, 0, 366]],
   [/^(screen|picture|cable_lights)$/, hood(8)], [/^(light_board|knob_domes)$/, hood(22)], [/^(light_mask|knob_bearings|halo_\w+|ring_\w+|beat_\w+)$/, hood(56)], [/^hood_strips$/, hood(74)], [/^(hood_face|sunburst)$/, hood(90)],
   [/^knob_(magnets|washers)$/, hood(116)], [/^knobs$/, hood(134)],
 ];
-const APART_BY_SIDE = [[/^end_screws/, 62], [/^speaker/, 0]];   // these go out to whichever side they stand on
+const APART_BY_SIDE = [[/^end_screws/, 62]];   // these go out to whichever side they stand on
 function moved(b) {
   const side = APART_BY_SIDE.find(([re]) => re.test(b.name)), out = Math.sign(b.matrix[12]);
-  if (side) return side[1] ? [out * side[1], 0, 0] : [out * 26, 34, 92];
+  if (side) return [out * side[1], 0, 0];
   const hit = APART.find(([re]) => re.test(b.kin)); return hit ? hit[1] : stop('Nowhere to pull', b.name);
 }
 const LABELS = {
-  left: ['knobs', 'knob_washers', 'hood_face', 'knob_bearings', 'back_sharps', 'c_keys', 'lines', 'back_switches', 'gaskets', 'wires', 'back_board', 'front_board', 'battery', 'mic_socket', 'body', 'front_mat', 'speakers'],
-  right: ['knob_magnets', 'hood_strips', 'light_mask', 'light_board', 'screen', 'wheel', 'deck', 'tabs', 'front_plate', 'hub', 'tapper', 'cable_front', 'large_sockets', 'small_sockets', 'usb_socket', 'main_board', 'power_key', 'battery_tray', 'cheek_right', 'end_screws', 'feet'],
+  left: ['knobs', 'knob_washers', 'hood_face', 'knob_bearings', 'back_sharps', 'c_keys', 'lines', 'magnets', 'back_switches', 'gaskets', 'wires', 'front_landings', 'back_board', 'front_board', 'battery', 'mic_board', 'mic_socket', 'body', 'front_mat'],
+  right: ['knob_magnets', 'hood_strips', 'light_mask', 'light_board', 'screen', 'wheel', 'deck', 'tabs', 'tab_lines', 'front_plate', 'hub', 'tapper', 'cable_front', 'large_sockets', 'small_sockets', 'usb_socket', 'main_board', 'power_key', 'battery_tray', 'cheek_right', 'end_screws', 'feet'],
 };
 for (const n of [...LABELS.left, ...LABELS.right]) if (!bodies.some((b) => b.kin === n)) stop('A label names a piece the model has not got:', n);
 if (new Set([...LABELS.left, ...LABELS.right].map((n) => partOf[n].id)).size !== LABELS.left.length + LABELS.right.length) stop('Two labels name one line of the parts list.');
@@ -71,6 +72,7 @@ async function draw({ bodies, shapes, view, W, H, moves, labels }) {
     if (/^Clear acrylic/.test(m)) return solid({ color: '#e8eef0', transparent: true, opacity: 0.2, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.04 });
     if (/dark tint/.test(m)) return solid({ color: '#060608', transparent: true, opacity: view.face, roughness: 0.08, clearcoat: 0.6, clearcoatRoughness: 0.05, envMapIntensity: 0.5, depthWrite: false });
     if (/Smoked acrylic/.test(m)) return solid({ color: '#131417', roughness: 0.14, clearcoat: 0.7, envMapIntensity: 0.6 });
+    if (/smoked/.test(m)) return solid({ color: '#070708', roughness: 0.6, specularIntensity: 0.25, envMapIntensity: 0.3 });      // a line that is black until it lights
     if (/Milky/.test(m)) return solid({ color, roughness: 0.42, emissive: color, emissiveIntensity: 0.08 });
     if (/circuit board/.test(m)) return solid({ color: view.edges ? '#454b57' : '#1b1d22', roughness: 0.55, clearcoat: 0.3 });
     if (/steel|nickel|Neodymium/i.test(m) && !/black|half hard/.test(m)) return solid({ color, metalness: 1, roughness: 0.32 });
@@ -117,7 +119,7 @@ async function draw({ bodies, shapes, view, W, H, moves, labels }) {
   // the thing itself, from a few slightly different suns and a hair's breadth apart, for soft shadows and clean edges
   const n = view.suns, [ct, gt] = sheet(1);
   for (let i = 0; i < n; i++) {
-    sunAt(i, n, 0.3); cam.setViewOffset(W, H, ((i * 0.5698) % 1 - 0.5) * 0.5, ((i * 0.7549) % 1 - 0.5) * 0.5, W, H); renderer.render(scene, cam);
+    sunAt(i, n, view.spread ?? 0.3); cam.setViewOffset(W, H, ((i * 0.5698) % 1 - 0.5) * 0.5, ((i * 0.7549) % 1 - 0.5) * 0.5, W, H); renderer.render(scene, cam);
     gt.globalCompositeOperation = 'lighter'; gt.globalAlpha = 1 / n; gt.drawImage(renderer.domElement, 0, 0);
   }
   g.drawImage(ct, 0, 0); paper.style.cssText = `width:${W}px;height:${H}px`; renderer.domElement.remove(); document.body.prepend(paper);
@@ -149,20 +151,20 @@ async function solid(name, W, H, view, { moves, labels, over } = {}) {
   await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: path.join(OUT, `${name}.png`) }); await b.close(); console.log('drawn', `${name}.png`);
 }
 
-// as near as they can be to where they would like to be, in the same order, and never closer than the gap
+// as near as they can be to where they would like to be, in the same order, and never closer than the gap, or than each one's own room
 function spread(wanted, gap, lo, hi) {
-  const blocks = []; wanted.forEach((w, i) => { let b = { sum: w - i * gap, n: 1 }; while (blocks.length && blocks.at(-1).sum / blocks.at(-1).n > b.sum / b.n) { const a = blocks.pop(); b = { sum: a.sum + b.sum, n: a.n + b.n }; } blocks.push(b); });
-  const out = blocks.flatMap((b) => Array(b.n).fill(b.sum / b.n)).map((v, i) => v + i * gap), last = wanted.length - 1;
-  return out.map((v, i) => Math.min(Math.max(v, lo + i * gap), hi - (last - i) * gap));
+  const from = wanted.map((_, i) => Array.isArray(gap) ? gap.slice(1, i + 1).reduce((s, g, j) => s + (g + gap[j]) / 2, 0) : i * gap);
+  const blocks = []; wanted.forEach((w, i) => { let b = { sum: w - from[i], n: 1 }; while (blocks.length && blocks.at(-1).sum / blocks.at(-1).n > b.sum / b.n) { const a = blocks.pop(); b = { sum: a.sum + b.sum, n: a.n + b.n }; } blocks.push(b); });
+  const out = blocks.flatMap((b) => Array(b.n).fill(b.sum / b.n)).map((v, i) => v + from[i]);
+  return out.map((v, i) => Math.min(Math.max(v, lo + from[i]), hi - (from.at(-1) - from[i])));
 }
 
-const wrap = (text, width) => text.split(' ').reduce((rows, word) => ((rows.at(-1) + ' ' + word).length > width ? rows.push(word) : rows.push(`${rows.pop()} ${word}`.trim()), rows), ['']);
 function named(spots, W, H) {
   let s = ''; const size = 20, room = 268;
   for (const [side, kins] of Object.entries(LABELS)) {
     const hidden = kins.filter((k) => !spots[k]); if (hidden.length) stop('Hidden in this view, so a label has nothing to point at:', hidden.join(', '));
     const list = kins.map((k) => ({ p: partOf[k], at: spots[k], rows: wrap(short(partOf[k]), 20) })).sort((a, b) => a.at[1] - b.at[1]);
-    const ys = spread(list.map((l) => l.at[1]), 42, 40, H - 40), left = side === 'left', x = left ? room : W - room, d = left ? 1 : -1;
+    const ys = spread(list.map((l) => l.at[1]), list.map((l) => 19 + 22.4 * l.rows.length), 40, H - 40), left = side === 'left', x = left ? room : W - room, d = left ? 1 : -1;
     list.forEach((l, i) => {
       const y = ys[i], bend = left ? Math.min(x + 34, l.at[0]) : Math.max(x - 34, l.at[0]), top = y + size * 0.36 - (l.rows.length - 1) * size * 0.56;
       s += `<path d="M${x + 10 * d} ${y}L${bend} ${y}L${l.at[0]} ${l.at[1]}" fill="none" stroke="${LINE}" stroke-width="1.3"/><circle cx="${l.at[0]}" cy="${l.at[1]}" r="3.4" fill="${LINE}" stroke="${PAPER}" stroke-width="1"/>`;
@@ -202,12 +204,12 @@ function roomiest(loops, y0, y1) {
   for (let i = 0.5; i < 48; i++) for (let j = 0.5; j < 24; j++) { const y = lo[0] + (hi[0] - lo[0]) * i / 48, z = lo[1] + (hi[1] - lo[1]) * j / 24; if (inside(y, z)) { const room = off(y, z); if (room > best.room) best = { room, at: [y, z] }; } }
   return best;
 }
-const F = SPEC.face, HOOD = SPEC.body.hood_front_edge[0] - 0.4, K = F.knobs.x, near = 0.013;   // a hair off centre, so no face lies in the plane itself
+const F = SPEC.face, HOOD = SPEC.hood.starts_at - 0.4, K = F.knobs.x, near = 0.013;   // a hair off centre, so no face lies in the plane itself
 const CUTS = [
   { says: 'Through a white key of each row, the battery, a knob and the microphone socket', at: [[-9, F.back_row.cap_y[0] + 0.3, F.front_row.naturals_x[1]], [F.back_row.cap_y[0] + 0.3, HOOD, F.back_row.naturals_x[1]], [HOOD, 170, K[1]]] },
   { says: 'Through the wheel, a sharp, the screen and the processor', at: [[-9, F.back_row.cap_y[0] + 0.3, F.wheel.centre[0]], [F.back_row.cap_y[0] + 0.3, HOOD, F.back_row.sharps_x[5]], [HOOD, 170, F.screen.centre_x]] },
 ];
-const FLAT = [[/anodized/, '#8d929b'], [/half hard/, '#3e434b'], [/Silicone|foam/i, '#a795dd'], [/Polycarbonate and nylon/, '#c5cad3'], [/^Acetal$/, '#e9ebef'], [/charcoal/, '#55575e'], [/Milky/, '#f3e9d3'], [/Acetal, black|Spring steel wire/, '#7a4a2a'], [/circuit board/, '#4f9a68'], [/Smoked acrylic/, '#6e6a75'],
+const FLAT = [[/anodized/, '#8d929b'], [/half hard/, '#3e434b'], [/Silicone|foam/i, '#a795dd'], [/Polycarbonate and nylon/, '#c5cad3'], [/^Acetal$/, '#e9ebef'], [/charcoal/, '#55575e'], [/Milky/, '#f3e9d3'], [/cream/, '#efe0bd'], [/smoked poly|lightly smoked/, '#ffcf6b'], [/Acetal, black|Spring steel wire/, '#7a4a2a'], [/circuit board/, '#4f9a68'], [/Smoked acrylic/, '#6e6a75'],
   [/dark tint/, '#6e6a75'], [/Clear acrylic/, '#cfe3ea'], [/brass/, '#dba646'], [/acetal|Acetal/, '#fbf6e8'], [/Black ABS/, '#33343a'], [/Display glass/, '#27303f'], [/pouch cell/, '#9fc0e6'], [/Neodymium|Ferrite/, '#c2453a'], [/Glass-filled nylon/, '#7f838c'], [/steel|stainless|nickel|copper|paper|Polyimide|ABS/i, '#b7bcc4']];
 const paint = (m) => (FLAT.find(([re]) => re.test(m)) || stop('No colour for', m))[1];
 async function cut() {
@@ -234,7 +236,7 @@ async function cut() {
 }
 
 const PICTURES = {
-  outside: () => solid('outside', 1500, 860, { from: [0.42, -0.86, 0.72], fov: 22, away: 615, shift: [3, -4, -12], light: [-0.5, 0.35, 1], face: 0.62, through: 0.88, floor: true, suns: 6 }),
+  outside: () => solid('outside', 1500, 860, { from: [0.42, -0.86, 0.72], fov: 22, away: 615, shift: [3, -4, -12], light: [-0.5, 0.35, 1], spread: 0.8, room: 0.42, sun: 2.4, face: 0.62, through: 0.88, floor: true, suns: 10 }),
   apart: () => solid('apart', 1600, 1480, { from: [0.34, -0.86, 0.56], sides: 300, ends: 34, light: [-0.35, -0.5, 1], face: 0.22, through: 1, edges: true, suns: 4, sun: 1.8, room: 0.95 }, { moves: Object.fromEntries(bodies.map((b) => [b.name, moved(b)])), labels: LABELS, over: named }),
   cut,
 };

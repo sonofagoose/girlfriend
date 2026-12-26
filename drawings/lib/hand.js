@@ -1,7 +1,7 @@
 const { execFileSync } = require('child_process');
 // Draws the hands that hands.py works out. look: { col, fill (opacity), line (width) }
 function hands(poses, look = {}) {
-  const out = JSON.parse(execFileSync(process.env.PYTHON || 'python3', [__dirname + '/hands.py'], { input: JSON.stringify(poses), maxBuffer: 1e8 }));
+  const out = JSON.parse(execFileSync('python3', [__dirname + '/hands.py'], { input: JSON.stringify(poses), maxBuffer: 1e8 }));
   const col = look.col || '#f6f0e6', res = {};
   for (const [n, h] of Object.entries(out)) {
     const id = n + Math.random().toString(36).slice(2, 7), [a, b] = h.fade;

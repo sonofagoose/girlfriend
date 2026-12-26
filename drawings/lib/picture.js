@@ -7,7 +7,7 @@
 // carries data-maxw; checkFit() measures it in the browser. Layout errors the code can see itself throw.
 const SPEC = require('../../tools/spec.js').loadSpec();
 const PANEL = SPEC.screen.panel.picture_size;
-const layoutFromSpec = () => SPEC.screen.layout;
+const layoutFromSpec = () => SPEC.screen.layout, INK = SPEC.screen.layout.colours;
 
 const f = (n) => (Math.round(n * 1000) / 1000).toString();
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -214,15 +214,15 @@ function placeNotes(names, sig) {
 function staff(x, cy, width, sp, clef, sig, eng, nx) {
   let s = '';
   const yOf = (step) => cy + 2 * sp - step * sp / 2;
-  const stroke = `stroke="#cfcfd6" stroke-width="${f(sp * 0.08)}"`;
+  const stroke = `stroke="${INK.staff}" stroke-width="${f(sp * 0.08)}"`;
   for (let i = 0; i < 5; i++) s += `<line x1="${f(x)}" y1="${f(yOf(2 * i))}" x2="${f(x + width)}" y2="${f(yOf(2 * i))}" ${stroke}/>`;
   s += clef === 'treble'
-    ? `<text x="${f(x + sp * 0.2)}" y="${f(cy + sp * 1.664)}" class="mus" font-size="${f(sp * 5.74)}" style="fill:#ececf2">\u{1D11E}</text>`
-    : `<text x="${f(x + sp * 0.2)}" y="${f(cy + sp * 2.146)}" class="mus" font-size="${f(sp * 5.69)}" style="fill:#ececf2">\u{1D122}</text>`;
+    ? `<text x="${f(x + sp * 0.2)}" y="${f(cy + sp * 1.664)}" class="mus" font-size="${f(sp * 5.74)}" style="fill:${INK.staff}">\u{1D11E}</text>`
+    : `<text x="${f(x + sp * 0.2)}" y="${f(cy + sp * 2.146)}" class="mus" font-size="${f(sp * 5.69)}" style="fill:${INK.staff}">\u{1D122}</text>`;
   const steps = KEY_STEPS[clef][sig > 0 ? 'sharp' : 'flat'].slice(0, Math.abs(sig));
   steps.forEach((st, i) => {
     const kx = x + sp * (4.3 + i), up = sig > 0 ? 0.506 : 0.35;
-    s += `<text x="${f(kx)}" y="${f(yOf(st) + sp * up)}" class="mus" font-size="${f(sp * 2.5)}" style="fill:#ececf2">${sig > 0 ? '♯' : '♭'}</text>`;
+    s += `<text x="${f(kx)}" y="${f(yOf(st) + sp * up)}" class="mus" font-size="${f(sp * 2.5)}" style="fill:${INK.staff}">${sig > 0 ? '♯' : '♭'}</text>`;
   });
   if (!eng || !eng.notes.length) return s;
   // ledger lines, each as long as the heads it serves
@@ -236,10 +236,10 @@ function staff(x, cy, width, sp, clef, sig, eng, nx) {
   for (const [l, [c0, c1]] of ledgers) s += `<line x1="${f(nx + (c0 * SECOND - LEDGER) * sp)}" y1="${f(yOf(l))}" x2="${f(nx + (c1 * SECOND + LEDGER) * sp)}" y2="${f(yOf(l))}" ${stroke}/>`;
   for (const note of eng.notes) {
     const hx = nx + note.col * SECOND * sp, hy = yOf(note.step);
-    s += `<ellipse cx="${f(hx)}" cy="${f(hy)}" rx="${f(sp * 0.66)}" ry="${f(sp * 0.46)}" fill="none" stroke="#ffffff" stroke-width="${f(sp * 0.2)}" transform="rotate(-18 ${f(hx)} ${f(hy)})"/>`;
+    s += `<ellipse cx="${f(hx)}" cy="${f(hy)}" rx="${f(sp * 0.66)}" ry="${f(sp * 0.46)}" fill="none" stroke="${INK.sounding}" stroke-width="${f(sp * 0.2)}" transform="rotate(-18 ${f(hx)} ${f(hy)})"/>`;
     if (note.acc !== null) {
       const A = ACC[note.acc], ax = nx + (eng.colRight[note.accCol] - A.r) * sp;
-      s += `<text x="${f(ax)}" y="${f(hy + A.down * sp)}" class="mus" font-size="${f(sp * 2.5)}" style="fill:#ececf2">${A.g}</text>`;
+      s += `<text x="${f(ax)}" y="${f(hy + A.down * sp)}" class="mus" font-size="${f(sp * 2.5)}" style="fill:${INK.staff}">${A.g}</text>`;
     }
   }
   return s;
@@ -331,11 +331,11 @@ function middleStaff(scene, box, L) {
     else if (figs.length === 1) body += fig(figs[0], top + fcap);
     else if (figs.length === 2) body += fig(figs[0], top + fcap - 0.25) + fig(figs[1], base + 0.25);
     else if (figs.length > 2) throw new Error(`a figure of ${figs.length} digits`);
-    between += `<text x="${f(col)}" y="${f(base)}" font-size="${f(nz)}" class="num" data-maxw="${f(P.colEnd - col + 0.3)}" style="fill:#e6e6ee">${body}</text>`;
+    between += `<text x="${f(col)}" y="${f(base)}" font-size="${f(nz)}" class="num" data-maxw="${f(P.colEnd - col + 0.3)}" style="fill:${INK.numeral}">${body}</text>`;
     if (base + (figs.length === 2 ? 0.25 : 0) > gapBottom - 1.15) throw new Error('the numeral comes too near the bass staff\'s key signature');
   }
   s += staff(x, tm, width, sp, 'treble', sig, P.eng.treble, P.nx) + staff(x, bm, width, sp, 'bass', sig, P.eng.bass, P.nx) + between;
-  s += `<line x1="${f(x)}" y1="${f(tm - 2 * sp)}" x2="${f(x)}" y2="${f(bm + 2 * sp)}" stroke="#cfcfd6" stroke-width="${f(sp * 0.12)}"/>`;
+  s += `<line x1="${f(x)}" y1="${f(tm - 2 * sp)}" x2="${f(x)}" y2="${f(bm + 2 * sp)}" stroke="${INK.staff}" stroke-width="${f(sp * 0.12)}"/>`;
   // what the code can check itself: room above, below and to the right
   // the room: G5, the back row's top key, just above the treble staff; A5's head would touch the chord's name
   if (P.eng.treble.notes.some((n) => n.step > 9)) throw new Error('a treble note above G5, the room: write it an octave lower with 8va (D-036)');
@@ -435,12 +435,9 @@ const PICTURE_CSS = `
     .scr { font-family: Inter, sans-serif; font-weight: 700; fill: #ffffff; }
     .scrs { font-family: Inter, sans-serif; font-weight: 600; fill: #b8b8c2; }`;
 
-// The moment the drawings show: key of G, and a C chord with its major seventh. C3 from the front row, E4 on
-// top from the back row, and between them what the instrument filled in (D-079).
-const SCENE = {
-  key: 'G', mode: 'major', sounding: 'C',
-  middle: { kind: 'staff', name: 'Cmaj7', numeral: 'IV', figure: '7', notes: ['C3', 'G3', 'B3', 'E4'] },
-};
+// The moment that every picture shows, from [moment] in the spec. The 3D model's screen is this same picture.
+const { chord: { cell, name, numeral, figure, extra, notes }, key, mode } = SPEC.moment;
+const SCENE = { key, mode, sounding: cell, middle: { kind: 'staff', name, numeral, figure, ext: extra, notes } };
 
 module.exports = {
   SPEC, picture, keyChords, checkFit, frame, bandCells, signature, spell, layoutFromSpec, middleBox, middleLayout,

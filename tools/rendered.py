@@ -6,7 +6,7 @@ import json
 import sys
 
 import instrument as I
-import measured
+import shapes
 
 ROOT, LIST = I.ROOT, I.ROOT / "tools" / "rendered.json"
 PICTURES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".pdf", ".bmp", ".tif", ".tiff", ".heic"}
@@ -19,18 +19,21 @@ def files(*patterns):
 
 
 def made():
-    """Every made file, with the files it is made from."""
-    spec = files("spec/instrument.toml", "tools/instrument.py")
-    shared = files("tools/spec.js", "drawings/lib/*", "model/source/sunburst.svg.txt", "model/source/cheek.part.txt", "model/source/main.asm.txt")
+    """Every made file, with what it is made from: files, and words worked out from the spec."""
+    s, given = I.load(), I.raw()
+    spec = files("spec/instrument.toml", "model/measured.json", "tools/instrument.py", "tools/formulas.py", "tools/shapes.py")
+    shared = files("tools/spec.js", "drawings/lib/*")
     out = {}
     for js in files("drawings/*.js"):
         out[f"drawings/{js.stem}.png"] = spec + [js] + shared
     out["spec/spec.pdf"] = spec + files("tools/render.py", "tools/pdf.js", "drawings/*.png", "model/*.png")
     # the 3D model's: its shape for other programs, and its pictures, whose numbers and names are the parts list's
-    names = json.dumps([[p["id"], p["part"], p.get("model")] for p in I.load()["parts"]])
-    out["model/instrument.step.gz"] = measured.source()
+    shape = shapes.fingerprint(s, given, looks=True)
+    names = json.dumps([[p["id"], p["part"], p.get("shapes")] for p in s["parts"]])
+    screen = json.dumps([s["screen"], s["moment"]]), *files("drawings/lib/picture.js", "tools/screen_outlines.py")
+    out["model/instrument.step.gz"] = [shape, *screen]
     for name in ("outside", "apart", "cut"):
-        out[f"model/{name}.png"] = measured.source() + files("tools/model_pictures.js", "tools/spec.js") + [names]
+        out[f"model/{name}.png"] = [shape, names, *screen, *files("tools/model_pictures.js", "tools/spec.js")]
     return out
 
 
@@ -46,7 +49,7 @@ def stamp(which):
 
 def problems():
     kept, out, all_made = json.loads(LIST.read_text()) if LIST.exists() else {}, [], made()
-    how = lambda n: "make it again as model/README.md says" if n.startswith("model/") else "run tools/build.sh"
+    how = lambda n: "run tools/build.sh" + (" with CAD and MODEL" if n.startswith("model/") else "")
     for name, src in all_made.items():
         path = ROOT / name
         if not path.exists():

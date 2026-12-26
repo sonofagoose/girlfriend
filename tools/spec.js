@@ -2,20 +2,23 @@
 const { execFileSync } = require('child_process');
 const path = require('path');
 
-const loadSpec = (...file) => JSON.parse(execFileSync('python3', [path.join(__dirname, 'instrument.py'), ...file], { maxBuffer: 1 << 26 }).toString());
+const loadSpec = () => JSON.parse(execFileSync('python3', [path.join(__dirname, 'instrument.py')], { maxBuffer: 1 << 26 }).toString());
 
 const decision = (spec, id) => spec.decisions.find((d) => d.id === id);
 
-// Word-wraps a line of text to a number of characters.
-function wrap(text, width) {
-  const out = []; let line = '';
+// A line of text, broken into rows of so many letters at most.
+function wrap(text, most) {
+  const rows = [];
   for (const word of String(text).split(/\s+/)) {
-    if (line && (line + ' ' + word).length > width) { out.push(line); line = word; } else line = line ? line + ' ' + word : word;
+    const last = rows.length - 1;
+    if (last >= 0 && `${rows[last]} ${word}`.length <= most) rows[last] += ` ${word}`; else rows.push(word);
   }
-  if (line) out.push(line);
-  return out;
+  return rows;
 }
 
 const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 
-module.exports = { loadSpec, decision, wrap, cap };
+// Small numbers read better as words.
+const inWords = (n) => 'zero one two three four five six seven eight nine ten eleven twelve'.split(' ')[n] || String(n);
+
+module.exports = { loadSpec, decision, wrap, cap, inWords };

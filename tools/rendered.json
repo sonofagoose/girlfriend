@@ -1,46 +1,46 @@
 {
  "drawings/face.png": {
-  "from": "d00c2a1a2d399904",
-  "is": "309c9016516b3296"
+  "from": "2321a96088715e92",
+  "is": "464d2988252c24fb"
  },
  "drawings/how-it-plays.png": {
-  "from": "8fa1a13ca9b0c5b0",
-  "is": "601c096fdc2b8929"
+  "from": "ce07e5d4fc5ad6db",
+  "is": "5b3d02419f109902"
  },
  "drawings/screen.png": {
-  "from": "c3274511965232a3",
-  "is": "5ddc893207abfa41"
+  "from": "b1ad3994fbdbf8a6",
+  "is": "5eca5ad3bb084bd2"
  },
  "drawings/sections-and-metres.png": {
-  "from": "c6407b838811d267",
-  "is": "3c8c49be34b2b7aa"
+  "from": "813820c9f6f13269",
+  "is": "a2efa36933b0b101"
  },
  "drawings/sizes.png": {
-  "from": "9a420dcc8aa5012f",
-  "is": "4db4e29fd5416fa5"
+  "from": "d2894068abe87924",
+  "is": "00aca85c2c5dfc44"
  },
  "drawings/system.png": {
-  "from": "f995c006ce382b05",
-  "is": "18a1c94592c23d12"
+  "from": "671a454229b5c200",
+  "is": "8b98c1c30b0ade6e"
  },
  "model/apart.png": {
-  "from": "e88027015f64c83f",
-  "is": "a23d079c6ca324a6"
+  "from": "618072e094fe29b7",
+  "is": "3f5ef5ffe6e31711"
  },
  "model/cut.png": {
-  "from": "e88027015f64c83f",
-  "is": "1bf2519346fc48b2"
+  "from": "618072e094fe29b7",
+  "is": "3bab2500417a19b0"
  },
  "model/instrument.step.gz": {
-  "from": "d8bf13176c90dd4c",
-  "is": "d913fc2171e6911d"
+  "from": "756c2296fdac42ed",
+  "is": "5809086adbf264a7"
  },
  "model/outside.png": {
-  "from": "e88027015f64c83f",
-  "is": "62fc47cad8013840"
+  "from": "618072e094fe29b7",
+  "is": "dfe2bde5b2518a13"
  },
  "spec/spec.pdf": {
-  "from": "a5eb97833f7b716b",
-  "is": "bf29a1a7348b6c15"
+  "from": "69b2da2a5a961c6a",
+  "is": "023d1fc860cf5a29"
  }
 }

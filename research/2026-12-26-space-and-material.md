@@ -2,7 +2,7 @@
 
 > **Evidence, not the design.** What was read on the day it was written. Where it speaks of this instrument, it means a design that has changed since. The design is only in `spec/instrument.toml`.
 
-The owner asked (R-44) for an audit of "all the places we can save space/material without losing good-feeling and functional controls/display". Done by Claude itself, on the design as it stood at revision 28; "today" means that. The gaps, weights and strengths come from a separate copy of the 3D model. **The owner said yes to the lower hood the same day (R-45, D-105).** Nothing below has been drawn yet.
+The owner asked (R-44) for an audit of "all the places we can save space/material without losing good-feeling and functional controls/display". Done by Claude itself, on the design as it stood at revision 28; "today" means that. The gaps, weights and strengths come from a separate copy of the 3D model. The owner said yes to the lower hood the same day (R-45, D-105), and it was drawn on 2026-12-26 in revision 34.
 
 Marks: **[page]** read on the fetched page or drawing; **[search]** seen only in a search result. Arithmetic is marked "(Claude's sums)", unpriced or unmeasured guesses "(Claude's estimate)".
 

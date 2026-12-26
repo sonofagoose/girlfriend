@@ -2,7 +2,7 @@
 
 > **Evidence, not the design.** What was read on the day it was written. Where it speaks of this instrument, it means a design that has changed since. The design is only in `spec/instrument.toml`.
 
-The owner asked (R-47): "what are the hard problems you speak of and why are they hard? Have they secretly already been solved? Here? Elsewhere?" Done by Claude itself, on the design as it stood at revision 31; "as drawn" means that. **Nothing below has been drawn.**
+The owner asked (R-47): "what are the hard problems you speak of and why are they hard? Have they secretly already been solved? Here? Elsewhere?" Done by Claude itself, on the design as it stood at revision 31; "as drawn" means that. The dark line of light that it led to was drawn on 2026-12-26 in revision 34, with another light than the one named here, as noted there.
 
 Marks: **[page]** read on the fetched page or datasheet; **[search]** seen only in a search result. Arithmetic is marked "(Claude's sums)", unpriced or unmeasured guesses "(Claude's estimate)".
 
@@ -105,6 +105,7 @@ So the key as drawn would fail its own test on paper, and a thicker wire in clos
 **The change this suggests (D-107, a proposal, because it is how the thing looks).** Every key and each of the eight shows its light in a thin line that is black until it lights. The sharps and the eight stay pale around it. In the white keys it is the same small part in darker plastic, at no cost. The sharps and the eight need 21 more small mouldings, about 1.05 dollars an instrument at 1,000 and 0.53 at 10,000. The stronger light is cheaper than today's under the keys, which gives back about 0.33. So about 70 cents at 1,000 and 20 at 10,000 (Claude's estimate).
 
 - **The stronger light:** XINGLIGHT XL-3528RGBW-HM, two to three times as bright as ours: red 150 to 200, green 400 to 600, blue 120 to 180 mcd at 20 mA. [page] (its datasheet) It is 0.0207 dollars at 10,000 and more, 314,400 in stock. [page] ([LCSC C2843813](https://www.lcsc.com/product-detail/C2843813.html)) Today's gives about 100, 180 and 50 [page] ([EVERLIGHT 19-337](https://datasheet.chipsmall.com/19-337-R6GHBHC-A01-2T/196125.pdf)) and costs 0.0352.
+- **As drawn in the end (revision 34):** NATIONSTAR's FM-Z1921RGBA-SH, brighter still and only 2.15 x 2.05 mm, so it stands in the switch's own window and the plate needs no extra hole (S-93). The lines above and below are about a light that was not taken.
 - **It does not fit where today's sits.** It is 3.5 x 2.8 x 1.9 mm, and the window in the switch is 5 x 2.25. It needs a small hole of its own in the steel plate, in front of the switch. The plate passes its strength run by very little (2.01 where 2 is the least), so that run has to pass again. If it does not, today's light behind the dark line is still far better than what is drawn.
 
 **Also weighed**

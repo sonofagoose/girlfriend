@@ -2,7 +2,7 @@
 
 > **Evidence, not the design.** What was read on the day it was written. Where it speaks of this instrument, it means a design that has changed since. The design is only in `spec/instrument.toml`.
 
-The owner asked (R-48): "I say do deep dive on written accounts on what musicians and key players actually say and tailor to the player! Settle the key design and man oh man it would be nice if the best-feeling design could also be cheap and easy to make and test.." Done by Claude itself, from about a hundred pages, 45 of them linked here: players' forums, owners' comments, reviews and makers' data sheets. "As drawn" means the design at revision 32. **Nothing below has been drawn.**
+The owner asked (R-48): "I say do deep dive on written accounts on what musicians and key players actually say and tailor to the player! Settle the key design and man oh man it would be nice if the best-feeling design could also be cheap and easy to make and test.." Done by Claude itself, from about a hundred pages, 45 of them linked here: players' forums, owners' comments, reviews and makers' data sheets. "As drawn" means the design at revision 32. The key it settled on was drawn on 2026-12-26 in revision 34, with the magnets in another place, as noted under "The settled key".
 
 Marks: **[page]** read on the fetched page or data sheet; **[search]** seen only in a search result. Arithmetic is marked "(Claude's sums)", unpriced or unmeasured guesses "(Claude's estimate)". Writers on forums are not named.
 
@@ -142,6 +142,7 @@ The prices are Claude's estimates.
 - **There is room** for it in all three caps, between the switch and the cap's end: 6.0 mm in a white key, 5.2 in a sharp, 4.1 in one of the eight, where the magnet and its seat want about 4.2 (the walls of the eight are 0.1 mm in the way, and move).
 - **Neighbours.** The next white key's magnet, 21 mm off, moves this one's reading by about 0.01 mm.
 - **Pressure.** The ring gives a little when a key is held harder. A newton more moves the magnet by some 0.1 to 0.2 mm, if the ring is as soft as others are (Claude's estimate): 60 to 150 steps. A press at the far back reads about two thirds to four fifths as strongly as one in the middle, because the magnet sits in front. So each press takes the point where it lands as nothing, and counts from there.
+- **As drawn in the end (revision 34):** the magnets stand 12.6 mm behind the switches, in one line with those of the sharps, and not in front of them. The nearest neighbour is then 8.94 mm away and pulls the reading by up to 0.3 mm at the top of the travel (Claude's sums). That pull is the same every time, so the second processor takes it away.
 - **Either way round** will do. The software learns each magnet's sign, and each key's top and bottom.
 
 **The noise (Claude's sums).** A key let go arrives back at about 1 m/s, as hard as a firm press. On soft rings that knock is 11 to 12 dB quieter to the ear than plastic on plastic. A white key's end on a strip of firm silicone lands 10 to 13 dB quieter than on steel. Others have measured the same kind of step: 44.9 against 54.8 dB, by Cherry on its own switches. [search]

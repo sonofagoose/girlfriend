@@ -1,19 +1,19 @@
-"""Loads spec/instrument.toml and works out what follows from it: who decided each section, the counts of lights and sensors,
-cost, power, delay, colours. Every other tool and drawing reads the spec through load(), so there is one reading of it."""
+"""Loads spec/instrument.toml and works out what follows from it: every formula, who decided each section, the sensors and lights on each
+board, cost, power, delay, colours. Every other tool and drawing reads the spec through load(), so there is one reading of it."""
+import copy
 import hashlib
 import json
 import math
-import sys
 import tomllib
 from pathlib import Path
 
+import formulas
+
 ROOT = Path(__file__).resolve().parent.parent
 SPEC = ROOT / "spec" / "instrument.toml"
+MEASURED = ROOT / "model" / "measured.json"
 MAKING = {"Building, packing and shipping"}          # the group that is work and boxes, not parts
-FREIGHT = "Sea freight to the United States"
 RUNS = (1000, 10000)
-
-
 SETTLED = ("proposed", "decided", "owner")          # from the least settled to the most
 
 
@@ -42,11 +42,21 @@ def citing(s):
     yield from walk(s, "")
 
 
-def load(path=SPEC):
-    """The spec, with what follows from it worked out, so none of it is typed twice: a section's status, which is that of the least
-    settled decision it rests on; the places each decision reaches ("where"); the heights of both rows; the top of a white key, without its gaps; the sensors and lights in a block
-    of the chip map; and the size of a board or a cable in the parts list."""
-    s = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+def raw():
+    """The spec as it is typed: its formulas still formulas, and its words with the names of the numbers they quote."""
+    return tomllib.loads(SPEC.read_text(encoding="utf-8"))
+
+
+def load(given=None):
+    """The spec, or one like it that raw() gave, with what follows from it worked out, so none of it is typed twice: every formula; what the
+    3D tool measured ("measured"); a section's status, which is that of the least settled decision it rests on; the places each decision
+    reaches ("where"); counts, money, power and delay ("worked"); every number quoted in words; and the parts' numbers, by their order."""
+    s = copy.deepcopy(given or raw())
+    s["measured"] = json.loads(MEASURED.read_text(encoding="utf-8"))
+    formulas.Sheet(s).fill()
+    for row in ("front_row", "back_row"):
+        r = s["face"][row]
+        r["naturals_x"], r["sharps_x"] = [p[0] for p in r["naturals"]], [p[0] for p in r["sharps"]]
     by = {d["id"]: d for d in s["decisions"]}
     where = {i: [] for i in by}
     for name, t in citing(s):
@@ -59,37 +69,38 @@ def load(path=SPEC):
                 where[i].append(name)
     for i, d in by.items():
         d["where"] = [w for w in where[i] if not any(w.startswith(x + ".") for x in where[i])]
-    k, el, n = s["keys"], s["electronics"], counts(s)
-    front, up, step = k["front_naturals_top"], k["sharp_above_naturals"], k["step_between_rows"]
-    s["face"]["heights"] = {"front_naturals": front, "front_sharps": round(front + up, 3), "back_naturals": round(front + step, 3), "back_sharps": round(front + step + up, 3)}
-    near, far = s["face"]["front_row"]["cap_y"]
-    k["white_cap"] = [k["white_front_width"], round(far - near, 3)]
+    for t in s["strength"]["tests"]:
+        t |= s["measured"]["tests"].get(t["id"], {})
+    s["worked"] = {"counts": counts(s), "cost": costs(s), "power": power(s), "firmware": firmware(s), "pins": sum(x["number"] for x in s["electronics"]["second"]["pins"]),
+                   "colours": {"bass_and_fifth": colour_distance(s["colours"]["bass"], s["screen"]["layout"]["function_colours"]["V"])}}
+    import shapes                                    # it reads the spec through this file, so it is only asked for here
+    played, filled, kinds = shapes.lit(s)
+    s["worked"] |= {"rays": shapes.sunburst(s), "loops": shapes.loops(s), "played": [k["note"] for k in played], "filled_in": [k["note"] for k in filled], "kinds": [k["word"] for k in kinds]}
+    formulas.words(s, s)
+    el, n = s["electronics"], s["worked"]["counts"]
+    board = {b["name"]: b["id"] for b in el["boards"]}
     for b in el["blocks"]:
-        b.setdefault("chip", f"{n['sensors'].get(b['board'])} sensors, {n['lights'].get(b['board'])} lights")
-    size = {b["name"]: f"{b['layers']} layers, {b['size'][0]:g} x {b['size'][1]:g} mm" + (" and an ear" if b.get("ear") else "") for b in el["boards"]}
+        if "chip" not in b:
+            b["chip"] = f"{n['sensors_on'][board[b['board']]]} sensors, {n['lights_on'][board[b['board']]]} lights"
+    size = {b["name"]: f"{b['layers']} layers, {num(b['size'][0])} x {num(b['size'][1])} mm" + (" and an ear" if b.get("ear") else "") for b in el["boards"]}
     long = sorted(c["length"] for c in el["cables"])
     size["Flat cable"] = f"{el['cable_ways']} ways, {', '.join(map(str, long[:-1]))} and {long[-1]} mm long"
-    for p in s["parts"]:
+    for i, p in enumerate(s["parts"], 1):
+        p["key"], p["id"] = p["id"], f"P-{i:02d}"
         if p["part"] in size:
             p["made_of"] = f"{size[p['part']]}; {p['made_of']}"
     return s
 
 
 def counts(s):
-    """How many keys, sensors and lights there are, on which board, worked out from the face."""
-    f, e = s["face"], s["electronics"]
-    row = lambda r: len(f[r]["naturals_x"]) + len(f[r]["sharps_x"])
-    front, back, knobs = row("front_row"), row("back_row"), len(f["knobs"]["x"])
-    eight = len(f["eight"]["columns_x"]) * len(f["eight"]["rows_y"])
-    ring, strip, se = s["knobs"]["lights_each"], f["strip"]["lights"], e["sensing"]
-    boards = ("Front key board", "Back key board", "Light board")
-    sensors = dict(zip(boards, ((front + eight) * se["a_key"] + se["the_wheel"], back * se["a_key"], knobs * se["a_knob"])))
-    small = {"rings and rims": knobs * ring, "wheel": s["wheel"]["lights"], "eight": eight}
-    lights = dict(zip(boards, (front + eight + s["wheel"]["lights"], back, knobs * ring + 2 * strip)))
-    lines = dict(zip(boards, (3 * (front + eight + s["wheel"]["lights"]), 3 * back, 3 * knobs * ring + 2 * strip)))
-    return dict(front=front, back=back, keys=front + back, eight=eight, knobs=knobs, switches=front + back + eight, strip=strip, small=sum(small.values()),
-                under_keys=front + back, sensors=sensors, all_sensors=sum(sensors.values()), lights=lights, all_lights=sum(lights.values()), lines=lines,
-                fast=(front + back + eight) * se["a_key"] + se["the_wheel"])
+    """[counts], and how many sensors, lights and lines of light each board carries, by the board's id."""
+    c, se, wheel, ring = s["counts"], s["electronics"]["sensing"], s["wheel"]["lights"], s["knobs"]["lights_each"]
+    under, hood = c["front"] + c["eight"] + wheel, c["knobs"] * ring
+    on = lambda front, back, light: {"front": front, "back": back, "light": light}
+    lights = on(under, c["back"], hood + 2 * c["strip"])
+    return c | dict(sensors_on=on((c["front"] + c["eight"]) * se["a_key"] + se["the_wheel"], c["back"] * se["a_key"], c["knobs"] * se["a_knob"]),
+                    lights_on=lights, lights=sum(lights.values()), lines_on=on(3 * under, 3 * c["back"], 3 * hood + 2 * c["strip"]),
+                    read_every_pass=c["switches"] * se["a_key"] + se["the_wheel"])
 
 
 def sha(*things):
@@ -108,7 +119,7 @@ def costs(s):
         groups.setdefault(p["group"], [0, 0])
         for i in (0, 1):
             groups[p["group"]][i] += line[i]
-            if p["part"] == FREIGHT:
+            if p.get("key", p["id"]) == "sea_freight":
                 freight[i] += line[i]
             elif p["group"] in MAKING:
                 making[i] += line[i]
@@ -138,7 +149,7 @@ def power(s):
 def firmware(s):
     e = s["electronics"]["sensing"]
     return {"latency_ms": sum(x["milliseconds"] for x in s["firmware"]["latency"]),
-            "scan_us": (counts(s)["fast"] + e["slow_channels_a_pass"]) * e["microseconds_a_reading"], "pass_us": 1e6 / e["passes_a_second"]}
+            "scan_us": (counts(s)["read_every_pass"] + e["slow_channels_a_pass"]) * e["microseconds_a_reading"], "pass_us": 1e6 / e["passes_a_second"]}
 
 
 # ---- colour: how far apart two of them look (CIEDE2000, Sharma, Wu and Dalal), and contrast (WCAG)
@@ -185,5 +196,5 @@ def contrast(a, b):
     return (hi + 0.05) / (lo + 0.05)
 
 
-if __name__ == "__main__":          # the drawings read the spec through this: python3 tools/instrument.py [file]
-    print(json.dumps(load(*sys.argv[1:2])))
+if __name__ == "__main__":          # the drawings read the spec through this: python3 tools/instrument.py
+    print(json.dumps(load()))

@@ -1,5 +1,5 @@
 // Every chip on every board, and what passes between them, from [[electronics.blocks]] and [[electronics.links]] in the spec.
-const { SPEC, f } = require('./lib/device.js'); const { shoot } = require('./lib/page.js');
+const { SPEC, f } = require('./lib/device.js'); const { shoot } = require('./lib/page.js'); const { wrap, cap, inWords } = require('../tools/spec.js');
 const E = SPEC.electronics, INK = '#1a1a1e', PAPER = '#fbfaf6';
 const SORT = { hands: ['#2166c4', 'What is played, and what is lit'], sound: ['#1f8a4c', 'Sound'], data: ['#6b6b76', 'Data'], power: ['#cc4a12', 'Power'] };
 // Where each block stands: column and row. The columns are left, middle, right.
@@ -8,7 +8,6 @@ const W = 250, G = 62, X0 = 63, HB = 142, ROW = [46, 256, 478, 670, 876], x = (c
 const have = E.blocks.map((b) => b.id), lost = have.filter((id) => !AT[id]).concat(Object.keys(AT).filter((id) => !have.includes(id)));
 if (lost.length) throw new Error(`blocks with no place, or places with no block: ${lost}`);
 const text = (px, py, s, o = {}) => `<text x="${f(px)}" y="${f(py)}" font-size="${o.size || 19}" font-weight="${o.weight || 500}" fill="${o.fill || INK}" text-anchor="${o.at || 'start'}"${o.max ? ` data-maxw="${o.max}"` : ''} style="font-family:Inter">${s}</text>`;
-function lines(s, n) { const out = ['']; for (const w of s.split(' ')) { const l = out[out.length - 1]; if (l && (l + ' ' + w).length > n) out.push(w); else out[out.length - 1] = l ? `${l} ${w}` : w; } return out; }
 const pad = 14, box = (c0, r0, c1, r1) => [x(c0) - pad, y(r0) - 40, x(c1) + W + pad, y(r1) + HB + pad];
 const rect = ([a, b, c, d]) => `M${a} ${b}H${c}V${d}H${a}Z`;
 // a board's outline goes round its blocks; the main board has a corner cut out of it, where the battery sits
@@ -20,7 +19,7 @@ let s = '';
 for (const b of new Set(E.blocks.map((b) => b.board))) {
   if (!BOARDS[b]) throw new Error(`no outline for ${b}`);
   const real = E.boards.find((q) => q.name === b), [d, tx, ty] = BOARDS[b];
-  s += `<path d="${d}" fill="${real ? '#ecebe5' : 'none'}" stroke="${real ? '#b9b7ae' : '#b9b7ae'}" stroke-width="1.5"${real ? '' : ' stroke-dasharray="6 5"'} stroke-linejoin="round"/>` + text(tx, ty - 15, b, { size: 18, weight: 700, fill: '#5b5b63' });
+  s += `<path d="${d}" fill="${real ? '#ecebe5' : 'none'}" stroke="#b9b7ae" stroke-width="1.5"${real ? '' : ' stroke-dasharray="6 5"'} stroke-linejoin="round"/>` + text(tx, ty - 15, b, { size: 18, weight: 700, fill: '#5b5b63' });
 }
 // The links' ways across the paper. A number sits on each; the list below says what it carries.
 const R = (id) => x(AT[id][0]) + W, L = (id) => x(AT[id][0]), T = (id) => y(AT[id][1]), B = (id) => T(id) + HB, M = (id, q = 0.5) => T(id) + HB * q, C = (id, d = 0) => mid(AT[id][0]) + d;
@@ -44,13 +43,13 @@ const unused = Object.keys(WAY).filter((k) => !E.links.some((l) => `${l.from} ${
 for (const b of E.blocks) {
   const [c, r] = AT[b.id], bx = x(c), by = y(r), big = b.id === 'main' || b.id === 'second'; let ty = by + 31;
   s += `<rect x="${bx}" y="${by}" width="${W}" height="${HB}" rx="8" fill="${big ? INK : '#ffffff'}" stroke="${INK}" stroke-width="1.6"/>`;
-  lines(b.name, 21).forEach((l, i) => { if (i) ty += 24; s += text(bx + 15, ty, l, { size: 21, weight: 700, max: W - 26, fill: big ? '#ffffff' : INK }); });
-  for (const l of lines(b.chip, 25)) { ty += 24; s += text(bx + 15, ty, l.replace(/ x /g, ' × '), { size: 18, weight: 600, max: W - 26, fill: big ? '#f0c98a' : '#8a4312' }); }
-  for (const l of lines(b.does, 27)) { ty += 23; s += text(bx + 15, ty, l, { size: 17, max: W - 26, fill: big ? '#d8d6cf' : '#4b4b53' }); }
+  wrap(b.name, 21).forEach((l, i) => { if (i) ty += 24; s += text(bx + 15, ty, l, { size: 21, weight: 700, max: W - 26, fill: big ? '#ffffff' : INK }); });
+  for (const l of wrap(b.chip, 22)) { ty += 24; s += text(bx + 15, ty, l.replace(/ x /g, ' × '), { size: 18, weight: 600, max: W - 26, fill: big ? '#f0c98a' : '#8a4312' }); }
+  for (const l of wrap(b.does, 27)) { ty += 23; s += text(bx + 15, ty, l, { size: 17, max: W - 26, fill: big ? '#d8d6cf' : '#4b4b53' }); }
   if (ty > by + HB - 6) throw new Error(`${b.id}: too much text for its box`);
 }
 const name = (id) => E.blocks.find((b) => b.id === id).name, small = (id) => name(id).replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase());
-shoot('system', `<h1>What is inside</h1><p class="u">Two processors on four boards.</p>
+shoot('system', `<h1>What is inside</h1><p class="u">${cap(inWords(E.blocks.filter((b) => / processor$/.test(b.name)).length))} processors on ${inWords(E.boards.length)} boards. The microphone socket has a small one of its own.</p>
   <svg viewBox="0 0 1000 ${low + 14}" width="1000" height="${low + 14}">${s}${discs}</svg>
   <div class="key">${Object.values(SORT).map(([c, w]) => `<span><i style="background:${c}"></i>${w}</span>`).join('')}</div>
   <table>${E.links.map((l, i) => `<tr><td><b style="background:${SORT[l.sort][0]}">${i + 1}</b></td><td>${name(l.from)} to ${small(l.to)}</td><td>${l.kind}</td><td>${l.carries}</td></tr>`).join('')}</table>
